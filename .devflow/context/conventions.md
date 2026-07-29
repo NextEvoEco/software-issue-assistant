@@ -1,39 +1,64 @@
-# Coding Conventions Context
+# 編碼規範
 
-## Purpose
+**最後更新**：2026-07-29  
+**版本**：0.1.0
 
-Use this file to record project-specific conventions that should guide implementation and review.
+---
 
-## When To Fill
+## 目的
 
-Fill this file when style, architecture, testing, or repository conventions are known.
+記錄項目特定的編碼規範，指導實作和代碼審查。
 
-**Maintained by:** the Architect role, through
-[skill-tech-interview.md](../skills/skill-tech-interview.md). Update this file only from a
-confirmed technical-track decision (`a{NN}`), and cite the source objective per entry.
+## 狀態
 
-**Status:** no code exists yet, so no real conventions have been confirmed. This file
-should be filled in as part of (or shortly after) the technical round that establishes
-project scaffolding — do not pre-fill with generic style advice.
+代碼尚未開始編寫，規範將在首次代碼生成時確定。
 
-## Suggested Sections
+---
 
-### Code Style
+## 待填充的章節
 
-{Describe naming, formatting, and code organization expectations.}
+### 代碼風格
 
-### Testing Expectations
+- 變數命名規範
+- 函數/類命名規範
+- 代碼格式和縮進
+- 代碼組織結構
 
-{Describe what kinds of tests are expected and when.}
+### 後端規範
 
-### Documentation Expectations
+- Python 版本和風格（PEP 8）
+- FastAPI 端點設計
+- 服務層職責劃分
+- 錯誤處理方式
 
-{Describe how code changes should be documented.}
+### 前端規範
 
-### Review Expectations
+- React 組件結構
+- TypeScript 類型定義
+- 狀態管理慣例
+- CSS/樣式命名
 
-{Describe standards for scope control, quality, and safety.}
+### 測試期望
 
-### Conventions That Must Not Be Broken
+- 單元測試覆蓋率
+- 集成測試範圍
+- 測試命名規範
+- Mock 和 fixture 使用
 
-{Record rules that AI should treat as hard constraints.}
+### 文檔期望
+
+- 代碼註釋規範
+- API 文檔格式
+- README 結構
+- 變更日誌格式
+
+### 審查期望
+
+- PR 審查標準
+- 提交信息格式
+- 代碼質量要求
+- 安全性檢查項
+
+### 必須遵守的規則
+
+（待代碼開始時補充）
