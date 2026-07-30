@@ -41,6 +41,13 @@ Add new entries at the top using this structure:
 
 ## Entries
 
+## 2026-07-30 - Prefer Dependency Rate Limits Over SlowAPI Decorators
+
+- Type: caveat
+- Scope: FastAPI auth rate limiting
+- Detail: SlowAPI `@limiter.limit` decorators broke FastAPI request body/dependency injection (422 treating `body`/`db` as query params). Use `Depends(rate_limit(spec))` from `app.core.rate_limit` instead. Keep CORS/security headers middleware separate.
+- Source: o01/t07-t08 debugging on Windows/Python 3.13
+
 ## 2026-07-30 - Bcrypt Verify Cannot Meet Sub-10ms Budget
 
 - Type: constraint

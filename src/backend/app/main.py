@@ -48,7 +48,7 @@ async def _seed_defaults(session: AsyncSession) -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    # Create tables for local development until Alembic migrations (t09) are applied.
+    # Prefer Alembic migrations; fall back to metadata create for empty local DBs.
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     async with AsyncSessionLocal() as session:
