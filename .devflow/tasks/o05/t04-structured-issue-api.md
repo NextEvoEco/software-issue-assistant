@@ -6,7 +6,7 @@
 **相依任務：** `o05/t01-feedback-domain-and-audit`
 **複雜度：** L
 **預估時間：** 1.5 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,9 +53,9 @@ metadata、13 fields、query/answer snapshot、source 及 evidence links。
 
 ## 6. 驗收標準
 
-- [ ] preview 包含 metadata、固定 13 fields、source、query/answer 與 evidence links。
-- [ ] create 回傳 stable ID，duplicate retry 不建立重複 issue。
-- [ ] tampered references、non-owner、invalid metadata/fields 皆被安全拒絕。
+- [x] preview 包含 metadata、固定 13 fields、source、query/answer 與 evidence links。
+- [x] create 回傳 stable ID，duplicate retry 不建立重複 issue。
+- [x] tampered references、non-owner、invalid metadata/fields 皆被安全拒絕。
 
 ## 7. 測試計畫
 
