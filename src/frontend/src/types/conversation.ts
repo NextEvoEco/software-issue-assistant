@@ -120,6 +120,8 @@ export interface AnswerResponse {
   sources: SourceRef[];
   tree: TraceSection[];
   overallConfidence: number;
+  /** Persisted answer id for feedback / New Issue (O05). */
+  answerId?: string | null;
 }
 
 export type ConversationResponse = ClarifyingResponse | AnswerResponse | NoResultsResponse;

@@ -6,7 +6,7 @@
 **相依任務：** `o05/t02-feedback-api`, `o05/t03-ai-self-assessment`, `o05/t04-structured-issue-api`
 **複雜度：** M
 **預估時間：** 1 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,9 +53,9 @@ API clients、state hooks、error mapping 及 supported-answer eligibility integ
 
 ## 6. 驗收標準
 
-- [ ] typed state 涵蓋 idle/editing/submitting/submitted/error 與 assessment lifecycle。
-- [ ] 1–10、tags、500 字與 issue draft validation 有單元測試。
-- [ ] retry、duplicate click、unmount cleanup 與 answer-type eligibility 通過。
+- [x] typed state 涵蓋 idle/editing/submitting/submitted/error 與 assessment lifecycle。
+- [x] 1–10、tags、500 字與 issue draft validation 有單元測試。
+- [x] retry、duplicate click、unmount cleanup 與 answer-type eligibility 通過。
 
 ## 7. 測試計畫
 
