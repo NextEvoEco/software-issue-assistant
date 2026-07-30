@@ -6,7 +6,7 @@
 **相依任務：** `o05/t03-ai-self-assessment`, `o05/t06-rating-assessment-ui`, `o05/t07-new-issue-modal-ui`
 **複雜度：** L
 **預估時間：** 2 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -54,10 +54,10 @@ self-assessment 與 answer → structured issue 的端對端流程。
 
 ## 6. 驗收標準
 
-- [ ] supported answer → feedback → assessment success/failure flows 通過。
-- [ ] supported answer → modal → issue ID/toast/evidence snapshot flow 通過。
-- [ ] clarification/no-results exclusion、owner isolation、idempotency 與 reload 通過。
-- [ ] regression 證明 feedback 不改變相同 query 的 retrieval result。
+- [x] supported answer → feedback → assessment success/failure flows 通過。
+- [x] supported answer → modal → issue ID/toast/evidence snapshot flow 通過。
+- [x] clarification/no-results exclusion、owner isolation、idempotency 與 reload 通過。
+- [x] regression 證明 feedback 不改變相同 query 的 retrieval result。
 
 ## 7. 測試計畫
 
