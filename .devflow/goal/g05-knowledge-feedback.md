@@ -3,9 +3,9 @@
 **ID:** g05-knowledge-feedback
 **Track:** requirement
 **Date:** 2026-07-29
-**Status:** draft
+**Status:** confirmed
 **Roadmap Ref:** `.devflow/goal/roadmap.md`
-**Interview Ref:** not yet created
+**Interview Ref:** `.devflow/interview/q05-knowledge-feedback.md`
 
 ---
 
@@ -57,8 +57,8 @@
 
 | Artifact                               | Path                                                                         |
 | -------------------------------------- | ---------------------------------------------------------------------------- |
-| Intent                                 | `.devflow/intent/g05-knowledge-feedback.md`                                  |
-| Interview                              | `.devflow/interview/g05-knowledge-feedback.md`                               |
+| Intent                                 | `.devflow/intent/i05-knowledge-feedback.md`                                  |
+| Interview                              | `.devflow/interview/q05-knowledge-feedback.md`                               |
 | Objective                              | `.devflow/objective/o05-knowledge-feedback.md`                               |
 | Tasks                                  | `.devflow/tasks/o05/t{NN}-{slug}.md`                                         |
 | Context updates (technical track only) | not applicable                                                               |
