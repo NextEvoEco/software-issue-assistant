@@ -1,0 +1,49 @@
+.card {
+  align-self: flex-start;
+  max-width: min(720px, 100%);
+  border: 1.5px dashed #d4ccc4;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primary,
+.secondary {
+  border-radius: var(--radius-control);
+  padding: 8px 12px;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--blue-primary);
+  color: #fff;
+  border: none;
+}
+
+.secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+}
