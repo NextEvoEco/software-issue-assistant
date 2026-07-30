@@ -17,23 +17,23 @@ Added shared conversation request/response contracts for clarifying, answer, low
 
 ## 2. Files Changed
 
-| File | Change Type | Description |
-| --- | --- | --- |
-| `src/backend/app/schemas/conversation.py` | created | Backend Pydantic contracts |
-| `src/frontend/src/types/conversation.ts` | created | Frontend TypeScript contracts |
-| `src/backend/tests/unit/test_conversation_contract.py` | created | Schema/discriminator tests |
-| `src/frontend/src/types/__tests__/conversationContract.test.ts` | created | Frontend contract tests |
+| File                                                            | Change Type | Description                   |
+| --------------------------------------------------------------- | ----------- | ----------------------------- |
+| `src/backend/app/schemas/conversation.py`                       | created     | Backend Pydantic contracts    |
+| `src/frontend/src/types/conversation.ts`                        | created     | Frontend TypeScript contracts |
+| `src/backend/tests/unit/test_conversation_contract.py`          | created     | Schema/discriminator tests    |
+| `src/frontend/src/types/__tests__/conversationContract.test.ts` | created     | Frontend contract tests       |
 
 ---
 
 ## 4. Test Results
 
-| Criterion | Result | Notes |
-| --- | --- | --- |
-| Response discriminators | PASS | clarifying / answer / no_results |
-| Fixed 13-field order | PASS | section + field validators |
-| g05 exclusion | PASS | forbidden keys rejected |
-| Frontend/backend enum alignment | PASS | shared type strings |
+| Criterion                       | Result | Notes                            |
+| ------------------------------- | ------ | -------------------------------- |
+| Response discriminators         | PASS   | clarifying / answer / no_results |
+| Fixed 13-field order            | PASS   | section + field validators       |
+| g05 exclusion                   | PASS   | forbidden keys rejected          |
+| Frontend/backend enum alignment | PASS   | shared type strings              |
 
 ---
 

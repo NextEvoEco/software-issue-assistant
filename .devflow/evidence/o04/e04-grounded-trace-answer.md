@@ -10,13 +10,13 @@ Assembles retrieved evidence into the fixed Trace tree. Empty fields stay visibl
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| 13-field order + empties | PASS |
-| no_results | PASS |
-| lowConfidence | PASS |
-| Ungrounded rejection | PASS |
-| g05 exclusion | PASS |
+| Criterion                | Result |
+| ------------------------ | ------ |
+| 13-field order + empties | PASS   |
+| no_results               | PASS   |
+| lowConfidence            | PASS   |
+| Ungrounded rejection     | PASS   |
+| g05 exclusion            | PASS   |
 
 ## Next
 

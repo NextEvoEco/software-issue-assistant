@@ -17,18 +17,18 @@ Completed O04 quality gates for Issue Trace conversation: contracts, determinati
 
 ## 2. Success Criteria Mapping
 
-| Objective criterion | Result | Evidence |
-| --- | --- | --- |
-| Submit question with request/error/cancel/retry states | PASS | chat foundation + Issue Trace Search page |
-| Clarification before retrieval when incomplete | PASS | problem determination + chat API tests |
-| Frontend session context, no backend history | PASS | conversation flow + metadata assertions |
-| Fixed 3 sections / 13 fields with empty placeholders | PASS | assembler + TraceAnswerCard tests |
-| Source, citation, confidence, similarity | PASS | retrieval + answer assembly tests |
-| lowConfidence warning + collapsed default | PASS | assembler flag + UI/session tests |
-| no_results with Upload/Rephrase | PASS | NoResultsCard tests |
-| Non-owner evidence excluded | PASS | retrieval + conversation flow tests |
-| No rating / assessment / New Issue | PASS | contract + UI exclusion tests |
-| Deterministic quality gates | PASS | backend 29 O04 tests; frontend chat suites |
+| Objective criterion                                    | Result | Evidence                                   |
+| ------------------------------------------------------ | ------ | ------------------------------------------ |
+| Submit question with request/error/cancel/retry states | PASS   | chat foundation + Issue Trace Search page  |
+| Clarification before retrieval when incomplete         | PASS   | problem determination + chat API tests     |
+| Frontend session context, no backend history           | PASS   | conversation flow + metadata assertions    |
+| Fixed 3 sections / 13 fields with empty placeholders   | PASS   | assembler + TraceAnswerCard tests          |
+| Source, citation, confidence, similarity               | PASS   | retrieval + answer assembly tests          |
+| lowConfidence warning + collapsed default              | PASS   | assembler flag + UI/session tests          |
+| no_results with Upload/Rephrase                        | PASS   | NoResultsCard tests                        |
+| Non-owner evidence excluded                            | PASS   | retrieval + conversation flow tests        |
+| No rating / assessment / New Issue                     | PASS   | contract + UI exclusion tests              |
+| Deterministic quality gates                            | PASS   | backend 29 O04 tests; frontend chat suites |
 
 ---
 

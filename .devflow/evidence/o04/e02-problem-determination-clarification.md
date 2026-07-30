@@ -10,12 +10,12 @@ Added deterministic problem-determination heuristics that require problem descri
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Incomplete → clarifying | PASS |
-| Complete → sufficient | PASS |
-| Multi-turn fill | PASS |
-| No history persistence | PASS |
+| Criterion               | Result |
+| ----------------------- | ------ |
+| Incomplete → clarifying | PASS   |
+| Complete → sufficient   | PASS   |
+| Multi-turn fill         | PASS   |
+| No history persistence  | PASS   |
 
 ## Next
 

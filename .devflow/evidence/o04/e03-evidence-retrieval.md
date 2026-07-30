@@ -10,11 +10,11 @@ Added owner-scoped evidence retrieval over ready indexed segments with source, l
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Candidate metadata | PASS |
-| Owner isolation | PASS |
-| Not-ready exclusion | PASS |
+| Criterion           | Result |
+| ------------------- | ------ |
+| Candidate metadata  | PASS   |
+| Owner isolation     | PASS   |
+| Not-ready exclusion | PASS   |
 
 ## Next
 

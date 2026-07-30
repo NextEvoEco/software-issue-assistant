@@ -10,13 +10,13 @@ Added authenticated `POST /api/chat` with JSON and SSE (`?stream=true`) modes. P
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Clarifying flow | PASS |
-| Answer flow | PASS |
-| Stream result/done | PASS |
-| Auth required | PASS |
-| No history tables | PASS |
+| Criterion          | Result |
+| ------------------ | ------ |
+| Clarifying flow    | PASS   |
+| Answer flow        | PASS   |
+| Stream result/done | PASS   |
+| Auth required      | PASS   |
+| No history tables  | PASS   |
 
 ## Next
 

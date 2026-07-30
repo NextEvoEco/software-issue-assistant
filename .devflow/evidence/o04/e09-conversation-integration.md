@@ -10,12 +10,12 @@ Added authenticated multi-turn integration covering incomplete â†’ clarifying â†
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Clarifying then answer/no_results | PASS |
-| Cross-user isolation | PASS |
-| Stateless history | PASS |
-| O04 backend suite | 29 passed |
+| Criterion                         | Result    |
+| --------------------------------- | --------- |
+| Clarifying then answer/no_results | PASS      |
+| Cross-user isolation              | PASS      |
+| Stateless history                 | PASS      |
+| O04 backend suite                 | 29 passed |
 
 ## Next
 
