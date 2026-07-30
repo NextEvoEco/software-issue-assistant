@@ -10,11 +10,11 @@
 | Current Intent    | `.devflow/intent/i04-issue-trace-conversation.md`                  |
 | Current Interview | `.devflow/interview/q04-issue-trace-conversation.md`               |
 | Current Objective | `.devflow/objective/o04-issue-trace-conversation.md`               |
-| Current Task      | `.devflow/tasks/o04/t02-problem-determination-clarification.md`    |
+| Current Task      | `.devflow/tasks/o04/t03-evidence-retrieval.md`                     |
 | Current Role      | Developer                                                          |
-| Progress          | o04/t01 completed                                                  |
-| Resume Point      | Continue O04 t02 problem determination                             |
-| Next Action       | Implement clarification / determination service                    |
+| Progress          | o04/t01-t02 completed                                              |
+| Resume Point      | Continue O04 t03 evidence retrieval                                |
+| Next Action       | Implement owner-scoped field evidence retrieval                    |
 
 ## Active References
 
@@ -27,5 +27,5 @@
 ## Execution Order (O04)
 
 ```text
-t01 (done) -> t02 -> t03 -> t04 -> t05 -> t06 -> t07 -> t08 -> t09 -> t10
+t01 (done) -> t02 (done) -> t03 -> t04 -> t05 -> t06 -> t07 -> t08 -> t09 -> t10
 ```
