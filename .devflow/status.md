@@ -1,91 +1,59 @@
 # Development Status
 
-This file tracks the current runtime state of the repository.
-
-Update it whenever the active intent, objective, task, role, or resume point changes.
-Keep it lightweight and current.
-
----
+**Updated:** 2026-07-30
 
 ## Current State
 
-| Field                             | Value |
-| --------------------------------- | ----- |
-| Current Intent                    |       |
-| Current Objective                 |       |
-| Current Task                      |       |
-| Current Technical Round (`a{NN}`) |       |
-| Current Role                      |       |
-| Progress                          |       |
-| Resume Point                      |       |
-| Next Action                       |       |
-
----
+| Field             | Value                                                                   |
+| ----------------- | ----------------------------------------------------------------------- |
+| Current Goal      | `.devflow/goal/g05-knowledge-feedback.md`                               |
+| Current Intent    | `.devflow/intent/i05-knowledge-feedback.md`                             |
+| Current Interview | `.devflow/interview/q05-knowledge-feedback.md`                          |
+| Current Objective | `.devflow/objective/o05-knowledge-feedback.md`                          |
+| Current Task      | `.devflow/tasks/o05/t01-feedback-domain-and-audit.md`                   |
+| Current Role      | Task Planner                                                            |
+| Progress          | g05 confirmed; intent, interview, objective and 9 ordered tasks created |
+| Resume Point      | o05 plan is ready; execution depends on completed o04                   |
+| Next Action       | Complete o04, then confirm and execute o05/t01                          |
 
 ## Active References
 
-Fill paths only when the corresponding artifact exists.
+| Artifact                  | Path                                      |
+| ------------------------- | ----------------------------------------- |
+| UI design system          | `.devflow/design/README.md`               |
+| Issue Trace Search design | `.devflow/design/Issue Trace Search.html` |
+| Technical context         | `.devflow/context/`                       |
 
-| Artifact            | Path |
-| ------------------- | ---- |
-| Intent              |      |
-| Objective           |      |
-| Task                |      |
-| Technical Goal      |      |
-| Technical Intent    |      |
-| Technical Interview |      |
-| Technical Objective |      |
-| UI Design           |      |
-| Related Evidence    |      |
+## Execution Order
 
----
-
-## Cross-Track Links
-
-List pairs when a technical round (`a{NN}`) was branched off from, or is blocking, a
-requirement-track item (`i{NN}`/`o{N}`). Leave empty when there are none.
-
-| Requirement Artifact | Technical Artifact | Relationship |
-| -------------------- | ------------------ | ------------ |
-|                      |                    |              |
-
----
+```text
+t01 -> t02 -> t03
+  \      \      \
+   \      \      +----+
+    \      +----------+-> t05 -> t06 --+
+     +-> t04 ---------+          t07 --+-> t08 -> t09
+```
 
 ## Resume Order
-
-Any AI tool resuming work should read files in this order:
 
 ```text
 1. README.md
 2. AGENTS.md
-3. CLAUDE.md                    # optional
-4. .devflow/status.md           # you are here
+3. CLAUDE.md
+4. .devflow/status.md
 5. .devflow/memory.md
-6. Current Intent
-7. Current Objective
-8. Current Task
-9. UI Design References         # required for UI-related work
-10. Project Context             # as required
-11. Related Evidence            # as required
+6. Current Goal
+7. Current Intent
+8. Current Interview
+9. Current Objective
+10. Current Task
+11. Active UI Design References
+12. Required Project Context
 ```
 
-If a referenced artifact does not exist yet, continue with the next relevant file and update the repository state when appropriate.
+## Notes
 
----
-
-## Update Rules
-
-- Use this file for current runtime state, not durable memory
-- Keep entries concise and current
-- Replace outdated values instead of appending chat-like logs
-- Store cross-session discoveries in `.devflow/memory.md`
-- Store completed implementation results in evidence artifacts
-- Keep the applicable `.devflow/design/` paths visible while UI work is active
-
----
-
-## Starter Notes
-
-- Leave fields blank until the project starts
-- Do not pre-fill old project history into this file
-- Keep the structure stable so future AI sessions can resume reliably
+- Do not execute more than one task at a time.
+- UI work must be verified against both the design system and the relevant screen mockup.
+- Project artifacts use Traditional Chinese except this status file.
+- Files under `docs/` use English.

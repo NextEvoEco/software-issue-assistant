@@ -1,53 +1,146 @@
-# Technology Stack Context
+# 技術堆疊確認
 
-## Purpose
+**最後更新**：2026-07-29  
+**版本**：0.1.0
 
-Use this file to record the confirmed technology stack for the project.
+---
 
-## When To Fill
+## 目的
 
-Fill this file once languages, frameworks, runtimes, or infrastructure choices are known.
-Do not guess. Add only confirmed stack decisions.
+記錄項目已確認的技術堆疊選擇。
 
-**Maintained by:** the Architect role, through
-[skill-tech-interview.md](../skills/skill-tech-interview.md). Update this file only from a
-confirmed technical-track decision (`a{NN}`), and cite the source objective per entry.
+## 信息來源
 
-**Current source:** `.devflow/goal/g0-technical-stack.md` — the pre-track technical
-baseline established before this numbering scheme existed. Not yet re-issued as `a01`;
-the technical track's own numbering begins at `a01` for the next new decision made
-through the skill above.
+- 技術堆疊目標：`.devflow/goal/a01-technical-stack.md`
+- Interview 確認：`.devflow/interview/i01-technical-stack.md`
+- 意圖文檔：`.devflow/intent/a01-technical-stack.md`
 
-## Suggested Sections
+---
 
-### Languages
+## 已確認的技術堆疊
 
-- Python 3.12 (backend)
-- TypeScript (frontend)
+### 編程語言
 
-### Frameworks And Libraries
+| 語言 | 版本 | 用途 | 備註 |
+|------|------|------|------|
+| Python | 3.12 | 後端 | 穩定版本 |
+| TypeScript | 5.3.3 | 前端 | 類型安全 |
+| JavaScript | ES2022+ | 前端編譯目標 | — |
 
-- React — frontend SPA
-- FastAPI — backend REST API
+### 後端框架
 
-### Runtime And Tooling
+| 框架 | 版本 | 用途 |
+|------|------|------|
+| FastAPI | >=0.104.0 | REST API 框架 |
+| Uvicorn | 0.24.0 | ASGI 服務器 |
+| SQLAlchemy | 2.0.x | ORM 框架 |
 
-{Not yet confirmed beyond the language/framework choices above — no manifest files exist
-yet to source exact tool versions from. Fill in once `requirements.txt`/`pyproject.toml`
-and `package.json` exist.}
+### 前端框架
 
-### Storage And Infrastructure
+| 框架 | 版本 | 用途 |
+|------|------|------|
+| React | 18.x | UI 框架 |
+| React Router | 6.x | 路由系統 |
+| TypeScript | 5.3.x | 類型系統 |
 
-- ChromaDB — vector retrieval
-- SQLite — structured storage
+### 存儲層
 
-### Stack Constraints
+| 技術 | 用途 | 版本 |
+|------|------|------|
+| SQLite | 結構化數據存儲 | 系統預裝 |
+| ChromaDB | 向量檢索 | **0.4.x（保守版）** |
+| 本地文件系統 | 文檔存儲 | — |
 
-Decisions confirmed in `g0-technical-stack.md`, to be treated as settled unless
-explicitly revisited in a later technical round:
+### 開發工具
 
-- frontend remains a React SPA rather than a server-rendered frontend
-- backend remains a FastAPI-based REST API
-- vector retrieval uses ChromaDB in the rebuild baseline
-- structured application data uses SQLite in the rebuild baseline
-- OpenAI API is the default LLM and embedding provider
+| 工具 | 用途 | 版本 |
+|------|------|------|
+| Vite | 前端構建工具 | 5.0.8+ |
+| pytest | 後端測試 | 7.4.3+ |
+| Vitest | 前端測試 | 1.0.4+ |
+| Alembic | 數據庫遷移 | 1.13.0+ |
+
+---
+
+## 架構決策（確定不變）
+
+以下決策已確認，除非明確重新評估：
+
+### 前端架構
+- ✅ React SPA（單頁應用），非服務端渲染
+- ✅ TypeScript + React Router
+- ✅ Zustand 輕量級狀態管理
+
+### 後端架構
+- ✅ FastAPI REST API，非 GraphQL
+- ✅ 異步處理（async/await）
+- ✅ 微服務友好的設計（但當前本地優先）
+
+### 數據存儲
+- ✅ SQLite 作為主數據庫（本地優先）
+- ✅ ChromaDB 0.4.x 作為向量存儲
+- ✅ 本地文件系統存儲上傳文檔
+
+### LLM 與嵌入
+- ✅ OpenAI API 作為初期提供者
+- ✅ Anthropic API 作為初期提供者
+- ✅ 設計支持未來添加 Ollama 本地模型
+
+### 開發模式
+- ✅ 本地優先開發（可在 Local 完整執行）
+- ✅ 暫不考慮容器化（Docker）
+- ✅ 暫不考慮 SaaS 部署
+
+---
+
+## 版本選擇理由
+
+### Python 3.12
+- 用戶確認穩定性
+- 最新長期支持版本
+- 優秀的性能改進
+
+### FastAPI >=0.104.0
+- 完整的異步支持
+- 自動 OpenAPI 文檔生成
+- 穩定的依賴生態
+
+### React 18.x
+- 成熟穩定的生態系統
+- 完整的第三方庫支持
+- 優秀的性能優化
+
+### ChromaDB 0.4.x
+- **保守穩定版本**（用戶明確選擇）
+- 可靠性優先
+- 新功能缺失但穩定性有保障
+
+---
+
+## 未來升級路徑
+
+### 可考慮的升級
+
+| 當前 | 未來 | 時機 | 理由 |
+|------|------|------|------|
+| SQLite | PostgreSQL | 需要高併發 | 分散式查詢 |
+| ChromaDB 0.4.x | 新版本/Milvus | 性能不足 | 大規模數據 |
+| OpenAI | 多提供者 | 成本/效能優化 | 架構已預留 |
+
+---
+
+## 技術約束
+
+1. **向量維度**：更改嵌入模型後需重建所有向量
+2. **API 金鑰**：必須通過環境變數管理，不提交版本控制
+3. **本地執行**：所有功能應能在本地完整執行
+4. **依賴固定**：版本號應在 requirements.txt 和 package.json 中固定
+
+---
+
+## 確認狀態
+
+✅ 所有技術堆疊決策已在 Interview I01 中確認  
+✅ 版本號已在依賴配置中指定  
+✅ 架構約束已文檔化  
+✅ 升級路徑已預留
