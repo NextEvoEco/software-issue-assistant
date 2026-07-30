@@ -17,16 +17,16 @@ Installed and configured `i18next` + `react-i18next`, added five locale JSON fil
 
 ## 2. Files Changed
 
-| File | Change Type | Description |
-| ---- | ----------- | ----------- |
-| `src/frontend/src/i18n/config.ts` | created | i18n init + changeAppLanguage |
-| `src/frontend/src/i18n/locales/*.json` | created | Five locale bundles |
-| `src/frontend/src/hooks/useTranslation.ts` | created | App hook wrapper |
-| `src/frontend/src/types/i18n.ts` | created | TypeScript resource typing |
-| `src/frontend/src/main.tsx` | modified | Import i18n config at boot |
-| `src/frontend/src/App.tsx` | modified | Demo language switching via t() |
-| `src/frontend/src/i18n/__tests__/i18n.test.tsx` | created | Locale/switch tests |
-| `src/frontend/package.json` | modified | i18next deps (already present from t01) |
+| File                                            | Change Type | Description                             |
+| ----------------------------------------------- | ----------- | --------------------------------------- |
+| `src/frontend/src/i18n/config.ts`               | created     | i18n init + changeAppLanguage           |
+| `src/frontend/src/i18n/locales/*.json`          | created     | Five locale bundles                     |
+| `src/frontend/src/hooks/useTranslation.ts`      | created     | App hook wrapper                        |
+| `src/frontend/src/types/i18n.ts`                | created     | TypeScript resource typing              |
+| `src/frontend/src/main.tsx`                     | modified    | Import i18n config at boot              |
+| `src/frontend/src/App.tsx`                      | modified    | Demo language switching via t()         |
+| `src/frontend/src/i18n/__tests__/i18n.test.tsx` | created     | Locale/switch tests                     |
+| `src/frontend/package.json`                     | modified    | i18next deps (already present from t01) |
 
 ---
 
@@ -41,15 +41,15 @@ Installed and configured `i18next` + `react-i18next`, added five locale JSON fil
 
 ## 4. Test Results
 
-| Criterion | Result | Notes |
-| --------- | ------ | ----- |
-| Library installed | PASS | i18next + react-i18next |
-| Locale files present | PASS | 5 JSON files |
-| Default zh-TW | PASS | test asserts |
-| Root initialization | PASS | main.tsx imports config |
-| useTranslation usable | PASS | App + tests |
-| changeLanguage works | PASS | zh-TW → en |
-| No missing-key console failures in tests | PASS | |
+| Criterion                                | Result | Notes                   |
+| ---------------------------------------- | ------ | ----------------------- |
+| Library installed                        | PASS   | i18next + react-i18next |
+| Locale files present                     | PASS   | 5 JSON files            |
+| Default zh-TW                            | PASS   | test asserts            |
+| Root initialization                      | PASS   | main.tsx imports config |
+| useTranslation usable                    | PASS   | App + tests             |
+| changeLanguage works                     | PASS   | zh-TW → en              |
+| No missing-key console failures in tests | PASS   |                         |
 
 ```
 9 passed (SegmentedControl + i18n)
