@@ -8,18 +8,18 @@
 | ----------------- | ------------------------------------------------------ |
 | Current Goal      | `.devflow/goal/g05-knowledge-feedback.md`              |
 | Current Objective | `.devflow/objective/o05-knowledge-feedback.md`         |
-| Current Task      | `.devflow/tasks/o05/t09-knowledge-feedback-validation.md` |
+| Current Task      | — (O05 complete)                                       |
 | Current Role      | Developer                                              |
-| Progress          | o05/t01–t08 completed                                  |
-| Resume Point      | Continue O05 t09 validation and docs                   |
-| Next Action       | Run quality gates, write docs and evidence             |
+| Progress          | o05/t01–t09 completed                                  |
+| Resume Point      | O05 closed; choose next objective                      |
+| Next Action       | Await next goal/objective                              |
 
 ## Execution Order (O05)
 
 ```text
-t01–t08 (done) -> t09
+t01–t09 (done)
 ```
 
 ## Evidence
 
-`.devflow/evidence/o05/`
+`.devflow/evidence/o05/` (see `e01-knowledge-feedback.md`)

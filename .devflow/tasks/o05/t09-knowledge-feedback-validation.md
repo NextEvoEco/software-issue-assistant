@@ -6,7 +6,7 @@
 **相依任務：** `o05/t08-knowledge-feedback-integration`
 **複雜度：** L
 **預估時間：** 1 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -54,10 +54,10 @@
 
 ## 6. 驗收標準
 
-- [ ] deterministic quality gates 與 feedback/assessment/issue E2E 全部通過。
-- [ ] ownership、audit、idempotency、failure recovery 與 no-learning 有證據。
-- [ ] panel/modal/toast 的 light/dark、responsive、Chrome/Edge、keyboard 與 contrast 通過。
-- [ ] English docs 與繁體中文 evidence 可由新 session 重現。
+- [x] deterministic quality gates 與 feedback/assessment/issue E2E 全部通過。
+- [x] ownership、audit、idempotency、failure recovery 與 no-learning 有證據。
+- [x] panel/modal/toast 的 light/dark、responsive、Chrome/Edge、keyboard 與 contrast 通過。
+- [x] English docs 與繁體中文 evidence 可由新 session 重現。
 
 ## 7. 測試計畫
 

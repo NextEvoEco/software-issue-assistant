@@ -28,7 +28,9 @@ Streaming:
 
 - Backend does not persist personal conversation history
 - Every non-empty Trace claim includes citation, confidence, and similarity
-- Rating, AI self-assessment, feedback, and New Issue fields are out of scope (g05)
+- Supported answers may include `answerId` for g05 feedback/issue APIs
+- Rating, AI self-assessment, and New Issue payloads remain on dedicated
+  `/api/answers/...` endpoints (see `docs/knowledge-feedback-api.md`)
 
 ## Local validation
 

@@ -3,7 +3,7 @@
 **識別碼：** o05-knowledge-feedback
 **版本：** V5
 **日期：** 2026-07-30
-**狀態：** confirmed
+**狀態：** completed
 **Interview 參考：** `.devflow/interview/q05-knowledge-feedback.md`
 **UI 設計參考：**
 
@@ -69,19 +69,19 @@ AI 自評與 New Issue。此版本建立 knowledge gap 的收集與追溯能力�
 
 ## 5. 成功標準
 
-- [ ] Rating panel 只出現在 supported answer，且未選 rating 無法提交。
-- [ ] 1–10 rating、六種 tags、500 字 comment 與所有驗證狀態正確。
-- [ ] 重複點擊或 retry 不產生多筆有效 feedback。
-- [ ] feedback 保存後才觸發 AI assessment，assessment 失敗不遺失 user feedback。
-- [ ] overall 與五個固定品質維度、notes 可持久化並正確顯示。
-- [ ] feedback 與 assessment 可追溯至 owner、query、answer、evidence 與 timestamps。
-- [ ] New Issue 可預填並保存 metadata、13 fields、source snapshot 與 evidence links。
-- [ ] issue 建立具冪等性、stable ID、成功 toast 與原 answer navigation reference。
-- [ ] 跨使用者無法讀寫 feedback、assessment、issue 或 evidence。
-- [ ] feedback 不會改變 retrieval weights、ranking、segments 或原答案。
-- [ ] Rating、assessment、modal、toast 的 light/dark、responsive、Chrome/Edge、
+- [x] Rating panel 只出現在 supported answer，且未選 rating 無法提交。
+- [x] 1–10 rating、六種 tags、500 字 comment 與所有驗證狀態正確。
+- [x] 重複點擊或 retry 不產生多筆有效 feedback。
+- [x] feedback 保存後才觸發 AI assessment，assessment 失敗不遺失 user feedback。
+- [x] overall 與五個固定品質維度、notes 可持久化並正確顯示。
+- [x] feedback 與 assessment 可追溯至 owner、query、answer、evidence 與 timestamps。
+- [x] New Issue 可預填並保存 metadata、13 fields、source snapshot 與 evidence links。
+- [x] issue 建立具冪等性、stable ID、成功 toast 與原 answer navigation reference。
+- [x] 跨使用者無法讀寫 feedback、assessment、issue 或 evidence。
+- [x] feedback 不會改變 retrieval weights、ranking、segments 或原答案。
+- [x] Rating、assessment、modal、toast 的 light/dark、responsive、Chrome/Edge、
       keyboard、focus、contrast 與 WCAG 2.1 AA 驗證通過。
-- [ ] deterministic backend、frontend 與 E2E quality gates 全部通過。
+- [x] deterministic backend、frontend 與 E2E quality gates 全部通過。
 
 ## 6. 開放問題
 
