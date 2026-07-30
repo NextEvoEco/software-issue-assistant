@@ -6,6 +6,14 @@ export function AppShell() {
     <div className={styles.shell}>
       <aside className={styles.sidebar} aria-label="Main navigation">
         <nav className={styles.nav}>
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => (isActive ? styles.active : '')}
+            aria-label="Issue Trace Search"
+          >
+            C
+          </NavLink>
           <NavLink to="/files" className={({ isActive }) => (isActive ? styles.active : '')} aria-label="Files">
             F
           </NavLink>
