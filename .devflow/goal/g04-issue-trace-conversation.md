@@ -3,9 +3,9 @@
 **ID:** g04-issue-trace-conversation
 **Track:** requirement
 **Date:** 2026-07-29
-**Status:** draft
+**Status:** confirmed
 **Roadmap Ref:** `.devflow/goal/roadmap.md`
-**Interview Ref:** not yet created
+**Interview Ref:** `.devflow/interview/q04-issue-trace-conversation.md`
 
 ---
 
@@ -58,8 +58,8 @@
 
 | Artifact                               | Path                                                                         |
 | -------------------------------------- | ---------------------------------------------------------------------------- |
-| Intent                                 | `.devflow/intent/g04-issue-trace-conversation.md`                            |
-| Interview                              | `.devflow/interview/g04-issue-trace-conversation.md`                         |
+| Intent                                 | `.devflow/intent/i04-issue-trace-conversation.md`                            |
+| Interview                              | `.devflow/interview/q04-issue-trace-conversation.md`                         |
 | Objective                              | `.devflow/objective/o04-issue-trace-conversation.md`                         |
 | Tasks                                  | `.devflow/tasks/o04/t{NN}-{slug}.md`                                         |
 | Context updates (technical track only) | not applicable                                                               |

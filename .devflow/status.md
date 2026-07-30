@@ -4,42 +4,33 @@
 
 ## Current State
 
-| Field | Value |
-| --- | --- |
-| Current Goal | `.devflow/goal/g03-file-upload-and-list.md` |
-| Current Intent | `.devflow/intent/g03-file-upload-and-list.md` |
-| Current Interview | `.devflow/interview/g03-file-upload-and-list.md` |
-| Current Objective | `.devflow/objective/o03-file-upload-and-list.md` |
-| Current Task | `.devflow/tasks/o03/t01-file-domain-and-persistence.md` |
-| Current Role | Task Planner |
-| Progress | Objective ready; split into 10 ordered tasks |
-| Resume Point | Task plan is ready for human review and execution |
-| Next Action | Confirm the task split, then execute o03/t01 |
+| Field             | Value                                                                    |
+| ----------------- | ------------------------------------------------------------------------ |
+| Current Goal      | `.devflow/goal/g04-issue-trace-conversation.md`                          |
+| Current Intent    | `.devflow/intent/i04-issue-trace-conversation.md`                        |
+| Current Interview | `.devflow/interview/q04-issue-trace-conversation.md`                     |
+| Current Objective | `.devflow/objective/o04-issue-trace-conversation.md`                     |
+| Current Task      | `.devflow/tasks/o04/t01-conversation-contract.md`                        |
+| Current Role      | Task Planner                                                             |
+| Progress          | g04 confirmed; intent, interview, objective and 10 ordered tasks created |
+| Resume Point      | o04 plan is ready; execution depends on completed o03                    |
+| Next Action       | Complete o03, then confirm and execute o04/t01                           |
 
 ## Active References
 
-| Artifact | Path |
-| --- | --- |
-| UI design system | `.devflow/design/README.md` |
-| File Upload design | `.devflow/design/File Upload.html` |
-| File List design | `.devflow/design/File List.html` |
-| Technical context | `.devflow/context/` |
+| Artifact                  | Path                                      |
+| ------------------------- | ----------------------------------------- |
+| UI design system          | `.devflow/design/README.md`               |
+| Issue Trace Search design | `.devflow/design/Issue Trace Search.html` |
+| Technical context         | `.devflow/context/`                       |
 
 ## Execution Order
 
 ```text
-t01
-  -> t02
-    -> t03
-      -> t04
-      -> t05
-t02 + t04 + t05
-  -> t06
-    -> t07
-    -> t08
-t04 + t07 + t08
-  -> t09
-    -> t10
+t01 -> t02 -> t03 -> t04 -> t05 -> t06
+                                  t06 -> t07
+                                  t06 -> t08
+                    t05 + t07 + t08 -> t09 -> t10
 ```
 
 ## Resume Order
