@@ -1,81 +1,81 @@
-﻿# 任務 CONFIGURATION：實現安全配置
+# ���� CONFIGURATION�G��{�w���t�m
 
-**目標**：O01 認證基礎設施實現  
-**狀態**：待規劃  
-**優先級**：P0  
-**依賴**：Objective O01 ✅
-
----
-
-## 任務描述
-
-配置 CORS、CSRF、速率限制等安全措施
+**�ؼ�**�GO01 �{�Ұ�¦�]�I��{  
+**���A**�G�w����  
+**�u����**�GP0  
+**�̿�**�GObjective O01 ?
 
 ---
 
-## 工作詳情
+## ���ȴy�z
 
-## 任務範圍
+�t�m CORS�BCSRF�B�t�v����w�����I
 
-### CORS 配置
-- [ ] 在 FastAPI 中設置 CORSMiddleware
-- [ ] 允許的來源：localhost:3000（開發），生產 URL
-- [ ] 允許的方法：GET、POST、PATCH、DELETE
-- [ ] 允許的頭：Authorization、Content-Type
-- [ ] 允許 credentials（用於 Cookie）
+---
 
-### CSRF 保護
-- [ ] 使用 SameSite=Strict 設置 Cookie
-- [ ] Secure 標誌（HTTPS only）
-- [ ] HttpOnly 標誌（無 JavaScript 訪問）
+## �u�@�Ա�
 
-### 速率限制
-- [ ] 登入端點：5 次/15 分鐘
-- [ ] 密碼重置：3 次/小時
-- [ ] 通用 API：100 次/分鐘（可選）
-- [ ] 使用 slowapi 庫或自定義實現
+## ���Ƚd��
 
-### 安全頭
+### CORS �t�m
+- [ ] �b FastAPI ���]�m CORSMiddleware
+- [ ] ���\���ӷ��Glocalhost:3000�]�}�o�^�A�Ͳ� URL
+- [ ] ���\����k�GGET�BPOST�BPATCH�BDELETE
+- [ ] ���\���Y�GAuthorization�BContent-Type
+- [ ] ���\ credentials�]�Ω� Cookie�^
+
+### CSRF �O�@
+- [ ] �ϥ� SameSite=Strict �]�m Cookie
+- [ ] Secure �лx�]HTTPS only�^
+- [ ] HttpOnly �лx�]�L JavaScript �X�ݡ^
+
+### �t�v����
+- [ ] �n�J���I�G5 ��/15 ����
+- [ ] �K�X���m�G3 ��/�p��
+- [ ] �q�� API�G100 ��/�����]�i��^
+- [ ] �ϥ� slowapi �w�Φ۩w�q��{
+
+### �w���Y
 - [ ] X-Content-Type-Options: nosniff
 - [ ] X-Frame-Options: DENY
 - [ ] X-XSS-Protection: 1; mode=block
-- [ ] Strict-Transport-Security（HTTPS）
+- [ ] Strict-Transport-Security�]HTTPS�^
 
-### 密碼策略配置
-- [ ] 強制 HTTPS（可在開發環境禁用）
-- [ ] 令牌簽名密鑰安全性檢查
-- [ ] 環保變數驗證
+### �K�X�����t�m
+- [ ] �j�� HTTPS�]�i�b�}�o���ҸT�Ρ^
+- [ ] �O�Pñ�W�K�_�w�����ˬd
+- [ ] ���O�ܼ�����
 
-## 驗收標準
-- ✅ CORS 配置正確
-- ✅ 令牌 Cookie 設置安全
-- ✅ 速率限制生效
-- ✅ 安全頭設置完整
-- [ ✅ 集成測試驗證安全措施
+## �禬�з�
+- ? CORS �t�m���T
+- ? �O�P Cookie �]�m�w��
+- ? �t�v����ͮ�
+- ? �w���Y�]�m����
+- [ ? �����������Ҧw�����I
 
-## 估計工作量
-3-5 小時
-
----
-
-## 進度追蹤
-
-**開始日期**：待定  
-**預計完成**：待定  
-**實際完成**：待定
-
-**簽核狀態**：待規劃
+## ���p�u�@�q
+3-5 �p��
 
 ---
 
-## 相關工件
+## �i�װl��
 
-- 目標：.devflow/objective/o01-authentication-setup.md
-- Interview：.devflow/interview/g01-authentication-access-management.md
-- 技術參考：.devflow/context/stack.md、.devflow/context/conventions.md
+**�}�l���**�G�ݩw  
+**�w�p����**�G�ݩw  
+**��ڧ���**�G�ݩw
+
+**ñ�֪��A**�G�ݳW��
 
 ---
 
-## 備註
+## �����u��
 
-（待填充）
+- �ؼСG.devflow/objective/o01-authentication-setup.md
+- Interview�G.devflow/interview/g01-authentication-access-management.md
+- �޳N�ѦҡG.devflow/context/stack.md�B.devflow/context/conventions.md
+
+---
+
+## �Ƶ�
+
+�]�ݶ�R�^

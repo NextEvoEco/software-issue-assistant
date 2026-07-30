@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.dependencies import CurrentUser
 from app.core.config import get_settings
 from app.core.security import refresh_token_cookie_params
+from app.core.security_middleware import limiter
 from app.db.session import get_db
 from app.schemas.auth import (
     AccessTokenResponse,
@@ -35,6 +36,7 @@ def _client_meta(request: Request) -> tuple[Optional[str], Optional[str]]:
 
 
 @router.post("/login", response_model=TokenResponse)
+@limiter.limit(settings.login_rate_limit)
 async def login(
     body: LoginRequest,
     request: Request,
@@ -138,6 +140,7 @@ async def change_password(
 
 
 @router.post("/reset-password", response_model=MessageResponse)
+@limiter.limit(settings.password_reset_rate_limit)
 async def reset_password(
     body: ResetPasswordRequest,
     request: Request,
