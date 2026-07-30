@@ -1,84 +1,84 @@
-ï»¿# ä»»å‹™ LOGGINGï¼šå¯¦ç¾ç¨½å¯©æ—¥èªŒè¨˜éŒ„
+# ¥ô°È LOGGING¡G¹ê²{½]¼f¤é»x°O¿ı
 
-**ç›®æ¨™**ï¼šO01 èªè­‰åŸºç¤è¨­æ–½å¯¦ç¾  
-**ç‹€æ…‹**ï¼šå¾…è¦åŠƒ  
-**å„ªå…ˆç´š**ï¼šP0  
-**ä¾è³´**ï¼šObjective O01 âœ…
-
----
-
-## ä»»å‹™æè¿°
-
-è¨˜éŒ„æ‰€æœ‰èªè­‰ç›¸é—œäº‹ä»¶åˆ°ç¨½å¯©æ—¥èªŒ
+**¥Ø¼Ğ**¡GO01 »{ÃÒ°òÂ¦³]¬I¹ê²{  
+**ª¬ºA**¡G¤w§¹¦¨  
+**Àu¥ı¯Å**¡GP0  
+**¨Ì¿à**¡GObjective O01 ?
 
 ---
 
-## å·¥ä½œè©³æƒ…
+## ¥ô°È´y­z
 
-## ä»»å‹™ç¯„åœ
+°O¿ı©Ò¦³»{ÃÒ¬ÛÃö¨Æ¥ó¨ì½]¼f¤é»x
 
-### æ—¥èªŒäº‹ä»¶é¡å‹
-- [ ] login_success â€” æˆåŠŸç™»å…¥
-- [ ] login_failed â€” ç™»å…¥å¤±æ•—
-- [ ] login_locked â€” å¸³è™Ÿé–å®š
-- [ ] login_unlocked â€” å¸³è™Ÿè§£é–
-- [ ] password_changed â€” å¯†ç¢¼è®Šæ›´
-- [ ] password_reset_requested â€” å¯†ç¢¼é‡ç½®è«‹æ±‚
-- [ ] logout â€” ç™»å‡º
-- [ ] token_refresh â€” ä»¤ç‰Œåˆ·æ–°
+---
 
-### æ—¥èªŒä¿¡æ¯
-- [ ] timestamp â€” äº‹ä»¶æ™‚é–“
-- [ ] action â€” äº‹ä»¶é¡å‹
-- [ ] user_id â€” ç”¨æˆ¶ ID
-- [ ] target_user_id â€” è¢«æ“ä½œç”¨æˆ¶ï¼ˆå¦‚é©ç”¨ï¼‰
-- [ ] ip_address â€” IP åœ°å€
-- [ ] user_agent â€” User-Agent
-- [ ] status â€” success/failure
-- [ ] details â€” é¡å¤–ä¿¡æ¯ï¼ˆJSONï¼‰
+## ¤u§@¸Ô±¡
 
-### æ—¥èªŒè¨˜éŒ„å¯¦ç¾
+## ¥ô°È½d³ò
+
+### ¤é»x¨Æ¥óÃş«¬
+- [ ] login_success ¡X ¦¨¥\µn¤J
+- [ ] login_failed ¡X µn¤J¥¢±Ñ
+- [ ] login_locked ¡X ±b¸¹Âê©w
+- [ ] login_unlocked ¡X ±b¸¹¸ÑÂê
+- [ ] password_changed ¡X ±K½XÅÜ§ó
+- [ ] password_reset_requested ¡X ±K½X­«¸m½Ğ¨D
+- [ ] logout ¡X µn¥X
+- [ ] token_refresh ¡X ¥OµP¨ê·s
+
+### ¤é»x«H®§
+- [ ] timestamp ¡X ¨Æ¥ó®É¶¡
+- [ ] action ¡X ¨Æ¥óÃş«¬
+- [ ] user_id ¡X ¥Î¤á ID
+- [ ] target_user_id ¡X ³Q¾Ş§@¥Î¤á¡]¦p¾A¥Î¡^
+- [ ] ip_address ¡X IP ¦a§}
+- [ ] user_agent ¡X User-Agent
+- [ ] status ¡X success/failure
+- [ ] details ¡X ÃB¥~«H®§¡]JSON¡^
+
+### ¤é»x°O¿ı¹ê²{
 - [ ] src/backend/app/services/audit_service.py
-- [ ] log_event(action, user_id, ...) â€” è¨˜éŒ„äº‹ä»¶
-- [ ] åœ¨èªè­‰ç›¸é—œæ“ä½œå¾Œèª¿ç”¨
-- [ ] æ€§èƒ½ï¼šç•°æ­¥è¨˜éŒ„ï¼Œä¸é˜»å¡ä¸»æµç¨‹
+- [ ] log_event(action, user_id, ...) ¡X °O¿ı¨Æ¥ó
+- [ ] ¦b»{ÃÒ¬ÛÃö¾Ş§@«á½Õ¥Î
+- [ ] ©Ê¯à¡G²§¨B°O¿ı¡A¤£ªı¶ë¥D¬yµ{
 
-### æ•æ„Ÿä¿¡æ¯ä¿è­·
-- [ ] å¯†ç¢¼å¾ä¸è¨˜éŒ„
-- [ ] ä»¤ç‰Œå¾ä¸è¨˜éŒ„
-- [ ] éƒµç®±åœ°å€è„«æ•ï¼ˆå¯é¸ï¼‰
+### ±Ó·P«H®§«OÅ@
+- [ ] ±K½X±q¤£°O¿ı
+- [ ] ¥OµP±q¤£°O¿ı
+- [ ] ¶l½c¦a§}²æ±Ó¡]¥i¿ï¡^
 
-## é©—æ”¶æ¨™æº–
-- âœ… æ‰€æœ‰èªè­‰äº‹ä»¶è¨˜éŒ„å®Œæ•´
-- âœ… æ—¥èªŒä¿¡æ¯æº–ç¢º
-- âœ… æ•æ„Ÿä¿¡æ¯ä¸æ´©éœ²
-- âœ… ç•°æ­¥è¨˜éŒ„ä¸å½±éŸ¿æ€§èƒ½
-- âœ… æ—¥èªŒæŸ¥è©¢åŠŸèƒ½å¯ç”¨
-- âœ… å–®å…ƒæ¸¬è©¦ > 80%
+## Åç¦¬¼Ğ·Ç
+- ? ©Ò¦³»{ÃÒ¨Æ¥ó°O¿ı§¹¾ã
+- ? ¤é»x«H®§·Ç½T
+- ? ±Ó·P«H®§¤£¬ªÅS
+- ? ²§¨B°O¿ı¤£¼vÅT©Ê¯à
+- ? ¤é»x¬d¸ß¥\¯à¥i¥Î
+- ? ³æ¤¸´ú¸Õ > 80%
 
-## ä¼°è¨ˆå·¥ä½œé‡
-2-3 å°æ™‚
-
----
-
-## é€²åº¦è¿½è¹¤
-
-**é–‹å§‹æ—¥æœŸ**ï¼šå¾…å®š  
-**é è¨ˆå®Œæˆ**ï¼šå¾…å®š  
-**å¯¦éš›å®Œæˆ**ï¼šå¾…å®š
-
-**ç°½æ ¸ç‹€æ…‹**ï¼šå¾…è¦åŠƒ
+## ¦ô­p¤u§@¶q
+2-3 ¤p®É
 
 ---
 
-## ç›¸é—œå·¥ä»¶
+## ¶i«×°lÂÜ
 
-- ç›®æ¨™ï¼š.devflow/objective/o01-authentication-setup.md
-- Interviewï¼š.devflow/interview/g01-authentication-access-management.md
-- æŠ€è¡“åƒè€ƒï¼š.devflow/context/stack.mdã€.devflow/context/conventions.md
+**¶}©l¤é´Á**¡G«İ©w  
+**¹w­p§¹¦¨**¡G«İ©w  
+**¹ê»Ú§¹¦¨**¡G«İ©w
+
+**Ã±®Öª¬ºA**¡G«İ³W¹º
 
 ---
 
-## å‚™è¨»
+## ¬ÛÃö¤u¥ó
 
-ï¼ˆå¾…å¡«å……ï¼‰
+- ¥Ø¼Ğ¡G.devflow/objective/o01-authentication-setup.md
+- Interview¡G.devflow/interview/g01-authentication-access-management.md
+- §Ş³N°Ñ¦Ò¡G.devflow/context/stack.md¡B.devflow/context/conventions.md
+
+---
+
+## ³Æµù
+
+¡]«İ¶ñ¥R¡^

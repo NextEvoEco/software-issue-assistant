@@ -10,11 +10,11 @@
 | Current Intent    | `.devflow/intent/i01-authentication-access-management.md`     |
 | Current Interview | `.devflow/interview/q01-authentication-access-management.md`  |
 | Current Objective | `.devflow/objective/o01-authentication-setup.md`              |
-| Current Task      | `.devflow/tasks/o01/t06-audit-logging.md`                     |
+| Current Task      | `.devflow/tasks/o01/t07-security-configuration.md`                     |
 | Current Role      | Developer                                                     |
-| Progress          | o01/t01-t05 completed; starting t06                           |
-| Resume Point      | Execute t06 audit logging                                     |
-| Next Action       | Expand audit service and query helpers                        |
+| Progress          | o01/t01-t05 completed; t01-t06 completed; starting t07                           |
+| Resume Point      | Execute t07 security configuration                                     |
+| Next Action       | Add CORS, rate limits, security headers                        |
 
 ## Active References
 
