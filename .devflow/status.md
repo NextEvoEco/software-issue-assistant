@@ -4,34 +4,30 @@
 
 ## Current State
 
-| Field             | Value                                                                   |
-| ----------------- | ----------------------------------------------------------------------- |
-| Current Goal      | `.devflow/goal/g05-knowledge-feedback.md`                               |
-| Current Intent    | `.devflow/intent/i05-knowledge-feedback.md`                             |
-| Current Interview | `.devflow/interview/q05-knowledge-feedback.md`                          |
-| Current Objective | `.devflow/objective/o05-knowledge-feedback.md`                          |
-| Current Task      | `.devflow/tasks/o05/t01-feedback-domain-and-audit.md`                   |
-| Current Role      | Task Planner                                                            |
-| Progress          | g05 confirmed; intent, interview, objective and 9 ordered tasks created |
-| Resume Point      | o05 plan is ready; execution depends on completed o04                   |
-| Next Action       | Complete o04, then confirm and execute o05/t01                          |
+| Field             | Value                                                         |
+| ----------------- | ------------------------------------------------------------- |
+| Current Goal      | `.devflow/goal/g01-authentication-access-management.md`       |
+| Current Intent    | `.devflow/intent/i01-authentication-access-management.md`     |
+| Current Interview | `.devflow/interview/q01-authentication-access-management.md`  |
+| Current Objective | `.devflow/objective/o01-authentication-setup.md`              |
+| Current Task      | `.devflow/tasks/o01/t02-password-hash-verify.md`              |
+| Current Role      | Developer                                                     |
+| Progress          | o01/t01 completed; starting t02                               |
+| Resume Point      | Execute t02 password hash/verify                              |
+| Next Action       | Implement security.py password helpers                        |
 
 ## Active References
 
-| Artifact                  | Path                                      |
-| ------------------------- | ----------------------------------------- |
-| UI design system          | `.devflow/design/README.md`               |
-| Issue Trace Search design | `.devflow/design/Issue Trace Search.html` |
-| Technical context         | `.devflow/context/`                       |
+| Artifact          | Path                                      |
+| ----------------- | ----------------------------------------- |
+| UI design system  | `.devflow/design/README.md`               |
+| Technical context | `.devflow/context/`                       |
+| Objective O01     | `.devflow/objective/o01-authentication-setup.md` |
 
-## Execution Order
+## Execution Order (O01)
 
 ```text
-t01 -> t02 -> t03
-  \      \      \
-   \      \      +----+
-    \      +----------+-> t05 -> t06 --+
-     +-> t04 ---------+          t07 --+-> t08 -> t09
+t01 -> t02 -> t03 -> t04 -> t05 -> t06 -> t07 -> t08 -> t09 -> t10
 ```
 
 ## Resume Order
@@ -54,6 +50,5 @@ t01 -> t02 -> t03
 ## Notes
 
 - Do not execute more than one task at a time.
-- UI work must be verified against both the design system and the relevant screen mockup.
 - Project artifacts use Traditional Chinese except this status file.
 - Files under `docs/` use English.

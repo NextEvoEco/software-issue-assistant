@@ -41,6 +41,13 @@ Add new entries at the top using this structure:
 
 ## Entries
 
+## 2026-07-30 - Python 3.13 Local Env And Chromadb Split
+
+- Type: caveat
+- Scope: backend dependency installation on Windows
+- Detail: Local machine currently has Python 3.13 only. Original pins (FastAPI 0.104 / Pydantic 2.5 / ChromaDB 0.4.x) lack compatible wheels and fail without MSVC. Core `requirements.txt` was bumped for 3.13; chromadb moved to `requirements-vector.txt` because `chroma-hnswlib` needs Visual C++ Build Tools. Preferred stack remains Python 3.12 + ChromaDB 0.4.x when available.
+- Source: t01 dependency install failure on Windows
+
 ## 2026-07-29 - Technical Track Uses A Separate Shared Round Number
 
 - Type: constraint
