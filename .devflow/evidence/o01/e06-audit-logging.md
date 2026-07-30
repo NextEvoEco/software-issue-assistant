@@ -17,10 +17,10 @@ Expanded `audit_service` with typed auth actions, sensitive-field sanitization, 
 
 ## 2. Files Changed
 
-| File | Change Type | Description |
-| ---- | ----------- | ----------- |
-| `src/backend/app/services/audit_service.py` | modified | Full audit service |
-| `src/backend/tests/unit/test_audit.py` | created | Sanitization/action tests |
+| File                                        | Change Type | Description               |
+| ------------------------------------------- | ----------- | ------------------------- |
+| `src/backend/app/services/audit_service.py` | modified    | Full audit service        |
+| `src/backend/tests/unit/test_audit.py`      | created     | Sanitization/action tests |
 
 ---
 
@@ -35,11 +35,11 @@ Expanded `audit_service` with typed auth actions, sensitive-field sanitization, 
 
 ## 4. Test Results
 
-| Criterion | Result | Notes |
-| --------- | ------ | ----- |
-| Auth events recorded | PASS | wired in auth_service |
-| Sensitive data protected | PASS | sanitize_details tests |
-| Query available | PASS | list_events |
+| Criterion                | Result | Notes                  |
+| ------------------------ | ------ | ---------------------- |
+| Auth events recorded     | PASS   | wired in auth_service  |
+| Sensitive data protected | PASS   | sanitize_details tests |
+| Query available          | PASS   | list_events            |
 
 ---
 

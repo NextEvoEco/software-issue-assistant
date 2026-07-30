@@ -17,9 +17,9 @@ Validated the O01 auth stack locally via ASGI script and a live Uvicorn process.
 
 ## 2. Files Changed
 
-| File | Change Type | Description |
-| ---- | ----------- | ----------- |
-| `src/backend/scripts/validate_auth_local.py` | created | Local validation script |
+| File                                         | Change Type | Description             |
+| -------------------------------------------- | ----------- | ----------------------- |
+| `src/backend/scripts/validate_auth_local.py` | created     | Local validation script |
 
 ---
 
@@ -33,14 +33,14 @@ Validated the O01 auth stack locally via ASGI script and a live Uvicorn process.
 
 ### Acceptance Criteria Verification
 
-| Criterion | Result | Notes |
-| --------- | ------ | ----- |
-| Endpoints functional | PASS | validate script + live OpenAPI |
-| Boundary cases | PASS | wrong password, logout revoke |
-| Performance | PASS | login_ms=237; 20 parallel total 360ms |
-| Security measures | PASS | HttpOnly cookie + security headers |
-| Logs complete | PASS | audit inserts observed in SQL logs |
-| OpenAPI/docs | PASS | `/docs` 200; 6 auth paths listed |
+| Criterion            | Result | Notes                                 |
+| -------------------- | ------ | ------------------------------------- |
+| Endpoints functional | PASS   | validate script + live OpenAPI        |
+| Boundary cases       | PASS   | wrong password, logout revoke         |
+| Performance          | PASS   | login_ms=237; 20 parallel total 360ms |
+| Security measures    | PASS   | HttpOnly cookie + security headers    |
+| Logs complete        | PASS   | audit inserts observed in SQL logs    |
+| OpenAPI/docs         | PASS   | `/docs` 200; 6 auth paths listed      |
 
 ### Test Output
 

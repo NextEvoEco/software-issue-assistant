@@ -18,16 +18,16 @@ Implemented six auth endpoints (`login`, `refresh`, `logout`, `me`, `change-pass
 
 ## 2. Files Changed
 
-| File | Change Type | Description |
-| ---- | ----------- | ----------- |
-| `src/backend/app/main.py` | created | FastAPI app + seed |
-| `src/backend/app/api/v1/endpoints/auth.py` | created | Auth routes |
-| `src/backend/app/services/auth_service.py` | created | Auth business logic |
-| `src/backend/app/schemas/auth.py` | created | Request/response models |
-| `src/backend/app/models/audit_log.py` | created | Audit model |
-| `src/backend/app/services/audit_service.py` | created | Basic audit logger |
-| `src/backend/requirements.txt` | modified | Added greenlet |
-| `src/backend/scripts/smoke_auth.py` | created | Local smoke script |
+| File                                        | Change Type | Description             |
+| ------------------------------------------- | ----------- | ----------------------- |
+| `src/backend/app/main.py`                   | created     | FastAPI app + seed      |
+| `src/backend/app/api/v1/endpoints/auth.py`  | created     | Auth routes             |
+| `src/backend/app/services/auth_service.py`  | created     | Auth business logic     |
+| `src/backend/app/schemas/auth.py`           | created     | Request/response models |
+| `src/backend/app/models/audit_log.py`       | created     | Audit model             |
+| `src/backend/app/services/audit_service.py` | created     | Basic audit logger      |
+| `src/backend/requirements.txt`              | modified    | Added greenlet          |
+| `src/backend/scripts/smoke_auth.py`         | created     | Local smoke script      |
 
 ---
 
@@ -43,12 +43,12 @@ Implemented six auth endpoints (`login`, `refresh`, `logout`, `me`, `change-pass
 
 ## 4. Test Results
 
-| Criterion | Result | Notes |
-| --------- | ------ | ----- |
-| 6 endpoints functional | PASS | smoke script |
-| Error handling present | PASS | 401/403/422 paths in service |
-| OpenAPI auto-generated | PASS | routes registered under `/docs` |
-| Integrated smoke flow | PASS | login/me/refresh/logout |
+| Criterion              | Result | Notes                           |
+| ---------------------- | ------ | ------------------------------- |
+| 6 endpoints functional | PASS   | smoke script                    |
+| Error handling present | PASS   | 401/403/422 paths in service    |
+| OpenAPI auto-generated | PASS   | routes registered under `/docs` |
+| Integrated smoke flow  | PASS   | login/me/refresh/logout         |
 
 ```
 health 200

@@ -17,11 +17,11 @@ Added Alembic configuration and `001_init_auth_tables` migration creating users,
 
 ## 2. Files Changed
 
-| File | Change Type | Description |
-| ---- | ----------- | ----------- |
-| `src/backend/alembic.ini` | created | Alembic config |
-| `src/backend/alembic/env.py` | created | Async migration env |
-| `src/backend/alembic/versions/001_init_auth_tables.py` | created | Initial auth schema |
+| File                                                   | Change Type | Description         |
+| ------------------------------------------------------ | ----------- | ------------------- |
+| `src/backend/alembic.ini`                              | created     | Alembic config      |
+| `src/backend/alembic/env.py`                           | created     | Async migration env |
+| `src/backend/alembic/versions/001_init_auth_tables.py` | created     | Initial auth schema |
 
 ---
 
@@ -34,12 +34,12 @@ Added Alembic configuration and `001_init_auth_tables` migration creating users,
 
 ## 4. Test Results
 
-| Criterion | Result | Notes |
-| --------- | ------ | ----- |
-| Tables created | PASS | upgrade head |
-| Up/down works | PASS | upgrade → downgrade → upgrade |
-| Indexes/FKs | PASS | defined in migration |
-| Seed data | PASS | roles + permissions |
+| Criterion      | Result | Notes                         |
+| -------------- | ------ | ----------------------------- |
+| Tables created | PASS   | upgrade head                  |
+| Up/down works  | PASS   | upgrade → downgrade → upgrade |
+| Indexes/FKs    | PASS   | defined in migration          |
+| Seed data      | PASS   | roles + permissions           |
 
 ---
 
