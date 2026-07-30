@@ -4,36 +4,33 @@
 
 ## Current State
 
-| Field             | Value                                                         |
-| ----------------- | ------------------------------------------------------------- |
-| Current Goal      | `.devflow/goal/g01-authentication-access-management.md`       |
-| Current Intent    | `.devflow/intent/i01-authentication-access-management.md`     |
-| Current Interview | `.devflow/interview/q01-authentication-access-management.md`  |
-| Current Objective | `.devflow/objective/o01-authentication-setup.md`              |
-| Current Task      | `.devflow/tasks/o01/t10-local-testing-validation.md`          |
-| Current Role      | Developer                                                     |
-| Progress          | o01/t01-t10 completed                                         |
-| Resume Point      | O01 auth infrastructure complete; proceed to O02 or next work |
-| Next Action       | Confirm O01 acceptance, then start next objective             |
+| Field             | Value                                                        |
+| ----------------- | ------------------------------------------------------------ |
+| Current Goal      | `.devflow/goal/g02-personal-interface-settings.md`           |
+| Current Intent    | `.devflow/intent/i02-personal-interface-settings.md`         |
+| Current Interview | `.devflow/interview/q02-personal-interface-settings.md`      |
+| Current Objective | `.devflow/objective/o02-personal-interface-settings.md`      |
+| Current Task      | `.devflow/tasks/o02/t02-i18n-infrastructure.md`              |
+| Current Role      | Developer                                                    |
+| Progress          | o02/t01 completed; starting t02                              |
+| Resume Point      | Implement i18n infrastructure                                |
+| Next Action       | Install i18next, locales, and wire App root                  |
 
 ## Active References
 
-| Artifact          | Path                                             |
-| ----------------- | ------------------------------------------------ |
-| UI design system  | `.devflow/design/README.md`                      |
-| Technical context | `.devflow/context/`                              |
-| Objective O01     | `.devflow/objective/o01-authentication-setup.md` |
-| Evidence          | `.devflow/evidence/o01-e01-*.md` … `o01-e10-*.md` |
+| Artifact         | Path                                        |
+| ---------------- | ------------------------------------------- |
+| UI design system | `.devflow/design/README.md` §3.5, §5.2      |
+| Objective O02    | `.devflow/objective/o02-personal-interface-settings.md` |
+| Evidence         | `.devflow/evidence/o02/`                    |
 
-## Execution Order (O01)
+## Execution Order (O02)
 
 ```text
-t01 -> t02 -> t03 -> t04 -> t05 -> t06 -> t07 -> t08 -> t09 -> t10 (done)
+t01 (done) -> t02 (in progress)
 ```
 
 ## Notes
 
-- Do not execute more than one task at a time.
-- Project artifacts use Traditional Chinese except this status file.
-- Files under `docs/` use English.
-- Dev seed admin: `admin@example.com` / `Admin!Passw0rd`
+- Evidence for O02 lives under `.devflow/evidence/o02/`
+- Project artifacts use Traditional Chinese except this status file

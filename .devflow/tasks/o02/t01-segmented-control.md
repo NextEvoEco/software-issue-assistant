@@ -3,7 +3,7 @@
 **ID:** t01-segmented-control  
 **Phase:** 1 - Foundation  
 **Priority:** 🔴 Critical  
-**Status:** ⬜ todo  
+**Status:** ✅ done  
 **Objective Ref:** `.devflow/objective/o02-personal-interface-settings.md` §2.1  
 **Design Ref:** `.devflow/design/README.md` §3.5  
 **Date Created:** 2026-07-30  
