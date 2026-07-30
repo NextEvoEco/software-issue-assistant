@@ -1,17 +1,23 @@
-"""Password hashing, verification, and strength checks."""
+"""Password hashing, JWT tokens, and related security helpers."""
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Iterable, Sequence
+from datetime import datetime, timedelta, timezone
+from typing import Any, Iterable, Sequence
+from uuid import uuid4
 
 import bcrypt
+import jwt
+from jwt import ExpiredSignatureError, InvalidTokenError
 
 from app.core.config import get_settings
 
 
 SPECIAL_CHAR_PATTERN = re.compile(r"[!@#$%^&*()_+\-=\[\]{};':\"\\|,.<>\/?`~]")
+TOKEN_TYPE_ACCESS = "access"
+TOKEN_TYPE_REFRESH = "refresh"
 
 
 @dataclass(frozen=True)
@@ -24,6 +30,19 @@ class PasswordValidationResult:
     def raise_for_invalid(self) -> None:
         if not self.is_valid:
             raise ValueError("; ".join(self.errors))
+
+
+@dataclass(frozen=True)
+class TokenPayload:
+    """Decoded JWT claims used by the auth layer."""
+
+    sub: str
+    email: str
+    roles: list[str]
+    type: str
+    jti: str
+    exp: datetime
+    raw: dict[str, Any]
 
 
 def hash_password(password: str) -> str:
@@ -97,3 +116,111 @@ def ensure_password_allowed(
         new_password, password_history
     ):
         raise ValueError("Password must not match any of the last 5 passwords")
+
+
+def _utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def create_access_token(
+    data: dict[str, Any],
+    expires_delta: timedelta | None = None,
+) -> str:
+    """Create a signed JWT access token containing user_id, email, and roles."""
+    settings = get_settings()
+    expire = _utcnow() + (
+        expires_delta
+        if expires_delta is not None
+        else timedelta(minutes=settings.access_token_expire_minutes)
+    )
+    payload = {
+        "sub": data["user_id"],
+        "email": data["email"],
+        "roles": list(data.get("roles", [])),
+        "type": TOKEN_TYPE_ACCESS,
+        "jti": data.get("jti", str(uuid4())),
+        "exp": expire,
+        "iat": _utcnow(),
+    }
+    return jwt.encode(payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
+
+
+def create_refresh_token(
+    data: dict[str, Any],
+    expires_delta: timedelta | None = None,
+) -> str:
+    """Create a signed JWT refresh token (to be stored in an HttpOnly cookie)."""
+    settings = get_settings()
+    expire = _utcnow() + (
+        expires_delta
+        if expires_delta is not None
+        else timedelta(days=settings.refresh_token_expire_days)
+    )
+    payload = {
+        "sub": data["user_id"],
+        "email": data.get("email", ""),
+        "roles": list(data.get("roles", [])),
+        "type": TOKEN_TYPE_REFRESH,
+        "jti": data.get("jti", str(uuid4())),
+        "exp": expire,
+        "iat": _utcnow(),
+    }
+    return jwt.encode(payload, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
+
+
+def verify_token(
+    token: str,
+    *,
+    expected_type: str | None = None,
+) -> dict[str, Any]:
+    """
+    Verify and decode a JWT.
+
+    Raises jwt.ExpiredSignatureError or jwt.InvalidTokenError on failure.
+    """
+    settings = get_settings()
+    payload = jwt.decode(
+        token,
+        settings.jwt_secret_key,
+        algorithms=[settings.jwt_algorithm],
+    )
+    if expected_type and payload.get("type") != expected_type:
+        raise InvalidTokenError(f"Unexpected token type: {payload.get('type')}")
+    return payload
+
+
+def decode_token_payload(
+    token: str,
+    *,
+    expected_type: str | None = None,
+) -> TokenPayload:
+    """Decode a token into a structured payload object."""
+    payload = verify_token(token, expected_type=expected_type)
+    exp_raw = payload["exp"]
+    exp = (
+        datetime.fromtimestamp(exp_raw, tz=timezone.utc)
+        if isinstance(exp_raw, (int, float))
+        else exp_raw
+    )
+    return TokenPayload(
+        sub=str(payload["sub"]),
+        email=str(payload.get("email", "")),
+        roles=list(payload.get("roles", [])),
+        type=str(payload.get("type", "")),
+        jti=str(payload.get("jti", "")),
+        exp=exp,
+        raw=payload,
+    )
+
+
+def refresh_token_cookie_params() -> dict[str, Any]:
+    """Return Set-Cookie parameters for the refresh token."""
+    settings = get_settings()
+    return {
+        "key": settings.refresh_token_cookie_name,
+        "httponly": True,
+        "secure": settings.cookie_secure,
+        "samesite": settings.cookie_samesite,
+        "max_age": settings.refresh_token_expire_days * 24 * 60 * 60,
+        "path": "/api/auth",
+    }
