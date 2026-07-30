@@ -17,16 +17,16 @@ Implemented `POST /api/files` multipart upload with content-based validation, ow
 
 ## 2. Files Changed
 
-| File | Change Type | Description |
-| --- | --- | --- |
-| `src/backend/app/services/file_validation.py` | created | Size/format/batch validation from bytes |
-| `src/backend/app/services/file_storage.py` | created | Async local file persistence |
-| `src/backend/app/services/file_upload_service.py` | created | Upload orchestration |
-| `src/backend/app/services/file_job_service.py` | created | Idempotent processing enqueue |
-| `src/backend/app/api/v1/endpoints/files.py` | created | Upload route |
-| `src/backend/app/schemas/files.py` | created | Upload response schema |
-| `src/backend/tests/unit/test_file_validation.py` | created | Validation unit tests |
-| `src/backend/tests/integration/test_file_upload_api.py` | created | Upload API integration tests |
+| File                                                    | Change Type | Description                             |
+| ------------------------------------------------------- | ----------- | --------------------------------------- |
+| `src/backend/app/services/file_validation.py`           | created     | Size/format/batch validation from bytes |
+| `src/backend/app/services/file_storage.py`              | created     | Async local file persistence            |
+| `src/backend/app/services/file_upload_service.py`       | created     | Upload orchestration                    |
+| `src/backend/app/services/file_job_service.py`          | created     | Idempotent processing enqueue           |
+| `src/backend/app/api/v1/endpoints/files.py`             | created     | Upload route                            |
+| `src/backend/app/schemas/files.py`                      | created     | Upload response schema                  |
+| `src/backend/tests/unit/test_file_validation.py`        | created     | Validation unit tests                   |
+| `src/backend/tests/integration/test_file_upload_api.py` | created     | Upload API integration tests            |
 
 ---
 
@@ -42,13 +42,13 @@ Implemented `POST /api/files` multipart upload with content-based validation, ow
 
 ## 4. Test Results
 
-| Criterion | Result | Notes |
-| --- | --- | --- |
-| Single/multi upload | PASS | integration tests |
-| Auth required | PASS | 401 without token |
-| Unsupported format | PASS | 400 with detail |
-| Content validation | PASS | fake PDF rejected |
-| Job enqueue once | PASS | idempotent queue test |
+| Criterion           | Result | Notes                 |
+| ------------------- | ------ | --------------------- |
+| Single/multi upload | PASS   | integration tests     |
+| Auth required       | PASS   | 401 without token     |
+| Unsupported format  | PASS   | 400 with detail       |
+| Content validation  | PASS   | fake PDF rejected     |
+| Job enqueue once    | PASS   | idempotent queue test |
 
 ---
 

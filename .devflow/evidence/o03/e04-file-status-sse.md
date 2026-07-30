@@ -16,11 +16,11 @@ Added `GET /api/files/{id}/status` SSE stream with contract-shaped events, heart
 
 ## 4. Test Results
 
-| Criterion | Result | Notes |
-| --- | --- | --- |
-| Stage/progress events | PASS | `test_file_status_stream.py` |
-| Terminal close | PASS | stream ends on ready/error |
-| Owner isolation | PASS | foreign file returns 404 |
+| Criterion             | Result | Notes                        |
+| --------------------- | ------ | ---------------------------- |
+| Stage/progress events | PASS   | `test_file_status_stream.py` |
+| Terminal close        | PASS   | stream ends on ready/error   |
+| Owner isolation       | PASS   | foreign file returns 404     |
 
 ---
 

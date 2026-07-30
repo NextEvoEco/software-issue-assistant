@@ -16,11 +16,11 @@ Added owner-scoped `GET /api/files` with pagination and multi-filter support plu
 
 ## 4. Test Results
 
-| Criterion | Result | Notes |
-| --- | --- | --- |
-| List contract fields | PASS | integration test |
-| Segments endpoint | PASS | returns parsed segments |
-| Owner isolation | PASS | 404 for foreign file |
+| Criterion            | Result | Notes                   |
+| -------------------- | ------ | ----------------------- |
+| List contract fields | PASS   | integration test        |
+| Segments endpoint    | PASS   | returns parsed segments |
+| Owner isolation      | PASS   | 404 for foreign file    |
 
 ---
 
