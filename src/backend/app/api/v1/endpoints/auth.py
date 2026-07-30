@@ -10,8 +10,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies import CurrentUser
 from app.core.config import get_settings
+from app.core.rate_limit import rate_limit
 from app.core.security import refresh_token_cookie_params
-from app.core.security_middleware import limiter
 from app.db.session import get_db
 from app.schemas.auth import (
     AccessTokenResponse,
@@ -35,12 +35,15 @@ def _client_meta(request: Request) -> tuple[Optional[str], Optional[str]]:
     return ip, request.headers.get("user-agent")
 
 
-@router.post("/login", response_model=TokenResponse)
-@limiter.limit(settings.login_rate_limit)
+@router.post(
+    "/login",
+    response_model=TokenResponse,
+    dependencies=[Depends(rate_limit(settings.login_rate_limit))],
+)
 async def login(
-    body: LoginRequest,
     request: Request,
     response: Response,
+    body: LoginRequest,
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> TokenResponse:
     ip, ua = _client_meta(request)
@@ -52,11 +55,7 @@ async def login(
         user_agent=ua,
     )
     cookie = refresh_token_cookie_params()
-    if body.remember_me:
-        cookie["max_age"] = settings.refresh_token_expire_days * 24 * 60 * 60
-    else:
-        # Session-like cookie when rememberMe is false: still set max_age but shorter optional path
-        cookie["max_age"] = settings.refresh_token_expire_days * 24 * 60 * 60
+    cookie["max_age"] = settings.refresh_token_expire_days * 24 * 60 * 60
     response.set_cookie(value=refresh_token, **cookie)
     return TokenResponse(
         accessToken=access_token,
@@ -122,8 +121,8 @@ async def me(current_user: CurrentUser) -> UserPublic:
 
 @router.post("/change-password", response_model=MessageResponse)
 async def change_password(
-    body: ChangePasswordRequest,
     request: Request,
+    body: ChangePasswordRequest,
     current_user: CurrentUser,
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> MessageResponse:
@@ -139,11 +138,14 @@ async def change_password(
     return MessageResponse(success=True, message="Password updated")
 
 
-@router.post("/reset-password", response_model=MessageResponse)
-@limiter.limit(settings.password_reset_rate_limit)
+@router.post(
+    "/reset-password",
+    response_model=MessageResponse,
+    dependencies=[Depends(rate_limit(settings.password_reset_rate_limit))],
+)
 async def reset_password(
-    body: ResetPasswordRequest,
     request: Request,
+    body: ResetPasswordRequest,
     db: Annotated[AsyncSession, Depends(get_db)],
 ) -> MessageResponse:
     ip, ua = _client_meta(request)

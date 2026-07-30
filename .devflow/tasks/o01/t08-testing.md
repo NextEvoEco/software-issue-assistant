@@ -1,98 +1,99 @@
-﻿# 任務 TESTING：編寫單元和集成測試
+# ���� TESTING�G�s�g�椸�M��������
 
-**目標**：O01 認證基礎設施實現  
-**狀態**：待規劃  
-**優先級**：P0  
-**依賴**：Objective O01 ✅
-
----
-
-## 任務描述
-
-編寫認證功能的完整測試套件
+**�ؼ�**�GO01 �{�Ұ�¦�]�I��{  
+**���A**�G�w����  
+**�u����**�GP0  
+**�̿�**�GObjective O01 ?
 
 ---
 
-## 工作詳情
+## ���ȴy�z
 
-## 任務範圍
-
-### 單元測試（src/backend/tests/unit/）
-
-#### 密碼測試
-- [ ] test_hash_password — 密碼雜湊
-- [ ] test_verify_password — 密碼驗證
-- [ ] test_password_strength — 複雜度檢查
-- [ ] test_password_reuse — 重複檢查
-
-#### JWT 測試
-- [ ] test_create_access_token — 令牌生成
-- [ ] test_verify_token — 令牌驗證
-- [ ] test_expired_token — 過期令牌拒絕
-- [ ] test_invalid_token — 無效令牌拒絕
-
-#### 帳號鎖定測試
-- [ ] test_failed_login_count — 失敗計數
-- [ ] test_account_lockout — 自動鎖定
-- [ ] test_lockout_unlock — 自動解鎖
-
-### 集成測試（src/backend/tests/integration/）
-
-#### 登入流程
-- [ ] test_login_success — 成功登入
-- [ ] test_login_wrong_password — 錯誤密碼
-- [ ] test_login_nonexistent_user — 非存在用戶
-- [ ] test_login_locked_account — 鎖定帳號
-
-#### 令牌管理
-- [ ] test_refresh_token — 刷新令牌
-- [ ] test_logout — 登出
-- [ ] test_access_protected_resource — 訪問受保護資源
-
-#### 密碼操作
-- [ ] test_change_password — 變更密碼
-- [ ] test_reset_password — 重置密碼
-
-### 測試工具
-- [ ] 使用 pytest 框架
-- [ ] 使用 pytest-asyncio 測試異步代碼
-- [ ] Mock 數據庫和外部服務
-- [ ] Fixture 設置測試數據
-
-### 覆蓋率要求
-- [ ] 總體覆蓋率 > 80%
-- [ ] 核心安全函數覆蓋率 > 90%
-
-## 驗收標準
-- ✅ 50+ 個測試用例
-- ✅ 覆蓋率 > 80%
-- ✅ 所有測試通過
-- ✅ 測試執行時間 < 30 秒
-- ✅ 測試文檔清晰
-
-## 估計工作量
-3-5 小時
+�s�g�{�ҥ\�઺������ծM��
 
 ---
 
-## 進度追蹤
+## �u�@�Ա�
 
-**開始日期**：待定  
-**預計完成**：待定  
-**實際完成**：待定
+## ���Ƚd��
 
-**簽核狀態**：待規劃
+### �椸���ա]src/backend/tests/unit/�^
+
+#### �K�X����
+- [ ] test_hash_password �X �K�X����
+- [ ] test_verify_password �X �K�X����
+- [ ] test_password_strength �X �������ˬd
+- [ ] test_password_reuse �X �����ˬd
+
+#### JWT ����
+- [ ] test_create_access_token �X �O�P�ͦ�
+- [ ] test_verify_token �X �O�P����
+- [ ] test_expired_token �X �L���O�P�ڵ�
+- [ ] test_invalid_token �X �L�ĥO�P�ڵ�
+
+#### �b����w����
+- [ ] test_failed_login_count �X ���ѭp��
+- [ ] test_account_lockout �X �۰���w
+- [ ] test_lockout_unlock �X �۰ʸ���
+
+### �������ա]src/backend/tests/integration/�^
+
+#### �n�J�y�{
+- [ ] test_login_success �X ���\�n�J
+- [ ] test_login_wrong_password �X ���~�K�X
+- [ ] test_login_nonexistent_user �X �D�s�b�Τ�
+- [ ] test_login_locked_account �X ��w�b��
+
+#### �O�P�޲z
+- [ ] test_refresh_token �X ��s�O�P
+- [ ] test_logout �X �n�X
+- [ ] test_access_protected_resource �X �X�ݨ��O�@�귽
+
+#### �K�X�ާ@
+- [ ] test_change_password �X �ܧ�K�X
+- [ ] test_reset_password �X ���m�K�X
+
+### ���դu��
+- [ ] �ϥ� pytest �ج[
+- [ ] �ϥ� pytest-asyncio ���ղ��B�N�X
+- [ ] Mock �ƾڮw�M�~���A��
+- [ ] Fixture �]�m���ռƾ�
+
+### �л\�v�n�D
+- [ ] �`���л\�v > 80%
+- [ ] �֤ߦw������л\�v > 90%
+
+## �禬�з�
+- ? 50+ �Ӵ��եΨ�
+- ? �л\�v > 80%
+- ? �Ҧ����ճq�L
+- ? ���հ���ɶ� < 30 ��
+- ? ���դ��ɲM��
+
+## ���p�u�@�q
+3-5 �p��
 
 ---
 
-## 相關工件
+## �i�װl��
 
-- 目標：.devflow/objective/o01-authentication-setup.md
-- Interview：.devflow/interview/g01-authentication-access-management.md
-- 技術參考：.devflow/context/stack.md、.devflow/context/conventions.md
+**�}�l���**�G�ݩw  
+**�w�p����**�G�ݩw  
+**��ڧ���**�G�ݩw
+
+**ñ�֪��A**�G�ݳW��
 
 ---
 
-## 備註
+## �����u��
 
-（待填充）
+- �ؼСG.devflow/objective/o01-authentication-setup.md
+- Interview�G.devflow/interview/g01-authentication-access-management.md
+- �޳N�ѦҡG.devflow/context/stack.md�B.devflow/context/conventions.md
+
+---
+
+## �Ƶ�
+
+�]�ݶ�R�^
+

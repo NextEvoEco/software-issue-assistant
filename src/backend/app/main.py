@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.core.security import hash_password
-from app.core.security_middleware import configure_security, limiter
+from app.core.security_middleware import configure_security
 from app.db.session import AsyncSessionLocal, engine
 from app.models import Base, Role, User
 
@@ -68,6 +68,5 @@ app.include_router(api_router, prefix=settings.api_v1_prefix)
 
 
 @app.get("/health")
-@limiter.limit(settings.general_rate_limit)
-async def health(request: Request) -> dict[str, str]:
+async def health() -> dict[str, str]:
     return {"status": "ok"}

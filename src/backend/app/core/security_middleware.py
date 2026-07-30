@@ -1,23 +1,12 @@
-"""Security middleware: CORS, headers, HTTPS redirect, rate limiting."""
+"""Security middleware: CORS, headers, HTTPS redirect."""
 
 from __future__ import annotations
 
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
-from slowapi.middleware import SlowAPIMiddleware
-from slowapi.util import get_remote_address
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.core.config import Settings
-
-
-limiter = Limiter(
-    key_func=get_remote_address,
-    default_limits=[],
-    config_filename=None,
-)
 
 
 class SecurityHeadersMiddleware(BaseHTTPMiddleware):
@@ -51,12 +40,8 @@ class HTTPSRedirectMiddleware(BaseHTTPMiddleware):
         return await call_next(request)
 
 
-def configure_security(app: FastAPI, settings: Settings) -> Limiter:
-    """Attach CORS, rate limiting, and security middlewares to the app."""
-    app.state.limiter = limiter
-    app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
-    app.add_middleware(SlowAPIMiddleware)
-
+def configure_security(app: FastAPI, settings: Settings) -> None:
+    """Attach CORS and security middlewares to the app."""
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
@@ -72,5 +57,3 @@ def configure_security(app: FastAPI, settings: Settings) -> Limiter:
         or settings.jwt_secret_key.startswith("dev-only")
     ):
         raise RuntimeError("JWT_SECRET_KEY must be replaced outside development")
-
-    return limiter
