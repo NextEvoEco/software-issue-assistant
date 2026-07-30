@@ -1,0 +1,3 @@
+Login fails after upgrade to version 2.1
+Solution: clear browser cache and retry
+Affected version: 2.1.0
