@@ -10,11 +10,11 @@
 | Current Intent    | `.devflow/intent/i01-authentication-access-management.md`     |
 | Current Interview | `.devflow/interview/q01-authentication-access-management.md`  |
 | Current Objective | `.devflow/objective/o01-authentication-setup.md`              |
-| Current Task      | `.devflow/tasks/o01/t02-password-hash-verify.md`              |
+| Current Task      | `.devflow/tasks/o01/t03-jwt-refresh-token.md`                 |
 | Current Role      | Developer                                                     |
-| Progress          | o01/t01 completed; starting t02                               |
-| Resume Point      | Execute t02 password hash/verify                              |
-| Next Action       | Implement security.py password helpers                        |
+| Progress          | o01/t01-t02 completed; starting t03                           |
+| Resume Point      | Execute t03 JWT and refresh token logic                       |
+| Next Action       | Implement JWT helpers and auth dependencies                   |
 
 ## Active References
 

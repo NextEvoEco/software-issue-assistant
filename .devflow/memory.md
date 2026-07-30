@@ -41,6 +41,13 @@ Add new entries at the top using this structure:
 
 ## Entries
 
+## 2026-07-30 - Bcrypt Verify Cannot Meet Sub-10ms Budget
+
+- Type: constraint
+- Scope: auth password verification performance acceptance
+- Detail: With PASSWORD_BCRYPT_ROUNDS=12, verify_password typically takes ~150-300ms on this machine. The original task criterion "verify < 10ms" is incompatible with bcrypt cost; keep verify under the login budget (< 500ms) instead. Token verification (JWT decode) remains the sub-10ms target.
+- Source: o01/t02 unit performance test
+
 ## 2026-07-30 - Python 3.13 Local Env And Chromadb Split
 
 - Type: caveat
