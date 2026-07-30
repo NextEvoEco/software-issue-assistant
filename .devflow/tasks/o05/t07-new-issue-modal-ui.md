@@ -6,7 +6,7 @@
 **相依任務：** `o05/t05-feedback-ui-foundation`
 **複雜度：** L
 **預估時間：** 1.5 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,10 +53,10 @@
 
 ## 6. 驗收標準
 
-- [ ] metadata、13 fields、source、footer count、actions 與 toast 符合設計。
-- [ ] preview、edit、validation、cancel、create、error、retry 流程通過。
-- [ ] focus trap、Esc、focus restore、light/dark、responsive 與 contrast 通過。
-- [ ] duplicate click 只建立一個 issue，成功畫面顯示 backend stable ID。
+- [x] metadata、13 fields、source、footer count、actions 與 toast 符合設計。
+- [x] preview、edit、validation、cancel、create、error、retry 流程通過。
+- [x] focus trap、Esc、focus restore、light/dark、responsive 與 contrast 通過。
+- [x] duplicate click 只建立一個 issue，成功畫面顯示 backend stable ID。
 
 ## 7. 測試計畫
 
