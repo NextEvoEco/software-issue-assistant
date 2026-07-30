@@ -9,8 +9,11 @@ from collections.abc import AsyncIterator
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.repositories.feedback_repository import AnswerRepository
 from app.schemas.conversation import (
+    AnswerResponse,
     ConversationRequest,
+    ResponseType,
     StreamEvent,
     StreamEventType,
 )
@@ -26,6 +29,7 @@ class ConversationService:
         self._session = session
         self._retrieval = EvidenceRetrievalService(session)
         self._assembler = TraceAnswerAssembler()
+        self._answers = AnswerRepository(session)
 
     async def respond(self, *, owner_id: str, request: ConversationRequest):
         determination, clarifying = evaluate_conversation_turn(request)
@@ -36,7 +40,8 @@ class ConversationService:
             owner_id=owner_id,
             determination=determination,
         )
-        return self._assembler.assemble(retrieval)
+        result = self._assembler.assemble(retrieval)
+        return await self._persist_supported_answer(owner_id, request, result)
 
     async def stream(
         self,
@@ -89,8 +94,29 @@ class ConversationService:
 
         yield _sse(StreamEvent(event=StreamEventType.STATUS, message="assembling_answer"))
         result = self._assembler.assemble(retrieval)
+        result = await self._persist_supported_answer(owner_id, request, result)
         yield _sse(StreamEvent(event=StreamEventType.RESULT, result=result))
         yield _sse(StreamEvent(event=StreamEventType.DONE))
+
+    async def _persist_supported_answer(
+        self,
+        owner_id: str,
+        request: ConversationRequest,
+        result,
+    ):
+        if not isinstance(result, AnswerResponse):
+            return result
+        record = await self._answers.create(
+            owner_id=owner_id,
+            query=request.query,
+            response_json=json.dumps(result.model_dump(mode="json")),
+            response_type=ResponseType.ANSWER.value,
+            low_confidence=result.lowConfidence,
+            conversation_id=request.conversationId,
+        )
+        result.answerId = record.id
+        await self._session.commit()
+        return result
 
 
 def _sse(event: StreamEvent) -> str:

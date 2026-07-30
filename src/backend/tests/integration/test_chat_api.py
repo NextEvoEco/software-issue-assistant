@@ -97,7 +97,9 @@ async def test_chat_answer_flow_with_ready_evidence(
     assert body["type"] in {"Software Issue Assistant", "no_results"}
     if body["type"] == "Software Issue Assistant":
         assert len(body["tree"]) == 3
+        assert body.get("answerId")
         assert "assessment" not in body
+        assert "rating" not in body
 
 
 @pytest.mark.asyncio

@@ -6,7 +6,7 @@
 **相依任務：** `o05/t01-feedback-domain-and-audit`
 **複雜度：** L
 **預估時間：** 1 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,9 +53,9 @@ design-defined tags 與最多 500 字 comment，並在保存成功後排入 asse
 
 ## 6. 驗收標準
 
-- [ ] valid feedback 保存完整 refs、payload、timestamp 並回傳 assessment pending。
-- [ ] validation、eligibility、owner isolation 及 duplicate retry tests 通過。
-- [ ] job enqueue failure 保留 feedback 並呈現可恢復狀態。
+- [x] valid feedback 保存完整 refs、payload、timestamp 並回傳 assessment pending。
+- [x] validation、eligibility、owner isolation 及 duplicate retry tests 通過。
+- [x] job enqueue failure 保留 feedback 並呈現可恢復狀態。
 
 ## 7. 測試計畫
 

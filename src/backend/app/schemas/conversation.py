@@ -173,6 +173,10 @@ class AnswerResponse(BaseModel):
     sources: list[SourceRef] = Field(default_factory=list)
     tree: list[TraceSection]
     overallConfidence: float = Field(ge=0.0, le=1.0)
+    answerId: Optional[str] = Field(
+        default=None,
+        description="Persisted answer snapshot id for feedback/issue flows",
+    )
 
     @field_validator("tree")
     @classmethod
