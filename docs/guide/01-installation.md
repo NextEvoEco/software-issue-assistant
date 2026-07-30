@@ -1,127 +1,218 @@
 # Installation Guide
 
-> **Template status:** structural scaffold, not published content. See
-> [README.md](README.md) for the rules on filling `{placeholder}` markers with verified,
-> real information. Do not invent commands, versions, or paths.
-
-> Goal of this document: get a new contributor or operator from "empty machine" to
-> "the project runs locally" with no prior context.
+Get the project running locally from an empty machine.
 
 ---
 
 ## System Requirements
 
-> List what actually must be true on the host machine before installing, grouped by
-> component. Pull versions from real manifest files (e.g. `pyproject.toml`,
-> `requirements.txt`, `package.json`, `go.mod`) — never guess a minimum version.
+### Backend (Python API)
 
-### {Component A — e.g. Backend / API / CLI}
+* **Runtime**: Python 3.12+ (3.13 on Windows requires additional setup for vector DB)
+* **Operating System**: Windows, macOS, Linux
+* **Memory / Disk**: 1 GB free disk for SQLite database and uploads
 
-* **Runtime**: {language + minimum verified version}
-* **Operating System**: {supported OS list}
-* **Memory / Disk**: {only include if there is a known real constraint; omit otherwise}
+### Frontend (React SPA)
 
-### {Component B — e.g. Frontend / Web Client}
-
-* **Runtime**: {language + minimum verified version}
-* **Package Manager**: {name + minimum version}
-* **Browser support**: {only if relevant}
+* **Runtime**: Node.js 18+ with npm 9+
+* **Browser support**: Chrome, Firefox, Safari, Edge (latest versions)
 
 ### External Services
 
-> Only list services the project genuinely calls out to (a specific LLM API, a managed
-> database, an object store, etc.). Say "None" if there are none yet.
-
-* {Service name} — {what it's used for} — {"required" or "optional, for X"}
+* **OpenAI API** — required for chat and embedding — [get API key](https://platform.openai.com/account/api-keys)
+* **Anthropic API** — optional alternative LLM provider — [get API key](https://console.anthropic.com/)
+* **ChromaDB** — optional vector database (requires Python 3.12, not yet available for 3.13 on Windows)
 
 ---
 
 ## Prerequisites
 
-> One subsection per tool a developer must install before touching the repo. Each must
-> include a version-check command that actually works.
-
-### {Tool name}
+### Python
 
 ```bash
-{version check command}
+python --version
 ```
 
-If missing, install from {official source link}.
+Requires Python 3.12 or 3.13. Install from [python.org](https://www.python.org/downloads/).
+
+### Node.js & npm
+
+```bash
+node --version
+npm --version
+```
+
+Requires Node.js 18+ and npm 9+. Install from [nodejs.org](https://nodejs.org/).
+
+### Git
+
+```bash
+git --version
+```
+
+Install from [git-scm.com](https://git-scm.com/downloads).
 
 ---
 
 ## Get The Source
 
 ```bash
-git clone {actual repository URL}
-cd {actual directory name}
+git clone https://github.com/spark-tsai/software-issue-assistant.git
+cd software-issue-assistant
 ```
 
 ---
 
 ## Install Dependencies
 
-> One `##` subsection per installable component (backend, frontend, CLI, etc.). Only
-> include components that actually exist in the repository today. Delete this note once
-> real subsections replace it.
-
-### {Component name}
+### Backend
 
 ```bash
-{real install command, e.g. pip install -r requirements.txt, npm install}
+cd src/backend
+pip install -r requirements.txt
 ```
 
 This installs:
 
-* {key dependency} — {one-line purpose, pulled from the real manifest}
-* {key dependency} — {one-line purpose}
+* **fastapi** — async web framework
+* **sqlalchemy** — database ORM
+* **openai** — LLM provider (required)
+* **anthropic** — alternate LLM provider (optional)
+* **pydantic** — data validation
+* **pytest** — testing framework
+* **chromadb** — vector database (optional; separate install: `pip install -r requirements-vector.txt`)
 
 **Verify:**
 
 ```bash
-{a real command that proves the install worked, e.g. an import check or --version flag}
+python -c "import fastapi; print(fastapi.__version__)"
 ```
+
+Expected output: `0.115.6` or similar.
+
+### Frontend
+
+```bash
+cd src/frontend
+npm install
+```
+
+This installs:
+
+* **React 18** — UI framework
+* **Vite** — build tool
+* **React Router** — client-side routing
+* **TanStack Query** — server state management
+* **Zustand** — client state management
+* **Vitest** — testing framework
+
+**Verify:**
+
+```bash
+npm run type-check
+```
+
+Expected output: No TypeScript errors.
 
 ---
 
 ## Configure Environment
 
-> Do not duplicate the full environment variable reference here — link to it.
+Before running the project, create an environment file. See the
+[Configuration Guide](02-configuration.md) for the full list of variables.
 
-Before running the project, set the required environment variables. See the
-[Configuration Guide](02-configuration.md) for the full list and defaults.
-
-Minimum to get started:
+Minimum to get started — **Backend** (`src/backend/.env`):
 
 ```bash
-{the smallest .env or config snippet needed to boot the system}
+APP_NAME=Software Issue Assistant
+APP_ENV=development
+DEBUG=true
+DATABASE_URL=sqlite+aiosqlite:///./app.db
+JWT_SECRET_KEY=your-secret-key-at-least-32-chars
+OPENAI_API_KEY=sk-your-openai-key
+```
+
+Generate a strong `JWT_SECRET_KEY`:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
 ---
 
 ## Verify Installation
 
-> Give a concrete, minimal smoke test that proves the install succeeded end to end —
-> not just "it compiled." Prefer a real command over a subjective "check that it looks
-> right."
+### Backend
 
 ```bash
-{startup command}
+cd src/backend
+pytest --co -q
 ```
 
-Expected result: {what a correct run actually outputs, verified by running it}
+Expected output: Lists available tests (20+ tests).
+
+Then run a quick smoke test:
+
+```bash
+python -m pytest tests/unit/ -v -k "test_" --maxfail=1
+```
+
+Expected output: At least one test passes.
+
+### Frontend
+
+```bash
+cd src/frontend
+npm run type-check
+npm run build
+```
+
+Expected output:
+- No TypeScript errors
+- Build output: `dist/` directory created
+
+### Full System
+
+Start both services:
+
+**Terminal 1 — Backend:**
+
+```bash
+cd src/backend
+fastapi dev app/main.py --reload
+```
+
+Expected output:
+```
+Uvicorn running on http://127.0.0.1:8000
+```
+
+**Terminal 2 — Frontend:**
+
+```bash
+cd src/frontend
+npm run dev
+```
+
+Expected output:
+```
+Local: http://localhost:5173/
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser. You should see the login page.
 
 ---
 
 ## Troubleshooting
 
-> Table format keeps this scannable. Only include problems that have actually been hit
-> and solved — do not pre-emptively invent failure modes.
-
 | Problem | Likely Cause | Solution |
 | ------- | ------------ | -------- |
-| {symptom} | {cause} | {fix, as a command where possible} |
+| `ModuleNotFoundError: No module named 'fastapi'` | Backend dependencies not installed | `cd src/backend && pip install -r requirements.txt` |
+| `sqlite: database is locked` | Another process holds the DB | Stop all backends; delete `app.db`; restart |
+| `CORS error when frontend calls API` | CORS origins misconfigured | Check `CORS_ORIGINS` in `.env` includes frontend URL |
+| `npm: command not found` | Node.js not installed | Install from [nodejs.org](https://nodejs.org/) |
+| `Python 3.13 + ChromaDB error` | Native build dependency missing | Use Python 3.12, or skip ChromaDB for now |
+| `OpenAI API key rejected` | Invalid or expired key | Get a fresh key from [platform.openai.com](https://platform.openai.com/account/api-keys) |
 
 ---
 
@@ -132,5 +223,3 @@ After installation completes:
 1. Configure the application → [Configuration Guide](02-configuration.md)
 2. Deploy the system → [Deployment Guide](03-deployment.md)
 3. Learn how to use it → [User Guide](04-user-guide.md)
-
-> Only link to files that exist. Add a line here when a new guide file is added.
