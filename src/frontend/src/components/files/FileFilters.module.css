@@ -1,0 +1,14 @@
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.filters input,
+.filters select {
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  padding: 8px 10px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
