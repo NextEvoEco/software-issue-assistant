@@ -26,18 +26,18 @@ project-root/
 
 ### Application Settings
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `APP_NAME` | No | `Software Issue Assistant` | Display name |
-| `APP_ENV` | No | `development` | Environment: `development`, `staging`, `production` |
-| `DEBUG` | No | `true` | Enable debug mode and verbose logging |
-| `API_V1_PREFIX` | No | `/api` | API route prefix |
+| Variable        | Required | Default                    | Description                                         |
+| --------------- | -------- | -------------------------- | --------------------------------------------------- |
+| `APP_NAME`      | No       | `Software Issue Assistant` | Display name                                        |
+| `APP_ENV`       | No       | `development`              | Environment: `development`, `staging`, `production` |
+| `DEBUG`         | No       | `true`                     | Enable debug mode and verbose logging               |
+| `API_V1_PREFIX` | No       | `/api`                     | API route prefix                                    |
 
 ### Database
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `DATABASE_URL` | Yes | `sqlite+aiosqlite:///./app.db` | SQLite (local) or PostgreSQL connection string |
+| Variable       | Required | Default                        | Description                                    |
+| -------------- | -------- | ------------------------------ | ---------------------------------------------- |
+| `DATABASE_URL` | Yes      | `sqlite+aiosqlite:///./app.db` | SQLite (local) or PostgreSQL connection string |
 
 **For SQLite (local development):**
 ```
@@ -51,12 +51,12 @@ DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/software_issue_as
 
 ### JWT Authentication
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `JWT_SECRET_KEY` | Yes | (none) | Secret key for signing tokens (min 32 chars) |
-| `JWT_ALGORITHM` | No | `HS256` | Signing algorithm |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | No | `15` | Access token TTL |
-| `REFRESH_TOKEN_EXPIRE_DAYS` | No | `7` | Refresh token TTL |
+| Variable                      | Required | Default | Description                                  |
+| ----------------------------- | -------- | ------- | -------------------------------------------- |
+| `JWT_SECRET_KEY`              | Yes      | (none)  | Secret key for signing tokens (min 32 chars) |
+| `JWT_ALGORITHM`               | No       | `HS256` | Signing algorithm                            |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | No       | `15`    | Access token TTL                             |
+| `REFRESH_TOKEN_EXPIRE_DAYS`   | No       | `7`     | Refresh token TTL                            |
 
 **Getting a value for `JWT_SECRET_KEY`:**
 
@@ -66,49 +66,49 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 
 ### Password Policy
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `PASSWORD_MIN_LENGTH` | No | `12` | Minimum password length |
-| `PASSWORD_BCRYPT_ROUNDS` | No | `12` | Bcrypt hashing rounds (higher = slower, more secure) |
-| `PASSWORD_HISTORY_COUNT` | No | `5` | Prevent reuse of last N passwords |
+| Variable                 | Required | Default | Description                                          |
+| ------------------------ | -------- | ------- | ---------------------------------------------------- |
+| `PASSWORD_MIN_LENGTH`    | No       | `12`    | Minimum password length                              |
+| `PASSWORD_BCRYPT_ROUNDS` | No       | `12`    | Bcrypt hashing rounds (higher = slower, more secure) |
+| `PASSWORD_HISTORY_COUNT` | No       | `5`     | Prevent reuse of last N passwords                    |
 
 ### Login Lockout
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `LOGIN_MAX_ATTEMPTS` | No | `5` | Failed attempts before lockout |
-| `LOGIN_LOCKOUT_MINUTES` | No | `15` | Lockout duration in minutes |
+| Variable                | Required | Default | Description                    |
+| ----------------------- | -------- | ------- | ------------------------------ |
+| `LOGIN_MAX_ATTEMPTS`    | No       | `5`     | Failed attempts before lockout |
+| `LOGIN_LOCKOUT_MINUTES` | No       | `15`    | Lockout duration in minutes    |
 
 ### CORS
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `CORS_ORIGINS` | No | `http://localhost:3000,http://localhost:5173` | Comma-separated allowed origins |
+| Variable       | Required | Default                                       | Description                     |
+| -------------- | -------- | --------------------------------------------- | ------------------------------- |
+| `CORS_ORIGINS` | No       | `http://localhost:3000,http://localhost:5173` | Comma-separated allowed origins |
 
 ### Rate Limiting
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `LOGIN_RATE_LIMIT` | No | `5/15minutes` | Login attempt rate limit |
-| `PASSWORD_RESET_RATE_LIMIT` | No | `3/hour` | Password reset requests per hour |
-| `GENERAL_RATE_LIMIT` | No | `100/minute` | General API rate limit |
+| Variable                    | Required | Default       | Description                      |
+| --------------------------- | -------- | ------------- | -------------------------------- |
+| `LOGIN_RATE_LIMIT`          | No       | `5/15minutes` | Login attempt rate limit         |
+| `PASSWORD_RESET_RATE_LIMIT` | No       | `3/hour`      | Password reset requests per hour |
+| `GENERAL_RATE_LIMIT`        | No       | `100/minute`  | General API rate limit           |
 
 ### HTTPS & Cookies
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `FORCE_HTTPS` | No | `false` | Redirect HTTP to HTTPS |
-| `COOKIE_SECURE` | No | `false` | Require HTTPS for cookies (must be `true` in production) |
-| `COOKIE_SAMESITE` | No | `strict` | SameSite policy: `strict`, `lax`, `none` |
-| `REFRESH_TOKEN_COOKIE_NAME` | No | `refresh_token` | Name of refresh token cookie |
+| Variable                    | Required | Default         | Description                                              |
+| --------------------------- | -------- | --------------- | -------------------------------------------------------- |
+| `FORCE_HTTPS`               | No       | `false`         | Redirect HTTP to HTTPS                                   |
+| `COOKIE_SECURE`             | No       | `false`         | Require HTTPS for cookies (must be `true` in production) |
+| `COOKIE_SAMESITE`           | No       | `strict`        | SameSite policy: `strict`, `lax`, `none`                 |
+| `REFRESH_TOKEN_COOKIE_NAME` | No       | `refresh_token` | Name of refresh token cookie                             |
 
 ### LLM Providers
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `OPENAI_API_KEY` | Yes (or `ANTHROPIC_API_KEY`) | (none) | OpenAI API key |
-| `ANTHROPIC_API_KEY` | Yes (or `OPENAI_API_KEY`) | (none) | Anthropic API key |
-| `LLM_PROVIDER` | No | `openai` | Primary provider: `openai` or `anthropic` |
+| Variable            | Required                     | Default  | Description                               |
+| ------------------- | ---------------------------- | -------- | ----------------------------------------- |
+| `OPENAI_API_KEY`    | Yes (or `ANTHROPIC_API_KEY`) | (none)   | OpenAI API key                            |
+| `ANTHROPIC_API_KEY` | Yes (or `OPENAI_API_KEY`)    | (none)   | Anthropic API key                         |
+| `LLM_PROVIDER`      | No                           | `openai` | Primary provider: `openai` or `anthropic` |
 
 **Getting a value for LLM API keys:**
 - OpenAI: [platform.openai.com/account/api-keys](https://platform.openai.com/account/api-keys)
@@ -116,11 +116,11 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 
 ### File Upload
 
-| Variable | Required | Default | Description |
-| -------- | -------- | ------- | ----------- |
-| `UPLOAD_DIR` | No | `./uploads` | Directory for uploaded files |
-| `MAX_FILE_SIZE_MB` | No | `20` | Maximum file size per upload |
-| `MAX_FILES_PER_REQUEST` | No | `5` | Maximum files in one request |
+| Variable                | Required | Default     | Description                  |
+| ----------------------- | -------- | ----------- | ---------------------------- |
+| `UPLOAD_DIR`            | No       | `./uploads` | Directory for uploaded files |
+| `MAX_FILE_SIZE_MB`      | No       | `20`        | Maximum file size per upload |
+| `MAX_FILES_PER_REQUEST` | No       | `5`         | Maximum files in one request |
 
 ---
 
@@ -128,10 +128,10 @@ python -c "import secrets; print(secrets.token_urlsafe(48))"
 
 Optional. Defaults work for local development.
 
-| Variable | Default | Description |
-| -------- | ------- | ----------- |
-| `VITE_API_BASE_URL` | `http://localhost:8000` | Backend API base URL |
-| `VITE_APP_NAME` | `Software Issue Assistant` | App title in header |
+| Variable            | Default                    | Description          |
+| ------------------- | -------------------------- | -------------------- |
+| `VITE_API_BASE_URL` | `http://localhost:8000`    | Backend API base URL |
+| `VITE_APP_NAME`     | `Software Issue Assistant` | App title in header  |
 
 ---
 
@@ -231,13 +231,13 @@ MAX_FILE_SIZE_MB=50
 
 ## Troubleshooting
 
-| Problem | Likely Cause | Solution |
-| ------- | ------------ | -------- |
-| `KeyError: 'JWT_SECRET_KEY'` | Missing `.env` file or empty variable | Copy `.env.example` to `.env` and fill in real values |
-| `CORS error from frontend` | `CORS_ORIGINS` doesn't include frontend URL | Add frontend origin to `CORS_ORIGINS` (comma-separated) |
-| `sqlite: database is locked` | Another process accessing DB | Stop all running backends; delete `app.db` to start fresh |
-| `OpenAI API key rejected` | Invalid or expired key | Verify key format and try a fresh one from platform.openai.com |
-| `Password too short` error on signup | `PASSWORD_MIN_LENGTH` is higher than user input | Adjust `PASSWORD_MIN_LENGTH` or ask user for longer password |
+| Problem                              | Likely Cause                                    | Solution                                                       |
+| ------------------------------------ | ----------------------------------------------- | -------------------------------------------------------------- |
+| `KeyError: 'JWT_SECRET_KEY'`         | Missing `.env` file or empty variable           | Copy `.env.example` to `.env` and fill in real values          |
+| `CORS error from frontend`           | `CORS_ORIGINS` doesn't include frontend URL     | Add frontend origin to `CORS_ORIGINS` (comma-separated)        |
+| `sqlite: database is locked`         | Another process accessing DB                    | Stop all running backends; delete `app.db` to start fresh      |
+| `OpenAI API key rejected`            | Invalid or expired key                          | Verify key format and try a fresh one from platform.openai.com |
+| `Password too short` error on signup | `PASSWORD_MIN_LENGTH` is higher than user input | Adjust `PASSWORD_MIN_LENGTH` or ask user for longer password   |
 
 ---
 

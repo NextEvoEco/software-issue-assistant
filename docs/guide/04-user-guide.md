@@ -20,12 +20,12 @@ The Software Issue Assistant helps support engineers turn scattered issue docume
 
 ### Main Pages
 
-| Page | Route | Purpose |
-| ---- | ----- | ------- |
-| Login | `/` | Authenticate with email and password |
-| Dashboard | `/dashboard` | Upload documents and manage your knowledge base |
-| Chat | `/chat` | Ask problems and receive evidence-backed answers |
-| History | `/chat?id={conversationId}` | Review past consultations |
+| Page      | Route                       | Purpose                                          |
+| --------- | --------------------------- | ------------------------------------------------ |
+| Login     | `/`                         | Authenticate with email and password             |
+| Dashboard | `/dashboard`                | Upload documents and manage your knowledge base  |
+| Chat      | `/chat`                     | Ask problems and receive evidence-backed answers |
+| History   | `/chat?id={conversationId}` | Review past consultations                        |
 
 ---
 
@@ -171,15 +171,15 @@ Typical support consultation:
 
 ## Troubleshooting
 
-| Problem | Likely Cause | Solution |
-| ------- | ------------ | -------- |
-| Can't log in | Email or password incorrect | Use "Forgot Password" to reset, or sign up for a new account |
-| Upload fails | File too large or wrong format | Check file is < 20 MB and is PDF or TXT format |
-| File stuck on "indexing" | System still processing | Wait a few minutes; refresh the page. Check backend logs if it stays stuck. |
-| Answer says "No Results" | No relevant documents uploaded | Upload related tickets, logs, or wiki pages and try again |
-| Answer seems wrong | System confused or missing context | Rate it accurately (`inaccurate`, `incomplete`); create an issue; upload more evidence |
-| Chat says "CORS error" | Frontend and backend on different URLs | Check backend `.env`: `CORS_ORIGINS` must include your frontend URL |
-| Can't submit rating | Rate error | Reload the page and try again, or contact support |
+| Problem                  | Likely Cause                           | Solution                                                                               |
+| ------------------------ | -------------------------------------- | -------------------------------------------------------------------------------------- |
+| Can't log in             | Email or password incorrect            | Use "Forgot Password" to reset, or sign up for a new account                           |
+| Upload fails             | File too large or wrong format         | Check file is < 20 MB and is PDF or TXT format                                         |
+| File stuck on "indexing" | System still processing                | Wait a few minutes; refresh the page. Check backend logs if it stays stuck.            |
+| Answer says "No Results" | No relevant documents uploaded         | Upload related tickets, logs, or wiki pages and try again                              |
+| Answer seems wrong       | System confused or missing context     | Rate it accurately (`inaccurate`, `incomplete`); create an issue; upload more evidence |
+| Chat says "CORS error"   | Frontend and backend on different URLs | Check backend `.env`: `CORS_ORIGINS` must include your frontend URL                    |
+| Can't submit rating      | Rate error                             | Reload the page and try again, or contact support                                      |
 
 ---
 

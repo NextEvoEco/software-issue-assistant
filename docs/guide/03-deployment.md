@@ -325,13 +325,13 @@ tar -xzf backups/uploads-YYYYMMDD-HHMMSS.tar.gz
 
 ## Troubleshooting
 
-| Problem | Likely Cause | Solution |
-| ------- | ------------ | -------- |
-| `502 Bad Gateway` | Backend not running or not listening | `sudo systemctl status sia-backend` and check logs |
-| `CORS error` | Frontend and backend on different origins | Ensure `CORS_ORIGINS` includes frontend URL in `.env` |
-| `Database connection refused` | PostgreSQL not running or credentials wrong | Check `DATABASE_URL` and PostgreSQL service status |
-| `Out of disk space` | Uploads or logs filling disk | Check `du -sh src/backend/uploads` and `/var/log` |
-| `SSL certificate expired` | Let's Encrypt cert needs renewal | `sudo certbot renew` or set up auto-renewal |
+| Problem                       | Likely Cause                                | Solution                                              |
+| ----------------------------- | ------------------------------------------- | ----------------------------------------------------- |
+| `502 Bad Gateway`             | Backend not running or not listening        | `sudo systemctl status sia-backend` and check logs    |
+| `CORS error`                  | Frontend and backend on different origins   | Ensure `CORS_ORIGINS` includes frontend URL in `.env` |
+| `Database connection refused` | PostgreSQL not running or credentials wrong | Check `DATABASE_URL` and PostgreSQL service status    |
+| `Out of disk space`           | Uploads or logs filling disk                | Check `du -sh src/backend/uploads` and `/var/log`     |
+| `SSL certificate expired`     | Let's Encrypt cert needs renewal            | `sudo certbot renew` or set up auto-renewal           |
 
 ---
 

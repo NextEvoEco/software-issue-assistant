@@ -12,10 +12,10 @@ The Software Issue Assistant exposes a REST API for document ingestion, conversa
 
 ## Base URL & Versioning
 
-| Environment | Base URL |
-| ----------- | -------- |
-| Local | `http://localhost:8000/api` |
-| Production | `https://api.software-issue-assistant.example/api` |
+| Environment | Base URL                                           |
+| ----------- | -------------------------------------------------- |
+| Local       | `http://localhost:8000/api`                        |
+| Production  | `https://api.software-issue-assistant.example/api` |
 
 **Versioning scheme:** None currently; breaking changes will be announced in CHANGELOG.md.
 
@@ -75,13 +75,13 @@ Paginated list of uploaded documents.
 
 **Query parameters:**
 
-| Parameter | Type | Description |
-| --------- | ---- | ----------- |
-| `search` | string | Search file name or metadata |
-| `fileType` | string | Filter by file type (pdf, txt, etc.) |
-| `documentType` | string | Filter by document category |
-| `startDate` | ISO 8601 | Filter by upload date (start) |
-| `endDate` | ISO 8601 | Filter by upload date (end) |
+| Parameter      | Type     | Description                          |
+| -------------- | -------- | ------------------------------------ |
+| `search`       | string   | Search file name or metadata         |
+| `fileType`     | string   | Filter by file type (pdf, txt, etc.) |
+| `documentType` | string   | Filter by document category          |
+| `startDate`    | ISO 8601 | Filter by upload date (start)        |
+| `endDate`      | ISO 8601 | Filter by upload date (end)          |
 
 **Response `200`:**
 

@@ -205,14 +205,14 @@ Open [http://localhost:5173](http://localhost:5173) in your browser. You should 
 
 ## Troubleshooting
 
-| Problem | Likely Cause | Solution |
-| ------- | ------------ | -------- |
-| `ModuleNotFoundError: No module named 'fastapi'` | Backend dependencies not installed | `cd src/backend && pip install -r requirements.txt` |
-| `sqlite: database is locked` | Another process holds the DB | Stop all backends; delete `app.db`; restart |
-| `CORS error when frontend calls API` | CORS origins misconfigured | Check `CORS_ORIGINS` in `.env` includes frontend URL |
-| `npm: command not found` | Node.js not installed | Install from [nodejs.org](https://nodejs.org/) |
-| `Python 3.13 + ChromaDB error` | Native build dependency missing | Use Python 3.12, or skip ChromaDB for now |
-| `OpenAI API key rejected` | Invalid or expired key | Get a fresh key from [platform.openai.com](https://platform.openai.com/account/api-keys) |
+| Problem                                          | Likely Cause                       | Solution                                                                                 |
+| ------------------------------------------------ | ---------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ModuleNotFoundError: No module named 'fastapi'` | Backend dependencies not installed | `cd src/backend && pip install -r requirements.txt`                                      |
+| `sqlite: database is locked`                     | Another process holds the DB       | Stop all backends; delete `app.db`; restart                                              |
+| `CORS error when frontend calls API`             | CORS origins misconfigured         | Check `CORS_ORIGINS` in `.env` includes frontend URL                                     |
+| `npm: command not found`                         | Node.js not installed              | Install from [nodejs.org](https://nodejs.org/)                                           |
+| `Python 3.13 + ChromaDB error`                   | Native build dependency missing    | Use Python 3.12, or skip ChromaDB for now                                                |
+| `OpenAI API key rejected`                        | Invalid or expired key             | Get a fresh key from [platform.openai.com](https://platform.openai.com/account/api-keys) |
 
 ---
 
