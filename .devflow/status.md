@@ -10,11 +10,11 @@
 | Current Intent    | `.devflow/intent/i01-authentication-access-management.md`     |
 | Current Interview | `.devflow/interview/q01-authentication-access-management.md`  |
 | Current Objective | `.devflow/objective/o01-authentication-setup.md`              |
-| Current Task      | `.devflow/tasks/o01/t04-auth-api-endpoints.md`                |
+| Current Task      | `.devflow/tasks/o01/t05-account-lockout-mechanism.md`         |
 | Current Role      | Developer                                                     |
-| Progress          | o01/t01-t03 completed; starting t04                           |
-| Resume Point      | Execute t04 auth API endpoints                                |
-| Next Action       | Implement auth schemas, service, and routes                   |
+| Progress          | o01/t01-t04 completed; starting t05                           |
+| Resume Point      | Execute t05 account lockout                                   |
+| Next Action       | Add admin unlock endpoint and lockout tests                   |
 
 ## Active References
 
