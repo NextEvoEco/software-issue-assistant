@@ -3,7 +3,7 @@
 **識別碼：** o04-issue-trace-conversation
 **版本：** V4
 **日期：** 2026-07-30
-**狀態：** confirmed
+**狀態：** completed
 **Interview 參考：** `.devflow/interview/q04-issue-trace-conversation.md`
 **UI 設計參考：**
 

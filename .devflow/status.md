@@ -4,28 +4,21 @@
 
 ## Current State
 
-| Field             | Value                                                              |
-| ----------------- | ------------------------------------------------------------------ |
-| Current Goal      | `.devflow/goal/g04-issue-trace-conversation.md`                    |
-| Current Intent    | `.devflow/intent/i04-issue-trace-conversation.md`                  |
-| Current Interview | `.devflow/interview/q04-issue-trace-conversation.md`               |
-| Current Objective | `.devflow/objective/o04-issue-trace-conversation.md`               |
-| Current Task      | `.devflow/tasks/o04/t06-chat-ui-foundation.md`                     |
-| Current Role      | Developer                                                          |
-| Progress          | o04/t01-t05 completed                                              |
-| Resume Point      | Continue O04 t06 chat UI foundation                                |
-| Next Action       | Implement Issue Trace Search shell and composer                    |
-
-## Active References
-
-| Artifact         | Path                                                         |
-| ---------------- | ------------------------------------------------------------ |
-| UI design system | `.devflow/design/README.md` §5.3                             |
-| Objective O04    | `.devflow/objective/o04-issue-trace-conversation.md`         |
-| Evidence         | `.devflow/evidence/o04/`                                     |
+| Field             | Value                                                        |
+| ----------------- | ------------------------------------------------------------ |
+| Current Goal      | `.devflow/goal/g04-issue-trace-conversation.md`              |
+| Current Objective | `.devflow/objective/o04-issue-trace-conversation.md`         |
+| Current Task      | completed                                                    |
+| Progress          | o04/t01-t10 completed                                        |
+| Resume Point      | O04 complete                                                 |
+| Next Action       | Plan next objective (g05 knowledge feedback)                 |
 
 ## Execution Order (O04)
 
 ```text
-t01-t05 (done) -> t06 -> t07 -> t08 -> t09 -> t10
+t01-t10 (done)
 ```
+
+## Evidence
+
+`.devflow/evidence/o04/`
