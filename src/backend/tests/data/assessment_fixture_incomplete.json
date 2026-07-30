@@ -1,0 +1,53 @@
+{
+  "query": "Login fails after upgrade to version 2.1 with HTTP 401",
+  "rating": 8,
+  "tags": ["incomplete"],
+  "comment": "Solution steps are thin",
+  "answer": {
+    "type": "Software Issue Assistant",
+    "lowConfidence": false,
+    "sources": [{"fileId": "f1", "segmentId": "s1"}],
+    "tree": [
+      {
+        "id": "problem",
+        "fields": [
+          {
+            "key": "problem_description",
+            "empty": false,
+            "entries": [{"text": "Login fails", "sourceIds": ["s1"]}]
+          },
+          {"key": "error_message", "empty": true, "entries": []},
+          {"key": "repro_steps", "empty": true, "entries": []},
+          {"key": "environment", "empty": true, "entries": []}
+        ]
+      },
+      {
+        "id": "analysis",
+        "fields": [
+          {"key": "root_cause", "empty": true, "entries": []},
+          {"key": "impact", "empty": true, "entries": []},
+          {"key": "related_changes", "empty": true, "entries": []},
+          {"key": "evidence", "empty": false, "entries": [{"text": "401", "citations": ["s1"]}]}
+        ]
+      },
+      {
+        "id": "resolution",
+        "fields": [
+          {"key": "workaround", "empty": true, "entries": []},
+          {"key": "solution", "empty": true, "entries": []},
+          {"key": "verification", "empty": true, "entries": []},
+          {"key": "prevention", "empty": true, "entries": []},
+          {"key": "owner", "empty": true, "entries": []}
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "relevance": 0.8,
+    "accuracy": 0.8,
+    "completeness": 0.13,
+    "traceability": 0.65,
+    "actionability": 0.52,
+    "overall": 0.58
+  }
+}

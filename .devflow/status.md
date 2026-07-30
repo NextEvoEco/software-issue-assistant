@@ -8,16 +8,16 @@
 | ----------------- | ------------------------------------------------------ |
 | Current Goal      | `.devflow/goal/g05-knowledge-feedback.md`              |
 | Current Objective | `.devflow/objective/o05-knowledge-feedback.md`         |
-| Current Task      | `.devflow/tasks/o05/t03-ai-self-assessment.md`         |
+| Current Task      | `.devflow/tasks/o05/t04-structured-issue-api.md`       |
 | Current Role      | Developer                                              |
-| Progress          | o05/t01–t02 completed                                  |
-| Resume Point      | Continue O05 t03 AI self-assessment                    |
-| Next Action       | Implement async assessment worker                      |
+| Progress          | o05/t01–t03 completed                                  |
+| Resume Point      | Continue O05 t04 structured issue API                  |
+| Next Action       | Implement issue preview/create endpoints               |
 
 ## Execution Order (O05)
 
 ```text
-t01 (done) -> t02 (done) -> t03 -> t04 -> t05 -> t06 -> t07 -> t08 -> t09
+t01–t03 (done) -> t04 -> t05 -> t06 -> t07 -> t08 -> t09
 ```
 
 ## Evidence

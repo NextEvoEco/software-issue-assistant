@@ -9,8 +9,10 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.router import api_router
+from app.services.assessment_worker import run_assessment_job
 from app.services.file_processing_pipeline import process_uploaded_file
 from app.services.file_job_service import register_process_handler
+from app.services.assessment_job_service import register_assessment_handler
 from app.core.config import get_settings
 from app.core.security import hash_password
 from app.core.security_middleware import configure_security
@@ -51,6 +53,7 @@ async def _seed_defaults(session: AsyncSession) -> None:
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     register_process_handler(process_uploaded_file)
+    register_assessment_handler(run_assessment_job)
     # Prefer Alembic migrations; fall back to metadata create for empty local DBs.
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)

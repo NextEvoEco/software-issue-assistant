@@ -6,7 +6,7 @@
 **相依任務：** `o05/t02-feedback-api`
 **複雜度：** L
 **預估時間：** 1.5 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,9 +53,9 @@ accuracy、completeness、traceability、actionability 與 notes，並保存結�
 
 ## 6. 驗收標準
 
-- [ ] overall、五維分數與 notes 符合 schema、範圍及 deterministic fixtures。
-- [ ] pending/success/failure/retry/timeout transitions 正確且冪等。
-- [ ] assessment execution 不阻塞原 answer 或 feedback submit response。
+- [x] overall、五維分數與 notes 符合 schema、範圍及 deterministic fixtures。
+- [x] pending/success/failure/retry/timeout transitions 正確且冪等。
+- [x] assessment execution 不阻塞原 answer 或 feedback submit response。
 
 ## 7. 測試計畫
 
