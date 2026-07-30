@@ -12,22 +12,22 @@
 | Current Objective | `.devflow/objective/o02-personal-interface-settings.md`      |
 | Current Task      | `.devflow/tasks/o02/t02-i18n-infrastructure.md`              |
 | Current Role      | Developer                                                    |
-| Progress          | o02/t01 completed; starting t02                              |
-| Resume Point      | Implement i18n infrastructure                                |
-| Next Action       | Install i18next, locales, and wire App root                  |
+| Progress          | o02/t01-t02 completed                                        |
+| Resume Point      | Foundation ready; continue remaining O02 tasks when planned  |
+| Next Action       | Plan/execute next O02 task beyond t02                        |
 
 ## Active References
 
-| Artifact         | Path                                        |
-| ---------------- | ------------------------------------------- |
-| UI design system | `.devflow/design/README.md` §3.5, §5.2      |
+| Artifact         | Path                                                    |
+| ---------------- | ------------------------------------------------------- |
+| UI design system | `.devflow/design/README.md` §3.5, §5.2                  |
 | Objective O02    | `.devflow/objective/o02-personal-interface-settings.md` |
-| Evidence         | `.devflow/evidence/o02/`                    |
+| Evidence         | `.devflow/evidence/o02/`                                |
 
 ## Execution Order (O02)
 
 ```text
-t01 (done) -> t02 (in progress)
+t01 (done) -> t02 (done)
 ```
 
 ## Notes

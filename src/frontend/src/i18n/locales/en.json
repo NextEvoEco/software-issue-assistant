@@ -1,0 +1,53 @@
+{
+  "settings": {
+    "title": "Personal Settings",
+    "accountCard": {
+      "title": "Account",
+      "displayName": "Display name",
+      "email": "Email",
+      "emailHint": "Managed by SSO",
+      "avatar": {
+        "help": "PNG or JPG, up to 2 MB",
+        "change": "Change photo",
+        "remove": "Remove"
+      }
+    },
+    "languageCard": {
+      "title": "Language",
+      "help": "Applies to the interface. Document content is unaffected."
+    },
+    "appearanceCard": {
+      "title": "Appearance",
+      "help": "System follows your device setting.",
+      "preview": "Live preview",
+      "previewBody": "Surfaces, borders and the accent blue all shift with the selected theme."
+    },
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "unsavedWarning": "Unsaved changes are discarded when you leave this page."
+    },
+    "errors": {
+      "avatarTooLarge": "File size cannot exceed 2 MB",
+      "avatarInvalidFormat": "Only PNG or JPG formats are supported",
+      "avatarInvalidSize": "Recommended size is 256×256 pixels",
+      "saveFailed": "Failed to save settings. Please try again.",
+      "loadFailed": "Failed to load settings."
+    },
+    "success": {
+      "saved": "Settings saved successfully"
+    }
+  },
+  "languages": {
+    "zhTW": "Traditional Chinese",
+    "zhCN": "Simplified Chinese",
+    "en": "English",
+    "ja": "Japanese",
+    "ko": "Korean"
+  },
+  "themes": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  }
+}

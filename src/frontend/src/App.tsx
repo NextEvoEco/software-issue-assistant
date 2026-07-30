@@ -1,32 +1,50 @@
 import { useState } from 'react';
 import { SegmentedControl } from './components/SegmentedControl';
+import { useTranslation } from './hooks/useTranslation';
+import type { AppLocale } from './i18n/config';
+import { SUPPORTED_LOCALES } from './i18n/config';
+
+const localeLabels: Record<AppLocale, string> = {
+  'zh-TW': '繁體中文',
+  'zh-CN': '简体中文',
+  en: 'English',
+  ja: '日本語',
+  ko: '한국어',
+};
 
 export default function App() {
-  const [locale, setLocale] = useState('zh-TW');
+  const { t, currentLocale, changeLanguage } = useTranslation();
   const [theme, setTheme] = useState('light');
 
   return (
     <main style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <h1 style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>SegmentedControl preview</h1>
+      <h1 style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>{t('settings.title')}</h1>
+
       <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <h2 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>Language</h2>
+        <h2 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>{t('settings.languageCard.title')}</h2>
+        <p style={{ margin: 0, fontSize: 11.5, color: 'var(--text-muted)' }}>
+          {t('settings.languageCard.help')}
+        </p>
         <SegmentedControl
-          aria-label="Language selection"
-          value={locale}
-          onChange={setLocale}
-          options={[
-            { label: '繁體中文', value: 'zh-TW' },
-            { label: '简体中文', value: 'zh-CN' },
-            { label: 'English', value: 'en' },
-            { label: '日本語', value: 'ja' },
-            { label: '한국어', value: 'ko' },
-          ]}
+          aria-label={t('settings.languageCard.title')}
+          value={currentLocale}
+          onChange={(next) => {
+            void changeLanguage(next as AppLocale);
+          }}
+          options={SUPPORTED_LOCALES.map((locale) => ({
+            label: localeLabels[locale],
+            value: locale,
+          }))}
         />
       </section>
+
       <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        <h2 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>Appearance</h2>
+        <h2 style={{ fontSize: 13, fontWeight: 600, margin: 0 }}>{t('settings.appearanceCard.title')}</h2>
+        <p style={{ margin: 0, fontSize: 11.5, color: 'var(--text-muted)' }}>
+          {t('settings.appearanceCard.help')}
+        </p>
         <SegmentedControl
-          aria-label="Appearance selection"
+          aria-label={t('settings.appearanceCard.title')}
           value={theme}
           onChange={(next) => {
             setTheme(next);
@@ -36,48 +54,17 @@ export default function App() {
             );
           }}
           options={[
-            {
-              label: 'Light',
-              value: 'light',
-              slot: (
-                <span
-                  style={{
-                    display: 'block',
-                    background: '#fff',
-                    border: '1px solid #d8d0c4',
-                  }}
-                />
-              ),
-            },
-            {
-              label: 'Dark',
-              value: 'dark',
-              slot: (
-                <span
-                  style={{
-                    display: 'block',
-                    background: '#2b2823',
-                    border: '1px solid #4a443c',
-                  }}
-                />
-              ),
-            },
-            {
-              label: 'System',
-              value: 'system',
-              slot: (
-                <span
-                  style={{
-                    display: 'block',
-                    background: 'linear-gradient(105deg, #fff 50%, #2b2823 50%)',
-                    border: '1px solid #d8d0c4',
-                  }}
-                />
-              ),
-            },
+            { label: t('themes.light'), value: 'light' },
+            { label: t('themes.dark'), value: 'dark' },
+            { label: t('themes.system'), value: 'system' },
           ]}
         />
       </section>
+
+      <div style={{ display: 'flex', gap: 12 }}>
+        <button type="button">{t('settings.actions.cancel')}</button>
+        <button type="button">{t('settings.actions.save')}</button>
+      </div>
     </main>
   );
 }

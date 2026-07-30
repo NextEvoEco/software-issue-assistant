@@ -1,0 +1,53 @@
+{
+  "settings": {
+    "title": "個人設定",
+    "accountCard": {
+      "title": "アカウント",
+      "displayName": "表示名",
+      "email": "メール",
+      "emailHint": "SSO で管理されています",
+      "avatar": {
+        "help": "PNG または JPG、最大 2 MB",
+        "change": "写真を変更",
+        "remove": "削除"
+      }
+    },
+    "languageCard": {
+      "title": "言語",
+      "help": "インターフェイスに適用されます。ドキュメント内容には影響しません。"
+    },
+    "appearanceCard": {
+      "title": "外観",
+      "help": "システムはデバイス設定に従います。",
+      "preview": "ライブプレビュー",
+      "previewBody": "サーフェス、ボーダー、アクセントブルーは選択したテーマに合わせて変わります。"
+    },
+    "actions": {
+      "save": "保存",
+      "cancel": "キャンセル",
+      "unsavedWarning": "このページを離れると、未保存の変更は破棄されます。"
+    },
+    "errors": {
+      "avatarTooLarge": "ファイルサイズは 2 MB 以下にしてください",
+      "avatarInvalidFormat": "PNG または JPG のみ対応しています",
+      "avatarInvalidSize": "推奨サイズは 256×256 ピクセルです",
+      "saveFailed": "設定の保存に失敗しました。もう一度お試しください。",
+      "loadFailed": "設定の読み込みに失敗しました。"
+    },
+    "success": {
+      "saved": "設定を保存しました"
+    }
+  },
+  "languages": {
+    "zhTW": "繁體中文",
+    "zhCN": "简体中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어"
+  },
+  "themes": {
+    "light": "ライト",
+    "dark": "ダーク",
+    "system": "システム"
+  }
+}
