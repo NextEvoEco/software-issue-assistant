@@ -61,6 +61,9 @@ class Settings(BaseSettings):
     # HTTPS
     force_https: bool = False
 
+    # File uploads
+    upload_dir: str = "./uploads"
+
     @field_validator("jwt_secret_key")
     @classmethod
     def validate_jwt_secret(cls, value: str) -> str:

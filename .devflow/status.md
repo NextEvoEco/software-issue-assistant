@@ -10,11 +10,11 @@
 | Current Intent    | `.devflow/intent/g03-file-upload-and-list.md`                |
 | Current Interview | `.devflow/interview/g03-file-upload-and-list.md`             |
 | Current Objective | `.devflow/objective/o03-file-upload-and-list.md`             |
-| Current Task      | `.devflow/tasks/o03/t02-upload-api-and-validation.md`        |
+| Current Task      | `.devflow/tasks/o03/t03-document-processing-pipeline.md`       |
 | Current Role      | Developer                                                    |
-| Progress          | o03/t01 completed                                            |
-| Resume Point      | Continue O03 t02 upload API                                  |
-| Next Action       | Implement `POST /api/files` with validation                  |
+| Progress          | o03/t01-t02 completed                                        |
+| Resume Point      | Continue O03 t03 processing pipeline                         |
+| Next Action       | Implement Upload → Parsing → Indexing → Ready pipeline       |
 
 ## Active References
 
@@ -27,7 +27,7 @@
 ## Execution Order (O03)
 
 ```text
-t01 (done) -> t02 -> t03 -> t04 -> t05 -> t06 -> t07 -> t08 -> t09 -> t10
+t01 (done) -> t02 (done) -> t03 -> t04 -> t05 -> t06 -> t07 -> t08 -> t09 -> t10
 ```
 
 ## Notes
