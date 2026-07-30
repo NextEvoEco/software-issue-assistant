@@ -10,10 +10,10 @@ Added 640px New Issue modal with metadata grid, 13 Trace fields, read-only sourc
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Preview + create + stable ID toast | PASS |
-| Escape close | PASS |
+| Criterion                          | Result |
+| ---------------------------------- | ------ |
+| Preview + create + stable ID toast | PASS   |
+| Escape close                       | PASS   |
 
 ## Next
 

@@ -10,11 +10,11 @@ Added issue preview/create endpoints that prefill 13 Trace fields from supported
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Preview metadata + 13 fields | PASS |
-| Create + idempotency | PASS |
-| Owner isolation / eligibility | PASS |
+| Criterion                     | Result |
+| ----------------------------- | ------ |
+| Preview metadata + 13 fields  | PASS   |
+| Create + idempotency          | PASS   |
+| Owner isolation / eligibility | PASS   |
 
 ## Next
 

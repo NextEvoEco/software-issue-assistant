@@ -10,12 +10,12 @@ Added backend E2E coverage for supported answer → feedback → assessment → 
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Backend E2E feedback/assessment/issue | PASS |
-| No-learning retrieval regression | PASS |
-| Owner isolation / failure preserve | PASS |
-| Frontend feedback→issue flow | PASS |
+| Criterion                             | Result |
+| ------------------------------------- | ------ |
+| Backend E2E feedback/assessment/issue | PASS   |
+| No-learning retrieval regression      | PASS   |
+| Owner isolation / failure preserve    | PASS   |
+| Frontend feedback→issue flow          | PASS   |
 
 ## Commands
 

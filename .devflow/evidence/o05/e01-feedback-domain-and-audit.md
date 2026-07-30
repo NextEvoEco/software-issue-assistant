@@ -10,12 +10,12 @@ Added conversation answer snapshots, answer feedback, AI self-assessment, and st
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Persistence | PASS |
-| Owner isolation | PASS |
-| Feedback uniqueness | PASS |
-| Alembic upgrade | PASS |
+| Criterion           | Result |
+| ------------------- | ------ |
+| Persistence         | PASS   |
+| Owner isolation     | PASS   |
+| Feedback uniqueness | PASS   |
+| Alembic upgrade     | PASS   |
 
 ## Next
 

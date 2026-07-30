@@ -10,11 +10,11 @@ Added deterministic assessment scoring, async AssessmentWorker with timeout/retr
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Deterministic fixture scores | PASS |
-| Success + idempotent re-run | PASS |
-| Timeout/failure preserve feedback | PASS |
+| Criterion                         | Result |
+| --------------------------------- | ------ |
+| Deterministic fixture scores      | PASS   |
+| Success + idempotent re-run       | PASS   |
+| Timeout/failure preserve feedback | PASS   |
 
 ## Commands
 

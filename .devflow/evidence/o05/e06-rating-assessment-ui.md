@@ -10,10 +10,10 @@ Implemented RatingPanel with half-star 1–10 controls, tags, comment counter, s
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Rating/assessment UI tests | PASS |
-| Clarifying/no-results exclusion | PASS |
+| Criterion                       | Result |
+| ------------------------------- | ------ |
+| Rating/assessment UI tests      | PASS   |
+| Clarifying/no-results exclusion | PASS   |
 
 ## Next
 

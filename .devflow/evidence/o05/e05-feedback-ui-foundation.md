@@ -10,11 +10,11 @@ Added feedback/issue TypeScript contracts, validation helpers, API clients, `use
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Validation unit tests | PASS |
-| Eligibility + duplicate submit | PASS |
-| Type-check | PASS |
+| Criterion                      | Result |
+| ------------------------------ | ------ |
+| Validation unit tests          | PASS   |
+| Eligibility + duplicate submit | PASS   |
+| Type-check                     | PASS   |
 
 ## Next
 

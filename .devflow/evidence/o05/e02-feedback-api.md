@@ -10,13 +10,13 @@ Persisted supported Trace answers with `answerId`, added authenticated `POST/GET
 
 ## Test Results
 
-| Criterion | Result |
-| --- | --- |
-| Valid feedback + pending assessment | PASS |
-| Validation / eligibility | PASS |
-| Owner isolation + idempotency | PASS |
-| Enqueue failure keeps feedback | PASS |
-| Chat answer returns answerId | PASS |
+| Criterion                           | Result |
+| ----------------------------------- | ------ |
+| Valid feedback + pending assessment | PASS   |
+| Validation / eligibility            | PASS   |
+| Owner isolation + idempotency       | PASS   |
+| Enqueue failure keeps feedback      | PASS   |
+| Chat answer returns answerId        | PASS   |
 
 ## Commands
 
