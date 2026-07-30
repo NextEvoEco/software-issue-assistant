@@ -10,11 +10,11 @@
 | Current Intent    | `.devflow/intent/i01-authentication-access-management.md`     |
 | Current Interview | `.devflow/interview/q01-authentication-access-management.md`  |
 | Current Objective | `.devflow/objective/o01-authentication-setup.md`              |
-| Current Task      | `.devflow/tasks/o01/t05-account-lockout-mechanism.md`         |
+| Current Task      | `.devflow/tasks/o01/t06-audit-logging.md`                     |
 | Current Role      | Developer                                                     |
-| Progress          | o01/t01-t04 completed; starting t05                           |
-| Resume Point      | Execute t05 account lockout                                   |
-| Next Action       | Add admin unlock endpoint and lockout tests                   |
+| Progress          | o01/t01-t05 completed; starting t06                           |
+| Resume Point      | Execute t06 audit logging                                     |
+| Next Action       | Expand audit service and query helpers                        |
 
 ## Active References
 
