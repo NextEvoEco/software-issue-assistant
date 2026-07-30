@@ -6,7 +6,7 @@
 **相依任務：** `o05/t05-feedback-ui-foundation`
 **複雜度：** L
 **預估時間：** 1.5 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,10 +53,10 @@
 
 ## 6. 驗收標準
 
-- [ ] rating、tags、comment、counter、disabled、error 與 thank-you 符合設計。
-- [ ] overall donut、五維 bars、notes 與 assessment states 正確。
-- [ ] mouse、half-star、keyboard、focus、light/dark、responsive 及 contrast 通過。
-- [ ] clarifying/no-results DOM tests 證明 panel 不存在。
+- [x] rating、tags、comment、counter、disabled、error 與 thank-you 符合設計。
+- [x] overall donut、五維 bars、notes 與 assessment states 正確。
+- [x] mouse、half-star、keyboard、focus、light/dark、responsive 及 contrast 通過。
+- [x] clarifying/no-results DOM tests 證明 panel 不存在。
 
 ## 7. 測試計畫
 
