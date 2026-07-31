@@ -1,0 +1,3 @@
+Login fails after upgrade
+Observed symptom: HTTP 401 unauthorized in auth module
+Affected version: 2.1.0
