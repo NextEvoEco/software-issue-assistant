@@ -1,13 +1,23 @@
+import { useAnswerFeedback } from '../../hooks/useAnswerFeedback';
 import type { AnswerResponse } from '../../types/conversation';
+import { RatingPanel } from '../feedback/RatingPanel';
 import styles from './TraceAnswerCard.module.css';
 
 interface TraceAnswerCardProps {
   response: AnswerResponse;
   expanded: boolean;
   onToggle: () => void;
+  onNewIssue?: () => void;
 }
 
-export function TraceAnswerCard({ response, expanded, onToggle }: TraceAnswerCardProps) {
+export function TraceAnswerCard({
+  response,
+  expanded,
+  onToggle,
+  onNewIssue,
+}: TraceAnswerCardProps) {
+  const feedback = useAnswerFeedback(response);
+
   return (
     <article className={styles.card} data-testid="trace-answer-card">
       {response.lowConfidence ? (
@@ -37,14 +47,21 @@ export function TraceAnswerCard({ response, expanded, onToggle }: TraceAnswerCar
         </div>
       </header>
 
-      <button
-        type="button"
-        className={styles.toggle}
-        aria-expanded={expanded}
-        onClick={onToggle}
-      >
-        {expanded ? 'Hide full trace' : 'Show full trace'}
-      </button>
+      <div className={styles.toolbar}>
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={expanded}
+          onClick={onToggle}
+        >
+          {expanded ? 'Hide full trace' : 'Show full trace'}
+        </button>
+        {feedback.eligible && onNewIssue ? (
+          <button type="button" className={styles.newIssue} onClick={onNewIssue}>
+            New Issue
+          </button>
+        ) : null}
+      </div>
 
       {expanded ? (
         <div className={styles.tree}>
@@ -77,7 +94,29 @@ export function TraceAnswerCard({ response, expanded, onToggle }: TraceAnswerCar
         </div>
       ) : null}
 
-      {/* Explicit g05 exclusion: no rating, assessment, or New Issue controls. */}
+      {feedback.eligible ? (
+        <RatingPanel
+          rating={feedback.state.rating}
+          hoverRating={feedback.state.hoverRating}
+          tags={feedback.state.tags}
+          comment={feedback.state.comment}
+          error={feedback.state.error}
+          phase={feedback.state.phase}
+          canSubmit={feedback.canSubmit}
+          assessment={feedback.state.assessment}
+          assessmentStatus={feedback.state.assessmentStatus}
+          onRating={feedback.setRating}
+          onHover={feedback.setHoverRating}
+          onToggleTag={feedback.toggleTag}
+          onComment={feedback.setComment}
+          onSubmit={() => {
+            void feedback.submit();
+          }}
+          onRetryAssessment={() => {
+            void feedback.retryAssessment();
+          }}
+        />
+      ) : null}
     </article>
   );
 }

@@ -1,0 +1,212 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 25, 23, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 40;
+  padding: 16px;
+}
+
+.dialog {
+  width: min(640px, 100%);
+  max-height: min(90vh, 900px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-row);
+}
+
+.footer {
+  border-bottom: 0;
+  border-top: 1px solid var(--border-row);
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.iconButton {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.body {
+  padding: 16px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.metaGrid,
+.fieldGrid {
+  display: grid;
+  gap: 12px;
+}
+
+.metaGrid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.fieldGrid {
+  grid-template-columns: 1fr;
+}
+
+.metaGrid label,
+.fieldGrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.metaGrid input,
+.metaGrid select,
+.fieldGrid textarea {
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  padding: 8px 10px;
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+}
+
+.source,
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.source h3,
+.fields h3 {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.source dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius-control);
+  background: var(--bg-readonly, var(--bg-subtle));
+  border: 1px solid var(--border-subtle);
+}
+
+.source dl div {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.source dt {
+  color: var(--text-muted);
+}
+
+.source dd {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.error {
+  margin: 0;
+  color: #9f3a3a;
+  font-size: 12px;
+}
+
+.count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.primary,
+.secondary {
+  border-radius: var(--radius-control);
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.primary {
+  border: none;
+  background: var(--blue-primary);
+  color: #fff;
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.secondary {
+  border: 1px solid var(--border-control);
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  background: var(--blue-deep, #1e3a5f);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.18);
+}
+
+.toast button {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .metaGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog {
+    width: 100%;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}

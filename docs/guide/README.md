@@ -29,12 +29,12 @@ in only once there is a real, working system to describe.
 
 ## Reading Order
 
-| # | File | Covers |
-| - | ---- | ------ |
-| 1 | [01-installation.md](01-installation.md) | Getting the project running locally for the first time |
-| 2 | [02-configuration.md](02-configuration.md) | Environment variables, config files, external services |
-| 3 | [03-deployment.md](03-deployment.md) | Running the system beyond a local dev machine |
-| 4 | [04-user-guide.md](04-user-guide.md) | Using the finished product's features |
+| #   | File                                       | Covers                                                 |
+| --- | ------------------------------------------ | ------------------------------------------------------ |
+| 1   | [01-installation.md](01-installation.md)   | Getting the project running locally for the first time |
+| 2   | [02-configuration.md](02-configuration.md) | Environment variables, config files, external services |
+| 3   | [03-deployment.md](03-deployment.md)       | Running the system beyond a local dev machine          |
+| 4   | [04-user-guide.md](04-user-guide.md)       | Using the finished product's features                  |
 
 Add new numbered files here as the product grows (e.g., a dedicated troubleshooting or FAQ
 guide) and update this table to match.

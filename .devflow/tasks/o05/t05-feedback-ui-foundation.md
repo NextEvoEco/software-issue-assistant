@@ -6,7 +6,7 @@
 **相依任務：** `o05/t02-feedback-api`, `o05/t03-ai-self-assessment`, `o05/t04-structured-issue-api`
 **複雜度：** M
 **預估時間：** 1 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,9 +53,9 @@ API clients、state hooks、error mapping 及 supported-answer eligibility integ
 
 ## 6. 驗收標準
 
-- [ ] typed state 涵蓋 idle/editing/submitting/submitted/error 與 assessment lifecycle。
-- [ ] 1–10、tags、500 字與 issue draft validation 有單元測試。
-- [ ] retry、duplicate click、unmount cleanup 與 answer-type eligibility 通過。
+- [x] typed state 涵蓋 idle/editing/submitting/submitted/error 與 assessment lifecycle。
+- [x] 1–10、tags、500 字與 issue draft validation 有單元測試。
+- [x] retry、duplicate click、unmount cleanup 與 answer-type eligibility 通過。
 
 ## 7. 測試計畫
 
@@ -64,6 +64,24 @@ npm test -- feedback-foundation
 npm run lint
 npm run build
 ```
+
+已驗證：
+
+```text
+npm.cmd test -- feedback-foundation useAnswerFeedback
+npm.cmd run build
+```
+
+2026-08-01 複核：
+
+| 檢核項目                                                | 結果    | 備註                                                                                                                                                                  |
+| ------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm.cmd test -- feedback-foundation useAnswerFeedback` | PASS    | 2 files / 4 tests passed；覆蓋 validation、issue draft validation、answer eligibility、duplicate submit 與 unmount cleanup。                                          |
+| `npm.cmd run build`                                     | PASS    | TypeScript build 與 Vite production build completed。                                                                                                                 |
+| `npm.cmd run lint`                                      | BLOCKED | ESLint 無法找到 frontend configuration file；不是 t05 測試失敗。                                                                                                      |
+| Foundation 實作檢查                                     | PASS    | `useAnswerFeedback`、`useIssueDraft`、typed API client、constants 與 validation helpers 都集中在 `src/frontend/src/`，eligibility 依 backend `answerId`/answer type。 |
+
+Evidence：`.devflow/evidence/o05/e05-feedback-ui-foundation.md`
 
 ## 8. 備註
 

@@ -6,7 +6,7 @@
 **相依任務：** `o05/t01-feedback-domain-and-audit`
 **複雜度：** L
 **預估時間：** 1.5 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,15 +53,31 @@ metadata、13 fields、query/answer snapshot、source 及 evidence links。
 
 ## 6. 驗收標準
 
-- [ ] preview 包含 metadata、固定 13 fields、source、query/answer 與 evidence links。
-- [ ] create 回傳 stable ID，duplicate retry 不建立重複 issue。
-- [ ] tampered references、non-owner、invalid metadata/fields 皆被安全拒絕。
+- [x] preview 包含 metadata、固定 13 fields、source、query/answer 與 evidence links。
+- [x] create 回傳 stable ID，duplicate retry 不建立重複 issue。
+- [x] tampered references、non-owner、invalid metadata/fields 皆被安全拒絕。
 
 ## 7. 測試計畫
 
 ```text
 pytest issue preview/create, snapshot, idempotency and authorization tests
 ```
+
+已驗證：
+
+```text
+python -m pytest tests/integration/test_issue_api.py tests/unit/test_feedback_persistence.py -q
+```
+
+2026-08-01 複核：
+
+| 檢核項目                                                                                          | 結果 | 備註                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python -m pytest tests/integration/test_issue_api.py tests/unit/test_feedback_persistence.py -q` | PASS | 5 passed；覆蓋 preview 13 fields/source/evidence、create stable ID/idempotency、invalid metadata、unsupported answer、owner isolation 與 persistence 前置。           |
+| Server-owned references 檢查                                                                      | PASS | `IssueCreateRequest` 不接受 client `source`/`evidence`；`IssueService.create` 從 persisted answer snapshot 重建 source/evidence，只套用允許的 13 個 editable fields。 |
+| 原始資料不反向修改檢查                                                                            | PASS | create flow 僅寫入 `structured_issues` snapshot/audit，不修改 original answer、segments 或 index。                                                                    |
+
+Evidence：`.devflow/evidence/o05/e04-structured-issue-api.md`
 
 ## 8. 備註
 

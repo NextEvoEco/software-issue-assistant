@@ -76,6 +76,23 @@
   font-size: 12px;
 }
 
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.newIssue {
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--blue-primary);
+  color: #fff;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
 .tree {
   display: flex;
   flex-direction: column;

@@ -1,24 +1,25 @@
 # Development Status
 
-**Updated:** 2026-07-31
+**Updated:** 2026-08-01
 
 ## Current State
 
-| Field             | Value                                                        |
-| ----------------- | ------------------------------------------------------------ |
-| Current Goal      | `.devflow/goal/g04-issue-trace-conversation.md`              |
-| Current Objective | `.devflow/objective/o04-issue-trace-conversation.md`         |
-| Current Task      | `.devflow/tasks/o04/t10-conversation-validation.md`          |
-| Progress          | o04/t01-t10 QA reviewed; all tasks retain acceptance gaps    |
-| Resume Point      | `.devflow/tasks/o04/todo.md`                                 |
-| Next Action       | Begin O04 fixes in t01-t10 dependency order                  |
+| Field             | Value                                                               |
+| ----------------- | ------------------------------------------------------------------- |
+| Current Goal      | `.devflow/goal/g05-knowledge-feedback.md`                           |
+| Current Objective | `.devflow/objective/o05-knowledge-feedback.md`                      |
+| Current Task      | `.devflow/tasks/o05/t09-knowledge-feedback-validation.md`           |
+| Current Role      | Developer                                                           |
+| Progress          | o05/t01–t08 completed; o05/t09 needs follow-up                      |
+| Resume Point      | Resolve O05 validation follow-ups                                   |
+| Next Action       | Install/configure lint/static gates and run browser/a11y validation |
 
-## Execution Order (O04)
+## Execution Order (O05)
 
 ```text
-t01-t10 (in progress: QA gaps) -> fix in dependency order -> revalidate
+t01–t08 (done); t09 (needs-follow-up)
 ```
 
 ## Evidence
 
-`.devflow/evidence/o04/`
+`.devflow/evidence/o05/` (see `e01-knowledge-feedback.md` and `e09-knowledge-feedback-validation.md`)

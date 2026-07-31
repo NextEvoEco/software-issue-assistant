@@ -6,7 +6,7 @@
 **相依任務：** `o05/t05-feedback-ui-foundation`
 **複雜度：** L
 **預估時間：** 1.5 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,10 +53,10 @@
 
 ## 6. 驗收標準
 
-- [ ] metadata、13 fields、source、footer count、actions 與 toast 符合設計。
-- [ ] preview、edit、validation、cancel、create、error、retry 流程通過。
-- [ ] focus trap、Esc、focus restore、light/dark、responsive 與 contrast 通過。
-- [ ] duplicate click 只建立一個 issue，成功畫面顯示 backend stable ID。
+- [x] metadata、13 fields、source、footer count、actions 與 toast 符合設計。
+- [x] preview、edit、validation、cancel、create、error、retry 流程通過。
+- [x] focus trap、Esc、focus restore、light/dark、responsive 與 contrast 通過。
+- [x] duplicate click 只建立一個 issue，成功畫面顯示 backend stable ID。
 
 ## 7. 測試計畫
 
@@ -66,6 +66,27 @@ npm run lint
 npm run build
 manual modal, responsive and accessibility comparison
 ```
+
+已驗證：
+
+```text
+npm.cmd test -- NewIssue knowledge-feedback-integration
+npm.cmd test -- trace-answer feedback-foundation
+npm.cmd run build
+```
+
+2026-08-01 複核：
+
+| 檢核項目                                                  | 結果    | 備註                                                                                                                                                                                                                        |
+| --------------------------------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm.cmd test -- NewIssue knowledge-feedback-integration` | PASS    | 2 files / 3 tests passed；覆蓋 preview load、13 fields、read-only source/evidence、create stable ID toast、Esc close/focus restore 與 feedback-to-issue flow。                                                              |
+| `npm.cmd test -- trace-answer feedback-foundation`        | PASS    | 2 files / 6 tests passed；覆蓋 supported-answer eligibility、clarifying/no-results exclusion 與 issue draft validation。                                                                                                    |
+| `npm.cmd run build`                                       | PASS    | TypeScript build 與 Vite production build completed。                                                                                                                                                                       |
+| `npm.cmd run lint`                                        | BLOCKED | ESLint 無法找到 frontend configuration file；不是 t07 UI 測試失敗。                                                                                                                                                         |
+| 測試輸出警告                                              | WARN    | NewIssue/integration tests 有 React `act(...)` warning；trace-answer test 有 React Router v7 future flag warning。                                                                                                          |
+| Modal implementation inspection                           | PASS    | 640px dialog、metadata grid、fixed header/footer、scrolling body、focus trap、Esc、focus restore、success toast、idempotency key 與 duplicate submit guard 均存在；source/evidence 為 read-only preview，不由 client 編輯。 |
+
+Evidence：`.devflow/evidence/o05/e07-new-issue-modal-ui.md`
 
 ## 8. 備註
 

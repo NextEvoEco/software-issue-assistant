@@ -29,12 +29,12 @@ processes they describe actually exist.
 
 ## Reading Order
 
-| # | File | Covers |
-| - | ---- | ------ |
-| 1 | [01-architecture.md](01-architecture.md) | System overview, components, data flow |
-| 2 | [02-tech-stack.md](02-tech-stack.md) | Languages, frameworks, and why they were chosen |
-| 3 | [03-api-reference.md](03-api-reference.md) | Public API / interface contract |
-| 4 | [04-contributing.md](04-contributing.md) | How to set up, branch, and submit changes |
-| 5 | [05-testing-strategy.md](05-testing-strategy.md) | How the project is tested and verified |
+| #   | File                                             | Covers                                          |
+| --- | ------------------------------------------------ | ----------------------------------------------- |
+| 1   | [01-architecture.md](01-architecture.md)         | System overview, components, data flow          |
+| 2   | [02-tech-stack.md](02-tech-stack.md)             | Languages, frameworks, and why they were chosen |
+| 3   | [03-api-reference.md](03-api-reference.md)       | Public API / interface contract                 |
+| 4   | [04-contributing.md](04-contributing.md)         | How to set up, branch, and submit changes       |
+| 5   | [05-testing-strategy.md](05-testing-strategy.md) | How the project is tested and verified          |
 
 Add new numbered files here as the project grows and update this table to match.

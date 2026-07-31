@@ -6,7 +6,7 @@
 **相依任務：** `o05/t02-feedback-api`
 **複雜度：** L
 **預估時間：** 1.5 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -53,15 +53,31 @@ accuracy、completeness、traceability、actionability 與 notes，並保存結�
 
 ## 6. 驗收標準
 
-- [ ] overall、五維分數與 notes 符合 schema、範圍及 deterministic fixtures。
-- [ ] pending/success/failure/retry/timeout transitions 正確且冪等。
-- [ ] assessment execution 不阻塞原 answer 或 feedback submit response。
+- [x] overall、五維分數與 notes 符合 schema、範圍及 deterministic fixtures。
+- [x] pending/success/failure/retry/timeout transitions 正確且冪等。
+- [x] assessment execution 不阻塞原 answer 或 feedback submit response。
 
 ## 7. 測試計畫
 
 ```text
 pytest assessment scoring, worker, retry and status tests
 ```
+
+已驗證：
+
+```text
+python -m pytest tests/unit/test_assessment_worker.py tests/integration/test_feedback_api.py -q
+```
+
+2026-08-01 複核：
+
+| 檢核項目                                                                                          | 結果 | 備註                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python -m pytest tests/unit/test_assessment_worker.py tests/integration/test_feedback_api.py -q` | PASS | 7 passed；覆蓋 deterministic fixture scoring、success/idempotent re-run、timeout/failure preserve feedback、assessment pending/get/retry API contract。 |
+| Worker/scorer 實作檢查                                                                            | PASS | `AssessmentWorker` 使用 answer/query/feedback/citations snapshot scoring，成功/失敗寫入 status/result，failure 不改寫 user feedback。                   |
+| Non-blocking feedback submit 檢查                                                                 | PASS | `FeedbackService.submit` commit feedback 與 pending assessment 後才 enqueue，enqueue failure 不 rollback；integration test 已覆蓋。                     |
+
+Evidence：`.devflow/evidence/o05/e03-ai-self-assessment.md`
 
 ## 8. 備註
 

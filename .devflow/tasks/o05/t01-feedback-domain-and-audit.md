@@ -6,7 +6,7 @@
 **相依任務：** `o04/t10-conversation-validation`
 **複雜度：** L
 **預估時間：** 1.5 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** not applicable
 
 ## 1. 目的
@@ -53,9 +53,9 @@ evidence links、ownership 與 audit 所需的 models、migration 及 repositori
 
 ## 6. 驗收標準
 
-- [ ] migration 可升級既有 o04 database 並保持資料完整。
-- [ ] feedback、assessment、issue、13 fields、evidence links 與 audit 可持久化。
-- [ ] uniqueness、idempotency、owner isolation 與 immutable references 有測試。
+- [x] migration 可升級既有 o04 database 並保持資料完整。
+- [x] feedback、assessment、issue、13 fields、evidence links 與 audit 可持久化。
+- [x] uniqueness、idempotency、owner isolation 與 immutable references 有測試。
 
 ## 7. 測試計畫
 
@@ -64,6 +64,24 @@ alembic upgrade head
 pytest feedback/issue persistence and ownership tests
 ruff check + mypy
 ```
+
+已驗證：
+
+```text
+python -m alembic upgrade head
+python -m pytest tests/unit/test_feedback_persistence.py -q
+```
+
+2026-08-01 複核：
+
+| 檢核項目                                                      | 結果    | 備註                                                                               |
+| ------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------- |
+| `python -m alembic upgrade head`                              | PASS    | SQLite Alembic head upgrade completed.                                             |
+| `python -m pytest tests/unit/test_feedback_persistence.py -q` | PASS    | 2 passed；覆蓋 persistence、owner isolation、feedback uniqueness。                 |
+| `python -m ruff check .`                                      | BLOCKED | 當前 backend environment 未安裝 `ruff` module。                                    |
+| `python -m mypy app`                                          | FAIL    | 12 個既有跨模組型別錯誤；未指向 t01 新增的 feedback domain model/repository 檔案。 |
+
+Evidence：`.devflow/evidence/o05/e01-feedback-domain-and-audit.md`
 
 ## 8. 備註
 

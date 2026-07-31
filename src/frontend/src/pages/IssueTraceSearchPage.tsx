@@ -2,7 +2,7 @@ import { useEffect, useRef, type FormEvent } from 'react';
 import { useChatSession } from '../hooks/useChatSession';
 import { ClarifyingCard } from '../components/chat/ClarifyingCard';
 import { NoResultsCard } from '../components/chat/NoResultsCard';
-import { TraceAnswerCard } from '../components/chat/TraceAnswerCard';
+import { TraceAnswerWithIssue } from '../components/feedback/TraceAnswerWithIssue';
 import styles from './IssueTraceSearchPage.module.css';
 
 export function IssueTraceSearchPage() {
@@ -82,7 +82,7 @@ export function IssueTraceSearchPage() {
             );
           }
           return (
-            <TraceAnswerCard
+            <TraceAnswerWithIssue
               key={message.id}
               response={message.response}
               expanded={Boolean(state.expandedTrace[message.id])}

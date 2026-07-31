@@ -1,0 +1,272 @@
+.panel {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-row);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.header h3,
+.assessmentHeader h3 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  outline: none;
+}
+
+.starWrap {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.halfHit,
+.fullHit {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.halfHit {
+  left: 0;
+}
+
+.fullHit {
+  right: 0;
+}
+
+.star {
+  display: block;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.star.full {
+  color: var(--blue-primary);
+}
+
+.star.half {
+  background: linear-gradient(90deg, var(--blue-primary) 50%, var(--text-faint) 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.score {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--text-body);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag,
+.tagOn {
+  border-radius: var(--radius-chip);
+  border: 1px solid var(--border-control);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 11px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.tagOn {
+  background: var(--blue-light);
+  border-color: var(--blue-primary);
+  color: var(--blue-deep, var(--blue-primary));
+}
+
+.comment {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.comment textarea {
+  resize: vertical;
+  min-height: 64px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.counter {
+  align-self: flex-end;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.error {
+  margin: 0;
+  color: #9f3a3a;
+  font-size: 12px;
+}
+
+.submit,
+.retry {
+  align-self: flex-start;
+  border: none;
+  border-radius: var(--radius-control);
+  background: var(--blue-primary);
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.thanks {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.assessment {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-list);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.assessmentHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.status {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pending,
+.notes,
+.failure p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-body);
+}
+
+.successGrid {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.donut {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--blue-primary) var(--pct), var(--bg-track) 0);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.donut span {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  display: grid;
+  place-items: center;
+}
+
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 100px 1fr 28px;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.barTrack {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-track);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--blue-primary);
+}
+
+.notes {
+  grid-column: 1 / -1;
+}
+
+.failure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+@media (max-width: 720px) {
+  .successGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bars li {
+    grid-template-columns: 1fr;
+  }
+}

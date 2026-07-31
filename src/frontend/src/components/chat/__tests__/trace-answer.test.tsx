@@ -1,11 +1,14 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { TraceAnswerCard } from '../TraceAnswerCard';
 import type { AnswerResponse } from '../../../types/conversation';
 import { TRACE_FIELD_ORDER, SECTION_ORDER } from '../../../types/conversation';
+import { ClarifyingCard } from '../ClarifyingCard';
+import { NoResultsCard } from '../NoResultsCard';
 
-function buildAnswer(lowConfidence = false): AnswerResponse {
+function buildAnswer(answerId?: string | null): AnswerResponse {
   const tree = SECTION_ORDER.map((sectionId) => {
     const fields =
       sectionId === 'RESOLUTION'
@@ -56,12 +59,13 @@ function buildAnswer(lowConfidence = false): AnswerResponse {
 
   return {
     type: 'Software Issue Assistant',
-    lowConfidence,
+    lowConfidence: false,
     title: 'Software Issue Assistant',
     summary: { solution: 'Clear browser cache', affectedVersion: '2.1' },
     sources: [{ fileId: 'f1', fileName: 'fix.txt' }],
     tree,
-    overallConfidence: lowConfidence ? 0.2 : 0.9,
+    overallConfidence: 0.9,
+    answerId,
   };
 }
 
@@ -75,12 +79,37 @@ describe('trace answer UI', () => {
     expect(TRACE_FIELD_ORDER).toHaveLength(13);
     await user.click(screen.getByRole('button', { name: 'Hide full trace' }));
     expect(onToggle).toHaveBeenCalled();
-    expect(screen.queryByText('Submit Feedback')).not.toBeInTheDocument();
-    expect(screen.queryByText('New Issue')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('rating-panel')).not.toBeInTheDocument();
   });
 
-  it('shows low confidence warning', () => {
-    render(<TraceAnswerCard response={buildAnswer(true)} expanded={false} onToggle={vi.fn()} />);
-    expect(screen.getByRole('status')).toHaveTextContent(/Low confidence/i);
+  it('shows rating panel only when answerId is present', () => {
+    render(
+      <TraceAnswerCard
+        response={buildAnswer('ans-1')}
+        expanded={false}
+        onToggle={vi.fn()}
+        onNewIssue={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId('rating-panel')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'New Issue' })).toBeInTheDocument();
+  });
+
+  it('does not show rating or new issue on clarifying/no-results', () => {
+    const { rerender } = render(
+      <ClarifyingCard response={{ type: 'clarifying', questions: ['x'], missingFields: [] }} />,
+    );
+    expect(screen.queryByTestId('rating-panel')).not.toBeInTheDocument();
+    expect(screen.queryByText('New Issue')).not.toBeInTheDocument();
+    rerender(
+      <MemoryRouter>
+        <NoResultsCard
+          response={{ type: 'no_results', message: 'None', actions: ['upload_files'] }}
+          onRephrase={vi.fn()}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByTestId('rating-panel')).not.toBeInTheDocument();
+    expect(screen.queryByText('New Issue')).not.toBeInTheDocument();
   });
 });

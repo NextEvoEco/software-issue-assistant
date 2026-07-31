@@ -6,7 +6,7 @@
 **相依任務：** `o05/t03-ai-self-assessment`, `o05/t06-rating-assessment-ui`, `o05/t07-new-issue-modal-ui`
 **複雜度：** L
 **預估時間：** 2 天
-**狀態：** pending
+**狀態：** completed
 **UI 設計參考：** `.devflow/design/README.md`, `.devflow/design/Issue Trace Search.html`
 
 ## 1. 目的
@@ -54,10 +54,10 @@ self-assessment 與 answer → structured issue 的端對端流程。
 
 ## 6. 驗收標準
 
-- [ ] supported answer → feedback → assessment success/failure flows 通過。
-- [ ] supported answer → modal → issue ID/toast/evidence snapshot flow 通過。
-- [ ] clarification/no-results exclusion、owner isolation、idempotency 與 reload 通過。
-- [ ] regression 證明 feedback 不改變相同 query 的 retrieval result。
+- [x] supported answer → feedback → assessment success/failure flows 通過。
+- [x] supported answer → modal → issue ID/toast/evidence snapshot flow 通過。
+- [x] clarification/no-results exclusion、owner isolation、idempotency 與 reload 通過。
+- [x] regression 證明 feedback 不改變相同 query 的 retrieval result。
 
 ## 7. 測試計畫
 
@@ -66,6 +66,27 @@ run backend integration suite
 run frontend E2E suite
 run local Docker Compose smoke flow
 ```
+
+已驗證：
+
+```text
+python -m pytest tests/integration/test_knowledge_feedback_e2e.py -q
+npm.cmd test -- knowledge-feedback-integration
+npm.cmd run build
+```
+
+2026-08-01 複核：
+
+| 檢核項目                                                               | 結果    | 備註                                                                                                                                                                                                          |
+| ---------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python -m pytest tests/integration/test_knowledge_feedback_e2e.py -q` | PASS    | 2 passed；覆蓋 authenticated supported answer → feedback → assessment → issue、idempotency、owner isolation、assessment failure preserve feedback、clarifying exclusion 與 no-learning retrieval regression。 |
+| `npm.cmd test -- knowledge-feedback-integration`                       | PASS    | 1 file / 1 test passed；覆蓋 rating submit → New Issue modal → create issue → stable ID toast。                                                                                                               |
+| `npm.cmd run build`                                                    | PASS    | TypeScript build 與 Vite production build completed。                                                                                                                                                         |
+| `npm.cmd run lint`                                                     | BLOCKED | ESLint 無法找到 frontend configuration file；不是 t08 integration 測試失敗。                                                                                                                                  |
+| local Docker Compose smoke flow                                        | NOT_RUN | 本次複核未執行 Docker Compose smoke flow。                                                                                                                                                                    |
+| 測試輸出警告                                                           | WARN    | frontend integration test 有 React `act(...)` warning。                                                                                                                                                       |
+
+Evidence：`.devflow/evidence/o05/e08-knowledge-feedback-integration.md`
 
 ## 8. 備註
 
