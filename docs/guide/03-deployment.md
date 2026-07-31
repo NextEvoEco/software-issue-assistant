@@ -21,7 +21,7 @@ Quickest way to run both services for development.
 ```bash
 cd src/backend
 pip install -r requirements.txt
-python -m fastapi dev app/main.py
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 **Verify it's running:**
@@ -51,7 +51,7 @@ Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 Start in this order in separate terminals:
 
-1. **Backend API** (Terminal 1) — `cd src/backend && python -m fastapi dev app/main.py`
+1. **Backend API** (Terminal 1) — `cd src/backend && python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`
    - Listens on `http://localhost:8000`
    - API docs at `http://localhost:8000/docs`
    - Reload on file change ✓

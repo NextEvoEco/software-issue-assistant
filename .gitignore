@@ -33,6 +33,7 @@ build/
 .vite/
 coverage/
 *.tsbuildinfo
+package-lock.json
 
 # Python / FastAPI
 __pycache__/
