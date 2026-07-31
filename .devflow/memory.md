@@ -41,6 +41,27 @@ Add new entries at the top using this structure:
 
 ## Entries
 
+## 2026-07-30 - Prefer Dependency Rate Limits Over SlowAPI Decorators
+
+- Type: caveat
+- Scope: FastAPI auth rate limiting
+- Detail: SlowAPI `@limiter.limit` decorators broke FastAPI request body/dependency injection (422 treating `body`/`db` as query params). Use `Depends(rate_limit(spec))` from `app.core.rate_limit` instead. Keep CORS/security headers middleware separate.
+- Source: o01/t07-t08 debugging on Windows/Python 3.13
+
+## 2026-07-30 - Bcrypt Verify Cannot Meet Sub-10ms Budget
+
+- Type: constraint
+- Scope: auth password verification performance acceptance
+- Detail: With PASSWORD_BCRYPT_ROUNDS=12, verify_password typically takes ~150-300ms on this machine. The original task criterion "verify < 10ms" is incompatible with bcrypt cost; keep verify under the login budget (< 500ms) instead. Token verification (JWT decode) remains the sub-10ms target.
+- Source: o01/t02 unit performance test
+
+## 2026-07-30 - Python 3.13 Local Env And Chromadb Split
+
+- Type: caveat
+- Scope: backend dependency installation on Windows
+- Detail: Local machine currently has Python 3.13 only. Original pins (FastAPI 0.104 / Pydantic 2.5 / ChromaDB 0.4.x) lack compatible wheels and fail without MSVC. Core `requirements.txt` was bumped for 3.13; chromadb moved to `requirements-vector.txt` because `chroma-hnswlib` needs Visual C++ Build Tools. Preferred stack remains Python 3.12 + ChromaDB 0.4.x when available.
+- Source: t01 dependency install failure on Windows
+
 ## 2026-07-29 - Technical Track Uses A Separate Shared Round Number
 
 - Type: constraint
