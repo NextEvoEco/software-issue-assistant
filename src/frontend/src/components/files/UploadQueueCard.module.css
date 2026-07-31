@@ -1,0 +1,51 @@
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-list);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: var(--blue-light);
+  color: var(--blue-primary);
+  border-radius: var(--radius-chip);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.errorRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.errorRow p {
+  margin: 0;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.fields {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  background: var(--blue-light);
+  color: var(--blue-primary);
+  border-radius: var(--radius-chip);
+  padding: 2px 8px;
+  font-size: 11px;
+}

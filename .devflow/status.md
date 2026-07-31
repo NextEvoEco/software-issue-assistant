@@ -6,31 +6,19 @@
 
 | Field             | Value                                                        |
 | ----------------- | ------------------------------------------------------------ |
-| Current Goal      | `.devflow/goal/g02-personal-interface-settings.md`           |
-| Current Intent    | `.devflow/intent/i02-personal-interface-settings.md`         |
-| Current Interview | `.devflow/interview/q02-personal-interface-settings.md`      |
-| Current Objective | `.devflow/objective/o02-personal-interface-settings.md`      |
-| Current Task      | `.devflow/tasks/o02/t02-i18n-infrastructure.md`              |
-| Current Role      | Developer                                                    |
-| Progress          | o02/t01-t02 completed                                        |
-| Resume Point      | Foundation ready; continue remaining O02 tasks when planned  |
-| Next Action       | Plan/execute next O02 task beyond t02                        |
+| Current Goal      | `.devflow/goal/g03-file-upload-and-list.md`                  |
+| Current Objective | `.devflow/objective/o03-file-upload-and-list.md`             |
+| Current Task      | completed                                                    |
+| Progress          | o03/t01-t10 completed                                        |
+| Resume Point      | O03 complete                                                 |
+| Next Action       | Plan next objective                                          |
 
-## Active References
-
-| Artifact         | Path                                                    |
-| ---------------- | ------------------------------------------------------- |
-| UI design system | `.devflow/design/README.md` §3.5, §5.2                  |
-| Objective O02    | `.devflow/objective/o02-personal-interface-settings.md` |
-| Evidence         | `.devflow/evidence/o02/`                                |
-
-## Execution Order (O02)
+## Execution Order (O03)
 
 ```text
-t01 (done) -> t02 (done)
+t01-t10 (done)
 ```
 
-## Notes
+## Evidence
 
-- Evidence for O02 lives under `.devflow/evidence/o02/`
-- Project artifacts use Traditional Chinese except this status file
+`.devflow/evidence/o03/`

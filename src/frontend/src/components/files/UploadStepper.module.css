@@ -1,0 +1,55 @@
+.stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-control);
+  background: var(--bg-card);
+}
+
+.step[data-state='done'] .circle,
+.step[data-state='active'] .circle {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+}
+
+.step[data-state='active'] .circle {
+  box-shadow: 0 0 0 2px var(--blue-light);
+}
+
+.step[data-state='ready'] .circle {
+  background: #2f9e44;
+  border-color: #2f9e44;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--blue-light);
+  border-top-color: var(--blue-primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

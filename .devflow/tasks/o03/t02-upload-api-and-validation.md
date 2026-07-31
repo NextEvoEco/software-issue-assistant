@@ -6,7 +6,7 @@
 **相依任務：** `o03/t01-file-domain-and-persistence`
 **複雜度：** L
 **預估時間：** 1.5 天
-**狀態：** pending
+**狀態：** 進行中（API 與驗證完成，背景工作排程時序待修正）
 **UI 設計參考：** not applicable
 
 ## 1. 目的
@@ -52,9 +52,11 @@
 
 ## 6. 驗收標準
 
-- [ ] 合法單檔與多檔上傳回傳 ID、名稱、大小及上傳時間。
-- [ ] 格式、MIME、大小、批次數量與 authentication 均有正反測試。
-- [ ] 接收成功後建立 owner-scoped metadata 並只排入一次背景工作。
+- [x] 合法單檔與多檔上傳回傳 ID、名稱、大小及上傳時間。
+- [x] 格式、MIME、大小、批次數量與 authentication 均有正反測試。
+- [ ] 接收成功後建立 owner-scoped metadata 並只排入一次背景工作；目前
+      `enqueue_file_processing()` 在 `db.commit()` 前執行，可能讓背景工作
+      讀取尚未提交的 metadata，或在 commit 失敗時仍啟動。
 
 ## 7. 測試計畫
 
@@ -65,3 +67,19 @@ pytest upload API, validation and security tests
 ## 8. 備註
 
 錯誤訊息應可直接映射為 frontend 使用者提示。
+
+### 2026-07-31 驗收檢核
+
+- 執行
+  `python -m pytest -q tests/unit/test_file_validation.py tests/integration/test_file_upload_api.py`：
+  11 passed。
+- 合法單檔及三檔批次上傳均回傳 `id`、`name`、`size`、`uploadedAt`。
+- PDF、Office Open XML、TXT、MD 採內容判定；偽造副檔名／MIME、未支援格式、
+  超過 20 MB、超過 5 檔及未登入請求均有拒絕測試。
+- `validate_batch()` 會在任何檔案驗證失敗時回傳空的 validated list，符合
+  整批拒絕策略。
+- metadata 使用登入使用者的 `owner.id` 建立，儲存路徑也依 owner 分隔。
+- queue 的同時重複 enqueue 測試通過，但目前 enqueue 發生在 transaction
+  commit 前；應先成功 commit，再為每個 accepted file 排入一次工作，並補上
+  commit failure 不得啟動工作的反例測試。
+- 實作證據：`.devflow/evidence/o03/e02-upload-api-and-validation.md`。
