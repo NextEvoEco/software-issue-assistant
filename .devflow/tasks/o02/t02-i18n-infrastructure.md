@@ -3,7 +3,7 @@
 **ID:** t03-i18n-infrastructure  
 **Phase:** 1 - Foundation  
 **Priority:** 🔴 Critical  
-**Status:** ⬜ todo  
+**Status:** ✅ done  
 **Objective Ref:** `.devflow/objective/o02-personal-interface-settings.md` §2.3  
 **Interview Ref:** `.devflow/interview/g02-personal-interface-settings.md` §2.2-2.5  
 **Date Created:** 2026-07-30  

@@ -3,7 +3,7 @@
 **ID:** t01-segmented-control  
 **Phase:** 1 - Foundation  
 **Priority:** 🔴 Critical  
-**Status:** ⬜ todo  
+**Status:** 進行中（核心功能完成，設計 token 與測試警告待處理）
 **Objective Ref:** `.devflow/objective/o02-personal-interface-settings.md` §2.1  
 **Design Ref:** `.devflow/design/README.md` §3.5  
 **Date Created:** 2026-07-30  
@@ -147,13 +147,19 @@ Left/Right 導航時，若下一個選項被禁用，繼續向同方向移動直
 
 ## 9. Review Checklist
 
-- [ ] 渲染無誤，淺色/深色均正確
-- [ ] 點擊選項立即改變 UI
-- [ ] Tab 可進入、Left/Right/Space/Enter 鍵盤導航完整
-- [ ] 禁用選項正確顯示與跳過
-- [ ] ARIA 標籤正確
-- [ ] Unit test 通過，coverage ≥85%
-- [ ] 無 console 警告或錯誤
+- [ ] 渲染無誤，淺色/深色均正確；互動狀態已實作，但
+      `SegmentedControl.module.css` 仍有 5 處 raw color，未符合設計規範
+      「token definitions 以外不得出現 raw hex/color」。
+- [x] 點擊選項立即改變 UI；受控元件會呼叫 `onChange`，目前 preview host
+      會同步更新父層 state。
+- [x] Tab 可進入、Left/Right/Space/Enter 鍵盤導航完整。
+- [x] 禁用選項正確顯示與跳過。
+- [x] ARIA 標籤正確；包含 `radiogroup`、`radio`、`aria-checked`、
+      `aria-disabled`，目前使用端有提供 accessible name。
+- [x] Unit test 通過，coverage ≥85%；既有 evidence 記錄 6 passed，
+      `SegmentedControl.tsx` statements 98.74%。
+- [ ] 無 console 警告或錯誤；既有 evidence 明載 user-event focus update
+      仍產生 `act()` warnings。
 
 ---
 
@@ -162,3 +168,9 @@ Left/Right 導航時，若下一個選項被禁用，繼續向同方向移動直
 - 元件須可在 Language Card（5 個選項）與 Appearance Card（3 個選項）中複用
 - Appearance Card 中每個選項帶 18×13 preview swatch
 - 若後續需要擴展至其他選擇場景，應保持 API 穩定性
+- 2026-07-31 review：本機 Vitest 程序未產生輸出並持續停滯，已停止程序；
+  checklist 的 test/coverage 勾選依據既有
+  `.devflow/evidence/o02/e01-segmented-control.md`。
+- 2026-07-31 review：`npm run build` 未通過，錯誤位於
+  `src/hooks/useTranslation.ts` 的 i18next namespace 型別，屬 t02 整合問題，
+  不直接否定 SegmentedControl 的既有 unit coverage，但 O02 整體仍不可驗收。

@@ -1,0 +1,84 @@
+:root {
+  /* Light theme tokens — .devflow/design/README.md §2.1 */
+  --bg-page: #faf8f5;
+  --bg-sidebar: #eeebe3;
+  --bg-card: #ffffff;
+  --bg-input: #faf8f5;
+  --bg-subtle: #f9f8f5;
+  --bg-track: #f0ede8;
+  --bg-canvas: #ece8e0;
+  --bg-readonly: #f4f1ec;
+
+  --border-sidebar: #dbd4c8;
+  --border-card: #e6dfd6;
+  --border-row: #f0ede8;
+  --border-subtle: #f4f1ec;
+  --border-control: #d8d0c4;
+
+  --text-primary: #1c1917;
+  --text-secondary: #3d3a36;
+  --text-body: #6b6560;
+  --text-muted: #a8a29a;
+  --text-faint: #bcb5ac;
+  --text-placeholder: #c8bfb4;
+  --text-disabled: #c4bcb4;
+
+  --blue-primary: #4a6fa5;
+  --blue-hover-text: #3c5c8c;
+  --blue-deep: #1e3a5f;
+  --blue-light: #e6eef9;
+
+  --radius-list: 10px;
+  --radius-control: 8px;
+  --radius-chip: 6px;
+
+  --font-sans: 'DM Sans', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[data-theme='dark'] {
+  /* Dark theme tokens — .devflow/design/README.md §2.2 */
+  --bg-page: #1a1815;
+  --bg-sidebar: #141210;
+  --bg-card: #221f1b;
+  --bg-input: #1a1815;
+  --bg-subtle: #1c1a17;
+  --bg-track: #191714;
+  --bg-seg-active: #2f2b25;
+
+  --border-sidebar: #2e2a25;
+  --border-card: #302c26;
+  --border-control: #3a352e;
+  --border-track: #2b2822;
+  --border-row: #332f29;
+
+  --text-primary: #f5f2ec;
+  --text-secondary: #e5e0d8;
+  --text-body: #c4bcb4;
+  --text-muted: #a8a29a;
+  --text-faint: #8a837b;
+  --text-disabled: #5f584f;
+
+  --blue-primary: #6d92c9;
+  --blue-on: #12100e;
+  --blue-light: #25313f;
+  --blue-text: #8fb0dd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-page);
+}

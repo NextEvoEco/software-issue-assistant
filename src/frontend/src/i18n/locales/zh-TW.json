@@ -1,0 +1,53 @@
+{
+  "settings": {
+    "title": "個人設定",
+    "accountCard": {
+      "title": "帳號",
+      "displayName": "顯示名稱",
+      "email": "電子郵件",
+      "emailHint": "由 SSO 管理",
+      "avatar": {
+        "help": "PNG 或 JPG，最大 2 MB",
+        "change": "更換照片",
+        "remove": "移除"
+      }
+    },
+    "languageCard": {
+      "title": "語言",
+      "help": "套用至介面。文件內容不受影響。"
+    },
+    "appearanceCard": {
+      "title": "外觀",
+      "help": "系統會跟隨裝置設定。",
+      "preview": "即時預覽",
+      "previewBody": "表面、邊框與強調藍色會隨選定主題改變。"
+    },
+    "actions": {
+      "save": "儲存",
+      "cancel": "取消",
+      "unsavedWarning": "離開此頁面時，未儲存的變更將會捨棄。"
+    },
+    "errors": {
+      "avatarTooLarge": "檔案大小不可超過 2 MB",
+      "avatarInvalidFormat": "僅支援 PNG 或 JPG 格式",
+      "avatarInvalidSize": "建議尺寸為 256×256 像素",
+      "saveFailed": "儲存設定失敗，請再試一次。",
+      "loadFailed": "載入設定失敗。"
+    },
+    "success": {
+      "saved": "設定已成功儲存"
+    }
+  },
+  "languages": {
+    "zhTW": "繁體中文",
+    "zhCN": "簡體中文",
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어"
+  },
+  "themes": {
+    "light": "淺色",
+    "dark": "深色",
+    "system": "系統"
+  }
+}
