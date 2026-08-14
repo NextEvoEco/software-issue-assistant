@@ -2,7 +2,7 @@
 meta:
   type: interview
   id: "i00-g00-product-goals-roadmap"
-  title: "Goal Clarification: Software Issue Assistant Product Goals"
+  title: "目標澄清：Software Issue Assistant 產品目標"
   category: "interview-goal"
   target: "goal"
   requirements_baseline: "not_applicable"
@@ -24,285 +24,285 @@ relations:
   superseded_by: null
 ---
 
-# Interview: Goal Clarification — Software Issue Assistant Product Goals
+# 訪談：目標澄清 — Software Issue Assistant 產品目標
 
 ---
 
-## 1. Goal Of This Interview
+## 1. 本次訪談的目標
 
-Remove uncertainty about g00's technology decisions, feature boundaries, and system design to establish a clear, confirmed baseline before proceeding with version roadmap planning.
+消除 g00 在技術決策、功能邊界和系統設計上的不確定性，建立清晰且經過共識的基線，為後續版本路線圖規劃做準備。
 
-Key uncertainties addressed:
-- Technology stack decisions (JWT, Email, Session storage, Audit logging)
-- RAG field completeness and enrichment strategy
-- Feature boundaries (clarification depth, confidence scoring, new question handling)
-- Architecture for OSS self-deployment scenario
-
----
-
-## 2. Context
-
-**Project Type:** Open-Source Software (OSS)  
-**Deployment Model:** User self-hosted (download and install locally)  
-**Architecture:** Python 3.12 + FastAPI backend, React + TypeScript frontend, SQLite + ChromaDB  
-**Primary Purpose:** AI-assisted software support consultation system with problem-centered retrieval and evidence-backed answers  
-**Core Capability:** Support problem diagnosis → clarification → structured answer generation → feedback loop for knowledge enrichment
-
-**RAG Foundation:** System built around 15 structured fields:
-1. problem_description
-2. observed_symptoms
-3. problem_determination_method
-4. special_environment
-5. dependencies
-6. suspected_cause
-7. confirmed_cause
-8. solution
-9. workaround
-10. verification
-11. affected_version
-12. fixed_version
-13. impact
-14. decision
-15. missing_information
-
-**Key Insight:** Uploaded documents often contain incomplete field coverage (e.g., Doc A: 4 fields, Doc B: 6 fields). Clarification process can supplement missing fields, creating a self-improvement cycle through enrichment tickets.
+需要澄清的核心不確定項：
+- 技術堆疊決策（JWT、郵件、工作階段儲存、稽核日誌）
+- RAG 欄位完整性和補充策略
+- 功能邊界（澄清問題深度、信心度評分、新問題處理）
+- OSS 自主部署架構
 
 ---
 
-## 3. Questions And Answers
+## 2. 背景資訊
 
-### Q1: Token Format Decision — JWT vs Opaque?
+**專案類型：** 開源軟體（OSS）  
+**部署模式：** 使用者自主託管（下載並在本地安裝）  
+**架構：** Python 3.12 + FastAPI 後端、React + TypeScript 前端、SQLite + ChromaDB  
+**主要用途：** AI 輔助軟體支援諮詢系統，以問題為中心進行檢索，提供有證據支持的答案  
+**核心能力：** 支援問題診斷 → 澄清 → 結構化答案生成 → 知識回饋改進迴圈
 
-**Question:** For session management, should the system use JWT (stateless, distributed-friendly, no revocation) or Opaque tokens (stateful, immediate revocation, simpler)?
+**RAG 基礎：** 系統圍繞 15 個結構化欄位構建：
+1. problem_description（問題描述）
+2. observed_symptoms（觀察到的症狀）
+3. problem_determination_method（問題判定方法）
+4. special_environment（特殊環境）
+5. dependencies（依賴項）
+6. suspected_cause（懷疑原因）
+7. confirmed_cause（確認原因）
+8. solution（解決方案）
+9. workaround（暫行方案）
+10. verification（驗證）
+11. affected_version（受影響版本）
+12. fixed_version（修復版本）
+13. impact（影響）
+14. decision（決策）
+15. missing_information（缺失資訊）
 
-**Reason:** This is an architectural decision affecting AUTH-003 implementation, session storage design, and future scalability.
-
-**Answer:** **Use JWT**
-
-**Answered by:** user
-
-**Rationale:** OSS self-deployment scenario favors JWT for stateless operation. Aligns with distributed-friendly architecture even in single-server deployments.
-
-**Status:** answered
-
----
-
-### Q2: Email Service Implementation
-
-**Question:** Should the system implement Email service, and if so, how?
-
-**Reason:** Email impacts AUTH-005 (password reset), FEEDBACK notifications, and external integration complexity.
-
-**Answer:** **System includes Email service. Users configure SMTP server connection parameters (self-configuration model).**
-
-**Answered by:** user
-
-**Details:** 
-- Email service is built-in system capability
-- Configuration: users provide SMTP server hostname, port, credentials
-- No external service dependency (SendGrid, etc.)
-- Aligns with OSS self-deployment principle
-
-**Status:** answered
+**關鍵洞察：** 上傳的文件通常欄位不完整（例如，文件 A：4 個欄位，文件 B：6 個欄位）。澄清過程可補充缺失欄位，透過補充票創造自我改進迴圈。
 
 ---
 
-### Q3: Session Storage Technology
+## 3. 訪談問題與答案
 
-**Question:** Should session data (login attempts, user state, session lifecycle) be stored in SQLite or Redis?
+### Q1：Token 格式決策 — JWT vs Opaque？
 
-**Reason:** Session storage choice affects deployment complexity and operational requirements.
+**問題：** 對於工作階段管理，系統應該使用 JWT（無狀態、分散式友好、無撤銷）還是 Opaque Token（有狀態、立即撤銷、更簡單）？
 
-**Answer:** **Use SQLite**
+**重要性：** 這是影響 AUTH-003 實施、工作階段儲存設計和未來可擴展性的架構決策。
 
-**Answered by:** user
+**答案：** **使用 JWT**
 
-**Rationale:** 
-- Consistent with existing SQLite infrastructure for structured storage
-- OSS self-deployment requires no additional components
-- Supports "works out of the box" principle
-- Suitable for single-server and small-scale deployments
+**回答者：** 使用者
 
-**Status:** answered
+**理由：** OSS 自主部署場景下，JWT 提供無狀態運作，適合本地部署架構。即使在單伺服器部署中也提供分散式友好性。
+
+**狀態：** 已回答
 
 ---
 
-### Q4: Audit Logging (AUTH-007) Scope
+### Q2：郵件服務實施
 
-**Question:** What should be the scope of audit logging for logins, account changes, and permission modifications?
+**問題：** 系統應該實施郵件服務嗎？如果是，應該如何實施？
 
-**Reason:** Audit logging affects security posture, compliance considerations, and storage requirements.
+**重要性：** 郵件服務影響 AUTH-005（密碼重設）、FEEDBACK 通知和外部整合複雜度。
 
-**Answer:** **Three-part decision:**
-1. **Retention period:** 90 days (auto-delete older records)
-2. **Access control:** Admin only
-3. **Recorded information:** timestamp, user, operation type, result (no IP, User-Agent)
+**答案：** **系統包含郵件服務。使用者自行配置 SMTP 伺服器連線參數（使用者自配模式）。**
 
-**Answered by:** user
+**回答者：** 使用者
 
-**Status:** answered
+**詳細說明：** 
+- 郵件服務是內建系統功能
+- 配置方式：使用者提供 SMTP 伺服器主機名、埠、認證資訊
+- 無外部服務依賴（如 SendGrid）
+- 符合 OSS 自主部署原則
 
----
-
-### Q5: Clarification Question Depth (SEARCH-002)
-
-**Question:** How many rounds of clarification should the system ask before beginning retrieval?
-
-**Reason:** Clarification depth directly impacts search quality and RAG field completeness.
-
-**Answer:** **No limit on clarification rounds. Continue until all relevant RAG fields are sufficiently clear.**
-
-**Answered by:** user
-
-**Key Insight:** 
-- Purpose: Ensure 15 RAG fields have complete, accurate information before retrieval
-- Quality over brevity (complete data → better search results)
-- Termination: When system judges context sufficient for reliable retrieval
-- User agency: Users can skip clarification and proceed directly if desired
-- Design goal: Each clarification round supplements missing or ambiguous fields
-
-**Status:** answered
+**狀態：** 已回答
 
 ---
 
-### Q6: Confidence Scoring (SEARCH-006)
+### Q3：工作階段儲存技術
 
-**Question:** How should the system calculate and display answer confidence levels?
+**問題：** 工作階段資料（登入嘗試、使用者狀態、工作階段生命週期）應該儲存在 SQLite 還是 Redis？
 
-**Reason:** Confidence affects user trust in answers and search result quality perception.
+**重要性：** 工作階段儲存選擇影響部署複雜度和運營要求。
 
-**Answer:** **Three-part approach:**
-1. **Calculation:** Average similarity score of retrieved fragments + result quantity weighting
-   - Similarity > 0.8 → High confidence
-   - Similarity 0.6-0.8 → Medium confidence
-   - Similarity < 0.6 → Low confidence
-2. **Display:** Percentage (0-100%) + visual indicator (color/icon)
-3. **Warning threshold:** Display "low confidence" warning when average similarity < 0.6
+**答案：** **使用 SQLite**
 
-**Answered by:** user
+**回答者：** 使用者
 
-**Status:** answered
+**理由：** 
+- 與現有 SQLite 結構化儲存基礎設施一致
+- OSS 自主部署不需要額外元件
+- 支援「開箱即用」原則
+- 適合單伺服器和小規模部署
+
+**狀態：** 已回答
 
 ---
 
-### Q7: New Question/Enrichment Ticket Flow (FEEDBACK-006)
+### Q4：稽核日誌（AUTH-007）範圍
 
-**Question:** When clarification process reveals new RAG fields missing from original documents, how should they be incorporated?
+**問題：** 登入稽核、帳號變更和權限修改的稽核日誌應該包含哪些範圍？
 
-**Reason:** This determines whether the system can self-improve through user interactions.
+**重要性：** 稽核日誌影響安全立場、合規考量和儲存需求。
 
-**Answer:** **Automatic enrichment ticket creation:**
+**答案：** **三部分決策：**
+1. **保留期限：** 90 天（之後自動刪除舊記錄）
+2. **存取控制：** Admin 角色只讀
+3. **記錄資訊：** 時間戳、使用者、操作類型、結果（不記錄 IP、User-Agent）
 
-When clarification reveals new field data:
-1. System automatically creates enrichment ticket
-2. Ticket records: supplemented fields + source document reference
-3. Status: "pending verification" (Admin can review)
-4. Result: Original document updated from (e.g., 8 fields) → (e.g., 12 fields)
-5. Benefit: Next similar query retrieves richer document with more complete information
+**回答者：** 使用者
 
-**Example:**
+**狀態：** 已回答
+
+---
+
+### Q5：澄清問題深度（SEARCH-002）
+
+**問題：** 系統應該進行多少輪澄清問題後才開始檢索？
+
+**重要性：** 澄清深度直接影響搜尋品質和 RAG 欄位完整性。
+
+**答案：** **無輪數限制。持續澄清直到所有相關 RAG 欄位充分清晰為止。**
+
+**回答者：** 使用者
+
+**關鍵洞察：** 
+- 目的：確保 15 個 RAG 欄位具有完整、準確的資訊才進行檢索
+- 質量優先，而非簡潔對話（完整資訊 → 更好的搜尋結果）
+- 終止條件：當系統判斷上下文足以進行可靠檢索時
+- 使用者控制：使用者可隨時跳過澄清，直接進行檢索
+- 設計目標：每輪澄清補充缺失或不清楚的欄位資訊
+
+**狀態：** 已回答
+
+---
+
+### Q6：信心度評分（SEARCH-006）
+
+**問題：** 系統應該如何計算和顯示答案信心度？
+
+**重要性：** 信心度影響使用者對答案的信任度和搜尋結果品質認知。
+
+**答案：** **三部分方案：**
+1. **計算方式：** 檢索片段的平均相似度分數 + 結果數量加權
+   - 相似度 > 0.8 → 高信心度
+   - 相似度 0.6-0.8 → 中信心度
+   - 相似度 < 0.6 → 低信心度
+2. **顯示方式：** 百分比（0-100%）+ 視覺指示器（顏色/圖示）
+3. **警告閾值：** 平均相似度 < 0.6 時顯示「低信心度」警告
+
+**回答者：** 使用者
+
+**狀態：** 已回答
+
+---
+
+### Q7：新問題/補充票流程（FEEDBACK-006）
+
+**問題：** 當澄清過程發現原始文件缺失的 RAG 欄位時，應該如何納入？
+
+**重要性：** 這決定系統是否能透過使用者互動進行自我改進。
+
+**答案：** **自動建立補充票：**
+
+澄清過程發現新欄位資料時：
+1. 系統自動建立補充票
+2. 票記錄：補充的欄位 + 源文件參考
+3. 狀態：「待驗證」（Admin 可審查）
+4. 結果：原文件更新從（例如 8 個欄位）→（例如 12 個欄位）
+5. 好處：下次相似查詢將檢索更豐富的文件，包含更完整資訊
+
+**範例：**
 ```
-Original: Doc covers [problem_description, symptoms, environment, dependencies] = 4 fields
-Clarification reveals: [affected_version, fixed_version, impact, decision] = 4 new fields
-→ Enrichment ticket created
-→ Doc updated: 4 + 4 = 8 fields
-→ Self-improvement cycle activated
+原始狀態：文件涵蓋 [problem_description, symptoms, environment, dependencies] = 4 個欄位
+澄清發現：[affected_version, fixed_version, impact, decision] = 4 個新欄位
+→ 建立補充票
+→ 文件更新：4 + 4 = 8 個欄位
+→ 自我改進迴圈啟動
 ```
 
-**Answered by:** user
+**回答者：** 使用者
 
-**Purpose:** Create continuous knowledge enrichment loop without explicit new-problem creation
+**目的：** 在不創建獨立新問題的情況下，建立連續知識補充迴圈
 
-**Status:** answered
-
----
-
-## 4. Confirmed Facts
-
-✅ **Architecture & Deployment:**
-- OSS self-hosted deployment model
-- SQLite for session storage and structured data
-- JWT tokens for stateless authentication
-- Self-configurable SMTP for email (no external dependency)
-
-✅ **RAG System Design:**
-- Built around 15 structured fields (problem_description through missing_information)
-- Documents often incomplete; clarification supplements missing fields
-- Auto-enrichment tickets created when new fields identified during clarification
-- Self-improvement cycle: clarification → enrichment → richer future searches
-
-✅ **Authentication & Security:**
-- JWT-based session management
-- Audit logging: 90-day retention, Admin-only access, basic info only (no IP/UA)
-- Password security: bcrypt hashing, verification without plaintext
-
-✅ **Search Quality:**
-- Clarification depth: no limit, quality-focused (complete fields vs. brief conversation)
-- Confidence scoring: average similarity (0.6 threshold) + visual indicators
-- User can skip clarification if needed
-
-✅ **Feedback & Learning:**
-- New questions → enrichment tickets (not standalone new problems)
-- Enrichment tickets: pending verification, then merged into RAG documents
-- Creates sustainable knowledge growth mechanism
+**狀態：** 已回答
 
 ---
 
-## 5. Remaining Unknowns
+## 4. 確認的事實
 
-- **Q8.1:** Trace Tree visualization — are there specific expand/collapse interaction requirements?
-- **Q8.2:** File deletion — soft-delete recovery window and retention policy?
-- **Q8.3:** AI self-assessment scoring — scale for 5 quality dimensions (1-5? Percentage? Other)?
-- **Version roadmap specifics** — to be determined in separate planning session after g00 confirmed
+✅ **架構與部署：**
+- OSS 自主託管部署模式
+- SQLite 用於工作階段儲存和結構化資料
+- JWT Token 用於無狀態認證
+- 使用者自配 SMTP 郵件（無外部依賴）
 
----
+✅ **RAG 系統設計：**
+- 建於 15 個結構化欄位基礎（problem_description 至 missing_information）
+- 文件通常不完整；澄清補充缺失欄位
+- 澄清過程發現新欄位時自動建立補充票
+- 自我改進迴圈：澄清 → 補充 → 未來檢索更完整的文件
 
-## 6. Outcome
+✅ **認證與安全：**
+- JWT 工作階段管理
+- 稽核日誌：90 天保留、Admin only、基本資訊（無 IP/UA）
+- 密碼安全：bcrypt 雜湊、驗證不返回明文
 
-**Result:** ready_for_intent
+✅ **搜尋品質：**
+- 澄清深度：無限制、質量導向（完整欄位 vs. 簡潔對話）
+- 信心度評分：平均相似度（0.6 閾值）+ 視覺指示器
+- 使用者可隨時跳過澄清
 
-**Path Forward:**
-
-1. ✅ **Update g00-product-goals-roadmap.md** with confirmed decisions (this session)
-2. ✅ **Publish this interview record** to freeze clarifications
-3. ⏳ **Create V1-V5 version roadmap** based on confirmed g00 scope
-4. ⏳ **Create intent artifact** (i00 or later) once version roadmap is settled
-5. ⏳ **Create objective artifacts** (o00-o04 or similar) per version
-
-**Why ready for intent:**
-- Core architectural decisions confirmed
-- Feature boundaries clarified
-- Technology stack decisions locked
-- RAG design (15-field model + self-enrichment) confirmed
-- No blocking unknowns remain for intent/objective creation
-
----
-
-## 7. Notes
-
-**Decision Rationale Summary:**
-
-1. **OSS Self-Deployment** is the unifying design principle: all decisions favor "works locally, no external dependencies, user-friendly setup"
-   - SQLite (not Redis) ✓
-   - Self-configurable SMTP (not SaaS email) ✓
-   - JWT stateless (no session server needed) ✓
-
-2. **RAG Quality Over Brevity:** Clarification process prioritizes complete field coverage. This is a deliberate shift from "quick Q&A" to "thorough problem analysis" — reflects the system's purpose as a diagnostic tool, not a chatbot.
-
-3. **Self-Improvement Through Enrichment:** New questions create enrichment tickets, not new problems. This prevents duplicate tracking while enabling knowledge growth. Aligns with OSS community-driven improvement model.
-
-4. **Confidence is Transparent:** Users see confidence scores (similarity-based) with clear visual cues. Honest about search quality helps users calibrate trust appropriately.
+✅ **回饋與學習：**
+- 新問題 → 補充票（非獨立新問題）
+- 補充票：待驗證後合併回 RAG 文件
+- 建立可持續知識增長機制
 
 ---
 
-**Deferred Decisions (Q8.1-Q8.3):**
-These are valid but not blocking g00 clarification. Can be addressed in later interview sessions focused on specific feature areas (UI, Trace visualization, Feedback scoring rubric).
+## 5. 待澄清項目
+
+- **Q8.1：** Trace Tree 視覺化 — 是否有特定的展開/收合互動需求？
+- **Q8.2：** 檔案刪除 — 軟刪除恢復窗口和保留政策？
+- **Q8.3：** AI 自評評分 — 5 個維度的評分方式（1-5 分？百分比？其他？）
+- **版本路線圖詳細內容** — 將在 g00 確認後的單獨規劃會議中確定
 
 ---
 
-**Interview Metadata:**
-- Duration: 7 questions across 1 session
-- Interviewer approach: Requirement-first with impact analysis per question
-- Confirmation method: User-provided answers; no deferred decisions
-- Status: All critical g00 questions answered; ready to formalize with intent/objective
+## 6. 訪談成果
+
+**結論：** 準備進入下一階段（版本規劃）
+
+**後續步驟：**
+
+1. ✅ **使用確認的決策更新 g00-product-goals-roadmap.md**（本次會議）
+2. ✅ **發佈本訪談記錄**以凍結澄清內容
+3. ⏳ **基於已確認的 g00 規劃版本路線圖**
+4. ⏳ **版本路線圖確定後建立意圖工件**
+5. ⏳ **為各版本建立目標工件**
+
+**為什麼準備好進行下一階段：**
+- 核心架構決策已確認
+- 功能邊界已澄清
+- 技術堆疊決策已鎖定
+- RAG 設計（15 欄位模型 + 自我補充）已確認
+- 沒有阻礙性的未知項目
+
+---
+
+## 7. 補充說明
+
+**決策理由總結：**
+
+1. **OSS 自主部署**是貫穿所有決策的統一設計原則：所有決策傾向「本地運作、無外部依賴、易於使用」
+   - SQLite（非 Redis）✓
+   - 使用者自配 SMTP（非 SaaS 郵件）✓
+   - JWT 無狀態（無需工作階段伺服器）✓
+
+2. **RAG 品質優先於簡潔性：** 澄清過程優先考慮完整欄位覆蓋。這是從「快速問答」到「深入問題分析」的刻意轉變 — 反映系統作為診斷工具（而非聊天機器人）的用途。
+
+3. **透過補充實現自我改進：** 新問題創建補充票而非獨立新問題。這防止重複追蹤，同時實現知識增長。符合 OSS 社群驅動改進模式。
+
+4. **信心度的透明性：** 使用者看到基於相似度的信心度分數及清晰視覺線索。關於搜尋品質的誠實回饋幫助使用者適當校準信任度。
+
+---
+
+**延後的決策（Q8.1-Q8.3）：**
+這些項目有效但不阻礙 g00 澄清。可在後續針對特定功能領域（UI、Trace 視覺化、回饋評分規則）的訪談中處理。
+
+---
+
+**訪談元資訊：**
+- 進行時間：1 個會話中的 7 個問題
+- 訪談風格：需求優先，每個問題包含影響分析
+- 確認方式：使用者直接回答；無延後決策
+- 狀態：所有 g00 關鍵問題已回答；準備進入版本規劃階段
 
