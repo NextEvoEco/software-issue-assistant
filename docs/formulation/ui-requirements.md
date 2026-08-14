@@ -17,13 +17,13 @@
 
 ## 🎯 優先級別
 
-| 優先級 | 模組 | 依賴關係 | 預計工作 |
-|------|------|--------|--------|
-| 🔴 P0 | **認證與帳號管理** | 基礎層 | 4 週 |
-| 🟠 P1 | **個人化設定** | 依賴 P0 | 3 週 |
-| 🟡 P2 | **檔案管理** | 依賴 P0 | 4 週 |
-| 🟢 P3 | **搜尋與問答** | 依賴 P2 | 5 週 |
-| 🔵 P4 | **知識回饋** | 依賴 P3 | 4 週 |
+| 優先級 | 模組               | 依賴關係 | 預計工作 |
+| ------ | ------------------ | -------- | -------- |
+| 🔴 P0   | **認證與帳號管理** | 基礎層   | 4 週     |
+| 🟠 P1   | **個人化設定**     | 依賴 P0  | 3 週     |
+| 🟡 P2   | **檔案管理**       | 依賴 P0  | 4 週     |
+| 🟢 P3   | **搜尋與問答**     | 依賴 P2  | 5 週     |
+| 🔵 P4   | **知識回饋**       | 依賴 P3  | 4 週     |
 
 ---
 
@@ -349,17 +349,17 @@
 
 ### 核心元件（需設計系統規範）
 
-| 元件 | 設計狀態 | 檔案位置 | 相關功能 |
-|------|--------|--------|--------|
-| **Button** (Normal / Hover / Active / Disabled / Loading) | ❌ 待建立 | `docs/design/tokens/buttons.html` | 全局 |
-| **Input 欄位** (Text / Password / Email / Textarea) | ❌ 待建立 | `docs/design/tokens/inputs.html` | SETTINGS-002, FEEDBACK-003 |
-| **Modal / Dialog** | ❌ 待建立 | `docs/design/tokens/modals.html` | AUTH-002, FEEDBACK-006 |
-| **Toast / Notification** | ❌ 待建立 | `docs/design/tokens/toasts.html` | SETTINGS-006 |
-| **Table / List** | ❌ 待建立 | `docs/design/tokens/tables.html` | AUTH-009, FEEDBACK-008 |
-| **Card** | ❌ 待建立 | `docs/design/tokens/cards.html` | SEARCH-004, FEEDBACK-001 |
-| **Badge / Tag** | ❌ 待建立 | `docs/design/tokens/badges.html` | FILES-007, FEEDBACK-002 |
-| **Progress Bar / Ring** | ❌ 待建立 | `docs/design/tokens/progress.html` | FILES-003, FEEDBACK-004 |
-| **Loader / Skeleton** | ❌ 待建立 | `docs/design/tokens/loaders.html` | SEARCH-005 (answering) |
+| 元件                                                      | 設計狀態 | 檔案位置                           | 相關功能                   |
+| --------------------------------------------------------- | -------- | ---------------------------------- | -------------------------- |
+| **Button** (Normal / Hover / Active / Disabled / Loading) | ❌ 待建立 | `docs/design/tokens/buttons.html`  | 全局                       |
+| **Input 欄位** (Text / Password / Email / Textarea)       | ❌ 待建立 | `docs/design/tokens/inputs.html`   | SETTINGS-002, FEEDBACK-003 |
+| **Modal / Dialog**                                        | ❌ 待建立 | `docs/design/tokens/modals.html`   | AUTH-002, FEEDBACK-006     |
+| **Toast / Notification**                                  | ❌ 待建立 | `docs/design/tokens/toasts.html`   | SETTINGS-006               |
+| **Table / List**                                          | ❌ 待建立 | `docs/design/tokens/tables.html`   | AUTH-009, FEEDBACK-008     |
+| **Card**                                                  | ❌ 待建立 | `docs/design/tokens/cards.html`    | SEARCH-004, FEEDBACK-001   |
+| **Badge / Tag**                                           | ❌ 待建立 | `docs/design/tokens/badges.html`   | FILES-007, FEEDBACK-002    |
+| **Progress Bar / Ring**                                   | ❌ 待建立 | `docs/design/tokens/progress.html` | FILES-003, FEEDBACK-004    |
+| **Loader / Skeleton**                                     | ❌ 待建立 | `docs/design/tokens/loaders.html`  | SEARCH-005 (answering)     |
 
 ### 設計系統文件（待建立）
 
