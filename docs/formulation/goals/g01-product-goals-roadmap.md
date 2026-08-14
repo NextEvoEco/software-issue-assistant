@@ -4,7 +4,7 @@
 **Track:** requirement + technical  
 **Date:** 2026-08-14  
 **Status:** draft  
-**Version:** Comprehensive Roadmap v1.0  
+**Version:** Comprehensive Roadmap v2.0 (Requirement-First)  
 
 ---
 
@@ -20,18 +20,18 @@
 
 ---
 
-## 2. 技術堆疊基線 (G01 - Technical Stack)
+## 2. 技術堆疊基線
 
 ### 已確認的技術方向
 
-| 層級           | 技術                  | 決策                                                                  |
-| -------------- | --------------------- | --------------------------------------------------------------------- |
-| **前端**       | React + TypeScript    | SPA 架構，不進行伺服器渲染                                            |
-| **後端**       | Python 3.12 + FastAPI | REST API 架構                                                         |
-| **向量檢索**   | ChromaDB              | 本地優先、可擴展的向量存儲                                            |
-| **結構化儲存** | SQLite                | 應用程式資料、元資料、稽核日誌                                        |
-| **AI & 嵌入**  | OpenAI API            | 預設 LLM 和嵌入模型提供商                                             |
-| **開發模式**   | 本地優先              | 從 ADC 文件重建、`.adc/`、`AGENTS.md`、`CLAUDE.md` 存在於本地開發分支 |
+| 層級 | 技術 | 決策 |
+|-----|------|------|
+| **前端** | React + TypeScript | SPA 架構，不進行伺服器渲染 |
+| **後端** | Python 3.12 + FastAPI | REST API 架構 |
+| **向量檢索** | ChromaDB | 本地優先、可擴展的向量存儲 |
+| **結構化儲存** | SQLite | 應用程式資料、元資料、稽核日誌 |
+| **AI & 嵌入** | OpenAI API | 預設 LLM 和嵌入模型提供商 |
+| **開發模式** | 本地優先 | 從 ADC 文件重建、`.adc/`、`AGENTS.md`、`CLAUDE.md` 存在於本地開發分支 |
 
 ### 預期的主要程式碼區域
 
@@ -64,163 +64,400 @@
 
 ---
 
-## 3. 功能路線圖 — 5 個發行版本
+## 3. 完整功能需求清單
 
-### **V1: 基礎認證與存取控制** (G01 - Authentication & Access Management)
+本章統一列出所有功能需求，不區分版本。版本分解在後續章節進行。
 
-**目的：** 建立第一個功能版本基線。使用者必須能登入、登出，系統必須保護受限制功能，管理者必須能治理人員帳號、角色與存取權限。
+### 3.1 認證與存取控制 (Auth)
 
-**核心功能：**
-- 使用者登入、登入失敗、登出與工作階段處理
-- 未驗證使用者導向 `/login`；登入成功後進入主要功能
-- 受保護前端路由與後端 API 授權檢查
-- 人員帳號檢視、建立、啟用、停用、鎖定與解鎖
-- 角色與權限模型（至少區分一般使用者與管理人員）
-- 登入嘗試、帳號狀態與重要權限異動的稽核
+**AUTH-001: 使用者登入**
+- 使用者可透過電子郵件和密碼登入
+- 登入成功後建立工作階段並導向主要功能頁面
+- 登入失敗顯示明確的錯誤提示（帳號不存在、密碼錯誤等）
+- 登入頁面顯示載入中、提交、失敗、成功各狀態
 
-**UI 設計參考：** 
-- Login 頁面：電子郵件、密碼輸入；提交中、失敗、成功狀態
-- User Management 頁面：帳號列表、狀態管理、角色分配
+**AUTH-002: 使用者登出**
+- 登出操作清除有效工作階段
+- 登出後自動導向登入頁面 (`/login`)
+- 提供確認對話框避免誤點
 
-**成功標準：**
-- ✅ 使用者可依設計完成登入、看到提交中與失敗狀態、成功後進入主要功能
-- ✅ 登出清除工作階段並導向 `/login`
-- ✅ 未驗證或權限不足的要求在前端路由與後端 API 得到一致、安全的處理
-- ✅ 管理人員可檢視與管理帳號狀態
-- ✅ 登入失敗、帳號狀態與重要權限變更具有可驗證的稽核記錄
+**AUTH-003: 工作階段管理**
+- 工作階段具有明確的過期時間（例如 1 小時）
+- 工作階段過期時自動導向登入頁面
+- 前端可透過 Token 檢查工作階段狀態
 
----
+**AUTH-004: 受保護路由與授權**
+- 未驗證使用者無法訪問受保護頁面（自動重導 `/login`）
+- 後端 API 對所有受保護端點進行權限檢查
+- 權限不足時返回 403 Forbidden 與明確的錯誤訊息
 
-### **V2: 個人化介面設定** (G02 - Personal Interface Settings)
+**AUTH-005: 密碼安全**
+- 密碼透過 bcrypt 或等效算法雜湊儲存
+- 登入時進行密碼驗證（不返回明文）
+- 支援密碼重設流程（如適用）
 
-**目的：** 已登入使用者可調整並保存個人顯示資料、介面語言與外觀主題，在不同工作階段獲得一致的使用體驗。
+**AUTH-006: 多角色權限管理**
+- 系統至少支援 2 個角色：`admin`（管理員）和 `member`（成員）
+- Admin 可執行：帳號建立、帳號停用/啟用、角色分配、權限管理
+- Member 可執行：查看自身資料、使用文件上傳、執行問答、提交回饋
+- 權限檢查在後端 API 強制執行
 
-**核心功能：**
-- 個人設定頁與目前使用者資料載入
-- 顯示名稱編輯與儲存
-- 個人頭像上傳、替換與移除
-- 介面語言選擇（`zh-Hant`、`en`）與偏好持久化
-- 外觀主題選擇（Light、Dark、System）與全站套用
-- 主題即時預覽與系統主題變更監聽
-- 未儲存變更、儲存中、成功、失敗與取消流程
-
-**UI 設計參考：**
-- Personal Settings 頁面：使用者資料、語言選擇、主題開關、頭像上傳區域
-
-**成功標準：**
-- ✅ 已登入使用者可開啟個人設定頁並看到目前的個人資料與偏好
-- ✅ 使用者可修改顯示名稱及符合限制的頭像，得到成功或失敗回饋
-- ✅ 使用者可切換語言，介面語言依偏好更新
-- ✅ 使用者可切換主題，整個應用程式依設計 token 正確更新
-- ✅ 個人設定跨工作階段保留，不會修改其他使用者資料
+**AUTH-007: 稽核與安全日誌**
+- 記錄所有登入嘗試（成功和失敗）
+- 記錄帳號狀態變更（啟用、停用、鎖定、解鎖）
+- 記錄重要權限異動
+- 稽核日誌包含時間戳、使用者、操作類型、結果
 
 ---
 
-### **V3: 檔案上傳與列表** (G03 - File Upload & List)
+### 3.2 個人化與設定 (Settings)
 
-**目的：** 使用者可上傳支援文件、看到處理進度，在檔案列表中瀏覽文件、處理狀態與已解析欄位，使文件成為後續問答與知識回饋的可追溯證據來源。
+**SETTINGS-001: 個人設定頁面**
+- 已登入使用者可訪問個人設定頁面
+- 頁面顯示目前使用者的資料和偏好
 
-**核心功能：**
-- 檔案選擇、拖放與上傳
-- 上傳佇列與上傳進度顯示
-- 上傳後的解析、索引與就緒狀態（`Upload → Parsing → Indexing → Ready`）
-- 檔案持久化與檔案元資料持久化
-- 支援格式的文字擷取與索引準備
-- 上傳文件自動分解為 Issue Trace 或 Problem Trace 片段
-- 檔案列表、基本元資料、處理狀態與已解析欄位顯示
+**SETTINGS-002: 顯示名稱管理**
+- 使用者可編輯和保存自己的顯示名稱
+- 顯示名稱更新需要提交確認
+- 成功和失敗狀態需要回饋
 
-**UI 設計參考：**
-- File Upload 頁面：拖放區、檔案選擇、上傳進度卡
-- File List 頁面：檔案表格，列出名稱、大小、上傳時間、狀態、欄位標籤
+**SETTINGS-003: 頭像上傳**
+- 使用者可上傳個人頭像
+- 支援拖放和文件選擇
+- 頭像限制：只接受設計規格允許的格式（例如 JPG、PNG）和大小（例如 ≤ 5MB）
+- 顯示上傳進度和結果
 
-**成功標準：**
-- ✅ 使用者可透過設計指定的流程選擇、拖放並上傳文件
-- ✅ 上傳佇列能顯示每個文件的進度、目前階段、錯誤與完成狀態
-- ✅ 上傳文件經過解析、索引並進入 Ready 狀態
-- ✅ 檔案與元資料被持久化；產生可追溯的 Issue Trace / Problem Trace 片段
-- ✅ 使用者可在 File List 中瀏覽文件、處理狀態與已解析欄位
+**SETTINGS-004: 介面語言選擇**
+- 系統至少支援 `zh-Hant`（繁體中文）和 `en`（英文）
+- 使用者可切換語言偏好並立即生效
+- 語言偏好跨工作階段保留
 
----
+**SETTINGS-005: 外觀主題選擇**
+- 系統至少支援 `light`、`dark` 和 `system` 三個主題選項
+- `system` 主題跟隨裝置色彩偏好設定
+- 主題變更立即反映到整個應用程式
+- 主題偏好跨工作階段保留
 
-### **V4: 問答對話** (G04 - Issue Trace Conversation)
+**SETTINGS-006: 設定變更狀態**
+- 支援「未儲存變更」警告
+- 支援「儲存中」、「成功」、「失敗」、「取消」狀態
+- 未儲存變更時提供保存或放棄的選項
 
-**目的：** 使用者可在 Issue Trace Search 中提出支援問題，系統能在必要時澄清，並回傳具有結構化欄位、證據引用與可追溯來源的答案。
-
-**核心功能：**
-- 使用者問題輸入與對話式互動
-- 查詢不足時的澄清問題
-- 前端維護對話上下文；後端預設保持無狀態
-- 根據已上傳、已解析、已索引的文件進行檢索
-- 檢索前問題判定
-- 結構化 Issue Trace Answer（固定欄位分類）
-- 來源引用、證據、信心與相似度顯示
-- 低信心與無結果狀態
-- Trace tree 的展開與收合
-
-**UI 設計參考：**
-- Issue Trace Search 頁面：問題輸入框、澄清問題卡、結構化答案卡、Trace tree
-- 答案狀態：`clarifying`、`answering`、`lowConfidence`、`no_results`
-
-**成功標準：**
-- ✅ 使用者可輸入支援問題並送出
-- ✅ 不完整的問題會觸發有針對性的澄清問題
-- ✅ 系統可根據已上傳文件回傳結構化 Issue Trace Answer
-- ✅ 答案包含固定欄位、Trace tree、來源引用、證據、信心資訊
-- ✅ 低信心與無結果狀態依設計呈現
-- ✅ 後端對對話歷史保持無狀態
+**SETTINGS-007: 個人資料隱私**
+- 個人設定只能讀取或修改目前已登入使用者的資料
+- 不能查看或編輯其他使用者的個人資料
 
 ---
 
-### **V5: 知識回饋** (G05 - Knowledge Feedback)
+### 3.3 檔案上傳與管理 (Files)
 
-**目的：** 使用者可對答案品質提供回饋，系統可產生 AI 自我評估，並可將弱答案或未解案例轉換為保留 Problem Trace 上下文與證據連結的結構化問題。
+**FILES-001: 檔案選擇與上傳**
+- 使用者可透過檔案選擇對話框選擇檔案
+- 使用者可透過拖放方式上傳檔案
+- 支援單檔和多檔上傳
 
-**核心功能：**
-- 答案評分面板（評分、快速標籤、評論）
-- 使用者提交回饋後觸發 AI 自我評估
-- AI 自評結果顯示（總分與多個品質維度）
-- 回饋記錄持久化並連結到相關答案上下文
-- 從目前答案建立結構化問題
-- 建立的問題保留來源查詢、答案、Problem Trace 欄位與連結證據
-- 問題建立後確認與可追溯連結
+**FILES-002: 上傳佇列與進度**
+- 上傳佇列顯示所有待上傳、上傳中、已完成的檔案
+- 每個檔案顯示：名稱、大小、進度百分比、目前階段、錯誤提示（如有）
+- 支援上傳暫停、繼續、取消操作（如適用）
 
-**UI 設計參考：**
-- Rating Panel：評分按鈕、快速標籤、評論文本框、提交按鈕
-- AI Self-Assessment 卡：總分、相關性、準確性、完整性、可追溯性、可操作性
-- New Issue Modal：問題建立表單、Problem Trace 欄位、證據連結確認
+**FILES-003: 上傳管線**
+- 檔案上傳管線包含 4 個階段：
+  1. `Upload` — 檔案上傳到伺服器
+  2. `Parsing` — 檔案解析、文字擷取
+  3. `Indexing` — 向量化和索引到 ChromaDB
+  4. `Ready` — 檔案就緒，可用於搜尋
+- 每個階段的狀態需要清楚展示
 
-**成功標準：**
-- ✅ 使用者可在支援的答案上看到答案評分面板
-- ✅ 使用者可提交評分、快速標籤與評論
-- ✅ 未選擇評分前不能提交回饋
-- ✅ 使用者提交回饋後會觸發 AI 自我評估
-- ✅ AI 自評結果包含總分與多個品質維度
-- ✅ 回饋被持久化並連結到相關答案上下文
-- ✅ 使用者可根據當前答案建立結構化問題，保留 Problem Trace 上下文與連結證據
+**FILES-004: 檔案持久化**
+- 上傳檔案被保存到本地檔案儲存
+- 檔案元資料被保存到 SQLite（名稱、大小、上傳時間、狀態等）
+- 檔案與其產生的片段之間保留對應關係
+
+**FILES-005: 支援格式**
+- 至少支援 PDF、TXT、Markdown
+- 掃描版 PDF、僅影像文件等需要明確標示為不支援
+- 不支援格式的上傳需要清楚的錯誤提示
+
+**FILES-006: 文件分解**
+- 上傳文件自動分解為 Issue Trace 片段或 Problem Trace 片段
+- 每個片段保留來源檔案的參考和位置資訊
+- 片段 ID 穩定且可追溯
+
+**FILES-007: 檔案列表**
+- 使用者可在檔案列表頁面瀏覽所有上傳的檔案
+- 列表顯示：檔案名稱、大小、上傳時間、處理狀態、已解析欄位標籤
+- 支援排序（名稱、上傳時間、狀態）
+- 支援搜尋和篩選
+
+**FILES-008: 檔案操作**
+- 使用者可查看檔案詳情（名稱、大小、上傳時間、狀態、已解析欄位）
+- 使用者可刪除檔案（軟刪除，保留稽核記錄）
+- 刪除前需要確認對話框
 
 ---
 
-## 4. 跨版本的共同設計原則
+### 3.4 搜尋與問答 (Search)
 
-### 可追溯性
+**SEARCH-001: 問題輸入與對話**
+- 使用者可在 Issue Trace Search 頁面輸入支援問題
+- 支援多輪對話（提出問題 → 澄清 → 回答 → 反覆迭代）
+- 前端保留完整對話歷史
+
+**SEARCH-002: 澄清問題**
+- 當使用者提出的問題上下文不足時，系統主動提出澄清問題
+- 澄清問題格式：多選、自由文本、快速選項等
+- 使用者可回答澄清問題或跳過（如允許）
+- 澄清結果附加到使用者的原始問題上下文
+
+**SEARCH-003: 檢索與匹配**
+- 系統根據使用者問題（加上澄清結果）在已上傳檔案中進行向量檢索
+- 檢索返回相關度排序的片段
+- 檢索可應用信心度門限（例如只返回相似度 > 0.7 的結果）
+
+**SEARCH-004: 結構化答案**
+- 系統基於檢索結果產生 Issue Trace Answer
+- Answer 包含固定欄位：症狀、環境、根本原因、解決方案等（根據設計定義）
+- 每個欄位都附帶引用的來源片段和檔案
+
+**SEARCH-005: 答案狀態**
+- 系統支援 4 種主要答案狀態：
+  1. `clarifying` — 等待澄清問題的回答
+  2. `answering` — 正在生成答案
+  3. `lowConfidence` — 答案信心度低，需要使用者審查
+  4. `no_results` — 找不到相關檔案/片段
+- 各狀態需要明確的視覺和文字提示
+
+**SEARCH-006: 信心度與相似度**
+- 答案顯示信心度分數（例如 0-100%）
+- 引用的片段顯示相似度分數
+- 低信心度答案包含警告標示
+
+**SEARCH-007: Trace Tree**
+- 答案以樹形結構展示問題推理過程
+- Trace tree 支援展開/收合各分支
+- 每個節點顯示欄位名稱、值、相關來源
+
+**SEARCH-008: 無狀態後端**
+- 後端不保存使用者對話歷史
+- 前端負責維護對話上下文並隨每個請求送出
+- 每個檢索/答案生成請求都獨立處理
+
+---
+
+### 3.5 知識回饋 (Feedback)
+
+**FEEDBACK-001: 答案評分**
+- 在支援的 Issue Trace Answer 上顯示評分面板
+- 使用者可選擇評分（例如 1-5 星或好/中/差）
+- 未選擇評分前，Submit Feedback 按鈕被禁用
+
+**FEEDBACK-002: 快速標籤**
+- 使用者可選擇預定義的快速標籤（例如「相關」「不完整」「錯誤」等）
+- 支援多選標籤
+
+**FEEDBACK-003: 評論**
+- 使用者可輸入自由文本評論說明評分原因
+- 評論是可選的
+
+**FEEDBACK-004: AI 自我評估**
+- 使用者提交回饋後，系統自動觸發 AI 自我評估
+- AI 自評至少包含以下維度：
+  - 相關性（答案是否回答了使用者的問題）
+  - 準確性（答案是否正確）
+  - 完整性（答案是否全面）
+  - 可追溯性（答案是否包含清晰的來源）
+  - 可操作性（答案是否可被使用者付諸行動）
+- AI 自評返回各維度分數和總分
+
+**FEEDBACK-005: 回饋記錄**
+- 使用者提交的回饋被持久化到資料庫
+- 回饋記錄包含：評分、標籤、評論、AI 自評結果、時間戳、相關答案/查詢上下文
+- 回饋記錄支援查詢和檢視
+
+**FEEDBACK-006: 新問題建立**
+- 使用者可根據目前的答案建立新問題
+- 新問題包含：來源查詢、相關答案、已檢查的 Problem Trace 欄位、連結證據
+- 新問題被保存到資料庫並生成 ID
+
+**FEEDBACK-007: 問題建立確認**
+- 新問題建立成功後顯示確認提示
+- 提示包含新問題的 ID 和查看連結
+- 使用者可導航到新問題詳情頁面
+
+**FEEDBACK-008: 回饋歷史**
+- 使用者可檢視歷史回饋記錄
+- 支援按日期、答案狀態、評分篩選
+- 支援搜尋相關回饋
+
+---
+
+## 4. 功能依賴關係圖
+
+```
+                        ┌─────────────────┐
+                        │  AUTH (認證)    │
+                        │  - 登入/登出    │
+                        │  - 工作階段    │
+                        └────────┬────────┘
+                                 │
+                    ┌────────────┼────────────┐
+                    │            │            │
+          ┌─────────▼──┐  ┌──────▼──────┐  ┌─▼───────────┐
+          │ SETTINGS   │  │ FILES       │  │ SEARCH      │
+          │(個人化設定)│  │ (檔案管理)   │  │ (搜尋問答)   │
+          └────────────┘  └──────┬──────┘  └─┬───────────┘
+                                 │           │
+                                 └─────┬─────┘
+                                       │
+                              ┌────────▼────────┐
+                              │ FEEDBACK       │
+                              │ (知識回饋)      │
+                              └─────────────────┘
+```
+
+**依賴說明：**
+- **AUTH** 是基礎，所有功能都依賴認證
+- **SETTINGS** 獨立於其他功能（除 AUTH）
+- **FILES** 和 **SEARCH** 相互依賴：
+  - FILES 提供已索引的文件給 SEARCH 使用
+  - SEARCH 需要 FILES 中的文件才能進行檢索
+- **FEEDBACK** 依賴 SEARCH（需要答案才能評分）
+- **FILES** 完成後，SEARCH 才能完整運作
+
+---
+
+## 5. 版本分解 — 根據依賴關係推導
+
+基於上述依賴關係，產品版本按如下方式分解：
+
+### **Version 1: 基礎框架 + 認證 (Foundation & Authentication)**
+
+**功能集合：** AUTH（完整）+ 基礎 SETTINGS（語言/主題）
+
+**為什麼先做：**
+- 認證是所有其他功能的基礎
+- 個人化設定提升用戶體驗
+- 提供完整的登入/登出流程
+
+**包含的 FR：**
+- AUTH-001 ~ AUTH-007
+- SETTINGS-001, 004, 005, 006（語言、主題、狀態管理）
+
+**預期工作量：** 3-4 週
+
+**交付物：**
+- 登入/登出/工作階段管理完整
+- 多角色權限系統完整
+- 語言/主題選擇完整
+- 稽核日誌系統
+
+---
+
+### **Version 2: 個人化設定完成 (User Personalization)**
+
+**功能集合：** SETTINGS（完整）
+
+**為什麼接下來做：**
+- 依賴於 V1 的認證框架
+- 獨立於 FILES 和 SEARCH
+- 提升用戶滿意度
+
+**包含的 FR：**
+- SETTINGS-001 ~ SETTINGS-007
+
+**預期工作量：** 2-3 週
+
+**交付物：**
+- 顯示名稱編輯
+- 頭像上傳
+- 完整的個人設定 UI
+
+---
+
+### **Version 3: 檔案管理 (File Management)**
+
+**功能集合：** FILES（完整）
+
+**為什麼接下來做：**
+- 依賴於 V1 的認證框架
+- 為 V4 SEARCH 準備資料
+
+**包含的 FR：**
+- FILES-001 ~ FILES-008
+
+**預期工作量：** 3-4 週
+
+**交付物：**
+- 完整的上傳管線（Upload → Parsing → Indexing → Ready）
+- 檔案列表與管理
+- 文件分解和片段產生
+
+---
+
+### **Version 4: 搜尋與問答 (Search & QA)**
+
+**功能集合：** SEARCH（完整）
+
+**為什麼接下來做：**
+- 依賴於 V1 認證和 V3 檔案管理
+- 核心的用戶價值實現
+
+**包含的 FR：**
+- SEARCH-001 ~ SEARCH-008
+
+**預期工作量：** 4-5 週
+
+**交付物：**
+- 完整的 Issue Trace Search 流程
+- 澄清問題機制
+- 結構化答案生成
+- 信心度和相似度顯示
+
+---
+
+### **Version 5: 知識回饋 (Knowledge Feedback)**
+
+**功能集合：** FEEDBACK（完整）
+
+**為什麼最後做：**
+- 依賴於 V4 SEARCH 完成
+- 優化和學習迴圈
+
+**包含的 FR：**
+- FEEDBACK-001 ~ FEEDBACK-008
+
+**預期工作量：** 3-4 週
+
+**交付物：**
+- 答案評分面板
+- AI 自我評估系統
+- 新問題建立流程
+- 回饋歷史追蹤
+
+---
+
+## 6. 跨版本的共同設計原則
+
+### 可追溯性（Traceability）
 
 所有版本的設計都優先考慮證據可追溯性：
-- **V3 (File Upload)：** 檔案作為證據來源，保留穩定的檔案與片段識別資料
-- **V4 (Issue Trace Search)：** 答案的每個部分都保留證據可追溯性
-- **V5 (Knowledge Feedback)：** 回饋與新問題建立都保留來源查詢、答案、Problem Trace 與連結證據
+- **V3 (FILES)：** 檔案作為證據來源，保留穩定的檔案與片段識別資料
+- **V4 (SEARCH)：** 答案的每個部分都保留證據可追溯性（引用片段 ID、檔案名稱）
+- **V5 (FEEDBACK)：** 回饋與新問題建立都保留來源查詢、答案、Problem Trace 與連結證據
 
-### 無狀態後端設計
+### 無狀態後端設計（Stateless Backend）
 
 除了必要的持久化資料（使用者、檔案、回饋）外：
-- 後端對於使用者對話歷史記錄預設保持無狀態
+- 後端不保存使用者對話歷史
 - 前端負責維護對話上下文並隨請求送出
 - 每個請求都包含足夠的上下文以獨立處理
 
-### 權限强制
+### 權限強制（Permission Enforcement）
 
 所有權限檢查都必須在後端 API 強制執行，不能只依賴前端隱藏控制項。
 
-### UI 設計契約
+### UI 設計契約（UI Design Contract）
 
 所有 UI 都遵循 `docs/design/` 規格：
 - 版面配置和狀態設計
@@ -230,33 +467,176 @@
 
 ---
 
-## 5. 已確認的技術決策
+## 7. 已確認的技術決策
 
 ### 保留堆疊決策
 
-除非後來明確更改，否則以下決定應視為已確認：
+| 決策 | 狀態 | 理由 |
+|------|------|------|
+| 前端為 React SPA | ✅ 確認 | 客戶端支援、更好的互動性 |
+| 後端為 FastAPI REST API | ✅ 確認 | 現代化、型別安全、易於擴展 |
+| ChromaDB 向量檢索 | ✅ 確認 | 本地優先、可擴展、易於整合 |
+| SQLite 結構化資料 | ✅ 確認 | 開發便利、無需外部服務 |
+| OpenAI API 預設 LLM | ✅ 確認 | 功能完整、模型多樣 |
+| 本地可執行 | ✅ 確認 | 開發效率、降低初期部署複雜度 |
 
-| 決策                               | 狀態   | 理由                         |
-| ---------------------------------- | ------ | ---------------------------- |
-| 前端為 React SPA，不進行伺服器渲染 | ✅ 確認 | 客戶端支援、更好的互動性     |
-| 後端為 FastAPI REST API            | ✅ 確認 | 現代化、型別安全、易於擴展   |
-| ChromaDB 用於向量檢索              | ✅ 確認 | 本地優先、可擴展、易於整合   |
-| SQLite 用於結構化資料              | ✅ 確認 | 開發便利、無需外部服務       |
-| OpenAI API 作為預設 LLM 供應商     | ✅ 確認 | 功能完整、模型多樣           |
-| 專案保持本地可執行                 | ✅ 確認 | 開發效率、降低初期部署複雜度 |
+### 待決的技術選項
 
-### 需要後續決策的項目
-
-| 項目                               | 目前狀態 | 下游決策                 |
-| ---------------------------------- | -------- | ------------------------ |
-| JWT vs Opaque Token 格式           | ⏳ 未決   | V1 Authentication 實施時 |
-| Email Service (SendGrid/SMTP/Mock) | ⏳ 未決   | V1 或需郵件通知時        |
-| Session Storage (Database/Redis)   | ⏳ 未決   | 根據擴展性需求           |
-| 審計日誌實施範圍 (MVP/v2)          | ⏳ 未決   | 合規需求確認時           |
+| 項目 | 決策時機 | 選項 |
+|------|---------|------|
+| Token 格式 | V1 實施時 | JWT vs Opaque Token |
+| Email 服務 | V1 實施時 | SendGrid vs SMTP vs Mock |
+| Session 儲存 | V1 實施時 | Database vs Redis |
+| 審計日誌範圍 | V1/V2 確認 | MVP vs 完整版 |
 
 ---
 
-## 6. 文件使用順序
+## 8. UI 設計追蹤與缺失項目
+
+### Version 1 - Authentication & Access Management
+
+**需要的 UI 頁面：**
+
+| 頁面 | 檔案位置 | 狀態 | 待補項目 |
+|-----|---------|------|---------|
+| Login | docs/design/auth/login.html | ⏳ 進行中 | - |
+| User Management | docs/design/admin/user_management.html | ⏳ 進行中 | - |
+| 登出確認 Modal | docs/design/auth/logout_confirmation.html | ❌ 待建立 | 交互設計、視覺樣式 |
+| 帳號鎖定提示 | docs/design/auth/account_locked.html | ❌ 待建立 | 狀態指示、恢復流程 |
+| 403 錯誤頁 | docs/design/auth/unauthorized.html | ❌ 待建立 | 錯誤訊息、建議行動 |
+
+**待補項目：**
+- ⚠️ 角色權限矩陣的 UI 表示
+- ⚠️ 稽核日誌的檢視頁面（Admin 用）
+- ⚠️ 帳號狀態變更流程（啟用、停用、鎖定）
+
+---
+
+### Version 2 - User Personalization
+
+**需要的 UI 頁面：**
+
+| 頁面 | 檔案位置 | 狀態 | 待補項目 |
+|-----|---------|------|---------|
+| Personal Settings | docs/design/settings/personal_settings.html | ⏳ 進行中 | - |
+| 頭像上傳區域 | docs/design/settings/avatar_upload.html | ❌ 待建立 | 拖放、預覽、移除 |
+| 語言選擇 | docs/design/settings/language_selector.html | ❌ 待建立 | 下拉菜單、實時切換 |
+| 主題選擇 | docs/design/settings/theme_selector.html | ❌ 待建立 | 選項按鈕、即時預覽 |
+| 保存狀態 Toast | docs/design/settings/save_toast.html | ❌ 待建立 | 成功、失敗、載入中 |
+
+**待補項目：**
+- ⚠️ 未儲存變更的警告機制
+- ⚠️ 系統主題變更的即時監聽反饋
+- ⚠️ 頭像上傳的大小限制提示
+
+---
+
+### Version 3 - File Management
+
+**需要的 UI 頁面：**
+
+| 頁面 | 檔案位置 | 狀態 | 待補項目 |
+|-----|---------|------|---------|
+| File Upload | docs/design/files/file_upload.html | ⏳ 進行中 | - |
+| File List | docs/design/files/file_list.html | ⏳ 進行中 | - |
+| 上傳進度卡 | docs/design/files/upload_progress_card.html | ❌ 待建立 | 進度分段、錯誤狀態 |
+| 檔案詳情 | docs/design/files/file_metadata_detail.html | ❌ 待建立 | 欄位標籤、狀態時間軸 |
+| 解析失敗提示 | docs/design/files/parsing_error_modal.html | ❌ 待建立 | 錯誤訊息、重試選項 |
+
+**待補項目：**
+- ⚠️ 大檔案上傳的進度分段展示
+- ⚠️ 不支援格式的錯誤提示
+- ⚠️ 已解析欄位的可視化標籤
+- ⚠️ 檔案刪除確認流程
+
+---
+
+### Version 4 - Search & QA
+
+**需要的 UI 頁面：**
+
+| 頁面 | 檔案位置 | 狀態 | 待補項目 |
+|-----|---------|------|---------|
+| Issue Trace Search | docs/design/search/issue_trace_search.html | ⏳ 進行中 | - |
+| 澄清問題卡 | docs/design/search/clarifying_question_card.html | ❌ 待建立 | 問題呈現、快速回答 |
+| 結構化答案卡 | docs/design/search/structured_answer_card.html | ❌ 待建立 | 欄位佈局、引用顯示 |
+| Trace Tree | docs/design/search/trace_tree_view.html | ❌ 待建立 | 樹形結構、展開收合 |
+| 無結果狀態 | docs/design/search/no_results_state.html | ❌ 待建立 | 提示訊息、替代行動 |
+| 低信心警告 | docs/design/search/low_confidence_warning.html | ❌ 待建立 | 信心度視覺化 |
+
+**待補項目：**
+- ⚠️ 澄清問題的分支邏輯表示
+- ⚠️ 證據引用的點擊展開效果
+- ⚠️ 對話歷史的載入和滾動
+- ⚠️ 答案信心度百分比或顏色指示
+- ⚠️ 片段相似度分數展示
+
+---
+
+### Version 5 - Knowledge Feedback
+
+**需要的 UI 頁面：**
+
+| 頁面 | 檔案位置 | 狀態 | 待補項目 |
+|-----|---------|------|---------|
+| 評分面板 | docs/design/feedback/rating_panel.html | ❌ 待建立 | 評分按鈕、標籤、評論 |
+| AI 自評卡 | docs/design/feedback/ai_self_assessment_card.html | ❌ 待建立 | 維度視覺化、分數展示 |
+| 新問題 Modal | docs/design/feedback/new_issue_modal.html | ❌ 待建立 | 表單、欄位選擇、提交 |
+| 建立成功確認 | docs/design/feedback/issue_created_confirmation.html | ❌ 待建立 | ID 顯示、連結導航 |
+| 回饋歷史 | docs/design/feedback/feedback_history_view.html | ❌ 待建立 | 列表、篩選、搜尋 |
+
+**待補項目：**
+- ⚠️ 評分按鈕的設計（星號/數字/emoji）
+- ⚠️ 快速標籤的預設選項
+- ⚠️ AI 自評各維度的視覺化（進度條/圓形）
+- ⚠️ Problem Trace 欄位與原始欄位的映射
+- ⚠️ 回饋提交前的最終確認
+
+---
+
+### 共享 UI 元件庫
+
+| 元件 | 設計狀態 | 位置 |
+|-----|---------|------|
+| Button（各狀態） | ❌ 待建立 | docs/design/tokens/buttons.html |
+| Input 欄位 | ❌ 待建立 | docs/design/tokens/inputs.html |
+| Modal / Dialog | ❌ 待建立 | docs/design/tokens/modals.html |
+| Toast / Notification | ❌ 待建立 | docs/design/tokens/toasts.html |
+| Table 表格 | ❌ 待建立 | docs/design/tokens/tables.html |
+| Card 卡片 | ❌ 待建立 | docs/design/tokens/cards.html |
+| Badge / Tag | ❌ 待建立 | docs/design/tokens/badges.html |
+| Progress Bar | ❌ 待建立 | docs/design/tokens/progress.html |
+| Loader / Skeleton | ❌ 待建立 | docs/design/tokens/loaders.html |
+
+---
+
+### 待建立的設計系統文件
+
+- ⚠️ `docs/design/design-system.md` — 完整的設計系統規範
+- ⚠️ `docs/design/accessibility-guidelines.md` — WCAG 2.1 AA 合規指南
+- ⚠️ `docs/design/responsive-breakpoints.md` — 各裝置的響應式規則
+- ⚠️ `docs/design/interaction-patterns.md` — 常見互動模式（展開、拖放等）
+- ⚠️ `docs/design/design-tokens.md` — 色彩、排版、間距 token 定義
+
+---
+
+## 9. 成功條件
+
+本 goal 在以下情況下完成：
+
+- ✅ 產品願景已明確定義
+- ✅ 技術堆疊已確認並取得共識
+- ✅ 完整功能需求清單已列出（不區分版本）
+- ✅ 功能依賴關係圖已明確
+- ✅ 版本分解根據依賴關係自動推導
+- ✅ 每個版本的核心功能、UI 設計參考已定義
+- ✅ 可追溯性、無狀態後端等跨版本設計原則已確立
+- ✅ 文件使用順序已明確，便於新貢獻者快速上手
+- ✅ 後續 Objective、Task 和實施工作有清晰的依賴關係
+
+---
+
+## 10. 文件使用順序
 
 開始或復原工作時，請依照下列順序讀取：
 
@@ -266,236 +646,29 @@
 3. CLAUDE.md                                    # 本機 Claude 工作流程
 4. .adc/status.md                              # 目前開發狀態
 5. .adc/memory.md                              # 跨會話知識
-6. docs/formulation/goals/g00-product-goals-roadmap.md  # 本文件
+6. docs/formulation/goals/g01-product-goals-roadmap.md  # 本文件
 7. docs/engineering/architecture.md             # 技術架構深度
 8. docs/engineering/stack.md                    # 堆疊細節
-9. 相關 Goal 或 Objective 文件                  # 按版本順序
-10. 相關 UI 設計文件 (docs/design/u*.md)        # 正在實施的版本
+9. 相應版本的 Objective 文件                    # 按版本順序
+10. 相應版本的 UI 設計文件 (docs/design/)       # 正在實施的版本
 ```
-
----
-
-## 7. 預期的支援文件集合
-
-### 已提供的文件
-
-| 類型           | 檔案                                                            | 狀態                   |
-| -------------- | --------------------------------------------------------------- | ---------------------- |
-| **Goal**       | docs/formulation/goals/g00-product-goals-roadmap.md             | ✅ 本文件               |
-| **Intent**     | docs/formulation/intents/i02-saas-organization-onboarding.md    | ✅ 已有                 |
-| **Objective**  | docs/formulation/objectives/o02-saas-organization-onboarding.md | ✅ 已有                 |
-| **Spec**       | docs/specs/srs.md, sds.md, cas.md, cis.md, css.md, sts.md       | ✅ 已有                 |
-| **Design**     | docs/design/u02-saas-organization-onboarding.md                 | ✅ 已有                 |
-| **Tasks**      | docs/workflow/tasks/o02/t{01..15}-*.md                          | ✅ 已有 (15 tasks)      |
-| **Boundaries** | docs/workflow/boundaries/o02-t{01..15}-*.md                     | ✅ 已有 (15 boundaries) |
-
-### 待定的文件
-
-| 類型         | 檔案                                  | 預計時間   |
-| ------------ | ------------------------------------- | ---------- |
-| V1 Intent (G01)    | docs/formulation/intents/i01-authentication-access-management.md    | 本週   |
-| V1 Objective (G01) | docs/formulation/objectives/o01-authentication-access-management.md | 本週   |
-| V2-V5 Goals        | docs/formulation/goals/g{02..05}-*.md                              | V1 完成後 |
-| V2-V5 Intents      | docs/formulation/intents/i{02..05}-*.md                            | 按版本順序 |
-| V2-V5 Objectives   | docs/formulation/objectives/o{02..05}-*.md                         | 按版本順序 |
-
----
-
-## 8. UI 設計追蹤與缺失項目
-
-### V1 (Authentication & Access Management) - UI 設計
-
-**需要的 UI 頁面：**
-
-| UI 頁面 | 檔案位置 | 設計工具 | 狀態 | 備註 |
-|---------|---------|---------|------|------|
-| Login 頁面 | docs/design/auth/login.html | Figma/HTML | ⏳ 進行中 | 登入表單、錯誤狀態、載入中狀態 |
-| User Management 頁面 | docs/design/admin/user_management.html | Figma/HTML | ⏳ 進行中 | 帳號列表、狀態指示、角色編輯、刪除/停用操作 |
-| 登出確認 Modal | docs/design/auth/logout_confirmation.html | Figma/HTML | ⏳ 待建立 | 登出前確認 modal |
-| 帳號鎖定提示 | docs/design/auth/account_locked.html | Figma/HTML | ⏳ 待建立 | 帳號被鎖定時的通知頁面 |
-| 權限不足錯誤頁 | docs/design/auth/unauthorized.html | Figma/HTML | ⏳ 待建立 | 403 Forbidden 時的錯誤頁面 |
-
-**待補項目：**
-- ⚠️ 登出確認 modal 的交互設計
-- ⚠️ 帳號鎖定狀態的視覺提示
-- ⚠️ 角色權限矩陣的 UI 表示方法
-- ⚠️ 密碼重設流程的 UI（如適用）
-
----
-
-### V2 (Personal Interface Settings) - UI 設計
-
-**需要的 UI 頁面：**
-
-| UI 頁面 | 檔案位置 | 設計工具 | 狀態 | 備註 |
-|---------|---------|---------|------|------|
-| Personal Settings 頁面 | docs/design/settings/personal_settings.html | Figma/HTML | ⏳ 進行中 | 顯示名稱、頭像、語言、主題設定 |
-| 頭像上傳區域 | docs/design/settings/avatar_upload.html | Figma/HTML | ⏳ 待建立 | 拖放 / 選擇上傳、預覽、移除 |
-| 語言切換下拉菜單 | docs/design/settings/language_selector.html | Figma/HTML | ⏳ 待建立 | 語言選項、實時切換、保存狀態 |
-| 主題切換面板 | docs/design/settings/theme_selector.html | Figma/HTML | ⏳ 待建立 | Light / Dark / System 選項、實時預覽 |
-| 設定保存確認 Toast | docs/design/settings/save_confirmation.html | Figma/HTML | ⏳ 待建立 | 保存成功、失敗、載入中的提示 |
-
-**待補項目：**
-- ⚠️ 未儲存變更的警告機制
-- ⚠️ 系統主題變更監聽的 UI 反饋
-- ⚠️ 頭像上傳的檔案大小限制提示
-- ⚠️ 語言切換時的過渡效果
-
----
-
-### V3 (File Upload & List) - UI 設計
-
-**需要的 UI 頁面：**
-
-| UI 頁面 | 檔案位置 | 設計工具 | 狀態 | 備註 |
-|---------|---------|---------|------|------|
-| File Upload 頁面 | docs/design/files/file_upload.html | Figma/HTML | ⏳ 進行中 | 拖放區、檔案選擇、上傳佇列 |
-| File List 頁面 | docs/design/files/file_list.html | Figma/HTML | ⏳ 進行中 | 檔案表格、狀態指示、處理進度 |
-| 上傳進度卡 | docs/design/files/upload_progress_card.html | Figma/HTML | ⏳ 待建立 | 單個檔案的上傳進度、錯誤狀態 |
-| 檔案元資料顯示 | docs/design/files/file_metadata_detail.html | Figma/HTML | ⏳ 待建立 | 檔案詳情、已解析欄位、時間戳 |
-| 解析失敗 Modal | docs/design/files/parsing_error_modal.html | Figma/HTML | ⏳ 待建立 | 檔案解析失敗的錯誤提示和重試選項 |
-
-**待補項目：**
-- ⚠️ 大檔案上傳的進度分段展示
-- ⚠️ 檔案類型不支援的錯誤提示
-- ⚠️ 已解析欄位的可視化標籤系統
-- ⚠️ 檔案刪除確認流程
-
----
-
-### V4 (Issue Trace Conversation) - UI 設計
-
-**需要的 UI 頁面：**
-
-| UI 頁面 | 檔案位置 | 設計工具 | 狀態 | 備註 |
-|---------|---------|---------|------|------|
-| Issue Trace Search 頁面 | docs/design/search/issue_trace_search.html | Figma/HTML | ⏳ 進行中 | 問題輸入、對話歷史、答案卡 |
-| 澄清問題卡 | docs/design/search/clarifying_question_card.html | Figma/HTML | ⏳ 待建立 | 澄清問題呈現、快速回答選項 |
-| 結構化答案卡 | docs/design/search/structured_answer_card.html | Figma/HTML | ⏳ 待建立 | Issue Trace 欄位、Trace tree、引用 |
-| Trace Tree 展示 | docs/design/search/trace_tree_view.html | Figma/HTML | ⏳ 待建立 | 樹形結構、展開/收合、欄位標籤 |
-| 無結果提示 | docs/design/search/no_results_state.html | Figma/HTML | ⏳ 待建立 | 無匹配答案時的提示和替代行動 |
-| 低信心警告 | docs/design/search/low_confidence_warning.html | Figma/HTML | ⏳ 待建立 | 答案信心度指示、警告提示 |
-
-**待補項目：**
-- ⚠️ 澄清問題的分支邏輯 UI 表示
-- ⚠️ 證據引用的點擊展開效果
-- ⚠️ 對話歷史的滾動和載入舊訊息
-- ⚠️ 答案信心度視覺化（百分比/顏色）
-- ⚠️ 相似度指示的 UI 設計
-
----
-
-### V5 (Knowledge Feedback) - UI 設計
-
-**需要的 UI 頁面：**
-
-| UI 頁面 | 檔案位置 | 設計工具 | 狀態 | 備註 |
-|---------|---------|---------|------|------|
-| 答案評分面板 | docs/design/feedback/rating_panel.html | Figma/HTML | ⏳ 待建立 | 評分按鈕、快速標籤、評論文本框 |
-| AI 自評結果卡 | docs/design/feedback/ai_self_assessment_card.html | Figma/HTML | ⏳ 待建立 | 總分、多個品質維度顯示 |
-| 新問題建立 Modal | docs/design/feedback/new_issue_modal.html | Figma/HTML | ⏳ 待建立 | 問題表單、Problem Trace 欄位、提交 |
-| 問題建立成功確認 | docs/design/feedback/issue_created_confirmation.html | Figma/HTML | ⏳ 待建立 | 建立成功提示、問題連結、導航 |
-| 回饋歷史檢視 | docs/design/feedback/feedback_history_view.html | Figma/HTML | ⏳ 待建立 | 使用者提交的回饋記錄、篩選、搜尋 |
-
-**待補項目：**
-- ⚠️ 評分按鈕的視覺設計（星號/數字/emoji）
-- ⚠️ 快速標籤的預設選項和自訂方式
-- ⚠️ AI 自評各維度的視覺化展示（進度條/圓形/分數）
-- ⚠️ Problem Trace 欄位與原始答案欄位的映射 UI
-- ⚠️ 回饋提交前的最終確認流程
-
----
-
-### 設計資產共享清單
-
-**跨版本通用 UI 元件：**
-
-| 元件 | 需要的設計 | 狀態 | 位置 |
-|-----|-----------|------|------|
-| Button（各種大小和狀態） | Primary / Secondary / Tertiary | ⏳ 待建立 | docs/design/tokens/buttons.html |
-| Input 欄位（文本、密碼、數字） | 正常 / 焦點 / 禁用 / 錯誤狀態 | ⏳ 待建立 | docs/design/tokens/inputs.html |
-| Modal / Dialog | 標準尺寸、確認、警告 | ⏳ 待建立 | docs/design/tokens/modals.html |
-| Toast / Notification | 成功 / 失敗 / 警告 / 資訊 | ⏳ 待建立 | docs/design/tokens/toasts.html |
-| 表格（Table） | 排序 / 分頁 / 展開 | ⏳ 待建立 | docs/design/tokens/tables.html |
-| 卡片（Card） | 基本 / 互動 / 狀態指示 | ⏳ 待建立 | docs/design/tokens/cards.html |
-| 標籤（Badge / Tag） | 各種顏色和大小 | ⏳ 待建立 | docs/design/tokens/badges.html |
-| 進度條（Progress Bar） | 線性 / 圓形 | ⏳ 待建立 | docs/design/tokens/progress.html |
-| 載入中狀態（Skeleton / Spinner） | 各種形式 | ⏳ 待建立 | docs/design/tokens/loaders.html |
-
-**設計系統 Token：**
-
-- 色彩系統（Light / Dark 主題）
-- 排版（字體、大小、行高、粗細）
-- 間距（margin, padding 標準化）
-- 圓角（border-radius 標準化）
-- 陰影（深度和層級）
-- 轉換和動畫（時間、緩動函數）
-
-**需要補充的文件：**
-- ⚠️ docs/design/design-system.md - 完整的設計系統文件
-- ⚠️ docs/design/accessibility-guidelines.md - WCAG 2.1 AA 合規指南
-- ⚠️ docs/design/responsive-breakpoints.md - 各裝置的響應式規則
-- ⚠️ docs/design/interaction-patterns.md - 常見互動模式（展開/收合、拖放等）
-
----
-
-### 設計回饋和待決項目
-
-**設計評審清單（Checkpoint）：**
-
-1. **色彩無障礙檢查**
-   - 色盲友善的色彩對比檢查
-   - 不仰賴色彩傳達資訊（配合圖標、文本）
-
-2. **鍵盤導航與焦點管理**
-   - 所有互動元素可透過 Tab 鍵訪問
-   - 焦點指示器清晰可見
-
-3. **螢幕閱讀器相容性**
-   - ARIA label 和 role 完整
-   - 表格標題和關聯正確
-
-4. **動畫與過渡**
-   - 提供 `prefers-reduced-motion` 支援
-   - 所有動畫時間在 200-400ms 之間
-
-5. **響應式驗證**
-   - Mobile (< 768px)、Tablet (768-1023px)、Desktop (≥ 1024px)
-   - 觸摸目標大小 ≥ 44x44px
-
-6. **明確的錯誤和成功狀態**
-   - 各狀態都有視覺區別和文字提示
-   - 表單驗證錯誤清晰且可操作
-
----
-
-## 10. 成功條件
-
-本 goal 在以下情況下完成：
-
-- ✅ 產品願景已明確定義
-- ✅ 技術堆疊已確認並取得共識
-- ✅ 5 個版本的功能目標已清楚描述
-- ✅ 每個版本的核心功能、UI 設計參考與成功標準已定義
-- ✅ 可追溯性、無狀態後端、權限强制等跨版本設計原則已確立
-- ✅ 文件使用順序已明確，便於新貢獻者快速上手
-- ✅ 後續 Objective、Task 和實施工作有清晰的依賴關係
 
 ---
 
 ## 11. 下游工作
 
-| 工作項目                           | 優先級 | 預計開始      |
-| ---------------------------------- | ------ | ------------- |
-| V1 (G01) 詳細 Objective 與任務規劃 | 🔴 高   | 立即          |
-| V1 (G01) UI 設計完成               | 🔴 高   | 立即          |
-| V1 (G01) 實施與測試                | 🔴 高   | 規劃後 3-4 周 |
-| V2-V5 Goal 詳細規劃                | 🟡 中   | V1 完成後     |
-| 技術背景文件更新                   | 🟡 中   | 持續更新      |
-| 審計日誌與合規需求評估             | 🟡 中   | V1 完成後     |
+| 工作項目 | 優先級 | 預計開始 | 依賴 |
+|---------|--------|---------|------|
+| **V1 Objective 規劃** | 🔴 高 | 立即 | 本 Goal 完成 |
+| **V1 UI 設計完成** | 🔴 高 | 本週 | 本 Goal 完成 |
+| **V1 實施與測試** | 🔴 高 | 規劃完成後 | V1 Objective + UI Design |
+| **V2-V5 Goal 規劃** | 🟡 中 | V1 50% 時 | V1 開發進度 |
+| **設計系統文件** | 🟡 中 | V1 實施時 | 本 Goal 完成 |
+| **技術背景文件更新** | 🟡 中 | 持續 | 各版本進度 |
 
 ---
 
 **文件建立日期：** 2026-08-14  
-**最後更新：** 2026-08-14  
+**上次更新：** 2026-08-14  
+**版本：** 2.0 (Requirement-First Approach)  
 **維護者：** Software Issue Assistant Team
