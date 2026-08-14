@@ -3,8 +3,9 @@
 **ID:** g01-product-goals-roadmap  
 **Track:** requirement + technical  
 **Date:** 2026-08-14  
-**Status:** draft  
+**Status:** clarified  
 **Version:** Comprehensive Roadmap v2.0 (Requirement-First)  
+**澄清面試記錄：** docs/workflow/interviews/i00-g00-product-goals-roadmap.md  
 
 ---
 
@@ -24,14 +25,16 @@
 
 ### 已確認的技術方向
 
-| 層級 | 技術 | 決策 |
-|-----|------|------|
-| **前端** | React + TypeScript | SPA 架構，不進行伺服器渲染 |
-| **後端** | Python 3.12 + FastAPI | REST API 架構 |
-| **向量檢索** | ChromaDB | 本地優先、可擴展的向量存儲 |
-| **結構化儲存** | SQLite | 應用程式資料、元資料、稽核日誌 |
-| **AI & 嵌入** | OpenAI API | 預設 LLM 和嵌入模型提供商 |
-| **開發模式** | 本地優先 | 從 ADC 文件重建、`.adc/`、`AGENTS.md`、`CLAUDE.md` 存在於本地開發分支 |
+| 層級           | 技術                  | 決策                                                                  |
+| -------------- | --------------------- | --------------------------------------------------------------------- |
+| **前端**       | React + TypeScript    | SPA 架構，不進行伺服器渲染                                            |
+| **後端**       | Python 3.12 + FastAPI | REST API 架構                                                         |
+| **向量檢索**   | ChromaDB              | 本地優先、可擴展的向量存儲                                            |
+| **結構化儲存** | SQLite                | 應用程式資料、元資料、工作階段、稽核日誌（無需 Redis）                |
+| **AI & 嵌入**  | OpenAI API            | 預設 LLM 和嵌入模型提供商                                             |
+| **工作階段**   | JWT Token             | 無狀態認證，支援 OSS 自主部署                                         |
+| **郵件服務**   | 用戶自配 SMTP         | 用戶提供 SMTP 伺服器參數，系統負責寄信邏輯（無外部依賴）              |
+| **開發模式**   | 本地優先              | 從 ADC 文件重建、`.adc/`、`AGENTS.md`、`CLAUDE.md` 存在於本地開發分支 |
 
 ### 預期的主要程式碼區域
 
@@ -81,10 +84,12 @@
 - 登出後自動導向登入頁面 (`/login`)
 - 提供確認對話框避免誤點
 
-**AUTH-003: 工作階段管理**
+**AUTH-003: 工作階段管理 (JWT-based)**
+- 採用 JWT（JSON Web Token）進行無狀態工作階段管理
 - 工作階段具有明確的過期時間（例如 1 小時）
 - 工作階段過期時自動導向登入頁面
 - 前端可透過 Token 檢查工作階段狀態
+- JWT 設計理由：OSS 自主部署場景下，JWT 提供無狀態運作，無需額外服務（如 Redis）
 
 **AUTH-004: 受保護路由與授權**
 - 未驗證使用者無法訪問受保護頁面（自動重導 `/login`）
@@ -106,7 +111,17 @@
 - 記錄所有登入嘗試（成功和失敗）
 - 記錄帳號狀態變更（啟用、停用、鎖定、解鎖）
 - 記錄重要權限異動
-- 稽核日誌包含時間戳、使用者、操作類型、結果
+- 稽核日誌包含：時間戳、使用者、操作類型、結果
+- **儲存政策：** 自動保留 90 天，之後自動刪除舊記錄
+- **存取控制：** Admin 角色只讀，Member 無法存取
+- **隱私設計：** 不記錄 IP 位址或 User-Agent，僅保存基本操作資訊
+
+**AUTH-008: 郵件服務配置（SMTP）**
+- 系統提供郵件服務（密碼重設、通知等）
+- 用戶在系統設定中自行配置 SMTP 伺服器參數：主機名、埠、使用者名稱、密碼
+- Admin 可在設定頁面進行 SMTP 連線測試
+- 系統支援明文和 TLS/SSL 加密連線
+- 郵件發送失敗時記錄錯誤日誌，不阻斷使用者操作
 
 ---
 
@@ -204,11 +219,14 @@
 - 支援多輪對話（提出問題 → 澄清 → 回答 → 反覆迭代）
 - 前端保留完整對話歷史
 
-**SEARCH-002: 澄清問題**
+**SEARCH-002: 澄清問題（無輪數限制）**
 - 當使用者提出的問題上下文不足時，系統主動提出澄清問題
 - 澄清問題格式：多選、自由文本、快速選項等
 - 使用者可回答澄清問題或跳過（如允許）
 - 澄清結果附加到使用者的原始問題上下文
+- **澄清深度政策：** 無輪數限制，質量優先；持續澄清直到 15 個 RAG 欄位充分清晰為止
+- **設計目的：** 透徹診斷（非快速回答），每輪澄清補充缺失的 RAG 欄位資訊
+- **用戶控制：** 用戶可在任何時間跳過澄清，直接進行檢索
 
 **SEARCH-003: 檢索與匹配**
 - 系統根據使用者問題（加上澄清結果）在已上傳檔案中進行向量檢索
@@ -229,9 +247,14 @@
 - 各狀態需要明確的視覺和文字提示
 
 **SEARCH-006: 信心度與相似度**
-- 答案顯示信心度分數（例如 0-100%）
+- 答案顯示信心度分數（0-100%）基於檢索結果的平均相似度 + 結果數量加權
+- **信心度分級：**
+  - 相似度 > 0.8 → 高信心度
+  - 相似度 0.6-0.8 → 中信心度
+  - 相似度 < 0.6 → 低信心度（顯示警告）
 - 引用的片段顯示相似度分數
-- 低信心度答案包含警告標示
+- 低信心度答案（< 0.6）包含視覺警告標示，提醒用戶審查
+- **視覺呈現：** 百分比 + 色彩/圖示指示器
 
 **SEARCH-007: Trace Tree**
 - 答案以樹形結構展示問題推理過程
@@ -275,10 +298,15 @@
 - 回饋記錄包含：評分、標籤、評論、AI 自評結果、時間戳、相關答案/查詢上下文
 - 回饋記錄支援查詢和檢視
 
-**FEEDBACK-006: 新問題建立**
+**FEEDBACK-006: 新問題建立與知識自我改進**
 - 使用者可根據目前的答案建立新問題
 - 新問題包含：來源查詢、相關答案、已檢查的 Problem Trace 欄位、連結證據
 - 新問題被保存到資料庫並生成 ID
+- **知識自我改進機制：** 澄清過程中補充的缺失 RAG 欄位（15 欄中的新欄位）自動建立「補充票」
+  - 補充票記錄：新增的欄位資訊、源文件參考
+  - 狀態：待驗證（Admin 審核）
+  - 驗證後：原文件更新，欄位覆蓋度增加，下次相似查詢將檢索更完整的文件
+  - 目的：建立持續迴圈，每次澄清都豐富知識庫
 
 **FEEDBACK-007: 問題建立確認**
 - 新問題建立成功後顯示確認提示
@@ -341,7 +369,7 @@
 - 提供完整的登入/登出流程
 
 **包含的 FR：**
-- AUTH-001 ~ AUTH-007
+- AUTH-001 ~ AUTH-008
 - SETTINGS-001, 004, 005, 006（語言、主題、狀態管理）
 
 **預期工作量：** 3-4 週
@@ -469,25 +497,29 @@
 
 ## 7. 已確認的技術決策
 
-### 保留堆疊決策
+### 堆疊決策（來自 Goal 澄清面試 i00）
 
-| 決策 | 狀態 | 理由 |
-|------|------|------|
-| 前端為 React SPA | ✅ 確認 | 客戶端支援、更好的互動性 |
-| 後端為 FastAPI REST API | ✅ 確認 | 現代化、型別安全、易於擴展 |
-| ChromaDB 向量檢索 | ✅ 確認 | 本地優先、可擴展、易於整合 |
-| SQLite 結構化資料 | ✅ 確認 | 開發便利、無需外部服務 |
-| OpenAI API 預設 LLM | ✅ 確認 | 功能完整、模型多樣 |
-| 本地可執行 | ✅ 確認 | 開發效率、降低初期部署複雜度 |
+| 決策                    | 狀態   | 理由                                                   | 參考文件           |
+| ----------------------- | ------ | ------------------------------------------------------ | ------------------ |
+| 前端為 React SPA        | ✅ 確認 | 客戶端支援、更好的互動性                               | g00-product-goals  |
+| 後端為 FastAPI REST API | ✅ 確認 | 現代化、型別安全、易於擴展                             | g00-product-goals  |
+| ChromaDB 向量檢索       | ✅ 確認 | 本地優先、可擴展、易於整合                             | g00-product-goals  |
+| **SQLite 結構化資料**   | ✅ 確認 | 工作階段 + 結構化資料 + 稽核日誌；無需 Redis（OSS部署）| i00 Q3 決定        |
+| OpenAI API 預設 LLM     | ✅ 確認 | 功能完整、模型多樣                                     | g00-product-goals  |
+| 本地可執行              | ✅ 確認 | 開發效率、降低初期部署複雜度（用戶自主安裝）          | g00-product-goals  |
+| **JWT Token 認證**      | ✅ 確認 | 無狀態工作階段管理，支援 OSS 自主部署（無需服務端狀態）| i00 Q1 決定        |
+| **用戶自配 SMTP 郵件**  | ✅ 確認 | 系統內建郵件邏輯，用戶自行設定 SMTP 參數（無外部依賴）| i00 Q2 決定        |
+| **稽核日誌 90 天保留**  | ✅ 確認 | Admin 可讀，Member 無法存取；不記錄 IP/UA              | i00 Q4 決定        |
 
-### 待決的技術選項
+### 澄清問題設計（來自 Goal 澄清面試 i00）
 
-| 項目 | 決策時機 | 選項 |
-|------|---------|------|
-| Token 格式 | V1 實施時 | JWT vs Opaque Token |
-| Email 服務 | V1 實施時 | SendGrid vs SMTP vs Mock |
-| Session 儲存 | V1 實施時 | Database vs Redis |
-| 審計日誌範圍 | V1/V2 確認 | MVP vs 完整版 |
+| 項目           | 決策                          | 參考       |
+| -------------- | ----------------------------- | ---------- |
+| 澄清輪數       | 無限制，質量優先              | i00 Q5     |
+| 信心度計算     | 平均相似度 + 結果數量加權      | i00 Q6     |
+| 信心度門限     | < 0.6 顯示警告                | i00 Q6     |
+| 新問題流程     | 自動建立補充票，豐富 RAG 欄位 | i00 Q7     |
+| RAG 欄位總數   | 15 個標準欄位                 | 系統設計   |
 
 ---
 
@@ -497,18 +529,20 @@
 
 **需要的 UI 頁面：**
 
-| 頁面 | 檔案位置 | 狀態 | 待補項目 |
-|-----|---------|------|---------|
-| Login | docs/design/auth/login.html | ⏳ 進行中 | - |
-| User Management | docs/design/admin/user_management.html | ⏳ 進行中 | - |
-| 登出確認 Modal | docs/design/auth/logout_confirmation.html | ❌ 待建立 | 交互設計、視覺樣式 |
-| 帳號鎖定提示 | docs/design/auth/account_locked.html | ❌ 待建立 | 狀態指示、恢復流程 |
-| 403 錯誤頁 | docs/design/auth/unauthorized.html | ❌ 待建立 | 錯誤訊息、建議行動 |
+| 頁面            | 檔案位置                                  | 狀態     | 待補項目           |
+| --------------- | ----------------------------------------- | -------- | ------------------ |
+| Login           | docs/design/auth/login.html               | ⏳ 進行中 | -                  |
+| User Management | docs/design/admin/user_management.html    | ⏳ 進行中 | -                  |
+| SMTP 設定       | docs/design/admin/smtp_settings.html      | ❌ 待建立 | 表單、測試按鈕     |
+| 登出確認 Modal  | docs/design/auth/logout_confirmation.html | ❌ 待建立 | 交互設計、視覺樣式 |
+| 帳號鎖定提示    | docs/design/auth/account_locked.html      | ❌ 待建立 | 狀態指示、恢復流程 |
+| 403 錯誤頁      | docs/design/auth/unauthorized.html        | ❌ 待建立 | 錯誤訊息、建議行動 |
 
 **待補項目：**
 - ⚠️ 角色權限矩陣的 UI 表示
 - ⚠️ 稽核日誌的檢視頁面（Admin 用）
 - ⚠️ 帳號狀態變更流程（啟用、停用、鎖定）
+- ⚠️ SMTP 連線測試的結果提示
 
 ---
 
@@ -516,13 +550,13 @@
 
 **需要的 UI 頁面：**
 
-| 頁面 | 檔案位置 | 狀態 | 待補項目 |
-|-----|---------|------|---------|
-| Personal Settings | docs/design/settings/personal_settings.html | ⏳ 進行中 | - |
-| 頭像上傳區域 | docs/design/settings/avatar_upload.html | ❌ 待建立 | 拖放、預覽、移除 |
-| 語言選擇 | docs/design/settings/language_selector.html | ❌ 待建立 | 下拉菜單、實時切換 |
-| 主題選擇 | docs/design/settings/theme_selector.html | ❌ 待建立 | 選項按鈕、即時預覽 |
-| 保存狀態 Toast | docs/design/settings/save_toast.html | ❌ 待建立 | 成功、失敗、載入中 |
+| 頁面              | 檔案位置                                    | 狀態     | 待補項目           |
+| ----------------- | ------------------------------------------- | -------- | ------------------ |
+| Personal Settings | docs/design/settings/personal_settings.html | ⏳ 進行中 | -                  |
+| 頭像上傳區域      | docs/design/settings/avatar_upload.html     | ❌ 待建立 | 拖放、預覽、移除   |
+| 語言選擇          | docs/design/settings/language_selector.html | ❌ 待建立 | 下拉菜單、實時切換 |
+| 主題選擇          | docs/design/settings/theme_selector.html    | ❌ 待建立 | 選項按鈕、即時預覽 |
+| 保存狀態 Toast    | docs/design/settings/save_toast.html        | ❌ 待建立 | 成功、失敗、載入中 |
 
 **待補項目：**
 - ⚠️ 未儲存變更的警告機制
@@ -535,13 +569,13 @@
 
 **需要的 UI 頁面：**
 
-| 頁面 | 檔案位置 | 狀態 | 待補項目 |
-|-----|---------|------|---------|
-| File Upload | docs/design/files/file_upload.html | ⏳ 進行中 | - |
-| File List | docs/design/files/file_list.html | ⏳ 進行中 | - |
-| 上傳進度卡 | docs/design/files/upload_progress_card.html | ❌ 待建立 | 進度分段、錯誤狀態 |
-| 檔案詳情 | docs/design/files/file_metadata_detail.html | ❌ 待建立 | 欄位標籤、狀態時間軸 |
-| 解析失敗提示 | docs/design/files/parsing_error_modal.html | ❌ 待建立 | 錯誤訊息、重試選項 |
+| 頁面         | 檔案位置                                    | 狀態     | 待補項目             |
+| ------------ | ------------------------------------------- | -------- | -------------------- |
+| File Upload  | docs/design/files/file_upload.html          | ⏳ 進行中 | -                    |
+| File List    | docs/design/files/file_list.html            | ⏳ 進行中 | -                    |
+| 上傳進度卡   | docs/design/files/upload_progress_card.html | ❌ 待建立 | 進度分段、錯誤狀態   |
+| 檔案詳情     | docs/design/files/file_metadata_detail.html | ❌ 待建立 | 欄位標籤、狀態時間軸 |
+| 解析失敗提示 | docs/design/files/parsing_error_modal.html  | ❌ 待建立 | 錯誤訊息、重試選項   |
 
 **待補項目：**
 - ⚠️ 大檔案上傳的進度分段展示
@@ -555,14 +589,14 @@
 
 **需要的 UI 頁面：**
 
-| 頁面 | 檔案位置 | 狀態 | 待補項目 |
-|-----|---------|------|---------|
-| Issue Trace Search | docs/design/search/issue_trace_search.html | ⏳ 進行中 | - |
-| 澄清問題卡 | docs/design/search/clarifying_question_card.html | ❌ 待建立 | 問題呈現、快速回答 |
-| 結構化答案卡 | docs/design/search/structured_answer_card.html | ❌ 待建立 | 欄位佈局、引用顯示 |
-| Trace Tree | docs/design/search/trace_tree_view.html | ❌ 待建立 | 樹形結構、展開收合 |
-| 無結果狀態 | docs/design/search/no_results_state.html | ❌ 待建立 | 提示訊息、替代行動 |
-| 低信心警告 | docs/design/search/low_confidence_warning.html | ❌ 待建立 | 信心度視覺化 |
+| 頁面               | 檔案位置                                         | 狀態     | 待補項目           |
+| ------------------ | ------------------------------------------------ | -------- | ------------------ |
+| Issue Trace Search | docs/design/search/issue_trace_search.html       | ⏳ 進行中 | -                  |
+| 澄清問題卡         | docs/design/search/clarifying_question_card.html | ❌ 待建立 | 問題呈現、快速回答 |
+| 結構化答案卡       | docs/design/search/structured_answer_card.html   | ❌ 待建立 | 欄位佈局、引用顯示 |
+| Trace Tree         | docs/design/search/trace_tree_view.html          | ❌ 待建立 | 樹形結構、展開收合 |
+| 無結果狀態         | docs/design/search/no_results_state.html         | ❌ 待建立 | 提示訊息、替代行動 |
+| 低信心警告         | docs/design/search/low_confidence_warning.html   | ❌ 待建立 | 信心度視覺化       |
 
 **待補項目：**
 - ⚠️ 澄清問題的分支邏輯表示
@@ -577,13 +611,13 @@
 
 **需要的 UI 頁面：**
 
-| 頁面 | 檔案位置 | 狀態 | 待補項目 |
-|-----|---------|------|---------|
-| 評分面板 | docs/design/feedback/rating_panel.html | ❌ 待建立 | 評分按鈕、標籤、評論 |
-| AI 自評卡 | docs/design/feedback/ai_self_assessment_card.html | ❌ 待建立 | 維度視覺化、分數展示 |
-| 新問題 Modal | docs/design/feedback/new_issue_modal.html | ❌ 待建立 | 表單、欄位選擇、提交 |
-| 建立成功確認 | docs/design/feedback/issue_created_confirmation.html | ❌ 待建立 | ID 顯示、連結導航 |
-| 回饋歷史 | docs/design/feedback/feedback_history_view.html | ❌ 待建立 | 列表、篩選、搜尋 |
+| 頁面         | 檔案位置                                             | 狀態     | 待補項目             |
+| ------------ | ---------------------------------------------------- | -------- | -------------------- |
+| 評分面板     | docs/design/feedback/rating_panel.html               | ❌ 待建立 | 評分按鈕、標籤、評論 |
+| AI 自評卡    | docs/design/feedback/ai_self_assessment_card.html    | ❌ 待建立 | 維度視覺化、分數展示 |
+| 新問題 Modal | docs/design/feedback/new_issue_modal.html            | ❌ 待建立 | 表單、欄位選擇、提交 |
+| 建立成功確認 | docs/design/feedback/issue_created_confirmation.html | ❌ 待建立 | ID 顯示、連結導航    |
+| 回饋歷史     | docs/design/feedback/feedback_history_view.html      | ❌ 待建立 | 列表、篩選、搜尋     |
 
 **待補項目：**
 - ⚠️ 評分按鈕的設計（星號/數字/emoji）
@@ -596,17 +630,17 @@
 
 ### 共享 UI 元件庫
 
-| 元件 | 設計狀態 | 位置 |
-|-----|---------|------|
-| Button（各狀態） | ❌ 待建立 | docs/design/tokens/buttons.html |
-| Input 欄位 | ❌ 待建立 | docs/design/tokens/inputs.html |
-| Modal / Dialog | ❌ 待建立 | docs/design/tokens/modals.html |
-| Toast / Notification | ❌ 待建立 | docs/design/tokens/toasts.html |
-| Table 表格 | ❌ 待建立 | docs/design/tokens/tables.html |
-| Card 卡片 | ❌ 待建立 | docs/design/tokens/cards.html |
-| Badge / Tag | ❌ 待建立 | docs/design/tokens/badges.html |
-| Progress Bar | ❌ 待建立 | docs/design/tokens/progress.html |
-| Loader / Skeleton | ❌ 待建立 | docs/design/tokens/loaders.html |
+| 元件                 | 設計狀態 | 位置                             |
+| -------------------- | -------- | -------------------------------- |
+| Button（各狀態）     | ❌ 待建立 | docs/design/tokens/buttons.html  |
+| Input 欄位           | ❌ 待建立 | docs/design/tokens/inputs.html   |
+| Modal / Dialog       | ❌ 待建立 | docs/design/tokens/modals.html   |
+| Toast / Notification | ❌ 待建立 | docs/design/tokens/toasts.html   |
+| Table 表格           | ❌ 待建立 | docs/design/tokens/tables.html   |
+| Card 卡片            | ❌ 待建立 | docs/design/tokens/cards.html    |
+| Badge / Tag          | ❌ 待建立 | docs/design/tokens/badges.html   |
+| Progress Bar         | ❌ 待建立 | docs/design/tokens/progress.html |
+| Loader / Skeleton    | ❌ 待建立 | docs/design/tokens/loaders.html  |
 
 ---
 
@@ -657,14 +691,14 @@
 
 ## 11. 下游工作
 
-| 工作項目 | 優先級 | 預計開始 | 依賴 |
-|---------|--------|---------|------|
-| **V1 Objective 規劃** | 🔴 高 | 立即 | 本 Goal 完成 |
-| **V1 UI 設計完成** | 🔴 高 | 本週 | 本 Goal 完成 |
-| **V1 實施與測試** | 🔴 高 | 規劃完成後 | V1 Objective + UI Design |
-| **V2-V5 Goal 規劃** | 🟡 中 | V1 50% 時 | V1 開發進度 |
-| **設計系統文件** | 🟡 中 | V1 實施時 | 本 Goal 完成 |
-| **技術背景文件更新** | 🟡 中 | 持續 | 各版本進度 |
+| 工作項目              | 優先級 | 預計開始   | 依賴                     |
+| --------------------- | ------ | ---------- | ------------------------ |
+| **V1 Objective 規劃** | 🔴 高   | 立即       | 本 Goal 完成             |
+| **V1 UI 設計完成**    | 🔴 高   | 本週       | 本 Goal 完成             |
+| **V1 實施與測試**     | 🔴 高   | 規劃完成後 | V1 Objective + UI Design |
+| **V2-V5 Goal 規劃**   | 🟡 中   | V1 50% 時  | V1 開發進度              |
+| **設計系統文件**      | 🟡 中   | V1 實施時  | 本 Goal 完成             |
+| **技術背景文件更新**  | 🟡 中   | 持續       | 各版本進度               |
 
 ---
 
