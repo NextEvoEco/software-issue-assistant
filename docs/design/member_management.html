@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav app-nav">
+    <span class="nav-brand">Acme Corp</span>
+    <button type="button" class="btn btn-ghost" style="color:inherit;" data-tab="overview">Overview</button>
+      <button type="button" class="btn btn-ghost" style="color:var(--color-accent);" data-tab="members">Members</button>
+      <button type="button" class="btn btn-ghost" style="color:inherit;" data-tab="products">Products</button>
+      <button type="button" class="btn btn-ghost" style="color:inherit;" data-tab="settings">Settings</button>
+    <div style="width:32px;height:32px;border-radius:50%;background:var(--color-accent-800);color:var(--color-accent-100);display:flex;align-items:center;justify-content:center;font-size:13px;margin-left:var(--space-4);">A</div>
+  </nav>
+<main class="app-main">
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:var(--space-4);">
+    <div><h2 style="margin-bottom:var(--space-1);">Members</h2><p style="opacity:0.7;margin:0;">Invite and manage team members</p></div>
+    <button type="button" class="btn btn-primary" id="invite-btn">+ Invite Member</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
+    <span class="tag tag-neutral">3 slots available</span>
+    <span style="font-size:13px;opacity:0.7;">3 active members (out of 6 allowed)</span>
+  </div>
+  <table class="table">
+    <thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr><td>admin@acme.com</td><td><span class="tag tag-accent-2">Admin</span></td><td><span class="tag tag-accent">Active</span></td><td><div style="display:flex;gap:6px;flex-wrap:wrap;"></div></td></tr>
+            <tr><td>jane.lee@acme.com</td><td><span class="tag tag-neutral">Member</span></td><td><span class="tag tag-accent">Active</span></td><td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-ghost" style="font-size:12px;padding:3px 7px;">Deactivate</button></div></td></tr>
+            <tr><td>noor.khan@acme.com</td><td><span class="tag tag-neutral">Member</span></td><td><span class="tag tag-accent">Active</span></td><td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-ghost" style="font-size:12px;padding:3px 7px;">Deactivate</button></div></td></tr>
+            <tr><td>sam.oduya@acme.com</td><td><span class="tag tag-neutral">Member</span></td><td><span class="tag tag-outline">Invited</span></td><td><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-ghost" style="font-size:12px;padding:3px 7px;">Resend</button><button type="button" class="btn btn-ghost" style="font-size:12px;padding:3px 7px;">Edit Email</button><button type="button" class="btn btn-ghost" style="font-size:12px;padding:3px 7px;">Delete</button></div></td></tr>
+            <tr><td>chris.park@acme.com</td><td><span class="tag tag-neutral">Member</span></td><td><span class="tag tag-neutral">Deactivated</span></td><td><div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="text-muted" style="font-size:12px;">—</span></div></td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

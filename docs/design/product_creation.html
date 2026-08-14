@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create Product</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav app-nav">
+    <span class="nav-brand">Acme Corp</span>
+    <button type="button" class="btn btn-ghost" style="color:inherit;" data-tab="overview">Overview</button>
+      <button type="button" class="btn btn-ghost" style="color:inherit;" data-tab="members">Members</button>
+      <button type="button" class="btn btn-ghost" style="color:var(--color-accent);" data-tab="products">Products</button>
+      <button type="button" class="btn btn-ghost" style="color:inherit;" data-tab="settings">Settings</button>
+    <div style="width:32px;height:32px;border-radius:50%;background:var(--color-accent-800);color:var(--color-accent-100);display:flex;align-items:center;justify-content:center;font-size:13px;margin-left:var(--space-4);">A</div>
+  </nav>
+<main class="app-main">
+  <h2 style="margin-bottom:calc(var(--space-6) * 1.2);">Create Product</h2>
+  <div style="max-width:480px;">
+    <form id="product-form">
+      <div class="field" style="margin-bottom:var(--space-4);">
+        <label for="prod-name">Product Name *</label>
+        <input class="input" id="prod-name" placeholder="Document AI" maxlength="200">
+        <div class="oi-count">0/200</div>
+      </div>
+      <div class="field" style="margin-bottom:var(--space-4);">
+        <label for="prod-desc">Description (optional)</label>
+        <textarea class="input" id="prod-desc" rows="4" placeholder="e.g., RAG-powered document analysis and retrieval..." maxlength="1000"></textarea>
+        <div class="oi-count">0/1000</div>
+      </div>
+      <div class="oi-actrow">
+        <button type="button" class="btn btn-secondary">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Product</button>
+      </div>
+    </form>
+  </div>
+</main>
+</body>
+</html>

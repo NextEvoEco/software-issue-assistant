@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply for Organization</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav app-nav">
+  <span class="nav-brand">Nocturne</span>
+  <span style="opacity:0.6;font-size:14px;">Apply for Organization</span>
+</nav>
+<main class="oi-page">
+  <h2 style="margin-bottom:var(--space-2);">Create your organization</h2>
+  <p style="opacity:0.75;margin-bottom:calc(var(--space-6) * 1.2);">Set up your organization and its first admin account.</p>
+  <form id="apply-form">
+    <div class="field" style="margin-bottom:var(--space-4);">
+      <label for="org-name">Organization Name *</label>
+      <input class="input" id="org-name" name="orgName" placeholder="Acme Corp" maxlength="100">
+      <div class="oi-count">0/100</div>
+      <div class="oi-help">This is your company or team name. You can change it later.</div>
+    </div>
+    <div class="field" style="margin-bottom:var(--space-4);">
+      <label for="org-desc">Description (optional)</label>
+      <textarea class="input" id="org-desc" name="orgDesc" rows="3" placeholder="e.g., Our company focuses on..." maxlength="500"></textarea>
+      <div class="oi-count">0/500</div>
+    </div>
+    <div class="field" style="margin-bottom:var(--space-4);">
+      <label for="org-email">Admin Email *</label>
+      <input class="input" id="org-email" name="adminEmail" type="email" placeholder="your.email@company.com">
+      <div class="oi-help">The email for the organization admin (you). This cannot be changed after setup.</div>
+    </div>
+    <div class="field" style="margin-bottom:var(--space-2);">
+      <div class="oi-fieldrow">
+        <label for="org-pw">Admin Password *</label>
+        <button type="button" class="btn btn-ghost" style="font-size:11px;padding:0;">Show</button>
+      </div>
+      <input class="input" id="org-pw" name="adminPassword" type="password" placeholder="••••••••">
+      <div style="display:flex;gap:4px;margin-top:6px;">
+        <div style="flex:1;height:3px;border-radius:2px;background:var(--color-neutral-800);"><div style="height:100%;border-radius:2px;background:var(--color-accent);width:40%;"></div></div>
+        <span style="font-size:11px;opacity:0.65;min-width:62px;text-align:right;">Moderate</span>
+      </div>
+    </div>
+    <div class="field" style="margin-bottom:var(--space-2);">
+      <label for="org-confirm">Confirm Password *</label>
+      <input class="input" id="org-confirm" name="confirmPassword" type="password" placeholder="••••••••">
+    </div>
+    <div class="oi-actrow">
+      <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+      <button type="submit" class="btn btn-primary" id="apply-btn">Apply</button>
+    </div>
+  </form>
+</main>
+</body>
+</html>
