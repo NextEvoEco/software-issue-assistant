@@ -37,20 +37,21 @@
 ### UI 設計檢查清單
 
 #### 已有設計
-- [x] **Login 頁面** (`docs/design/auth/login.html`)
+- [x] **Login 頁面** (`docs/design/login.html`)
   - 功能：AUTH-001
   - 狀態：進行中 ⏳
   
-- [x] **User Management** (`docs/design/admin/user_management.html`)
+- [x] **User Management** (`docs/design/user_management.html`)
   - 功能：AUTH-006, AUTH-009, AUTH-010, AUTH-011
+  - 導航：左側 User Management 功能按鈕只在目前使用者角色為 `admin` 時顯示
+  - 狀態：進行中 ⏳
+
+- [x] **Auth 狀態畫面** (`docs/design/auth_screens.dc.html`)
+  - 功能：AUTH-002, AUTH-004, AUTH-011
+  - 包含：登出確認、帳號鎖定提示、403 未授權
   - 狀態：進行中 ⏳
 
 #### 待建立設計
-- [ ] **Logout 確認 Modal** (`docs/design/auth/logout_confirmation.html`)
-  - 功能：AUTH-002
-  - 需求：確認對話框、視覺樣式
-  - 優先級：🔴 高
-  
 - [ ] **稽核日誌查看頁面** (`docs/design/admin/audit_log_viewer.html`)
   - 功能：AUTH-007
   - 需求：
@@ -69,19 +70,12 @@
     - 成功/失敗狀態提示
   - 優先級：🔴 高
 
-- [ ] **帳號鎖定提示** (`docs/design/auth/account_locked.html`)
-  - 功能：AUTH-011 (locked 狀態)
-  - 需求：狀態指示、恢復流程說明、聯絡 Admin 選項
-  - 優先級：🟠 中
-  
-- [ ] **403 授權錯誤頁** (`docs/design/auth/unauthorized.html`)
-  - 功能：AUTH-004
-  - 需求：清晰的錯誤訊息、權限不足說明、返回上一頁選項
-  - 優先級：🟠 中
-
 ### 視覺元件需求
 - ❌ 角色權限矩陣 UI 表示（table/matrix 展示 role × permission）
-- ❌ 帳號狀態徽章（active/inactive/locked）
+- ❌ 帳號狀態徽章（active/inactive/disabled/locked）
+- ✅ 登出確認對話（`docs/design/auth_screens.dc.html`）
+- ✅ 帳號鎖定提示（`docs/design/auth_screens.dc.html`）
+- ✅ 403 未授權頁（`docs/design/auth_screens.dc.html`）
 - ❌ 帳號建立 Modal 表單
 - ❌ 密碼重設確認對話
 
@@ -353,7 +347,7 @@
 | --------------------------------------------------------- | -------- | ---------------------------------- | -------------------------- |
 | **Button** (Normal / Hover / Active / Disabled / Loading) | ❌ 待建立 | `docs/design/tokens/buttons.html`  | 全局                       |
 | **Input 欄位** (Text / Password / Email / Textarea)       | ❌ 待建立 | `docs/design/tokens/inputs.html`   | SETTINGS-002, FEEDBACK-003 |
-| **Modal / Dialog**                                        | ❌ 待建立 | `docs/design/tokens/modals.html`   | AUTH-002, FEEDBACK-006     |
+| **Modal / Dialog**                                        | 🟡 部分已有 | `docs/design/auth_screens.dc.html`; `docs/design/tokens/modals.html` 待建立 | AUTH-002, FEEDBACK-006     |
 | **Toast / Notification**                                  | ❌ 待建立 | `docs/design/tokens/toasts.html`   | SETTINGS-006               |
 | **Table / List**                                          | ❌ 待建立 | `docs/design/tokens/tables.html`   | AUTH-009, FEEDBACK-008     |
 | **Card**                                                  | ❌ 待建立 | `docs/design/tokens/cards.html`    | SEARCH-004, FEEDBACK-001   |

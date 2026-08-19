@@ -15,7 +15,9 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; f
   display: flex; align-items: center; gap: 2px;
   padding: 8px 14px; background: #1a1c2e; border-bottom: 1px solid #2a2d45;
   flex-shrink: 0; z-index: 10;
+  overflow-x: auto; scrollbar-width: none;
 }
+#nav::-webkit-scrollbar { display: none; }
 #nav .logo {
   width: 26px; height: 26px; background: #4a6fa5; border-radius: 6px;
   display: flex; align-items: center; justify-content: center; margin-right: 10px; flex-shrink: 0;
@@ -82,7 +84,7 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; f
     </svg>
     Settings
   </button>
-  <button class="nav-btn" data-page="users" title="User Management">
+  <button class="nav-btn" data-page="users" data-requires-role="admin" title="User Management">
     <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
       <circle cx="5.5" cy="4" r="2" stroke="currentColor" stroke-width="1.3"/>
       <path d="M1 11.5c0-2.5 2-4 4.5-4s4.5 1.5 4.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
@@ -91,21 +93,111 @@ body { display: flex; flex-direction: column; height: 100vh; overflow: hidden; f
     </svg>
     Users
   </button>
+
+  <div style="width:1px;height:18px;background:#2a2d45;margin:0 4px;flex-shrink:0;"></div>
+
+  <button class="nav-btn" data-page="audit" title="稽核日誌">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <rect x="1.5" y="1.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M4 5h6M4 7.5h4M4 10h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    Audit Log
+  </button>
+  <button class="nav-btn" data-page="smtp" title="SMTP 設定">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <rect x="1" y="3" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M1 4.5l6 4 6-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    SMTP
+  </button>
+  <button class="nav-btn" data-page="auth" title="Auth 狀態頁面">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <rect x="4" y="6" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M5 6V4.5a2 2 0 014 0V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    Auth
+  </button>
+  <button class="nav-btn" data-page="search_comp" title="Search 元件">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <circle cx="6" cy="6" r="4" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M9.5 9.5l3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    Search UI
+  </button>
+
+  <div style="width:1px;height:18px;background:#2a2d45;margin:0 4px;flex-shrink:0;"></div>
+
+  <button class="nav-btn" data-page="upload_prog" title="上傳進度卡">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <rect x="1.5" y="1.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M4 7h2.5M4 9.5h4.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="9.5" cy="5" r="2" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+    Progress
+  </button>
+  <button class="nav-btn" data-page="file_detail" title="檔案詳情">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M2 2h7l3 3v7H2V2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M9 2v3.5h3" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M4 7h6M4 9.5h4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    File Detail
+  </button>
+  <button class="nav-btn" data-page="settings_comp" title="設定元件">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <circle cx="7" cy="5" r="2" stroke="currentColor" stroke-width="1.3"/>
+      <rect x="2" y="9" width="10" height="3" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+    </svg>
+    Settings+
+  </button>
+  <button class="nav-btn" data-page="feedback" title="回饋面板">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M7 1.5l1.5 3 3.5.5-2.5 2.5.5 3.5L7 9.5 4 11l.5-3.5L2 5l3.5-.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>
+    Feedback
+  </button>
+  <button class="nav-btn" data-page="feedback_hist" title="回饋歷史">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M1.5 3h11M1.5 7h8M1.5 11h9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>
+    FB History
+  </button>
+  <button class="nav-btn" data-page="trace_tree" title="追蹤樹">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <circle cx="7" cy="2.5" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="3" cy="10" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="11" cy="10" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M7 4v2M7 6l-4 3M7 6l4 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    Trace Tree
+  </button>
 </nav>
 
 <div id="frame-wrap">
-  <iframe id="frame" src="uploads/login.html" allowfullscreen></iframe>
+  <iframe id="frame" src="login.html" allowfullscreen></iframe>
 </div>
 
 <script>
+const CURRENT_USER_ROLE = 'admin';
+
 // ── Page map ──
 const PAGES = {
-  login:    'uploads/login.html',
-  search:   'uploads/issue_trace_search.html',
-  files:    'uploads/file_list.html',
-  upload:   'uploads/file_upload.html',
-  settings: 'uploads/personal_settings.html',
-  users:    'uploads/user_management.html',
+  login:          'login.html',
+  search:         'uploads/issue_trace_search.html',
+  files:          'uploads/file_list.html',
+  upload:         'uploads/file_upload.html',
+  settings:       'uploads/personal_settings.html',
+  users:          'user_management.html',
+  audit:          'audit_log.dc.html',
+  smtp:           'smtp_settings.dc.html',
+  auth:           'auth_screens.dc.html',
+  search_comp:    'search_components.dc.html',
+  upload_prog:    'upload_progress.dc.html',
+  file_detail:    'file_detail.dc.html',
+  settings_comp:  'settings_components.dc.html',
+  feedback:       'feedback_panel.dc.html',
+  feedback_hist:  'feedback_history.dc.html',
+  trace_tree:     'trace_tree.dc.html',
 };
 
 // Map broken .dc.html links and old filenames to the correct file
@@ -127,8 +219,17 @@ const frame = document.getElementById('frame');
 const buttons = document.querySelectorAll('.nav-btn');
 let currentPage = 'login';
 
+buttons.forEach(btn => {
+  const requiredRole = btn.dataset.requiresRole;
+  if (requiredRole && CURRENT_USER_ROLE !== requiredRole) {
+    btn.hidden = true;
+  }
+});
+
 function setPage(page) {
   if (!PAGES[page]) return;
+  const targetButton = document.querySelector(`.nav-btn[data-page="${page}"]`);
+  if (targetButton?.dataset.requiresRole && CURRENT_USER_ROLE !== targetButton.dataset.requiresRole) return;
   currentPage = page;
   // Update nav
   buttons.forEach(b => b.classList.toggle('active', b.dataset.page === page));
