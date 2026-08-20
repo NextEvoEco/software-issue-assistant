@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<script src="../support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-  <link rel="stylesheet" href="_ds/nocturne-6b04358e-71dc-453f-b01e-6692185bd7f1/styles.css">
-  <script src="_ds/nocturne-6b04358e-71dc-453f-b01e-6692185bd7f1/_ds_bundle.js"></script>
+  <link rel="stylesheet" href="../_ds/nocturne-6b04358e-71dc-453f-b01e-6692185bd7f1/styles.css">
+  <script src="../_ds/nocturne-6b04358e-71dc-453f-b01e-6692185bd7f1/_ds_bundle.js"></script>
   <style>
     body { min-height: 100vh; background: var(--color-bg); display: flex; flex-direction: column; }
     .screen { flex: 1; display: flex; align-items: center; justify-content: center; }
@@ -87,7 +87,7 @@
       <div class="err-code">403</div>
       <h4 style="margin-bottom:8px;">權限不足</h4>
       <p class="text-muted" style="font-size:14px;margin-bottom:8px;">您沒有存取此頁面的權限。若您認為這是錯誤，請聯繫系統管理員。</p>
-      <p style="font-size:12px;color:var(--color-neutral-600);margin-bottom:28px;background:var(--color-surface);padding:8px 14px;border-radius:var(--radius-sm);display:inline-block;">所需角色：<code style="color:var(--color-accent);">Admin</code>　目前角色：<code style="color:var(--color-neutral-400);">Viewer</code></p>
+      <p style="font-size:12px;color:var(--color-neutral-600);margin-bottom:28px;background:var(--color-surface);padding:8px 14px;border-radius:var(--radius-sm);display:inline-block;">所需角色：<code style="color:var(--color-accent);">管理員</code>　目前角色：<code style="color:var(--color-neutral-400);">檢視者</code></p>
       <div style="display:flex;gap:10px;justify-content:center;">
         <button class="btn btn-secondary" onClick="{{ goBack }}">← 返回上一頁</button>
         <a href="mailto:admin@corp.com" class="btn btn-primary">聯繫管理員</a>
@@ -117,3 +117,4 @@ class Component extends DCLogic {
 </script>
 </body>
 </html>
+
