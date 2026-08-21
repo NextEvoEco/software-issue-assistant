@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File List - Software Issue Assistant</title>
+<style>
+*{box-sizing:border-box}html{font-size:14px}body{margin:0;font-family:"DM Sans","Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f1ec;color:#111827;font-size:14px;line-height:1.45}a{color:inherit;text-decoration:none}.shell{min-height:100vh;display:flex;background:#f4f1ec}.side-nav{width:52px;flex-shrink:0;background:#eeebe3;border-right:1px solid #dbd4c8;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0}.nav-brand,.nav-item{width:28px;height:28px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#a09a91}.nav-brand,.nav-item.active{background:#4a6fa5;color:#fff}.nav-item:hover{background:#ded9cf;color:#4a6fa5}.nav-spacer{flex:1}.main{flex:1;min-width:0;padding:24px 22px 32px}.workspace{background:#fffefa;border:1px solid #e1d9cf;border-radius:12px;overflow:hidden;min-height:calc(100vh - 48px)}.topline{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 34px;border-bottom:1px solid #e5ded4;color:#5f5b55;font-size:13px}.admin-pill{display:inline-flex;align-items:center;border-radius:999px;background:#eaf2ff;color:#315f9f;padding:4px 10px;font-size:12px;font-weight:600}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 34px 22px;border-bottom:1px solid #e5ded4}h1{margin:0 0 6px;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:0;color:#0f172a}h2{margin:0 0 14px;font-size:15px;color:#111827}.subtitle,.muted{color:#5f5b55}.content{padding:26px 34px 34px}.btn{height:40px;border-radius:8px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{border:0;background:#4a6fa5;color:#fff}.btn-danger{border:1px solid #fecaca;background:#fff1f1;color:#b91c1c}.split{display:grid;grid-template-columns:minmax(360px,42%) minmax(0,1fr);gap:16px;align-items:start}.panel,.card{background:#fff;border:1px solid #e2dbd1;border-radius:12px}.panel{overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid #eee9e2}.count{display:inline-flex;align-items:center;border-radius:999px;background:#eaf2ff;color:#315f9f;padding:3px 9px;font-size:12px;font-weight:700}.toolbar{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:14px 18px;border-bottom:1px solid #eee9e2;background:#fffefa}input,select{height:38px;border:1px solid #ded7cd;border-radius:8px;background:#fff;color:#111827;padding:0 11px;font:inherit}.file-row{width:100%;border:0;background:transparent;text-align:left;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:13px;align-items:center;padding:14px 18px;border-bottom:1px solid #f0ede8;cursor:pointer;font:inherit}.file-row:last-child{border-bottom:0}.file-row:hover,.file-row.selected{background:#f8f5ef}.file-row.selected{box-shadow:3px 0 0 #4a6fa5 inset}.file-icon{width:36px;height:42px;background:#e6eef9;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#4a6fa5;font-size:9px;font-weight:800;letter-spacing:.04em}.file-name{font-size:13px;font-weight:700;color:#315f9f;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.file-meta{font-size:11px;color:#a8a29a}.tag{display:inline-flex;align-items:center;gap:6px;min-height:26px;border-radius:8px;padding:0 10px;background:#f4f1ec;border:1px solid #e2dbd1;color:#4b5563;font-size:13px;font-weight:600}.tag-blue{background:#eaf2ff;border-color:#cddcf0;color:#315f9f}.tag-green{background:#ecfdf3;border-color:#bbf7d0;color:#15803d}.tag-muted{background:#f4f1ec;border-color:#e6dfd6;color:#8a8177}.field-tags{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap}.field-tags span,.code-tag{font-size:10px;background:#edeae5;color:#3d3a36;padding:2px 7px;border-radius:4px;white-space:nowrap;font-family:"DM Mono","Courier New",monospace}.field-groups{display:grid;gap:12px;margin-top:12px}.field-group{border:1px solid #eee9e2;border-radius:10px;background:#fffefa;padding:11px 12px}.field-group-title{font-size:11px;font-weight:800;color:#315f9f;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}.field-list{display:flex;flex-wrap:wrap;gap:6px}.detail{display:grid;gap:16px}.card{padding:20px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.meta-table{width:100%;border-collapse:collapse}.meta-table td{padding:10px 0;border-bottom:1px solid #eee9e2;vertical-align:top}.meta-table td:first-child{color:#5f5b55;width:34%}.progress{height:7px;border-radius:999px;overflow:hidden;background:#ede7df}.progress>span{display:block;height:100%;background:#4a6fa5;border-radius:inherit}.timeline{display:grid;gap:14px}.timeline-item{display:grid;grid-template-columns:28px 1fr;gap:12px}.dot{width:12px;height:12px;border-radius:999px;background:#4a6fa5;margin-top:4px}.actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:16px}@media(max-width:1120px){.split,.detail-grid{grid-template-columns:1fr}.content,.hero,.topline{padding-left:22px;padding-right:22px}}@media(max-width:720px){.side-nav{width:48px}.main{padding:12px}.hero,.topline{align-items:flex-start;flex-direction:column;padding-top:18px;padding-bottom:18px}.toolbar{grid-template-columns:1fr}.file-row{grid-template-columns:36px minmax(0,1fr)}.field-tags{grid-column:2;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="side-nav" aria-label="Main navigation">
+<a class="nav-brand" href="App.html" title="Software Issue Assistant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h14M5 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="search_components.html" title="Search UI"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item active" href="file_list.html" title="Files" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="upload_progress.html" title="Upload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 17V4m0 0 5 5m-5-5L7 9M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="nav-item" href="user_management.html" title="Users"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM21 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="audit_log.html" title="Audit Log"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4V4Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="smtp_settings.html" title="SMTP"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="nav-item" href="logout_confirmation.html" title="Auth"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6v-9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+<div class="nav-spacer"></div>
+<a class="nav-item" href="settings_components.html" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z" stroke="currentColor" stroke-width="1.8"/></svg></a>
+</nav>
+<main class="main">
+<section class="workspace">
+<div class="topline"><div>Files <span style="color:#b0aaa1">/</span> <strong style="color:#111827">File List</strong></div><div style="display:flex;align-items:center;gap:14px"><span class="admin-pill">11 files</span><span>wei.chen@example.com</span></div></div>
+<header class="hero"><div><h1>File List</h1><div class="subtitle">Select a file to inspect details, parsed fields, processing history, and deletion controls.</div></div><a class="btn btn-primary" href="upload_progress.html">Upload Files</a></header>
+<div class="content">
+<div class="split">
+<section class="panel">
+<div class="panel-head"><h2 style="margin:0">Files</h2><span class="count">11 files</span></div>
+<div class="toolbar"><input value="HA or report" aria-label="Search files"><select aria-label="Status filter"><option>All statuses</option></select><select aria-label="Field filter"><option>All fields</option></select></div>
+<button class="file-row selected" type="button" data-name="report-2026Q2.pdf" data-type="application/pdf" data-size="18.4 MB" data-created="2026/07/29 09:12" data-owner="Wei Chen" data-chunks="128" data-fields="8" data-status="Ready" data-field-tags="problem_description,observed_symptoms,problem_determination_method,dependencies,confirmed_cause,solution,verification,affected_version"><div class="file-icon">PDF</div><div><div class="file-name">report-2026Q2.pdf</div><div class="file-meta">application/pdf - 18.4 MB - 2026/07/29 09:12</div></div><div class="field-tags"><span>8 fields</span></div></button>
+<button class="file-row" type="button" data-name="HA-TICKET-004.md" data-type="text/markdown" data-size="1.0 KB" data-created="2026/06/20 19:56" data-owner="Wei Chen" data-chunks="0" data-fields="0" data-status="Not analyzed" data-field-tags="No parsed fields"><div class="file-icon">MD</div><div><div class="file-name">HA-TICKET-004.md</div><div class="file-meta">text/markdown - 1.0 KB - 2026/06/20 19:56</div></div><span class="tag tag-muted">Not analyzed</span></button>
+<button class="file-row" type="button" data-name="HA-TICKET-003.md" data-type="text/markdown" data-size="660 B" data-created="2026/06/20 19:56" data-owner="Wei Chen" data-chunks="18" data-fields="3" data-status="Ready" data-field-tags="confirmed_cause,solution,workaround"><div class="file-icon">MD</div><div><div class="file-name">HA-TICKET-003.md</div><div class="file-meta">text/markdown - 660 B - 2026/06/20 19:56</div></div><div class="field-tags"><span>confirmed_cause</span><span>solution</span><span>workaround</span></div></button>
+<button class="file-row" type="button" data-name="HA-TICKET-002.md" data-type="text/markdown" data-size="740 B" data-created="2026/06/20 19:55" data-owner="Wei Chen" data-chunks="21" data-fields="5" data-status="Ready" data-field-tags="problem_description,observed_symptoms,solution"><div class="file-icon">MD</div><div><div class="file-name">HA-TICKET-002.md</div><div class="file-meta">text/markdown - 740 B - 2026/06/20 19:55</div></div><div class="field-tags"><span>5 fields</span></div></button>
+<button class="file-row" type="button" data-name="HA-RUNBOOK-002.md" data-type="text/markdown" data-size="874 B" data-created="2026/06/20 19:54" data-owner="Wei Chen" data-chunks="24" data-fields="2" data-status="Ready" data-field-tags="problem_description,verification"><div class="file-icon">MD</div><div><div class="file-name">HA-RUNBOOK-002.md</div><div class="file-meta">text/markdown - 874 B - 2026/06/20 19:54</div></div><div class="field-tags"><span>problem_description</span><span>verification</span></div></button>
+</section>
+<section id="file-detail" class="detail" aria-live="polite">
+<div class="detail-grid">
+<section class="card"><h2 data-detail="name">report-2026Q2.pdf</h2><p><span class="tag tag-green" data-detail="status">Ready</span> <span class="tag tag-blue" data-detail="fields">8 fields parsed</span></p><table class="meta-table"><tbody><tr><td>Owner</td><td data-detail="owner">Wei Chen</td></tr><tr><td>Created</td><td data-detail="created">2026/07/29 09:12</td></tr><tr><td>Size</td><td data-detail="size">18.4 MB</td></tr><tr><td>Chunks</td><td data-detail="chunks">128</td></tr></tbody></table></section>
+<section class="card"><h2>RAG field coverage</h2><p class="muted" data-detail="coverage">8 / 15 fields are populated.</p><div class="progress"><span data-detail="progress" style="width:53%"></span></div><div class="field-groups" data-detail="fieldTags"></div></section>
+</div>
+<section class="card"><h2>Processing timeline</h2><div class="timeline"><div class="timeline-item"><span class="dot"></span><div><strong>Uploaded</strong><div class="muted" data-detail="uploaded">2026/07/29 09:12</div></div></div><div class="timeline-item"><span class="dot"></span><div><strong>Parsed</strong><div class="muted" data-detail="parsed">Text and tables extracted.</div></div></div><div class="timeline-item"><span class="dot"></span><div><strong>Indexed</strong><div class="muted" data-detail="indexed">Embeddings stored and searchable.</div></div></div></div><div class="actions"><button class="btn btn-danger">Delete file</button></div></section>
+</section>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+const rows = document.querySelectorAll(".file-row");
+const detail = document.querySelector("#file-detail");
+const fieldGroups = [
+  { name: "Problem Profile", fields: ["problem_description", "observed_symptoms", "problem_determination_method", "special_environment", "dependencies"] },
+  { name: "Cause & Scope", fields: ["suspected_cause", "confirmed_cause", "affected_version", "impact", "missing_information"] },
+  { name: "Resolution", fields: ["solution", "workaround", "verification", "fixed_version", "decision"] }
+];
+function setText(key, value) {
+  detail.querySelector(`[data-detail="${key}"]`).textContent = value;
+}
+rows.forEach((row) => {
+  row.addEventListener("click", () => {
+    rows.forEach((item) => item.classList.remove("selected"));
+    row.classList.add("selected");
+    const fields = Number(row.dataset.fields);
+    const total = 15;
+    const progress = Math.round((fields / total) * 100);
+    setText("name", row.dataset.name);
+    setText("status", row.dataset.status);
+    setText("fields", fields === 0 ? "No fields parsed" : `${fields} fields parsed`);
+    setText("owner", row.dataset.owner);
+    setText("created", row.dataset.created);
+    setText("size", row.dataset.size);
+    setText("chunks", row.dataset.chunks);
+    setText("coverage", `${fields} / ${total} fields are populated.`);
+    setText("uploaded", row.dataset.created);
+    setText("parsed", fields === 0 ? "Waiting for parsing." : "Text and tables extracted.");
+    setText("indexed", fields === 0 ? "Not indexed yet." : "Embeddings stored and searchable.");
+    detail.querySelector('[data-detail="progress"]').style.width = `${progress}%`;
+    const populated = new Set(row.dataset.fieldTags.split(",").filter(Boolean));
+    detail.querySelector('[data-detail="fieldTags"]').innerHTML = fieldGroups.map((group) => `<section class="field-group"><div class="field-group-title">${group.name}</div><div class="field-list">${group.fields.map((tag) => `<span class="tag ${populated.has(tag) ? "tag-green" : "tag-muted"}">${tag}</span>`).join(" ")}</div></section>`).join("");
+  });
+});
+rows[0].click();
+</script>
+</body>
+</html>

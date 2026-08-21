@@ -10,7 +10,7 @@
 
 - **總功能需求數：** 42 個（AUTH-001 ~ FEEDBACK-008）
 - **UI 相關功能數：** 36 個（涵蓋所有用戶面向模組）
-- **已有設計項目：** 26 個（已對照 `docs/design/*.html`）
+- **已有設計項目：** 28 個（已對照 `docs/design/*.html`）
 - **待完成設計項目：** 共享設計系統文件與少數補強 TODO（詳見下方 TODO）
 
 ---
@@ -47,9 +47,21 @@
   - 繁體中文版本：`docs/design/zh-tw/user_management.html`
   - 狀態：完成 ✅
 
-- [x] **Auth 狀態畫面** (`docs/design/auth_screens.html`)
-  - 功能：AUTH-002, AUTH-004, AUTH-011
-  - 包含：登出確認、帳號鎖定提示、403 未授權
+- [x] **Logout Confirmation 頁面** (`docs/design/logout_confirmation.html`)
+  - 功能：AUTH-002
+  - 包含：登出確認對話、目前工作階段結束提示、未儲存內容可能遺失提示、取消與確認登出操作
+  - 繁體中文版本：`docs/design/zh-tw/auth_screens.dc.html`
+  - 狀態：完成 ✅
+
+- [x] **Account Locked 頁面** (`docs/design/account_locked.html`)
+  - 功能：AUTH-004
+  - 包含：帳號、鎖定時間、失敗次數、預計解鎖時間、返回登入與聯繫管理員操作
+  - 繁體中文版本：`docs/design/zh-tw/auth_screens.dc.html`
+  - 狀態：完成 ✅
+
+- [x] **Forbidden 頁面** (`docs/design/forbidden.html`)
+  - 功能：AUTH-011
+  - 包含：403 未授權訊息、所需角色、目前角色、返回上一頁與聯繫管理員操作
   - 繁體中文版本：`docs/design/zh-tw/auth_screens.dc.html`
   - 狀態：完成 ✅
 
@@ -84,9 +96,9 @@
 ### 視覺元件需求
 - TODO：角色權限矩陣 UI 表示（table/matrix 展示 role × permission）
 - ✅ 帳號狀態徽章（active/inactive/disabled/locked，`docs/design/user_management.html`）
-- ✅ 登出確認對話（`docs/design/auth_screens.html`）
-- ✅ 帳號鎖定提示（`docs/design/auth_screens.html`）
-- ✅ 403 未授權頁（`docs/design/auth_screens.html`）
+- ✅ 登出確認對話（`docs/design/logout_confirmation.html`）
+- ✅ 帳號鎖定提示（`docs/design/account_locked.html`）
+- ✅ 403 未授權頁（`docs/design/forbidden.html`）
 - ✅ 帳號建立 Modal 表單（`docs/design/user_management.html`）
 - ✅ 密碼重設確認對話（`docs/design/user_management.html`）
 
@@ -148,20 +160,27 @@
 #### 已有設計
 - [x] **File Upload 頁面** (`docs/design/uploads/file_upload.html`)
   - 功能：FILES-001, 002, 003, 005
+  - 新版整合頁：`docs/design/upload_progress.html`
+  - 包含：拖放/點選上傳區、Upload Queue、上傳佇列項目操作、Ready for Search 欄位覆蓋度
   - 狀態：完成 ✅
   
-- [x] **File List 頁面** (`docs/design/uploads/file_list.html`)
-  - 功能：FILES-007
+- [x] **File List 頁面** (`docs/design/file_list.html`)
+  - 功能：FILES-007, FILES-008
+  - 包含：檔案清單、搜尋/篩選、單點檔案後於右側呈現檔案詳情資訊
+  - 導航：所有新版頁面的左側 Files 按鈕均指向 `docs/design/file_list.html`
+  - RAG 欄位：右側詳情以 `Problem Profile`、`Cause & Scope`、`Resolution` 三分類列出完整 15 欄位；符合/已解析為綠色，缺失/不符合為灰色
   - 狀態：完成 ✅
 
 - [x] **上傳進度卡** (`docs/design/upload_progress.html`)
   - 功能：FILES-002, FILES-003, FILES-005
-  - 包含：檔名、大小、進度百分比、Upload / Parsing / Indexing / Ready 四階段、錯誤狀態、取消、重試
+  - 包含：檔名、大小、進度百分比、Upload / Parsing / Indexing / Ready 四階段、錯誤狀態、取消、移除、欄位顯示/隱藏
+  - Ready 狀態：`Ready for Search` 下方以同一套三分類呈現 15 欄位覆蓋度，例如 `7 / 15 fields parsed`
   - 狀態：完成 ✅
 
 - [x] **檔案詳情頁** (`docs/design/file_detail.html`)
   - 功能：FILES-008
   - 包含：基本資訊、RAG 欄位覆蓋度、處理時間軸、刪除確認
+  - RAG 欄位：以三分類列出完整 15 欄位；範例使用部分符合狀態（8 / 15），避免全符合樣本誤導
   - 狀態：完成 ✅
 
 - [x] **解析失敗提示** (`docs/design/upload_progress.html`)
@@ -174,7 +193,9 @@
 
 ### 視覺元件需求
 - ✅ 大檔案上傳進度分段展示（`docs/design/upload_progress.html`）
-- ✅ 已解析欄位的可視化標籤（`docs/design/file_detail.html`、`docs/design/uploads/file_list.html`）
+- ✅ Ready for Search 的三分類欄位覆蓋度（`docs/design/upload_progress.html`）
+- ✅ 已解析欄位的三分類可視化標籤（`docs/design/file_detail.html`、`docs/design/file_list.html`）
+- ✅ 欄位符合/缺失狀態色彩：綠色代表符合或已解析，灰色代表不符合或缺失
 - ✅ 檔案刪除確認流程（`docs/design/file_detail.html`）
 
 ---
@@ -190,7 +211,7 @@
 - ✅ 澄清問題無輪數限制（質量優先）
 - ✅ 信心度評分基於平均相似度 (0.8/0.6 閾值)
 - ✅ 低信心度 (< 0.6) 顯示警告
-- ✅ RAG 15 個欄位用於答案結構
+- ✅ RAG 15 個欄位用於答案結構，並依 `Problem Profile`、`Cause & Scope`、`Resolution` 三分類呈現
 
 ### UI 設計檢查清單
 
@@ -207,6 +228,7 @@
 - [x] **結構化答案卡** (`docs/design/search_components.html`)
   - 功能：SEARCH-004, SEARCH-005, SEARCH-006
   - 包含：RAG 欄位展示、引用、信心度、低信心狀態
+  - RAG 欄位應沿用三分類與綠/灰覆蓋狀態
   - 狀態：完成 ✅
 
 - [x] **Trace Tree 視覺化** (`docs/design/trace_tree.html`)
@@ -264,6 +286,7 @@
 - [x] **新問題建立 Modal** (`docs/design/feedback_panel.html`, `docs/design/uploads/issue_trace_search.html`)
   - 功能：FEEDBACK-006
   - 包含：來源查詢、相關答案、Problem Trace 欄位、RAG 欄位勾選、提交操作
+  - RAG 欄位勾選需沿用三分類，方便標記補充資料屬於問題描述、原因範圍或解法驗證
   - 狀態：完成 ✅
 
 - [x] **建立成功確認** (`docs/design/uploads/issue_trace_search.html`)
@@ -292,17 +315,17 @@
 
 ### 核心元件（需設計系統規範）
 
-| 元件                                                      | 設計狀態 | 檔案位置                           | 相關功能                   |
-| --------------------------------------------------------- | -------- | ---------------------------------- | -------------------------- |
-| **Button** (Normal / Hover / Active / Disabled / Loading) | TODO | `docs/design/tokens/buttons.html`  | 全局                       |
-| **Input 欄位** (Text / Password / Email / Textarea)       | TODO | `docs/design/tokens/inputs.html`   | SETTINGS-002, FEEDBACK-003 |
-| **Modal / Dialog**                                        | 🟡 部分已有 | `docs/design/auth_screens.html`; TODO：`docs/design/tokens/modals.html` | AUTH-002, FEEDBACK-006     |
-| **Toast / Notification**                                  | TODO | `docs/design/tokens/toasts.html`   | SETTINGS-006               |
-| **Table / List**                                          | TODO | `docs/design/tokens/tables.html`   | AUTH-009, FEEDBACK-008     |
-| **Card**                                                  | TODO | `docs/design/tokens/cards.html`    | SEARCH-004, FEEDBACK-001   |
-| **Badge / Tag**                                           | TODO | `docs/design/tokens/badges.html`   | FILES-007, FEEDBACK-002    |
-| **Progress Bar / Ring**                                   | TODO | `docs/design/tokens/progress.html` | FILES-003, FEEDBACK-004    |
-| **Loader / Skeleton**                                     | TODO | `docs/design/tokens/loaders.html`  | SEARCH-005 (answering)     |
+| 元件                                                      | 設計狀態   | 檔案位置                                                                       | 相關功能                           |
+| --------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------ | ---------------------------------- |
+| **Button** (Normal / Hover / Active / Disabled / Loading) | TODO       | `docs/design/tokens/buttons.html`                                              | 全局                               |
+| **Input 欄位** (Text / Password / Email / Textarea)       | TODO       | `docs/design/tokens/inputs.html`                                               | SETTINGS-002, FEEDBACK-003         |
+| **Modal / Dialog**                                        | 🟡 部分已有 | `docs/design/logout_confirmation.html`; TODO：`docs/design/tokens/modals.html` | AUTH-002, FEEDBACK-006             |
+| **Toast / Notification**                                  | TODO       | `docs/design/tokens/toasts.html`                                               | SETTINGS-006                       |
+| **Table / List**                                          | TODO       | `docs/design/tokens/tables.html`                                               | AUTH-009, FEEDBACK-008             |
+| **Card**                                                  | TODO       | `docs/design/tokens/cards.html`                                                | SEARCH-004, FEEDBACK-001           |
+| **Badge / Tag**                                           | TODO       | `docs/design/tokens/badges.html`                                               | FILES-005, FILES-007, FEEDBACK-002 |
+| **Progress Bar / Ring**                                   | TODO       | `docs/design/tokens/progress.html`                                             | FILES-003, FEEDBACK-004            |
+| **Loader / Skeleton**                                     | TODO       | `docs/design/tokens/loaders.html`                                              | SEARCH-005 (answering)             |
 
 ### 設計系統文件（待建立）
 
@@ -316,28 +339,35 @@
 
 ## 🔗 RAG 15 欄位快速參考
 
-設計時需保留以下結構化欄位在答案和回饋中的可視化表示：
+設計時需保留以下結構化欄位在答案、檔案詳情、上傳完成狀態和回饋中的可視化表示。欄位需分成三個 category；符合/已解析欄位用綠色，不符合/缺失欄位用灰色。
 
+**Problem Profile**
 1. **problem_description** — 問題描述
 2. **observed_symptoms** — 觀察到的症狀
 3. **problem_determination_method** — 問題判定方法
 4. **special_environment** — 特殊環境
 5. **dependencies** — 依賴項
+
+**Cause & Scope**
 6. **suspected_cause** — 懷疑原因
 7. **confirmed_cause** — 確認原因
-8. **solution** — 解決方案
-9. **workaround** — 暫行方案
-10. **verification** — 驗證
-11. **affected_version** — 受影響版本
-12. **fixed_version** — 修復版本
-13. **impact** — 影響範圍
-14. **decision** — 決策備註
-15. **missing_information** — 缺失資訊
+8. **affected_version** — 受影響版本
+9. **impact** — 影響範圍
+10. **missing_information** — 缺失資訊
+
+**Resolution**
+11. **solution** — 解決方案
+12. **workaround** — 暫行方案
+13. **verification** — 驗證
+14. **fixed_version** — 修復版本
+15. **decision** — 決策備註
 
 **用於：**
 - SEARCH-004 結構化答案卡（顯示已填充欄位）
 - SEARCH-007 Trace Tree（樹形展示推理路徑）
-- FILES-008 檔案詳情（標記欄位覆蓋度）
+- FILES-005 上傳完成 Ready for Search（以相同分組標記欄位覆蓋度）
+- FILES-007 檔案列表右側詳情（以相同分組標記欄位覆蓋度）
+- FILES-008 檔案詳情（以相同分組標記欄位覆蓋度）
 - FEEDBACK-006 新問題 Modal（勾選補充的欄位）
 
 ---
@@ -345,10 +375,10 @@
 ## 📅 工作建議
 
 ### 第一批（P0 認證）- 第 1-4 週
-1. Logout 確認 Modal（已完成）
+1. Logout 確認 Modal（已完成，`docs/design/logout_confirmation.html`）
 2. 稽核日誌查看頁面（已完成）
 3. SMTP 設定頁面（已完成）
-4. 帳號相關視覺元件（部分完成；TODO：角色權限矩陣）
+4. 帳號相關視覺元件（部分完成；帳號鎖定 `docs/design/account_locked.html`、403 `docs/design/forbidden.html`；TODO：角色權限矩陣）
 
 ### 第二批（P1 設定）- 第 5-7 週
 1. 頭像上傳區域（已完成）
@@ -393,7 +423,7 @@
 
 ---
 
-**最後更新：** 2026-08-20  
+**最後更新：** 2026-08-21  
 **維護者：** Product Goals (g00)
 
 

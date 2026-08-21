@@ -42,8 +42,8 @@
 - 應用程式外殼與導航
 - 登入 / 登出 / 工作階段管理
 - 個人設定頁面（語言、主題、頭像）
-- 檔案上傳頁面與拖放界面
-- 檔案列表與處理狀態顯示
+- 檔案上傳頁面、拖放界面與 Upload Queue
+- 檔案列表、處理狀態顯示與右側檔案詳情面板
 - Issue Trace Search 對話界面
 - 澄清問題、結構化答案卡、Trace tree 展示
 - 答案評分、回饋面板
@@ -71,6 +71,36 @@
 
 本章統一列出所有功能需求（共 42 個），不區分版本。版本分解在後續章節進行。
 
+### 3.0 RAG 欄位分類
+
+系統以 15 個固定 RAG 欄位支撐檔案解析、搜尋答案、澄清補充、Trace Tree 和知識回饋。為了提升資料正確性判讀，所有 UI 與資料檢核都需將 15 個欄位歸屬到以下三個 category：
+
+**Problem Profile**
+1. `problem_description` — 問題描述
+2. `observed_symptoms` — 觀察到的症狀
+3. `problem_determination_method` — 問題判定方法
+4. `special_environment` — 特殊環境
+5. `dependencies` — 依賴項
+
+**Cause & Scope**
+6. `suspected_cause` — 懷疑原因
+7. `confirmed_cause` — 確認原因
+8. `affected_version` — 受影響版本
+9. `impact` — 影響範圍
+10. `missing_information` — 缺失資訊
+
+**Resolution**
+11. `solution` — 解決方案
+12. `workaround` — 暫行方案
+13. `verification` — 驗證
+14. `fixed_version` — 修復版本
+15. `decision` — 決策備註
+
+欄位覆蓋度呈現規則：
+- 已解析、符合或有來源支持的欄位以綠色標示
+- 未解析、不符合或缺失的欄位以灰色標示
+- 檔案詳情、Upload Ready、Search Answer 和 Feedback 補充票需使用一致的三分類順序與狀態語意
+
 ### 3.1 認證與存取控制 (Auth)
 
 **AUTH-001: 使用者登入**
@@ -84,7 +114,7 @@
 - 登出操作清除有效工作階段
 - 登出後自動導向登入頁面 (`/login`)
 - 提供確認對話框避免誤點
-- 登出確認畫面設計參考 `docs/design/auth_screens.dc.html`
+- 登出確認畫面設計參考 `docs/design/logout_confirmation.html`
 - 登出確認對話框需提示目前工作階段將結束，且未儲存內容可能遺失
 - 登出確認對話框提供取消與確認登出操作
 
@@ -99,7 +129,7 @@
 - 未驗證使用者無法訪問受保護頁面（自動重導 `/login`）
 - 後端 API 對所有受保護端點進行權限檢查
 - 權限不足時返回 403 Forbidden 與明確的錯誤訊息
-- 403 未授權畫面設計參考 `docs/design/auth_screens.dc.html`
+- 403 未授權畫面設計參考 `docs/design/forbidden.html`
 - 403 未授權畫面需顯示所需角色、目前角色、返回上一頁操作和聯繫管理員操作
 
 **AUTH-005: 密碼安全**
@@ -154,7 +184,7 @@
 - 未激活帳號：帳號已建立但尚未完成啟用流程，使用者不能登入
 - 停用帳號：由 Admin 停用，使用者無法登入，但資料保留
 - 鎖定帳號：連續登入失敗達限制後自動鎖定（防暴力破解）
-- 帳號鎖定畫面設計參考 `docs/design/auth_screens.dc.html`
+- 帳號鎖定畫面設計參考 `docs/design/account_locked.html`
 - 帳號鎖定畫面需顯示帳號、鎖定時間、失敗次數、預計解鎖時間、返回登入操作和聯繫管理員操作
 - 預設鎖定提示可使用 15 分鐘等待時間；實際解鎖時間以後端帳號狀態為準
 - Admin 可手動解鎖帳號或設定自動解鎖時間
@@ -216,11 +246,16 @@
 - 使用者可透過檔案選擇對話框選擇檔案
 - 使用者可透過拖放方式上傳檔案
 - 支援單檔和多檔上傳
+- 檔案上傳畫面需提供拖放/點選上傳區，並於同頁呈現 Upload Queue
+- 上傳畫面設計參考 `docs/design/upload_progress.html`，其資訊與操作方式依據 `docs/design/uploads/file_upload.html`
 
 **FILES-002: 上傳佇列與進度**
 - 上傳佇列顯示所有待上傳、上傳中、已完成的檔案
 - 每個檔案顯示：名稱、大小、進度百分比、目前階段、錯誤提示（如有）
 - 支援上傳暫停、繼續、取消操作（如適用）
+- Upload Queue 需以檔案列呈現目前佇列，包含 Upload、Parsing、Indexing、Ready 四階段
+- 上傳中與解析/索引中的項目需提供取消操作；Ready 項目需提供移除與欄位顯示/隱藏操作
+- Ready 項目需顯示 `Ready for Search` 與已解析欄位數，例如 `7 / 15 fields parsed`
 
 **FILES-003: 上傳管線**
 - 檔案上傳管線包含 4 個階段：
@@ -229,6 +264,8 @@
   3. `Indexing` — 向量化和索引到 ChromaDB
   4. `Ready` — 檔案就緒，可用於搜尋
 - 每個階段的狀態需要清楚展示
+- Ready 階段需在 `Ready for Search` 下方顯示 RAG 欄位覆蓋度，並依三個 category 分組列出 15 個欄位
+- 已解析/符合的欄位以綠色標示；未解析/缺失欄位以灰色標示，以提升資料正確性判讀
 
 **FILES-004: 檔案持久化**
 - 上傳檔案被保存到本地檔案儲存
@@ -250,11 +287,17 @@
 - 列表顯示：檔案名稱、大小、上傳時間、處理狀態、已解析欄位標籤
 - 支援排序（名稱、上傳時間、狀態）
 - 支援搜尋和篩選
+- 檔案功能的左側導覽入口需指向檔案列表頁 `docs/design/file_list.html`
+- 檔案列表頁採左右分欄：左側為檔案清單，右側為目前選取檔案的詳情
+- 使用者單點檔案列後，右側詳情面板需更新為該檔案的資訊
 
 **FILES-008: 檔案操作**
 - 使用者可查看檔案詳情（名稱、大小、上傳時間、狀態、已解析欄位）
 - 使用者可刪除檔案（軟刪除，保留稽核記錄）
 - 刪除前需要確認對話框
+- 檔案詳情需包含基本資訊、RAG 欄位覆蓋度、處理時間軸與刪除操作
+- RAG 欄位覆蓋度需依三個 category 分組列出完整 15 個欄位，並用綠色/灰色標示符合與缺失狀態
+- 檔案詳情可在 `docs/design/file_list.html` 右側面板呈現；獨立詳情頁設計參考 `docs/design/file_detail.html`
 
 ---
 
@@ -281,8 +324,9 @@
 
 **SEARCH-004: 結構化答案**
 - 系統基於檢索結果產生 Issue Trace Answer
-- Answer 包含固定欄位：症狀、環境、根本原因、解決方案等（根據設計定義）
+- Answer 包含固定 15 個 RAG 欄位，並依 `Problem Profile`、`Cause & Scope`、`Resolution` 三個 category 分組呈現
 - 每個欄位都附帶引用的來源片段和檔案
+- 已填充且有來源支持的欄位以符合狀態呈現；缺失或資訊不足欄位需清楚標示
 
 **SEARCH-005: 答案狀態**
 - 系統支援 4 種主要答案狀態：
@@ -353,6 +397,7 @@
   - 狀態：待驗證（Admin 審核）
   - 驗證後：原文件更新，欄位覆蓋度增加，下次相似查詢將檢索更完整的文件
   - 目的：建立持續迴圈，每次澄清都豐富知識庫
+- 補充票與新問題建立介面需沿用 15 欄位三分類，讓使用者能精準標記要補充的資料類型
 
 **FEEDBACK-007: 問題建立確認**
 - 新問題建立成功後顯示確認提示
@@ -429,6 +474,9 @@
 - 互動流程和微動畫
 - 響應式佈局和無障礙需求
 - 設計 token（色彩、間距、排版）
+- Auth 狀態畫面拆為 `logout_confirmation.html`、`account_locked.html`、`forbidden.html`
+- Files 導覽入口為 `docs/design/file_list.html`；檔案詳情以列表右側面板為主要呈現
+- RAG 15 欄位在 File Detail、Upload Ready、Search Answer、Feedback 補充票中需使用相同三分類與綠/灰覆蓋狀態
 
 ---
 
@@ -438,7 +486,7 @@
 
 - ✅ 產品願景已明確定義
 - ✅ 技術堆疊已確認並取得共識（經過 i00 澄清面試）
-- ✅ 完整功能需求清單已列出（38 個功能需求，AUTH-001 ~ FEEDBACK-008）
+- ✅ 完整功能需求清單已列出（42 個功能需求，AUTH-001 ~ FEEDBACK-008）
 - ✅ 功能依賴關係圖已明確（AUTH → SETTINGS / FILES / SEARCH → FEEDBACK）
 - ✅ 可追溯性、無狀態後端等跨版本設計原則已確立
 - ✅ 文件使用順序已明確，便於新貢獻者快速上手
@@ -486,6 +534,6 @@
 ---
 
 **文件建立日期：** 2026-08-14  
-**上次更新：** 2026-08-14  
+**上次更新：** 2026-08-21  
 **版本：** 2.0 (Requirement-First Approach)  
 **維護者：** Software Issue Assistant Team
