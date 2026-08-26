@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif; background: #f4f1ec; color: #111827; font-size: 14px; }
+    .shell { min-height: 100vh; display: flex; background: #f4f1ec; }
+    .side-nav { width: 52px; flex-shrink: 0; background: #eeebe3; border-right: 1px solid #dbd4c8; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 0; }
+    .nav-brand, .nav-item { width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: #a09a91; text-decoration: none; }
+    .nav-brand, .nav-item.active { background: #4a6fa5; color: #fff; }
+    .nav-item:hover { background: #ded9cf; color: #4a6fa5; }
+    .nav-spacer { flex: 1; }
+    .main { flex: 1; min-width: 0; padding: 24px 22px 32px; }
+    .workspace { background: #fffefa; border: 1px solid #e1d9cf; border-radius: 12px; overflow: hidden; min-height: calc(100vh - 48px); }
+    .topline { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; border-bottom: 1px solid #e5ded4; color: #5f5b55; font-size: 13px; }
+    .admin-pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: #eaf2ff; color: #315f9f; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+    .hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 34px 22px; border-bottom: 1px solid #e5ded4; }
+    h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: 0; color: #0f172a; }
+    .subtitle { color: #5f5b55; font-size: 14px; }
+    .content { padding: 26px 34px 34px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .card { background: #fff; border: 1px solid #e2dbd1; border-radius: 12px; padding: 20px; }
+    .section-title { margin: 0 0 16px; color: #111827; font-size: 15px; font-weight: 700; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label, .label { color: #111827; font-size: 14px; font-weight: 600; }
+    input, select { width: 100%; height: 44px; border: 1px solid #ded7cd; border-radius: 9px; background: #fffefa; color: #111827; padding: 0 12px; font: inherit; }
+    input:focus, select:focus { outline: none; border-color: #4a6fa5; box-shadow: 0 0 0 3px rgba(74,111,165,.14); background: #fff; }
+    .check-row { display: inline-flex; align-items: center; gap: 8px; color: #3d3a36; font-size: 13px; cursor: pointer; }
+    .check-row input { width: 16px; height: 16px; accent-color: #4a6fa5; }
+    .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .btn { height: 40px; border-radius: 8px; padding: 0 16px; font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-secondary { border: 1px solid #ded7cd; background: #fff; color: #111827; }
+    .btn-primary { border: 0; background: #4a6fa5; color: #fff; }
+    .status { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; margin-top: 16px; }
+    .status-testing { background: #f4f8fd; border: 1px solid #cddcf0; color: #315f9f; }
+    .status-ok { background: #ecfdf3; border: 1px solid #bbf7d0; color: #15803d; }
+    .status-err { background: #fff1f1; border: 1px solid #fecaca; color: #b91c1c; }
+    .usage-list { margin: 0; padding-left: 18px; color: #3d3a36; line-height: 1.7; }
+    .usage-list li + li { margin-top: 6px; }
+    .kv { display: grid; gap: 10px; }
+    .kv-row { display: flex; justify-content: space-between; gap: 12px; color: #5f5b55; font-size: 13px; }
+    .kv-row strong { color: #111827; font-weight: 700; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin .9s linear infinite; }
+    @media (max-width: 1040px) {
+      .content { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .content, .hero, .topline { padding-left: 22px; padding-right: 22px; }
+    }
+  </style>
+</helmet>
+
+<div class="shell">
+  <nav class="side-nav" aria-label="主要導覽">
+    <div class="nav-brand" title="Software Issue Assistant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h14M5 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <a class="nav-item" href="../Problem-Trace-Search.dc.html" title="搜尋"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <a class="nav-item" href="../File-List.dc.html" title="檔案"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <a class="nav-item" href="../File-Upload.dc.html" title="上傳"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 17V4m0 0 5 5m-5-5L7 9M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="nav-item" href="user_management.html" title="使用者"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM21 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <a class="nav-item" href="audit_log.dc.html" title="稽核日誌"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4V4Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <div class="nav-item active" title="SMTP 設定" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="nav-spacer"></div>
+    <a class="nav-item" href="../Settings.dc.html" title="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z" stroke="currentColor" stroke-width="1.8"/></svg></a>
+  </nav>
+
+  <main class="main">
+    <section class="workspace">
+      <div class="topline">
+        <div>管理員 <span style="color:#b0aaa1">›</span> <strong style="color:#111827">SMTP 設定</strong></div>
+        <div style="display:flex;align-items:center;gap:14px"><span class="admin-pill">僅限管理員</span><span>wei.chen@example.com</span></div>
+      </div>
+      <header class="hero">
+        <div>
+          <h1>SMTP 設定</h1>
+          <div class="subtitle">設定用於密碼重設與帳號信件的郵件伺服器</div>
+        </div>
+      </header>
+      <div class="content">
+        <div class="stack">
+          <section class="card">
+            <h2 class="section-title">伺服器連線</h2>
+            <div class="form-grid">
+              <div class="field full"><span class="label">主機名稱</span><input type="text" placeholder="smtp.example.com" value="{{ host }}" onInput="{{ onHost }}"></div>
+              <div class="field"><span class="label">埠號</span><input type="number" placeholder="587" value="{{ port }}" onInput="{{ onPort }}"></div>
+              <div class="field"><span class="label">加密方式</span><select onChange="{{ onTls }}"><option value="starttls">STARTTLS（建議）</option><option value="ssl">SSL / TLS</option><option value="none">無加密</option></select></div>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="section-title">驗證</h2>
+            <div class="form-grid">
+              <div class="field full"><span class="label">使用者名稱</span><input type="text" placeholder="noreply@example.com" value="{{ username }}" onInput="{{ onUsername }}"></div>
+              <div class="field full"><span class="label">密碼</span><input type="{{ pwType }}" placeholder="••••••••" value="{{ password }}" onInput="{{ onPassword }}"></div>
+              <label class="check-row"><input type="checkbox" onChange="{{ togglePw }}">顯示密碼</label>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="section-title">寄件人與測試信</h2>
+            <div class="form-grid">
+              <div class="field"><span class="label">顯示名稱</span><input type="text" value="{{ senderName }}" onInput="{{ onSenderName }}"></div>
+              <div class="field"><span class="label">寄件信箱</span><input type="email" value="{{ senderEmail }}" onInput="{{ onSenderEmail }}"></div>
+              <div class="field full"><span class="label">測試收件人</span><input type="email" value="{{ testRecipient }}" onInput="{{ onTestRecipient }}"></div>
+            </div>
+            <sc-if value="{{ hasStatus }}" hint-placeholder-val="{{ false }}">
+              <div class="status {{ statusClass }}">{{ statusIcon }}<span>{{ statusMsg }}</span></div>
+            </sc-if>
+            <div class="actions">
+              <button class="btn btn-secondary" onClick="{{ testConnection }}">{{ testIcon }}測試連線</button>
+              <button class="btn btn-primary" onClick="{{ saveSettings }}">儲存設定</button>
+            </div>
+          </section>
+        </div>
+        <aside class="stack">
+          <section class="card">
+            <h2 class="section-title">寄信時機</h2>
+            <ul class="usage-list">
+              <li>使用者執行忘記密碼或密碼重設流程。</li>
+              <li>管理員重設使用者密碼，並寄送臨時密碼或重設連結。</li>
+              <li>管理員建立使用者帳號，並寄送歡迎信。</li>
+              <li>管理員測試 SMTP 連線並寄送測試信。</li>
+            </ul>
+          </section>
+          <section class="card">
+            <h2 class="section-title">目前設定</h2>
+            <div class="kv">
+              <div class="kv-row"><span>加密方式</span><strong>{{ tlsLabel }}</strong></div>
+              <div class="kv-row"><span>寄件信箱</span><strong>{{ senderEmail }}</strong></div>
+              <div class="kv-row"><span>測試收件人</span><strong>{{ testRecipient }}</strong></div>
+              <div class="kv-row"><span>狀態</span><strong>{{ summaryStatus }}</strong></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    host: 'smtp.example.com', port: '587', tls: 'starttls',
+    username: 'noreply@example.com', password: '', showPw: false,
+    senderName: 'Software Issue Assistant', senderEmail: 'noreply@example.com',
+    testRecipient: 'admin@example.com', status: null
+  };
+
+  icon(kind) {
+    if (kind === 'spin') return React.createElement('svg', {width:16,height:16,viewBox:'0 0 16 16',fill:'none',className:'spinner'}, React.createElement('circle',{cx:8,cy:8,r:6,stroke:'currentColor',strokeWidth:1.5,strokeDasharray:'20 18'}));
+    if (kind === 'ok') return React.createElement('svg',{width:16,height:16,viewBox:'0 0 16 16',fill:'none'},React.createElement('circle',{cx:8,cy:8,r:6,stroke:'currentColor',strokeWidth:1.5}),React.createElement('path',{d:'M5 8l2 2 4-4',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round',strokeLinejoin:'round'}));
+    return React.createElement('svg',{width:16,height:16,viewBox:'0 0 16 16',fill:'none'},React.createElement('circle',{cx:8,cy:8,r:6,stroke:'currentColor',strokeWidth:1.5}),React.createElement('path',{d:'M8 5v4M8 11v.5',stroke:'currentColor',strokeWidth:1.5,strokeLinecap:'round'}));
+  }
+
+  renderVals() {
+    const s = this.state;
+    const statusMap = {
+      testing: { cls: 'status-testing', msg: '正在測試 SMTP 連線並寄送測試信...', icon: this.icon('spin'), label: '測試中' },
+      ok: { cls: 'status-ok', msg: '連線成功。SMTP 伺服器已接受測試信。', icon: this.icon('ok'), label: '已連線' },
+      err: { cls: 'status-err', msg: '連線失敗。請確認主機名稱、埠號、加密方式與認證資訊。', icon: this.icon('err'), label: '失敗' }
+    };
+    const st = statusMap[s.status] || {};
+    return {
+      ...s,
+      pwType: s.showPw ? 'text' : 'password',
+      tlsLabel: s.tls === 'starttls' ? 'STARTTLS' : s.tls === 'ssl' ? 'SSL / TLS' : '無加密',
+      hasStatus: !!s.status,
+      statusClass: st.cls || '',
+      statusMsg: st.msg || '',
+      statusIcon: st.icon || null,
+      summaryStatus: st.label || '尚未測試',
+      testIcon: this.icon('ok'),
+      onHost: e => this.setState({host: e.target.value}),
+      onPort: e => this.setState({port: e.target.value}),
+      onTls: e => this.setState({tls: e.target.value}),
+      onUsername: e => this.setState({username: e.target.value}),
+      onPassword: e => this.setState({password: e.target.value}),
+      onSenderName: e => this.setState({senderName: e.target.value}),
+      onSenderEmail: e => this.setState({senderEmail: e.target.value}),
+      onTestRecipient: e => this.setState({testRecipient: e.target.value}),
+      togglePw: e => this.setState({showPw: e.target.checked}),
+      testConnection: () => {
+        this.setState({status: 'testing'});
+        setTimeout(() => this.setState({status: this.state.host && this.state.port ? 'ok' : 'err'}), 1000);
+      },
+      saveSettings: () => this.setState({status: 'ok'})
+    };
+  }
+}
+</script>
+</body>
+</html>

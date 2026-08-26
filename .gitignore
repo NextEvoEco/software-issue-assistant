@@ -70,14 +70,14 @@ temp/
 uploads/
 
 # Extract Spec Build Verify
-.adc/
-.agents/
-.claude/
-AGENTS.md
-CLAUDE.md
-docs/design/
-docs/engineering/
-docs/formulation/
-docs/workflow/
-docs/specs/
-docs/reports/
+#.adc/
+#.agents/
+#.claude/
+#AGENTS.md
+#CLAUDE.md
+#docs/design/
+#docs/engineering/
+#docs/formulation/
+#docs/workflow/
+#docs/specs/
+#docs/reports/

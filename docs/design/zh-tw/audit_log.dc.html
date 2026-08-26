@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "DM Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif; background: #f4f1ec; color: #111827; font-size: 14px; }
+    .shell { min-height: 100vh; display: flex; background: #f4f1ec; }
+    .side-nav { width: 52px; flex-shrink: 0; background: #eeebe3; border-right: 1px solid #dbd4c8; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 0; }
+    .nav-brand, .nav-item { width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: #a09a91; text-decoration: none; }
+    .nav-brand, .nav-item.active { background: #4a6fa5; color: #fff; }
+    .nav-item:hover { background: #ded9cf; color: #4a6fa5; }
+    .nav-spacer { flex: 1; }
+    .main { flex: 1; min-width: 0; padding: 24px 22px 32px; }
+    .workspace { background: #fffefa; border: 1px solid #e1d9cf; border-radius: 12px; overflow: hidden; min-height: calc(100vh - 48px); }
+    .topline { height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; border-bottom: 1px solid #e5ded4; color: #5f5b55; font-size: 13px; }
+    .admin-pill { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: #eaf2ff; color: #315f9f; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+    .hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 34px 22px; border-bottom: 1px solid #e5ded4; }
+    h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: 0; color: #0f172a; }
+    .subtitle { color: #5f5b55; font-size: 14px; }
+    .primary { height: 42px; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; border: 0; border-radius: 8px; background: #4a6fa5; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .content { padding: 26px 34px 34px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat { background: #fff; border: 1px solid #e2dbd1; border-radius: 12px; padding: 18px 20px; min-height: 92px; }
+    .stat-label { color: #5f5b55; font-size: 13px; margin-bottom: 8px; }
+    .stat-value { font-size: 30px; line-height: 1; font-weight: 700; color: #111827; }
+    .stat-value.ok { color: #15803d; }
+    .stat-value.bad { color: #b91c1c; }
+    .panel { background: #fff; border: 1px solid #e2dbd1; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr auto; gap: 16px; align-items: end; }
+    label { display: grid; gap: 8px; color: #111827; font-size: 14px; font-weight: 600; }
+    select { width: 100%; height: 46px; border: 1px solid #ded7cd; border-radius: 9px; background: #fffefa; color: #111827; padding: 0 12px; font: inherit; }
+    .reset { height: 36px; border: 1px solid #e7e1d8; background: #f4f1ec; color: #5f5b55; border-radius: 8px; padding: 0 14px; font: inherit; cursor: pointer; }
+    .count { color: #5f5b55; font-size: 14px; margin: 18px 0 0; }
+    .table-card { background: #fff; border: 1px solid #e2dbd1; border-radius: 12px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    th { background: #fffefa; color: #5f5b55; font-size: 12px; letter-spacing: .03em; text-transform: uppercase; text-align: left; padding: 13px 24px; border-bottom: 1px solid #e5ded4; font-weight: 700; }
+    td { padding: 13px 24px; border-bottom: 1px solid #eee9e2; vertical-align: middle; color: #111827; font-size: 14px; }
+    .muted { color: #5f5b55; }
+    .user { font-weight: 700; }
+    .pill { display: inline-flex; align-items: center; min-height: 26px; border-radius: 8px; padding: 0 10px; background: #f4f1ec; border: 1px solid #e2dbd1; color: #4b5563; font-size: 13px; font-weight: 600; }
+    .result { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 700; }
+    .dot { width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
+    .success { background: #ecfdf3; color: #15803d; border: 1px solid #bbf7d0; }
+    .success .dot { background: #22c55e; }
+    .failed { background: #fff1f1; color: #b91c1c; border: 1px solid #fecaca; }
+    .failed .dot { background: #ef4444; }
+    .pagination { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 14px 24px; color: #5f5b55; font-size: 14px; }
+    .page-btn { height: 36px; border: 1px solid #ded7cd; background: #fff; color: #111827; border-radius: 8px; padding: 0 14px; font: inherit; cursor: pointer; }
+    .page-btn.disabled { color: #9b948b; background: #f7f4ef; cursor: not-allowed; }
+    @media (max-width: 980px) {
+      .stats, .filters { grid-template-columns: 1fr 1fr; }
+      .content, .hero, .topline { padding-left: 22px; padding-right: 22px; }
+      table { min-width: 960px; }
+      .table-scroll { overflow-x: auto; }
+    }
+  </style>
+</helmet>
+
+<div class="shell">
+  <nav class="side-nav" aria-label="主要導覽">
+    <div class="nav-brand" title="Software Issue Assistant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h14M5 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <a class="nav-item" href="../Problem-Trace-Search.dc.html" title="搜尋"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <a class="nav-item" href="../File-List.dc.html" title="檔案"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <a class="nav-item" href="../File-Upload.dc.html" title="上傳"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 17V4m0 0 5 5m-5-5L7 9M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="nav-item" href="user_management.html" title="使用者"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM21 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+    <div class="nav-item active" title="稽核日誌" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4V4Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+    <div class="nav-spacer"></div>
+    <a class="nav-item" href="../Settings.dc.html" title="設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z" stroke="currentColor" stroke-width="1.8"/></svg></a>
+  </nav>
+  <main class="main">
+    <section class="workspace">
+      <div class="topline">
+        <div>管理員 <span style="color:#b0aaa1">›</span> <strong style="color:#111827">稽核日誌</strong></div>
+        <div style="display:flex;align-items:center;gap:14px"><span class="admin-pill">僅限管理員</span><span>wei.chen@example.com</span></div>
+      </div>
+      <header class="hero">
+        <div>
+          <h1>稽核日誌</h1>
+          <div class="subtitle">系統操作記錄，保留 90 天</div>
+        </div>
+        <button class="primary" onClick="{{ exportCsv }}">匯出 CSV</button>
+      </header>
+      <div class="content">
+        <section class="stats" aria-label="稽核摘要">
+          <div class="stat"><div class="stat-label">全部記錄</div><div class="stat-value">{{ totalCount }}</div></div>
+          <div class="stat"><div class="stat-label">成功</div><div class="stat-value ok">{{ successCount }}</div></div>
+          <div class="stat"><div class="stat-label">失敗</div><div class="stat-value bad">{{ failedCount }}</div></div>
+          <div class="stat"><div class="stat-label">使用者</div><div class="stat-value">{{ userCount }}</div></div>
+        </section>
+        <section class="panel" aria-label="篩選條件">
+          <div class="filters">
+            <label>時間範圍<select onChange="{{ onRange }}"><option value="7">最近 7 天</option><option value="30">最近 30 天</option><option value="90">最近 90 天</option></select></label>
+            <label>操作類型<select onChange="{{ onType }}"><option value="all">全部</option><option value="登入">登入</option><option value="登出">登出</option><option value="帳號變更">帳號變更</option><option value="權限異動">權限異動</option><option value="檔案上傳">檔案上傳</option><option value="檔案刪除">檔案刪除</option></select></label>
+            <label>使用者<select onChange="{{ onUser }}"><option value="all">全部使用者</option><option value="alice@corp.com">alice@corp.com</option><option value="bob@corp.com">bob@corp.com</option><option value="carol@corp.com">carol@corp.com</option><option value="admin@corp.com">admin@corp.com</option></select></label>
+            <label>結果<select onChange="{{ onResult }}"><option value="all">全部</option><option value="success">成功</option><option value="failed">失敗</option></select></label>
+            <button class="reset" onClick="{{ resetFilters }}">重設</button>
+          </div>
+          <p class="count">共 {{ filteredCount }} 筆記錄</p>
+        </section>
+        <section class="table-card">
+          <div class="table-scroll">{{ tableEl }}</div>
+          <nav class="pagination" aria-label="分頁">
+            <span>第 {{ page }} / {{ totalPages }} 頁</span>
+            <button class="page-btn {{ prevClass }}" onClick="{{ prevPage }}">上一頁</button>
+            <button class="page-btn {{ nextClass }}" onClick="{{ nextPage }}">下一頁</button>
+          </nav>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script>
+const actionTypes = ['登入', '登出', '帳號變更', '權限異動', '檔案上傳', '檔案刪除'];
+const users = ['alice@corp.com', 'bob@corp.com', 'carol@corp.com', 'admin@corp.com'];
+const ips = ['192.168.1.10', '10.0.0.55', '203.0.113.42', '172.16.4.8'];
+const details = ['密碼驗證成功', '工作階段逾時', '更新個人資料', '停用帳號', '上傳 report-2026Q2.pdf', '刪除 old-data.xlsx', '密碼錯誤（第 3 次）', '撤銷 Admin 權限'];
+const baseTime = new Date('2026-08-20T14:37:45+08:00').getTime();
+const allLogs = Array.from({ length: 87 }, (_, index) => ({ id: index + 1, timestamp: new Date(baseTime - index * 75 * 60 * 1000).toISOString(), user: users[index % users.length], type: actionTypes[index % actionTypes.length], detail: details[index % details.length], ip: ips[index % ips.length], result: (index % 11 === 4 || index % 17 === 9) ? 'failed' : 'success' }));
+class Component extends DCLogic {
+  state = { range: '7', type: 'all', user: 'all', result: 'all', page: 1, pageSize: 12 };
+  setFilter(field, value) { this.setState({ [field]: value, page: 1 }); }
+  resetFilters() { this.setState({ range: '7', type: 'all', user: 'all', result: 'all', page: 1 }); }
+  filtered() {
+    const rangeMs = Number(this.state.range) * 24 * 60 * 60 * 1000;
+    return allLogs.filter(log => baseTime - new Date(log.timestamp).getTime() <= rangeMs && (this.state.type === 'all' || log.type === this.state.type) && (this.state.user === 'all' || log.user === this.state.user) && (this.state.result === 'all' || log.result === this.state.result));
+  }
+  formatTime(value) { return new Date(value).toLocaleString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }); }
+  renderVals() {
+    const filtered = this.filtered();
+    const totalPages = Math.max(1, Math.ceil(filtered.length / this.state.pageSize));
+    const page = Math.min(this.state.page, totalPages);
+    const rows = filtered.slice((page - 1) * this.state.pageSize, page * this.state.pageSize).map(log => ({ ...log, timestampText: this.formatTime(log.timestamp), resultLabel: log.result === 'success' ? '成功' : '失敗', resultClass: log.result === 'success' ? 'success' : 'failed' }));
+    const tableEl = React.createElement('table', {}, React.createElement('thead', {}, React.createElement('tr', {}, React.createElement('th', { style: { width: '22%' } }, '時間戳'), React.createElement('th', { style: { width: '18%' } }, '使用者'), React.createElement('th', { style: { width: '14%' } }, '操作類型'), React.createElement('th', {}, '詳情'), React.createElement('th', { style: { width: '14%' } }, 'IP 位址'), React.createElement('th', { style: { width: '11%' } }, '結果'))), React.createElement('tbody', {}, ...rows.map(row => React.createElement('tr', { key: row.id }, React.createElement('td', { className: 'muted' }, row.timestampText), React.createElement('td', { className: 'user' }, row.user), React.createElement('td', {}, React.createElement('span', { className: 'pill' }, row.type)), React.createElement('td', {}, row.detail), React.createElement('td', { className: 'muted' }, row.ip), React.createElement('td', {}, React.createElement('span', { className: `result ${row.resultClass}` }, React.createElement('span', { className: 'dot' }), row.resultLabel))))));
+    return { tableEl, filteredCount: filtered.length, totalCount: allLogs.length, successCount: allLogs.filter(r => r.result === 'success').length, failedCount: allLogs.filter(r => r.result === 'failed').length, userCount: users.length, page, totalPages, prevClass: page > 1 ? '' : 'disabled', nextClass: page < totalPages ? '' : 'disabled', onRange: e => this.setFilter('range', e.target.value), onType: e => this.setFilter('type', e.target.value), onUser: e => this.setFilter('user', e.target.value), onResult: e => this.setFilter('result', e.target.value), resetFilters: () => this.resetFilters(), prevPage: () => { if (page > 1) this.setState({ page: page - 1 }); }, nextPage: () => { if (page < totalPages) this.setState({ page: page + 1 }); }, exportCsv: () => {} };
+  }
+}
+</script>
+</body>
+</html>
