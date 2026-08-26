@@ -1,10 +1,10 @@
 # Goal: Software Issue Assistant — 完整產品路線圖與目標
 
-**ID:** g01-product-goals-roadmap  
+**ID:** g00-product-goals-roadmap  
 **Track:** requirement + technical  
 **Date:** 2026-08-14  
 **Status:** clarified  
-**Version:** Comprehensive Roadmap v2.0 (Requirement-First)  
+**Version:** Comprehensive Roadmap v2.1 (Design-Aligned)  
 **澄清面試記錄：** docs/workflow/interviews/i00-g00-product-goals-roadmap.md  
 
 ---
@@ -44,10 +44,10 @@
 - 個人設定頁面（語言、主題、頭像）
 - 檔案上傳頁面、拖放界面與 Upload Queue
 - 檔案列表、處理狀態顯示與右側檔案詳情面板
-- Issue Trace Search 對話界面
-- 澄清問題、結構化答案卡、Trace tree 展示
-- 答案評分、回饋面板
-- 新問題建立 modal
+- Problem Trace Search 對話界面
+- 澄清問題、結構化答案卡、內嵌完整 trace 展示
+- 答案評分、回饋面板與 Chat History 分析
+- 新問題建立 modal 與 Feedback History 檢視
 
 **後端：**
 - 身分與會話 API
@@ -60,8 +60,8 @@
 - 新問題建立與持久化 API
 
 **資料與儲存：**
-- 使用者、帳號、角色、權限 SQLite 模式
-- 檔案、片段、Issue Trace 和 Problem Trace 結構
+- 使用者、帳號、單一角色與權限 SQLite 模式
+- 檔案、片段、Problem Trace 結構與 New Issue records
 - ChromaDB 集合管理
 - 本地檔案存儲與版本管理
 
@@ -73,7 +73,7 @@
 
 ### 3.0 RAG 欄位分類
 
-系統以 15 個固定 RAG 欄位支撐檔案解析、搜尋答案、澄清補充、Trace Tree 和知識回饋。為了提升資料正確性判讀，所有 UI 與資料檢核都需將 15 個欄位歸屬到以下三個 category：
+系統以 15 個固定 RAG 欄位支撐檔案解析、搜尋答案、澄清補充、內嵌 trace 和知識回饋。為了提升資料正確性判讀，所有 UI 與資料檢核都需將 15 個欄位歸屬到以下三個 category：
 
 **Problem Profile**
 1. `problem_description` — 問題描述
@@ -99,7 +99,7 @@
 欄位覆蓋度呈現規則：
 - 已解析、符合或有來源支持的欄位以綠色標示
 - 未解析、不符合或缺失的欄位以灰色標示
-- 檔案詳情、Upload Ready、Search Answer 和 Feedback 補充票需使用一致的三分類順序與狀態語意
+- 檔案詳情、Upload Ready、Search Answer、New Issue 和 Feedback History 需使用一致的三分類順序與狀態語意
 
 ### 3.1 認證與存取控制 (Auth)
 
@@ -137,21 +137,23 @@
 - 登入時進行密碼驗證（不返回明文）
 - 支援密碼重設流程（如適用）
 
-**AUTH-006: 多角色權限管理**
+**AUTH-006: 單一角色權限管理**
 - 系統支援 2 個角色：`admin`（管理員）和 `user`（一般使用者）
-- Admin 可執行：帳號建立、帳號停用/啟用、角色分配、權限管理
+- 同一使用者帳號只能持有一種角色，不支援同時兼具 `admin` 與 `user`
+- Admin 可執行：帳號建立、角色變更、查看稽核日誌、文件上傳與搜尋
 - User 可執行：查看自身資料、使用文件上傳、執行問答、提交回饋
 - 左側 User Management 功能按鈕只在目前使用者角色為 `admin` 時顯示
+- 使用者管理頁的角色控制採單選欄位，不需要獨立 role matrix 頁面
 - 權限檢查在後端 API 強制執行
 
 **AUTH-007: 稽核與安全日誌**
 - 記錄所有登入嘗試（成功和失敗）
-- 記錄帳號狀態變更（啟用、未激活、停用、鎖定、解鎖）
-- 記錄重要權限異動
-- 稽核日誌包含：時間戳、使用者、操作類型、結果
+- 記錄帳號狀態變更（啟用、未激活、鎖定、解鎖）
+- 記錄重要角色異動與管理操作
+- 稽核日誌包含：時間戳、使用者、操作類型、結果、IP Address
 - **儲存政策：** 自動保留 90 天，之後自動刪除舊記錄
 - **存取控制：** Admin 角色只讀，User 無法存取
-- **隱私設計：** 不記錄 IP 位址或 User-Agent，僅保存基本操作資訊
+- **隱私設計：** 記錄 IP Address 供安全稽核使用；不記錄 User-Agent 或其他非必要裝置指紋資訊
 
 **AUTH-008: 郵件服務配置（SMTP）**
 - 系統提供郵件服務（密碼重設、通知等）
@@ -165,25 +167,25 @@
 **AUTH-009: 帳號列表與查詢**
 - Admin 可在帳號管理頁面查看所有使用者帳號
 - 帳號管理頁面設計參考 `docs/design/user_management.html`
-- 列表顯示：使用者名稱、電子郵件、角色、帳號狀態（啟用/未激活/停用/鎖定）、建立時間、最後登入時間
-- 支援按名稱、電子郵件、角色、狀態進行搜尋和篩選
-- 支援按建立時間或最後登入時間排序
+- 頁面呈現統計卡：Total users、Active、Inactive
+- 列表顯示：電子郵件、角色、帳號狀態、最後登入時間、操作入口
+- 支援依電子郵件、角色、狀態查詢或篩選
 
 **AUTH-010: 帳號建立與管理**
 - Admin 可建立新帳號（設定電子郵件、密碼、角色）
 - 建立時發送歡迎郵件（含初始密碼或密碼重設連結）
-- Admin 可修改使用者角色和權限
-- Admin 可啟用、停用、鎖定或解除鎖定帳號（保留資料，依狀態控制登入）
+- Admin 可透過單選角色欄位修改使用者角色
+- Admin 可管理帳號啟用狀態；鎖定狀態由登入安全機制處理並可由 Admin 解鎖
 - Admin 可重設使用者密碼
 - 所有帳號變更操作都記錄在稽核日誌中
 - 帳號操作需要確認對話框，防止誤操作
 
 **AUTH-011: 帳號狀態管理**
-- 支援帳號狀態：`active`（啟用）、`inactive`（未激活）、`disabled`（停用）、`locked`（鎖定）
+- 支援帳號狀態：`active`（啟用）、`inactive`（未激活）、`locked`（鎖定）
 - 啟用帳號：使用者可正常登入並依角色使用系統功能
 - 未激活帳號：帳號已建立但尚未完成啟用流程，使用者不能登入
-- 停用帳號：由 Admin 停用，使用者無法登入，但資料保留
 - 鎖定帳號：連續登入失敗達限制後自動鎖定（防暴力破解）
+- User Management 目前以 Active / Inactive 作為列表主要狀態；Locked 由登入鎖定畫面呈現
 - 帳號鎖定畫面設計參考 `docs/design/account_locked.html`
 - 帳號鎖定畫面需顯示帳號、鎖定時間、失敗次數、預計解鎖時間、返回登入操作和聯繫管理員操作
 - 預設鎖定提示可使用 15 分鐘等待時間；實際解鎖時間以後端帳號狀態為準
@@ -211,15 +213,15 @@
 
 **SETTINGS-004: 介面語言選擇**
 - 系統至少支援以下介面語言：
-  - `zh-Hant`（繁體中文）
-  - `zh-Hans`（簡體中文）
-  - `en`（英文）
-  - `ja`（日文）
-  - `la`（拉丁語）
-  - `ko`（韓語）
-  - `ru`（俄語）
-  - `ar`（阿拉伯語）
-  - `hi`（印度文 / Hindi）
+  - `en-US`（英文）
+  - `zh-TW`（繁體中文）
+  - `zh-CN`（簡體中文）
+  - `ja-JP`（日文）
+  - `ko-KR`（韓語）
+  - `fr-FR`（法文）
+  - `es-ES`（西班牙文）
+  - `ru-RU`（俄文）
+  - `ar`（阿拉伯文）
 - 使用者可切換語言偏好並立即生效
 - 語言偏好跨工作階段保留
 
@@ -247,7 +249,8 @@
 - 使用者可透過拖放方式上傳檔案
 - 支援單檔和多檔上傳
 - 檔案上傳畫面需提供拖放/點選上傳區，並於同頁呈現 Upload Queue
-- 上傳畫面設計參考 `docs/design/upload_progress.html`，其資訊與操作方式依據 `docs/design/uploads/file_upload.html`
+- 上傳入口統一為 `docs/design/file_upload.html`
+- 上傳時需選擇文件類型：`Ticket`、`Log`、`Wiki`、`Meeting Notes`、`Bug Report`、`Changelog`、`Issue`、`Other`
 
 **FILES-002: 上傳佇列與進度**
 - 上傳佇列顯示所有待上傳、上傳中、已完成的檔案
@@ -273,20 +276,20 @@
 - 檔案與其產生的片段之間保留對應關係
 
 **FILES-005: 支援格式**
-- 至少支援 PDF、TXT、Markdown
+- 至少支援 Markdown、TXT、PDF、DOCX
+- 單檔大小上限依目前設計為 20 MB
 - 掃描版 PDF、僅影像文件等需要明確標示為不支援
 - 不支援格式的上傳需要清楚的錯誤提示
 
 **FILES-006: 文件分解**
-- 上傳文件自動分解為 Issue Trace 片段或 Problem Trace 片段
+- 上傳文件自動分解為可檢索的 evidence chunks，並映射到 Problem Trace 欄位
 - 每個片段保留來源檔案的參考和位置資訊
 - 片段 ID 穩定且可追溯
 
 **FILES-007: 檔案列表**
 - 使用者可在檔案列表頁面瀏覽所有上傳的檔案
-- 列表顯示：檔案名稱、大小、上傳時間、處理狀態、已解析欄位標籤
-- 支援排序（名稱、上傳時間、狀態）
-- 支援搜尋和篩選
+- 列表顯示：文件類型、檔案名稱、大小、已解析欄位數
+- 支援搜尋和篩選：處理狀態、欄位覆蓋數、文件類型
 - 檔案功能的左側導覽入口需指向檔案列表頁 `docs/design/file_list.html`
 - 檔案列表頁採左右分欄：左側為檔案清單，右側為目前選取檔案的詳情
 - 使用者單點檔案列後，右側詳情面板需更新為該檔案的資訊
@@ -297,25 +300,25 @@
 - 刪除前需要確認對話框
 - 檔案詳情需包含基本資訊、RAG 欄位覆蓋度、處理時間軸與刪除操作
 - RAG 欄位覆蓋度需依三個 category 分組列出完整 15 個欄位，並用綠色/灰色標示符合與缺失狀態
-- 檔案詳情可在 `docs/design/file_list.html` 右側面板呈現；獨立詳情頁設計參考 `docs/design/file_detail.html`
+- 檔案詳情以 `docs/design/file_list.html` 右側面板呈現，不需要獨立檔案詳情頁
 
 ---
 
 ### 3.4 搜尋與問答 (Search)
 
 **SEARCH-001: 問題輸入與對話**
-- 使用者可在 Issue Trace Search 頁面輸入支援問題
+- 使用者可在 Problem Trace Search 頁面輸入支援問題
 - 支援多輪對話（提出問題 → 澄清 → 回答 → 反覆迭代）
 - 前端保留完整對話歷史
+- 搜尋與 trace 對話頁設計參考 `docs/design/issue_trace_chat.html`
 
-**SEARCH-002: 澄清問題（無輪數限制）**
+**SEARCH-002: 澄清問題**
 - 當使用者提出的問題上下文不足時，系統主動提出澄清問題
-- 澄清問題格式：多選、自由文本、快速選項等
-- 使用者可回答澄清問題或跳過（如允許）
+- 澄清問題格式：自由文本、快速選項或其他設計支援的輸入方式
+- 使用者可回答澄清問題，或透過改寫/直接送出更具體問題來推進對話
 - 澄清結果附加到使用者的原始問題上下文
-- **澄清深度政策：** 無輪數限制，質量優先；持續澄清直到 15 個 RAG 欄位充分清晰為止
+- **澄清深度政策：** 質量優先；持續澄清直到 15 個 RAG 欄位足以支撐可靠檢索與回答為止
 - **設計目的：** 透徹診斷（非快速回答），每輪澄清補充缺失的 RAG 欄位資訊
-- **用戶控制：** 用戶可在任何時間跳過澄清，直接進行檢索
 
 **SEARCH-003: 檢索與匹配**
 - 系統根據使用者問題（加上澄清結果）在已上傳檔案中進行向量檢索
@@ -323,10 +326,11 @@
 - 檢索可應用信心度門限（例如只返回相似度 > 0.7 的結果）
 
 **SEARCH-004: 結構化答案**
-- 系統基於檢索結果產生 Issue Trace Answer
+- 系統基於檢索結果產生 Problem Trace Answer
 - Answer 包含固定 15 個 RAG 欄位，並依 `Problem Profile`、`Cause & Scope`、`Resolution` 三個 category 分組呈現
 - 每個欄位都附帶引用的來源片段和檔案
 - 已填充且有來源支持的欄位以符合狀態呈現；缺失或資訊不足欄位需清楚標示
+- 答案摘要需呈現可操作資訊，例如 Solution、Affected、Fixed 等目前設計中的重點欄位
 
 **SEARCH-005: 答案狀態**
 - 系統支援 4 種主要答案狀態：
@@ -346,10 +350,10 @@
 - 低信心度答案（< 0.6）包含視覺警告標示，提醒用戶審查
 - **視覺呈現：** 百分比 + 色彩/圖示指示器
 
-**SEARCH-007: Trace Tree**
-- 答案以樹形結構展示問題推理過程
-- Trace tree 支援展開/收合各分支
-- 每個節點顯示欄位名稱、值、相關來源
+**SEARCH-007: 內嵌 Trace**
+- 答案在 `docs/design/issue_trace_chat.html` 內嵌呈現 trace，不需要獨立 `trace_tree.html`
+- Trace 支援展開/收合與完整 trace 顯示/隱藏
+- 每個 trace 區塊需顯示欄位名稱、值、來源文件、信心度與相似度
 
 **SEARCH-008: 無狀態後端**
 - 後端不保存使用者對話歷史
@@ -361,8 +365,8 @@
 ### 3.5 知識回饋 (Feedback)
 
 **FEEDBACK-001: 答案評分**
-- 在支援的 Issue Trace Answer 上顯示評分面板
-- 使用者可選擇評分（例如 1-5 星或好/中/差）
+- 在支援的 Problem Trace Answer 上顯示評分面板
+- 使用者可用星等控制輸入評分，系統與歷史分析以 10 分制呈現（例如 `8.2 / 10`）
 - 未選擇評分前，Submit Feedback 按鈕被禁用
 
 **FEEDBACK-002: 快速標籤**
@@ -382,32 +386,35 @@
   - 可追溯性（答案是否包含清晰的來源）
   - 可操作性（答案是否可被使用者付諸行動）
 - AI 自評返回各維度分數和總分
+- Chat History 需以 10 分制呈現平均答案評分、已評分對話數、低分對話與 New Issues created
+- Chat History 需呈現評分維度趨勢：Relevance、Accuracy、Completeness、Traceability、Actionability
 
 **FEEDBACK-005: 回饋記錄**
 - 使用者提交的回饋被持久化到資料庫
 - 回饋記錄包含：評分、標籤、評論、AI 自評結果、時間戳、相關答案/查詢上下文
 - 回饋記錄支援查詢和檢視
+- Chat History 設計參考 `docs/design/chat_history.html`
 
 **FEEDBACK-006: 新問題建立與知識自我改進**
 - 使用者可根據目前的答案建立新問題
-- 新問題包含：來源查詢、相關答案、已檢查的 Problem Trace 欄位、連結證據
+- New Issue modal 只包含 15 個 RAG 欄位，依 `Problem Profile`、`Cause & Scope`、`Resolution` 三個 category 分組
+- New Issue 不再要求 `type`、`severity`、`status`、`source` 欄位；建立後的文件類型固定視為 upload document type 的第 8 種 `Issue`
+- 新問題包含：來源查詢、相關答案、15 欄 Problem Trace 欄位、連結證據
 - 新問題被保存到資料庫並生成 ID
-- **知識自我改進機制：** 澄清過程中補充的缺失 RAG 欄位（15 欄中的新欄位）自動建立「補充票」
-  - 補充票記錄：新增的欄位資訊、源文件參考
-  - 狀態：待驗證（Admin 審核）
-  - 驗證後：原文件更新，欄位覆蓋度增加，下次相似查詢將檢索更完整的文件
-  - 目的：建立持續迴圈，每次澄清都豐富知識庫
-- 補充票與新問題建立介面需沿用 15 欄位三分類，讓使用者能精準標記要補充的資料類型
+- **知識自我改進機制：** 使用者在 New Issue 中補充的缺失 RAG 欄位可成為新的 `Issue` 文件資料，後續納入檢索與欄位覆蓋度計算
+- New Issue 與 Feedback History 需沿用 15 欄位三分類，讓使用者能精準標記要補充的資料類型
 
 **FEEDBACK-007: 問題建立確認**
 - 新問題建立成功後顯示確認提示
-- 提示包含新問題的 ID 和查看連結
-- 使用者可導航到新問題詳情頁面
+- 提示包含新問題的 ID
+- 使用者可在 Feedback History 中檢視已建立的新問題記錄
 
 **FEEDBACK-008: 回饋歷史**
-- 使用者可檢視歷史回饋記錄
-- 支援按日期、答案狀態、評分篩選
-- 支援搜尋相關回饋
+- 使用者可檢視歷史回饋記錄與 New Issue 記錄
+- 回饋歷史設計參考 `docs/design/feedback_history.html`
+- Feedback History 支援依 Creator、Fields、Status 和 Search 篩選
+- Feedback History 顯示 Open、Fields captured 等統計摘要
+- Feedback History 詳情面板需顯示 Issue ID、Document type 和 15 欄 RAG field coverage
 
 ---
 
@@ -475,8 +482,10 @@
 - 響應式佈局和無障礙需求
 - 設計 token（色彩、間距、排版）
 - Auth 狀態畫面拆為 `logout_confirmation.html`、`account_locked.html`、`forbidden.html`
-- Files 導覽入口為 `docs/design/file_list.html`；檔案詳情以列表右側面板為主要呈現
-- RAG 15 欄位在 File Detail、Upload Ready、Search Answer、Feedback 補充票中需使用相同三分類與綠/灰覆蓋狀態
+- 所有已登入頁面需提供 Logout 入口，並導向 `docs/design/logout_confirmation.html`
+- Files 導覽入口為 `docs/design/file_list.html`；上傳入口統一為 `docs/design/file_upload.html`；檔案詳情以列表右側面板為主要呈現
+- Problem Trace Search 和內嵌完整 trace 以 `docs/design/issue_trace_chat.html` 為準，不需要獨立 `trace_tree.html`
+- RAG 15 欄位在 File Detail、Upload Ready、Search Answer、New Issue 和 Feedback History 中需使用相同三分類與綠/灰覆蓋狀態
 
 ---
 
@@ -516,7 +525,7 @@
 
 ## 8. 下游工作
 
-基於已確認的 g00 目標，下一步工作包括：
+基於已確認且已與 `docs/design/*.html` 對齊的 g00 目標，下一步工作包括：
 
 | 工作項目             | 優先級 | 預計開始 | 依賴             |
 | -------------------- | ------ | -------- | ---------------- |
@@ -527,13 +536,12 @@
 | **技術背景文件**     | 🟡 中   | 進行中   | 按需更新         |
 
 **待澄清項目（下一輪訪談）：**
-- Q8.1：Trace Tree 視覺化互動需求
-- Q8.2：檔案刪除（軟刪除恢復窗口）
-- Q8.3：AI 自評評分方式（1-5 分 / 百分比 / 其他）
+- Q8.1：檔案刪除（軟刪除恢復窗口）
+- Q8.2：AI 自評分數、使用者星等輸入與 10 分制歷史分析之間的換算規則
 
 ---
 
 **文件建立日期：** 2026-08-14  
-**上次更新：** 2026-08-21  
-**版本：** 2.0 (Requirement-First Approach)  
+**上次更新：** 2026-08-26  
+**版本：** 2.1 (Design-Aligned Requirement Roadmap)  
 **維護者：** Software Issue Assistant Team
