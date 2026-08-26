@@ -11,15 +11,15 @@ Keep it lightweight and current.
 
 | Field                                      | Value |
 | ------------------------------------------ | ----- |
-| Current Intent                             |       |
-| Current Objective                          |       |
-| Requirements Baseline (`srs`/`role-split`) |       |
-| Current Task                               |       |
-| Current Technical Objective (`o{NN}`)      |       |
-| Current Role                               |       |
-| Progress                                   |       |
-| Resume Point                               |       |
-| Next Action                                |       |
+| Current Intent                             | i00-software-issue-assistant-product-baseline (approved) |
+| Current Objective                          | o00-software-issue-assistant-product-baseline (approved) |
+| Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route) |
+| Current Task                               | None (formulation phase complete) |
+| Current Technical Objective (`o{NN}`)      | None (requirement track only) |
+| Current Role                               | Product Manager → Requirements Facilitator (for SRS generation) |
+| Progress                                   | Formulation phase complete: Goal (g00), Intent (i00), Objective (o00) all approved. Ready for Specification phase. |
+| Resume Point                               | Obtain explicit human confirmation of Objective, then proceed to SRS generation or Specification Boundary planning |
+| Next Action                                | `/adc-plan srs` or `/adc-generate srs` to create SRS based on approved Objective |
 
 ---
 
@@ -29,15 +29,15 @@ Fill paths only when the corresponding artifact exists.
 
 | Artifact            | Path |
 | ------------------- | ---- |
-| Intent              |      |
-| Objective           |      |
+| Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md |
+| Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md |
 | Task                |      |
 | Technical Goal      |      |
 | Technical Intent    |      |
 | Technical Interview |      |
 | Technical Objective |      |
-| UI Design           |      |
-| Related Evidence    |      |
+| UI Design           | docs/design/ui-components.md |
+| Related Evidence    | docs/reports/review/review-intent-i00-software-issue-assistant-product-baseline.md |
 
 ---
 

@@ -1,15 +1,130 @@
-# Goal: Software Issue Assistant — 完整產品路線圖與目標
+---
+meta:
+  type: goal
+  id: "g00-product-goals-roadmap"
+  title: "Software Issue Assistant — 完整產品路線圖與目標"
+  track: "requirement"
+  status: "draft"
+  author: human user
+  generate: AI Model
+  owner_role: "project-manager"
+  source: "goal file + clarified interviews"
+  created: "2026-08-14"
+  updated: "2026-08-26"
+refs:
+  intent: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
+  primary: "docs/formulation/interviews/i00-g00-product-goals-roadmap.md"
+  related:
+    - "docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md"
+    - "docs/design/login.html"
+    - "docs/design/logout_confirmation.html"
+    - "docs/design/account_locked.html"
+    - "docs/design/forbidden.html"
+    - "docs/design/user_management.html"
+    - "docs/design/audit_log.html"
+    - "docs/design/smtp_settings.html"
+    - "docs/design/personal_settings.html"
+    - "docs/design/file_upload.html"
+    - "docs/design/file_list.html"
+    - "docs/design/issue_trace_chat.html"
+    - "docs/design/feedback_history.html"
+    - "docs/design/components.html"
+    - "docs/design/ui-components.md"
+    - "docs/engineering/architecture.md"
+    - "docs/engineering/stack.md"
+    - "docs/engineering/api.md"
+    - "docs/engineering/testing.md"
+relations:
+  supersedes: []
+  superseded_by: null
+---
 
-**ID:** g00-product-goals-roadmap  
-**Track:** requirement + technical  
-**Date:** 2026-08-14  
-**Status:** clarified  
-**Version:** Comprehensive Roadmap v2.1 (Design-Aligned)  
-**澄清面試記錄：** docs/workflow/interviews/i00-g00-product-goals-roadmap.md  
+# Goal: Software Issue Assistant — 完整產品路線圖與目標
 
 ---
 
-## 1. 產品願景
+## 1. Purpose
+
+建立 Software Issue Assistant 的完整產品基線，讓後續 intent、objective、specification、task split、implementation 與 verification 都能追溯到同一組已澄清的產品方向、功能需求、UI 設計契約與技術約束。
+
+---
+
+## 2. Scope
+
+### Covers
+
+* Software Issue Assistant 的產品願景與目標使用者。
+* 完整功能需求清單：Auth、Settings、Files、Search、Feedback。
+* RAG 15 欄位分類、欄位覆蓋度呈現規則與跨流程一致性。
+* OSS 自主託管、React + TypeScript SPA、FastAPI、SQLite、ChromaDB、OpenAI API、JWT、使用者自配 SMTP 等已確認基線。
+* UI 設計契約與目前 `docs/design/` 參考頁面。
+* 一條 formulation artifact chain：one goal -> one intent -> one objective。
+
+### Does Not Cover
+
+* 不直接定義 objective 的驗收邊界。
+* 不拆分 implementation phases；階段拆分保留到 task decomposition。
+* 不制定 API schema、資料庫 schema、元件實作或測試案例細節。
+* 不取代 `docs/engineering/`、`docs/design/` 或 `docs/specs/` 中更細的工程與規格文件。
+
+---
+
+## 3. Confirmed Decisions
+
+* 產品方向：Software Issue Assistant 是 AI 輔助的軟體支援諮詢系統，服務 FAE、CTS 與技術支援工程師。
+* 部署方向：OSS 自主託管、本地優先、降低外部服務依賴。
+* 前端方向：React + TypeScript SPA，不採伺服器渲染作為基線。
+* 後端方向：Python 3.12 + FastAPI REST API。
+* 資料方向：SQLite 保存結構化資料、工作階段、稽核日誌與應用資料；ChromaDB 保存向量檢索資料。
+* AI 方向：OpenAI API 作為預設 LLM 與 embedding provider。
+* 認證方向：JWT token；不引入 Redis 作為基線依賴。
+* 郵件方向：內建郵件流程，由使用者自行配置 SMTP。
+* 權限方向：單一角色模型，支援 `admin` 與 `user`；後端 API 必須強制權限檢查。
+* 稽核方向：稽核日誌保留 90 天。
+* 檔案刪除方向：採軟刪除，提供 30 天可恢復窗口；已刪除檔案的索引內容與檔案內容在 90 天後清除。
+* 搜尋方向：澄清深度不限制輪數，品質優先；使用者可跳過澄清。
+* 信心度方向：以檢索片段平均相似度與結果數量加權計算；平均相似度低於 `0.6` 顯示低信心警告。
+* 回饋方向：使用者評分以 5 星半星輸入，內部換算為 10 分制；AI 自評各維度採 0-10 分。
+* 目標範圍：下一個 requirement objective 採完整產品版本，階段拆分延後到 task decomposition。
+
+---
+
+## 4. Artifact Chain
+
+| Stage         | Artifact                             | Path or Status                                                                   |
+| ------------- | ------------------------------------ | -------------------------------------------------------------------------------- |
+| Formulation   | Goal                                 | `docs/formulation/goals/g00-product-goals-roadmap.md`                            |
+| Formulation   | Intent                               | `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`      |
+| Formulation   | Objective                            | `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`   |
+| Specification | Functional Requirements              | `docs/specs/sfr.md`                                                              |
+| Specification | Functional Requirements Boundary     | `docs/workflow/boundaries/sfr-b00-software-issue-assistant-product-baseline.md`  |
+| Specification | Non-Functional Requirements          | `docs/specs/snfr.md`                                                             |
+| Specification | Non-Functional Requirements Boundary | `docs/workflow/boundaries/snfr-b00-software-issue-assistant-product-baseline.md` |
+| Specification | Business Analysis                    | `docs/specs/sba.md`                                                              |
+| Specification | Business Analysis Boundary           | `docs/workflow/boundaries/sba-b00-software-issue-assistant-product-baseline.md`  |
+| Specification | SRS                                  | `docs/specs/srs.md`                                                              |
+| Specification | SRS Boundary                         | `docs/workflow/boundaries/srs-b00-software-issue-assistant-product-baseline.md`  |
+| Specification | SDS                                  | `docs/specs/sds.md`                                                              |
+| Specification | SDS Boundary                         | `docs/workflow/boundaries/sds-b00-software-issue-assistant-product-baseline.md`  |
+| Specification | CAS                                  | `docs/specs/cas.md`                                                              |
+| Specification | CAS Boundary                         | `docs/workflow/boundaries/cas-b00-software-issue-assistant-product-baseline.md`  |
+| Specification | CIS                                  | `docs/specs/cis.md`                                                              |
+| Specification | CIS Boundary                         | `docs/workflow/boundaries/cis-b00-software-issue-assistant-product-baseline.md`  |
+| Specification | CSS                                  | `docs/specs/css.md`                                                              |
+| Specification | CSS Boundary                         | `docs/workflow/boundaries/css-b00-software-issue-assistant-product-baseline.md`  |
+| Specification | STS                                  | `docs/specs/sts.md`                                                              |
+| Specification | STS Boundary                         | `docs/workflow/boundaries/sts-b00-software-issue-assistant-product-baseline.md`  |
+| Execution     | Tasks                                | `docs/workflow/tasks/`                                                           |
+| Execution     | Source Code                          | To be generated from confirmed tasks                                             |
+| Execution     | Test Code                            | To be generated from confirmed tasks                                             |
+| Verification  | Test Run                             | To be recorded in `docs/workflow/evidence/`                                      |
+
+---
+
+## 5. Product Baseline Details
+
+### 5.1 產品願景
 
 **Software Issue Assistant** 是一個 AI 輔助的軟體支援諮詢系統，專為現場應用工程師（FAE）、客戶技術支援（CTS）和技術支援工程師設計。
 
@@ -21,9 +136,9 @@
 
 ---
 
-## 2. 技術堆疊基線
+### 5.2 技術堆疊基線
 
-### 已確認的技術方向
+#### 已確認的技術方向
 
 | 層級           | 技術                  | 決策                                                                  |
 | -------------- | --------------------- | --------------------------------------------------------------------- |
@@ -36,7 +151,7 @@
 | **郵件服務**   | 用戶自配 SMTP         | 用戶提供 SMTP 伺服器參數，系統負責寄信邏輯（無外部依賴）              |
 | **開發模式**   | 本地優先              | 從 ADC 文件重建、`.adc/`、`AGENTS.md`、`CLAUDE.md` 存在於本地開發分支 |
 
-### 預期的主要程式碼區域
+#### 預期的主要程式碼區域
 
 **前端：**
 - 應用程式外殼與導航
@@ -67,11 +182,11 @@
 
 ---
 
-## 3. 完整功能需求清單
+### 5.3 完整功能需求清單
 
 本章統一列出所有功能需求（共 42 個），不區分版本。版本分解在後續章節進行。
 
-### 3.0 RAG 欄位分類
+#### 5.3.0 RAG 欄位分類
 
 系統以 15 個固定 RAG 欄位支撐檔案解析、搜尋答案、澄清補充、內嵌 trace 和知識回饋。為了提升資料正確性判讀，所有 UI 與資料檢核都需將 15 個欄位歸屬到以下三個 category：
 
@@ -101,7 +216,7 @@
 - 未解析、不符合或缺失的欄位以灰色標示
 - 檔案詳情、Upload Ready、Search Answer、New Issue 和 Feedback History 需使用一致的三分類順序與狀態語意
 
-### 3.1 認證與存取控制 (Auth)
+#### 5.3.1 認證與存取控制 (Auth)
 
 **AUTH-001: 使用者登入**
 - 使用者可透過電子郵件和密碼登入
@@ -194,7 +309,7 @@
 
 ---
 
-### 3.2 個人化與設定 (Settings)
+#### 5.3.2 個人化與設定 (Settings)
 
 **SETTINGS-001: 個人設定頁面**
 - 已登入使用者可訪問個人設定頁面
@@ -242,7 +357,7 @@
 
 ---
 
-### 3.3 檔案上傳與管理 (Files)
+#### 5.3.3 檔案上傳與管理 (Files)
 
 **FILES-001: 檔案選擇與上傳**
 - 使用者可透過檔案選擇對話框選擇檔案
@@ -304,7 +419,7 @@
 
 ---
 
-### 3.4 搜尋與問答 (Search)
+#### 5.3.4 搜尋與問答 (Search)
 
 **SEARCH-001: 問題輸入與對話**
 - 使用者可在 Problem Trace Search 頁面輸入支援問題
@@ -362,7 +477,7 @@
 
 ---
 
-### 3.5 知識回饋 (Feedback)
+#### 5.3.5 知識回饋 (Feedback)
 
 **FEEDBACK-001: 答案評分**
 - 在支援的 Problem Trace Answer 上顯示評分面板
@@ -418,7 +533,7 @@
 
 ---
 
-## 4. 功能依賴關係圖
+### 5.4 功能依賴關係圖
 
 ```
                         ┌─────────────────┐
@@ -454,27 +569,27 @@
 ---
 
 
-## 5. 跨版本的共同設計原則
+### 5.5 跨版本的共同設計原則
 
-### 可追溯性（Traceability）
+#### 可追溯性（Traceability）
 
 所有功能設計都優先考慮證據可追溯性：
 - **檔案管理：** 檔案作為證據來源，保留穩定的檔案與片段識別資料
 - **搜尋與問答：** 答案的每個部分都保留證據可追溯性（引用片段 ID、檔案名稱）
 - **知識回饋：** 回饋與新問題建立都保留來源查詢、答案、Problem Trace 與連結證據
 
-### 無狀態後端設計（Stateless Backend）
+#### 無狀態後端設計（Stateless Backend）
 
 除了必要的持久化資料（使用者、檔案、回饋）外：
 - 後端不保存使用者對話歷史
 - 前端負責維護對話上下文並隨請求送出
 - 每個請求都包含足夠的上下文以獨立處理
 
-### 權限強制（Permission Enforcement）
+#### 權限強制（Permission Enforcement）
 
 所有權限檢查都必須在後端 API 強制執行，不能只依賴前端隱藏控制項。
 
-### UI 設計契約（UI Design Contract）
+#### UI 設計契約（UI Design Contract）
 
 所有 UI 都遵循 `docs/design/` 規格：
 - 版面配置和狀態設計
@@ -489,22 +604,23 @@
 
 ---
 
-## 6. 成功條件
+## 6. Success Condition
 
-本 goal 在以下情況下完成：
+本 goal 在以下條件都成立時可交接給下游 intent、objective 與 specification 工作：
 
-- ✅ 產品願景已明確定義
-- ✅ 技術堆疊已確認並取得共識（經過 i00 澄清面試）
-- ✅ 完整功能需求清單已列出（42 個功能需求，AUTH-001 ~ FEEDBACK-008）
-- ✅ 功能依賴關係圖已明確（AUTH → SETTINGS / FILES / SEARCH → FEEDBACK）
-- ✅ 可追溯性、無狀態後端等跨版本設計原則已確立
-- ✅ 文件使用順序已明確，便於新貢獻者快速上手
-- ✅ 7 個關鍵技術決策已澄清（JWT、Email、SQLite、Audit、Clarification、Confidence、Enrichment）
-- ✅ 後續版本規劃有清晰的依賴關係和基礎
+- [ ] 產品願景、目標使用者與核心使用情境已可由本文件追溯。
+- [ ] Auth、Settings、Files、Search、Feedback 的產品範圍已完整列出，且不再以版本分期切割 goal。
+- [ ] RAG 15 欄位與三分類覆蓋規則已與檔案、搜尋、回饋流程一致。
+- [ ] 已確認決策已納入最新 interview 結果，沒有仍被標示為 open 的已解答問題。
+- [ ] Artifact Chain 指向唯一 intent 與唯一預期 objective。
+- [ ] UI 設計契約可追溯至 `docs/design/` 與 `docs/design/ui-components.md`。
+- [ ] 技術基線只作為產品 goal 的確認約束，細節交由 `docs/engineering/` 與後續 specification 展開。
 
 ---
 
-## 7. 文件使用順序
+## 7. Notes
+
+### 7.1 文件使用順序
 
 開始或復原工作時，請依照下列順序讀取：
 
@@ -517,31 +633,27 @@
 6. docs/formulation/goals/g00-product-goals-roadmap.md  # 本文件
 7. docs/engineering/architecture.md             # 技術架構深度
 8. docs/engineering/stack.md                    # 堆疊細節
-9. 相應版本的 Objective 文件                    # 按版本順序
-10. 相應版本的 UI 設計文件 (docs/design/)       # 正在實施的版本
+9. docs/formulation/intents/i00-software-issue-assistant-product-baseline.md
+10. docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
+11. 相應的 UI 設計文件 (docs/design/)            # 正在實作的功能範圍
 ```
 
 ---
 
-## 8. 下游工作
+### 7.2 下游工作
 
 基於已確認且已與 `docs/design/*.html` 對齊的 g00 目標，下一步工作包括：
 
-| 工作項目             | 優先級 | 預計開始 | 依賴             |
-| -------------------- | ------ | -------- | ---------------- |
-| **版本路線圖規劃**   | 🔴 高   | 立即     | 本 Goal 澄清完成 |
-| **版本 1 Objective** | 🔴 高   | 本週     | 版本路線圖確定   |
-| **UI 設計系統架構**  | 🔴 高   | 本週     | 本 Goal 澄清完成 |
-| **其他待澄清項目**   | 🟡 中   | 規劃時   | 見下方說明       |
-| **技術背景文件**     | 🟡 中   | 進行中   | 按需更新         |
+- 以 `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md` 作為本 goal 的唯一 intent。
+- 產生 `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`，並維持完整產品版本範圍。
+- 在 task decomposition 階段再拆分 implementation phases。
+- 依序補齊 SFR、SNFR、SBA、SRS、SDS、CAS、CIS、CSS、STS 與對應 boundary。
+- 需要 UI 實作時，以 `docs/design/` 與 `docs/design/zh-tw/` 的設計頁面作為契約來源。
 
-**待澄清項目（下一輪訪談）：**
-- Q8.1：檔案刪除（軟刪除恢復窗口）
-- Q8.2：AI 自評分數、使用者星等輸入與 10 分制歷史分析之間的換算規則
+### 7.3 來源與維護
 
----
-
-**文件建立日期：** 2026-08-14  
-**上次更新：** 2026-08-26  
-**版本：** 2.1 (Design-Aligned Requirement Roadmap)  
-**維護者：** Software Issue Assistant Team
+- 初始 goal 來源：`docs/formulation/interviews/i00-g00-product-goals-roadmap.md`。
+- 最新澄清來源：`docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md`。
+- 文件建立日期：2026-08-14。
+- 上次更新：2026-08-26。
+- 維護者：Software Issue Assistant Team。
