@@ -10,13 +10,13 @@ meta:
   owner_role: "project-manager"
   source: "goal file + clarified interviews"
   created: "2026-08-14"
-  updated: "2026-08-26"
+  updated: "2026-08-27"
 refs:
   intent: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
   objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
-  primary: "docs/formulation/interviews/i00-g00-product-goals-roadmap.md"
+  primary: "docs/workflow/interviews/i00-g00-product-goals-roadmap.md"
   related:
-    - "docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md"
+    - "docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md"
     - "docs/design/login.html"
     - "docs/design/logout_confirmation.html"
     - "docs/design/account_locked.html"
@@ -652,8 +652,8 @@ relations:
 
 ### 7.3 來源與維護
 
-- 初始 goal 來源：`docs/formulation/interviews/i00-g00-product-goals-roadmap.md`。
-- 最新澄清來源：`docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md`。
+- 初始 goal 來源：`docs/workflow/interviews/i00-g00-product-goals-roadmap.md`。
+- 最新澄清來源：`docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`。
 - 文件建立日期：2026-08-14。
-- 上次更新：2026-08-26。
+- 上次更新：2026-08-27。
 - 維護者：Software Issue Assistant Team。

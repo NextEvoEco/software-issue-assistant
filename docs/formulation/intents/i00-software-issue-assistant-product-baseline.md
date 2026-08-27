@@ -10,10 +10,10 @@ meta:
   owner_role: "product-manager"
   source: "goal + interview"
   created: "2026-08-26"
-  updated: "2026-08-26"
+  updated: "2026-08-27"
 refs:
   goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
-  interview: "docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md"
+  interview: "docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md"
   objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   design:
     - "docs/design/login.html"

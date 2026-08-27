@@ -9,7 +9,7 @@ depends_on:
   - ".adc/templates/formulation/objective.md"
   - ".adc/templates/workflow/interview.md"
   - ".adc/roles/product-manager.md"
-  - "docs/workflow/intents/"
+  - "docs/formulation/intents/"
   - "docs/design/"
   - "docs/engineering/"
 outputs:

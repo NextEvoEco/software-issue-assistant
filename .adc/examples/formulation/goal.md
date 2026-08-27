@@ -12,7 +12,7 @@ meta:
   created: "2026-08-01"
   updated: "2026-08-01"
 refs:
-  intent: "docs/workflow/intents/i01-authentication-baseline.md"
+  intent: "docs/formulation/intents/i01-authentication-baseline.md"
   objective: "docs/formulation/objectives/o01-authentication-baseline.md"
   primary: "Prompt: Build an MVP assistant that lets authenticated users upload documents, search issue traces, receive cited answers, and create issues from answers."
   related:
@@ -68,7 +68,7 @@ Establish the MVP product milestone for an authenticated document and issue-trac
 | Stage         | Artifact    | Path or Status                                               |
 | ------------- | ----------- | ------------------------------------------------------------ |
 | Formulation   | Goal        | `docs/formulation/goals/g01-software-issue-assistant-mvp.md` |
-| Formulation   | Intent      | `docs/workflow/intents/i01-authentication-baseline.md`       |
+| Formulation   | Intent      | `docs/formulation/intents/i01-authentication-baseline.md`    |
 | Formulation   | Objective   | `docs/formulation/objectives/o01-authentication-baseline.md` |
 | Specification | SRS         | `docs/specs/srs.md`                                          |
 | Specification | SDS         | `docs/specs/sds.md`                                          |

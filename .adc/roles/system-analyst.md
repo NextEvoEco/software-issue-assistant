@@ -31,7 +31,7 @@ Use this role when:
 
 - `README.md`
 - `docs/formulation/`
-- `docs/workflow/intents/`
+- `docs/formulation/intents/`
 - `docs/workflow/interviews/`
 - `docs/formulation/objectives/`
 - `docs/workflow/boundaries/srs-b{NN}-{slug}.md` when it exists
@@ -85,7 +85,7 @@ Use this role when:
 | `docs/workflow/boundaries/srs-b{NN}-{slug}.md` | SRS generation Boundary             |
 | `docs/specs/sfr.md`, `snfr.md`, `sba.md`       | split transformation outputs        |
 | `docs/specs/srs.md`                            | merge transformation output         |
-| `docs/workflow/boundaries/{split|merge}-b...`  | transformation Boundary             |
+| `docs/workflow/boundaries/{split               | merge}-b...`                        | transformation Boundary |
 
 ---
 

@@ -13,7 +13,7 @@ meta:
   updated: "YYYY-MM-DD"
 refs:
   goal: "docs/formulation/goals/g{NN}-{slug}.md"
-  intent: "docs/workflow/intents/i{NN}-{slug}.md"
+  intent: "docs/formulation/intents/i{NN}-{slug}.md"
   interview: "docs/workflow/interviews/i{NN}-{slug}.md"
   primary: "{primary source path or text summary}"
   related:

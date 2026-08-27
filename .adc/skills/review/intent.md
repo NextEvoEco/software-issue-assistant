@@ -10,14 +10,14 @@ depends_on:
   - ".adc/templates/reports/review.md"
   - ".adc/templates/workflow/interview.md"
   - ".adc/roles/product-manager.md"
-  - "docs/workflow/intents/i{NN}-{slug}.md"
+  - "docs/formulation/intents/i{NN}-{slug}.md"
   - "docs/formulation/goals/"
   - "docs/formulation/objectives/"
   - "docs/workflow/interviews/"
 outputs:
   - path: "docs/reports/review/review-intent-i{NN}-{slug}.md"
     description: "Review report generated from .adc/templates/reports/review.md"
-  - path: "docs/workflow/intents/i{NN}-{slug}.md"
+  - path: "docs/formulation/intents/i{NN}-{slug}.md"
     description: "Reviewed intent artifact or proposed adjustment"
 ---
 

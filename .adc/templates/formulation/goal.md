@@ -12,7 +12,7 @@ meta:
   created: "YYYY-MM-DD"
   updated: "YYYY-MM-DD"
 refs:
-  intent: "docs/workflow/intents/{intent-id}.md"
+  intent: "docs/formulation/intents/{intent-id}.md"
   objective: "docs/formulation/objectives/{objective-id}.md"
   primary: "{source file path or prompt summary}"
   related:
@@ -70,7 +70,7 @@ relations:
 | Stage         | Artifact                             | Path or Status                                  |
 | ------------- | ------------------------------------ | ----------------------------------------------- |
 | Formulation   | Goal                                 | `{this file}`                                   |
-| Formulation   | Intent                               | `docs/workflow/intents/{intent-id}.md`          |
+| Formulation   | Intent                               | `docs/formulation/intents/{intent-id}.md`       |
 | Formulation   | Objective                            | `docs/formulation/objectives/{objective-id}.md` |
 | Specification | Functional Requirements              | `docs/specs/sfr.md`                             |
 | Specification | Functional Requirements Boundary     | `docs/workflow/boundaries/sfr-b{NN}-{slug}.md`  |

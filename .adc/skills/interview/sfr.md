@@ -13,7 +13,7 @@ depends_on:
   - ".adc/templates/formulation/objective.md"
   - ".adc/templates/specification/sfr.md"
 outputs:
-  - path: "docs/workflow/intents/i{NN}-{slug}.md"
+  - path: "docs/formulation/intents/i{NN}-{slug}.md"
     description: "Requirement intent record"
   - path: "docs/workflow/interviews/i{NN}-{slug}.md"
     description: "Requirements interview record"
@@ -115,6 +115,6 @@ Use `.adc/templates/workflow/interview.md` and set:
 
 | Artifact                                      | Purpose                                |
 | --------------------------------------------- | -------------------------------------- |
-| `docs/workflow/intents/i{NN}-{slug}.md`       | original request record                |
+| `docs/formulation/intents/i{NN}-{slug}.md`    | original request record                |
 | `docs/workflow/interviews/i{NN}-{slug}.md`    | clarified interview record             |
 | `docs/formulation/objectives/o{NN}-{slug}.md` | objective draft or confirmed objective |

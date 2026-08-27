@@ -121,7 +121,7 @@ Use only the areas that matter for the source.
 1. Read the source.
 2. Read the related goal when provided or clearly implied.
 3. Read relevant design or technical references only when needed.
-4. Check existing `docs/workflow/intents/` to avoid duplicate or overlapping intent scope.
+4. Check existing `docs/formulation/intents/` to avoid duplicate or overlapping intent scope.
 
 ### Step 2: Draft Initial Understanding
 

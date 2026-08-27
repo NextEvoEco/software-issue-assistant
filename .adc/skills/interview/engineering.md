@@ -14,7 +14,7 @@ depends_on:
 outputs:
   - path: "docs/formulation/goals/o{NN}-{slug}.md"
     description: "Engineering baseline goal record"
-  - path: "docs/workflow/intents/o{NN}-{slug}.md"
+  - path: "docs/formulation/intents/o{NN}-{slug}.md"
     description: "Engineering baseline intent record"
   - path: "docs/workflow/interviews/o{NN}-{slug}.md"
     description: "Engineering baseline interview record"
@@ -231,7 +231,7 @@ default with its tradeoff and leave it `open` or `deferred` until explicitly acc
 Using `o{NN}` as the ID for this technical Objective:
 
 - `docs/formulation/goals/o{NN}-{slug}.md` — from `.adc/templates/formulation/goal.md`
-- `docs/workflow/intents/o{NN}-{slug}.md` — from `.adc/templates/formulation/intent.md`
+- `docs/formulation/intents/o{NN}-{slug}.md` — from `.adc/templates/formulation/intent.md`
 - `docs/workflow/interviews/o{NN}-{slug}.md` — from `.adc/templates/workflow/interview.md`
 - `docs/formulation/objectives/o{NN}-{slug}.md` — from `.adc/templates/formulation/objective.md`, once clarification is
   sufficient
@@ -277,7 +277,7 @@ decisions into requirements, and do not create `docs/specs/snfr.md` from this in
 | Artifact                                      | Purpose                                  |
 | --------------------------------------------- | ---------------------------------------- |
 | `docs/formulation/goals/o{NN}-{slug}.md`      | technical goal record                    |
-| `docs/workflow/intents/o{NN}-{slug}.md`       | technical intent record                  |
+| `docs/formulation/intents/o{NN}-{slug}.md`    | technical intent record                  |
 | `docs/workflow/interviews/o{NN}-{slug}.md`    | clarified engineering baseline interview |
 | `docs/formulation/objectives/o{NN}-{slug}.md` | confirmed technical objective            |
 | `docs/engineering/*.md`                       | updated technical baseline               |

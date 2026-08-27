@@ -20,16 +20,16 @@ relations:
 
 ## Current State
 
-| Field                             | Value                                                        |
-| --------------------------------- | ------------------------------------------------------------ |
-| Current Intent                    | `docs/workflow/intents/i01-authentication-baseline.md`       |
-| Current Objective                 | `docs/formulation/objectives/o01-authentication-baseline.md` |
-| Current Task                      | `docs/workflow/tasks/o01/t01-login-form.md`                  |
-| Current Technical Objective (`o{NN}`) |                                                         |
-| Current Role                      | software-engineer                                            |
-| Progress                          | task pending                                                 |
-| Resume Point                      | start implementation                                         |
-| Next Action                       | implement login form                                         |
+| Field                                 | Value                                                        |
+| ------------------------------------- | ------------------------------------------------------------ |
+| Current Intent                        | `docs/formulation/intents/i01-authentication-baseline.md`    |
+| Current Objective                     | `docs/formulation/objectives/o01-authentication-baseline.md` |
+| Current Task                          | `docs/workflow/tasks/o01/t01-login-form.md`                  |
+| Current Technical Objective (`o{NN}`) |                                                              |
+| Current Role                          | software-engineer                                            |
+| Progress                              | task pending                                                 |
+| Resume Point                          | start implementation                                         |
+| Next Action                           | implement login form                                         |
 
 ---
 
@@ -37,7 +37,7 @@ relations:
 
 | Artifact  | Path                                                         |
 | --------- | ------------------------------------------------------------ |
-| Intent    | `docs/workflow/intents/i01-authentication-baseline.md`       |
+| Intent    | `docs/formulation/intents/i01-authentication-baseline.md`    |
 | Objective | `docs/formulation/objectives/o01-authentication-baseline.md` |
 | Task      | `docs/workflow/tasks/o01/t01-login-form.md`                  |
 | UI Design | `docs/design/Login.html`                                     |

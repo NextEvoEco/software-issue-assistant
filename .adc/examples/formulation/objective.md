@@ -13,9 +13,9 @@ meta:
   updated: "2026-08-01"
 refs:
   goal: "docs/formulation/goals/g01-software-issue-assistant-mvp.md"
-  intent: "docs/workflow/intents/i01-authentication-baseline.md"
+  intent: "docs/formulation/intents/i01-authentication-baseline.md"
   interview: "docs/workflow/interviews/iv01-authentication-baseline-intent.md"
-  primary: "docs/workflow/intents/i01-authentication-baseline.md"
+  primary: "docs/formulation/intents/i01-authentication-baseline.md"
   related:
     - "docs/workflow/interviews/iv01-authentication-baseline-intent.md"
     - "docs/design/Login.html"
@@ -64,11 +64,11 @@ Core issue search and answer workflows require an authenticated user context. Th
 
 ## 4. Constraints
 
-| Type | Constraint |
-| ---- | ---------- |
-| UI | Login screen follows `docs/design/Login.html`. |
-| Security | API authentication cannot rely only on frontend route guards. |
-| Scope | Account management and RBAC belong to a separate intent. |
+| Type      | Constraint                                                                                |
+| --------- | ----------------------------------------------------------------------------------------- |
+| UI        | Login screen follows `docs/design/Login.html`.                                            |
+| Security  | API authentication cannot rely only on frontend route guards.                             |
+| Scope     | Account management and RBAC belong to a separate intent.                                  |
 | Technical | Session lifetime, token format, and password policy require technical-track confirmation. |
 
 ---
@@ -86,11 +86,11 @@ Core issue search and answer workflows require an authenticated user context. Th
 
 ## 6. Open Questions
 
-| # | Question | Owner | Status |
-| --- | --- | --- | --- |
-| 1 | What session lifetime should MVP use? | Human / AI | open |
-| 2 | Which login attempt audit fields are required? | Human / AI | open |
-| 3 | Is password reset required for MVP? | Human | open |
+| #   | Question                                       | Owner      | Status |
+| --- | ---------------------------------------------- | ---------- | ------ |
+| 1   | What session lifetime should MVP use?          | Human / AI | open   |
+| 2   | Which login attempt audit fields are required? | Human / AI | open   |
+| 3   | Is password reset required for MVP?            | Human      | open   |
 
 ---
 

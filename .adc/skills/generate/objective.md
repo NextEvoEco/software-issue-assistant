@@ -9,7 +9,7 @@ depends_on:
   - ".adc/templates/formulation/objective.md"
   - ".adc/templates/workflow/interview.md"
   - ".adc/roles/product-manager.md"
-  - "docs/workflow/intents/"
+  - "docs/formulation/intents/"
   - "docs/workflow/interviews/"
   - "docs/design/"
   - "docs/engineering/"
@@ -131,7 +131,7 @@ docs/formulation/objectives/{objective-id}.md
 2. Ensure the objective is not a task plan.
 3. Ensure success criteria are observable or testable.
 4. Ensure open questions do not contradict confirmed scope.
-5. Ensure paths use the current `.adc/`, `docs/formulation/objectives/`, `docs/workflow/intents/`,
+5. Ensure paths use the current `.adc/`, `docs/formulation/objectives/`, `docs/formulation/intents/`,
    and `docs/workflow/interviews/` layout.
 6. Ensure `refs.goal`, `refs.intent`, and `refs.interview` are preserved when those inputs exist.
 7. Ensure no unresolved template placeholder remains in `meta.owner_role`, `meta.author`, or

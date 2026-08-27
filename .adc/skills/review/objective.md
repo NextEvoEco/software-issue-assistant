@@ -12,7 +12,7 @@ depends_on:
   - ".adc/roles/product-manager.md"
   - "docs/formulation/objectives/o{NN}-{slug}.md"
   - "docs/formulation/goals/"
-  - "docs/workflow/intents/"
+  - "docs/formulation/intents/"
   - "docs/workflow/interviews/"
   - "docs/design/"
   - "docs/engineering/"

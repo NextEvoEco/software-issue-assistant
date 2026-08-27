@@ -13,7 +13,7 @@ meta:
   updated: "2026-08-01"
   owner_role: "requirements-facilitator"
 refs:
-  target: "docs/workflow/intents/i01-authentication-baseline.md"
+  target: "docs/formulation/intents/i01-authentication-baseline.md"
   boundary: null
   primary: "docs/formulation/goals/g01-software-issue-assistant-mvp.md"
   related:
@@ -103,7 +103,7 @@ The MVP goal requires protected access to core issue search and answer features.
 
 **Result:** ready_for_intent
 
-Create `docs/workflow/intents/i01-authentication-baseline.md` using `.adc/skills/generate/intent.md`. Technical session decisions should be handled separately.
+Create `docs/formulation/intents/i01-authentication-baseline.md` using `.adc/skills/generate/intent.md`. Technical session decisions should be handled separately.
 
 ---
 

@@ -126,13 +126,13 @@ adc artifacts separate requirement and technical work by artifact `track`, owner
 content boundary. Technical-track artifact paths still use the standard Objective-style
 `o{NN}` identifier; there is no separate technical ID prefix.
 
-|             | Requirement Track                                           | Technical Track                                                                  |
-| ----------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Path IDs    | `g{NN}`, `i{NN}`, `o{NN}`, `t{NN}`                          | `o{NN}` objectives and `tasks/o{NN}/` task paths                                 |
-| Track value | `requirement`                                               | `technical`                                                                      |
-| Content     | product requirements and user-facing scope                  | stack, architecture, structure, and other technical decisions                    |
-| Owning role | Requirements Facilitator, Product Manager, Delivery Planner | Technical Architect                                                              |
-| Skill       | [interview/sfr.md](.adc/skills/interview/sfr.md)            | [interview/engineering.md](.adc/skills/interview/engineering.md)                 |
+|             | Requirement Track                                           | Technical Track                                                  |
+| ----------- | ----------------------------------------------------------- | ---------------------------------------------------------------- |
+| Path IDs    | `g{NN}`, `i{NN}`, `o{NN}`, `t{NN}`                          | `o{NN}` objectives and `tasks/o{NN}/` task paths                 |
+| Track value | `requirement`                                               | `technical`                                                      |
+| Content     | product requirements and user-facing scope                  | stack, architecture, structure, and other technical decisions    |
+| Owning role | Requirements Facilitator, Product Manager, Delivery Planner | Technical Architect                                              |
+| Skill       | [interview/sfr.md](.adc/skills/interview/sfr.md)            | [interview/engineering.md](.adc/skills/interview/engineering.md) |
 
 If a requirement-track interview surfaces a concern that is technical rather than a product
 requirement, do not resolve it there — branch off a technical `o{NN}` objective per the rules
@@ -184,7 +184,7 @@ If `docs/design/` is absent on the current branch, continue from confirmed produ
 
 ```text
 docs/formulation/goals/
-docs/workflow/intents/
+docs/formulation/intents/
 docs/workflow/interviews/
 docs/formulation/objectives/
 docs/workflow/tasks/

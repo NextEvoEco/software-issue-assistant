@@ -14,7 +14,7 @@ depends_on:
   - "docs/design/"
   - "docs/engineering/"
 outputs:
-  - path: "docs/workflow/intents/i{NN}-{slug}.md"
+  - path: "docs/formulation/intents/i{NN}-{slug}.md"
     description: "Intent artifact"
 ---
 
@@ -51,7 +51,7 @@ The generated artifact must belong to exactly one goal and map to exactly one ob
 ## 3. Preconditions
 
 - `.adc/templates/formulation/intent.md` exists.
-- `docs/workflow/intents/` exists or can be created.
+- `docs/formulation/intents/` exists or can be created.
 - The Product Manager role file is loaded before generation.
 - If the source is a goal, read that goal before generating the intent.
 - If the source is an interview record, read the related upstream goal or request as well.
@@ -93,7 +93,7 @@ The generated artifact must belong to exactly one goal and map to exactly one ob
 3. Resolve the output path:
 
 ```text
-docs/workflow/intents/{intent-id}.md
+docs/formulation/intents/{intent-id}.md
 ```
 
 ### Step 3: Classify Scope
@@ -118,7 +118,7 @@ docs/workflow/intents/{intent-id}.md
 
 1. Ensure the file follows `.adc/templates/formulation/intent.md`.
 2. Ensure the intent is not an objective or task plan.
-3. Ensure paths use the current `.adc/`, `docs/formulation/goals/`, `docs/workflow/intents/`,
+3. Ensure paths use the current `.adc/`, `docs/formulation/goals/`, `docs/formulation/intents/`,
    and `docs/workflow/interviews/` layout.
 4. Ensure `refs.interview` is preserved when an interview record was used.
 5. Ensure no unresolved template placeholder remains in `meta.owner_role`, `meta.author`, or
@@ -131,6 +131,6 @@ docs/workflow/intents/{intent-id}.md
 
 | Artifact | Path                                   |
 | -------- | -------------------------------------- |
-| Intent   | `docs/workflow/intents/{intent-id}.md` |
+| Intent   | `docs/formulation/intents/{intent-id}.md` |
 
 Completion message should include the created or updated intent path and any unresolved unknowns that require interview.

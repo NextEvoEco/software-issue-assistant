@@ -55,7 +55,7 @@ Use this role when:
 | Artifact                                        | Purpose                                |
 | ----------------------------------------------- | -------------------------------------- |
 | `docs/formulation/goals/o{NN}-{slug}.md`        | engineering baseline goal              |
-| `docs/workflow/intents/o{NN}-{slug}.md`         | engineering baseline intent            |
+| `docs/formulation/intents/o{NN}-{slug}.md`      | engineering baseline intent            |
 | `docs/workflow/interviews/o{NN}-{slug}.md`      | engineering baseline interview         |
 | `docs/formulation/objectives/o{NN}-{slug}.md`   | confirmed technical objective          |
 | `docs/engineering/*.md`                         | confirmed engineering baseline         |

@@ -11,7 +11,7 @@ depends_on:
   - ".adc/templates/workflow/interview.md"
   - ".adc/roles/project-manager.md"
   - "docs/formulation/goals/g{NN}-{slug}.md"
-  - "docs/workflow/intents/"
+  - "docs/formulation/intents/"
   - "docs/formulation/objectives/"
   - "docs/workflow/interviews/"
 outputs:

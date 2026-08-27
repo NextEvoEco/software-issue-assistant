@@ -10,14 +10,14 @@ meta:
   owner_role: "product-manager"
   source: "goal + intent + interview"
   created: "2026-08-26"
-  updated: "2026-08-26"
+  updated: "2026-08-27"
 refs:
   goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
   intent: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
-  interview: "docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md"
+  interview: "docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md"
   primary: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
   related:
-    - "docs/formulation/interviews/i00-g00-product-goals-roadmap.md"
+    - "docs/workflow/interviews/i00-g00-product-goals-roadmap.md"
     - "docs/design/login.html"
     - "docs/design/logout_confirmation.html"
     - "docs/design/account_locked.html"
@@ -124,9 +124,9 @@ Software Issue Assistant 是面向 FAE、CTS 與技術支援工程師的 AI 輔�
 
 ## 6. Open Questions
 
-| #   | Question                                                                                                                   | Owner      | Status   |
-| --- | -------------------------------------------------------------------------------------------------------------------------- | ---------- | -------- |
-| 1   | None. Intent unknowns were resolved by `docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md`. | Human / AI | resolved |
+| #   | Question                                                                                                                | Owner      | Status   |
+| --- | ----------------------------------------------------------------------------------------------------------------------- | ---------- | -------- |
+| 1   | None. Intent unknowns were resolved by `docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`. | Human / AI | resolved |
 
 ---
 

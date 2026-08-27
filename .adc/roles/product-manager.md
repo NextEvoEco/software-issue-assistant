@@ -60,7 +60,7 @@ are owned by the [Technical Architect](technical-architect.md) — see
 
 | Artifact                                       | Purpose                                |
 | ---------------------------------------------- | -------------------------------------- |
-| `docs/workflow/intents/i{NN}-{slug}.md`        | confirmed intent                       |
+| `docs/formulation/intents/i{NN}-{slug}.md`     | confirmed intent                       |
 | `docs/formulation/objectives/o{NN}-{slug}.md`  | confirmed objective                    |
 | `.adc/status.md`                               | current objective and progress updates |
 | `docs/specs/sba.md`                            | role-split Business Analysis           |

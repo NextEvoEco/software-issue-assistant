@@ -56,11 +56,11 @@ the downstream requirements baseline will be SRS or role-split.
 
 Run three separate interviews for the same Objective:
 
-| Target | Interview path                                                   | Owner role                 | Purpose                                  |
-| ------ | ---------------------------------------------------------------- | -------------------------- | ---------------------------------------- |
-| `sfr`  | `docs/workflow/interviews/sfr-i01-authentication-baseline.md`    | Requirements Facilitator   | functional behavior and user outcomes    |
-| `snfr` | `docs/workflow/interviews/snfr-i01-authentication-baseline.md`   | Technical Architect        | measurable quality requirements          |
-| `sba`  | `docs/workflow/interviews/sba-i01-authentication-baseline.md`    | Product Manager            | business rules, authority, and policy    |
+| Target | Interview path                                                 | Owner role               | Purpose                               |
+| ------ | -------------------------------------------------------------- | ------------------------ | ------------------------------------- |
+| `sfr`  | `docs/workflow/interviews/sfr-i01-authentication-baseline.md`  | Requirements Facilitator | functional behavior and user outcomes |
+| `snfr` | `docs/workflow/interviews/snfr-i01-authentication-baseline.md` | Technical Architect      | measurable quality requirements       |
+| `sba`  | `docs/workflow/interviews/sba-i01-authentication-baseline.md`  | Product Manager          | business rules, authority, and policy |
 
 Each interview clarifies only its own responsibility area. Technical architecture decisions
 belong in the engineering interview and may be referenced by SNFR, but they are not a
@@ -70,11 +70,11 @@ replacement for SNFR.
 
 Create or resolve one Boundary per role-split artifact:
 
-| Target | Boundary path                                                     | Expected artifact  | Trace ID family |
-| ------ | ----------------------------------------------------------------- | ------------------ | --------------- |
-| `sfr`  | `docs/workflow/boundaries/sfr-b01-authentication-baseline.md`     | `docs/specs/sfr.md`  | `FR-*`          |
-| `snfr` | `docs/workflow/boundaries/snfr-b01-authentication-baseline.md`    | `docs/specs/snfr.md` | `NFR-*`         |
-| `sba`  | `docs/workflow/boundaries/sba-b01-authentication-baseline.md`     | `docs/specs/sba.md`  | `BA-*`          |
+| Target | Boundary path                                                  | Expected artifact    | Trace ID family |
+| ------ | -------------------------------------------------------------- | -------------------- | --------------- |
+| `sfr`  | `docs/workflow/boundaries/sfr-b01-authentication-baseline.md`  | `docs/specs/sfr.md`  | `FR-*`          |
+| `snfr` | `docs/workflow/boundaries/snfr-b01-authentication-baseline.md` | `docs/specs/snfr.md` | `NFR-*`         |
+| `sba`  | `docs/workflow/boundaries/sba-b01-authentication-baseline.md`  | `docs/specs/sba.md`  | `BA-*`          |
 
 The three Boundaries must point to the same Objective and must preserve their interview
 references. A Boundary for one role-split artifact must not silently absorb another role's
@@ -84,11 +84,11 @@ scope.
 
 Generate the three artifacts from their interviews and Boundaries:
 
-| Artifact          | Example file                              | Required baseline value |
-| ----------------- | ----------------------------------------- | ----------------------- |
-| Functional        | `.adc/examples/specification/sfr.md`      | `role-split`            |
-| Non-Functional    | `.adc/examples/specification/snfr.md`     | `role-split`            |
-| Business Analysis | `.adc/examples/specification/sba.md`      | `role-split`            |
+| Artifact          | Example file                          | Required baseline value |
+| ----------------- | ------------------------------------- | ----------------------- |
+| Functional        | `.adc/examples/specification/sfr.md`  | `role-split`            |
+| Non-Functional    | `.adc/examples/specification/snfr.md` | `role-split`            |
+| Business Analysis | `.adc/examples/specification/sba.md`  | `role-split`            |
 
 The role-split baseline is complete only when all three artifacts exist for the same
 Objective.
