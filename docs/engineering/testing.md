@@ -17,62 +17,87 @@
 
 ## Test Levels
 
-### {test-level}
+> Tooling below is **confirmed** by
+> [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md) §3 Q3, and
+> maps to the Unit/Integration/E2E layers already defined in `docs/specs/sts.md`
+> (`STS-TC-UNIT-*`, `STS-TC-INT-*`, `STS-TC-E2E-*`). No test code exists yet — all entries are
+> `pending`.
 
-- **Scope:** {what this test level covers}
-- **Location:** `{path}`
-- **Tooling:** {tooling}
-- **Status:** {implemented | pending | not applicable}
-- **Notes:** {fixtures, boundaries, reliability concerns, or when to add new coverage}
+### Frontend Unit / Integration
+
+- **Scope:** Isolated component, hook, and state logic; corresponds to the frontend portion of
+  `STS-TC-UNIT-*` (e.g. `STS-TC-UNIT-003` settings state)
+- **Location:** `Pending implementation` (co-located with source per the eventual CSS-approved
+  layout)
+- **Tooling:** Vitest + Testing Library
+- **Status:** pending
+- **Notes:** `Pending implementation`.
+
+### Backend Unit
+
+- **Scope:** Isolated service/domain logic; corresponds to the backend portion of
+  `STS-TC-UNIT-*` (e.g. `STS-TC-UNIT-001` identity/session outcome)
+- **Location:** `Pending implementation`
+- **Tooling:** pytest
+- **Status:** pending
+- **Notes:** `Pending implementation`.
+
+### Backend Integration
+
+- **Scope:** API/service/adapter/persistence interaction; corresponds to `STS-TC-INT-*`
+- **Location:** `Pending implementation`
+- **Tooling:** pytest + FastAPI `TestClient` / `httpx`
+- **Status:** pending
+- **Notes:** `Pending implementation`.
+
+### End-To-End
+
+- **Scope:** Full user workflows through the UI; corresponds to `STS-TC-E2E-*`
+- **Location:** `Pending implementation`
+- **Tooling:** Playwright
+- **Status:** pending
+- **Notes:** `Pending implementation`.
 
 ---
 
 ## Running Tests Locally
 
 ```bash
-{real command}
+Pending implementation — no test commands exist yet.
 ```
 
 ---
 
 ## Test Data And Fixtures
 
-{Where fixtures live, how test data is created, and cleanup rules.}
+`Pending implementation`.
 
 ---
 
 ## Coverage Expectations
 
-### {metric-name}
-
-- **Threshold:** `{threshold}`
-- **Enforced by:** {tool or CI gate}
-- **Source:** `{config path}`
-- **Notes:** {scope, exclusions, or reason for the threshold}
+`Pending implementation` — no coverage threshold has been confirmed yet. Record it here if and
+when a technical round decides one.
 
 ---
 
 ## CI Gates
 
-### {check-name}
-
-- **Command / Workflow:** `{command or workflow}`
-- **Blocks merge:** {yes | no}
-- **Source:** `{path}`
-- **Notes:** {trigger, required environment, artifact output, or failure handling}
+`Pending implementation` — CI/CD is explicitly out of scope for
+[o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md); record CI
+gates here once a later technical round confirms them.
 
 ---
 
 ## Manual Verification
 
-### {area}
-
-- **Procedure:** {steps or checklist reference}
-- **Required when:** {condition}
-- **Evidence:** {screenshot, log, report, or reviewer note}
+`Pending implementation`.
 
 ---
 
 ## Known Gaps
 
-- {Current, verified test gap and expected follow-up.}
+- No test code exists yet; this is expected at the current specification/planning phase, not a
+  defect. See [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md)
+  and `docs/workflow/tasks/o00/t01-foundation-infrastructure.md` for the confirmed tooling and
+  the task that will first produce runnable tests.

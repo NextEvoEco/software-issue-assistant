@@ -17,76 +17,169 @@
 
 ## Languages And Runtimes
 
-### {language-or-runtime}
+> The following entries record technology decisions **confirmed** by
+> [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md), not
+> technology already present in a manifest — no manifest exists yet. Each entry is marked
+> `Pending implementation` until the corresponding manifest/lockfile exists.
 
-- **Version:** `{version}`
-- **Used for:** {component or purpose}
-- **Source:** `{manifest or config path}`
-- **Support notes:** {compatibility, minimum version, or upgrade policy}
+### Python
+
+- **Version:** `3.12` (exact patch version: `Pending implementation`)
+- **Used for:** Backend runtime (FastAPI application, services, domain, adapters, persistence)
+- **Source:** confirmed via `docs/specs/cas.md` (`CAS-ARCH-001`, `CAS-CON-001`) and
+  [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md);
+  `Pending implementation` for an actual manifest
+- **Support notes:** `Pending implementation`
+
+### Node.js / TypeScript
+
+- **Version:** `Pending implementation` (Node.js LTS; TypeScript version pinned once
+  `package.json` exists)
+- **Used for:** Frontend runtime (React SPA build and dev server)
+- **Source:** confirmed via `docs/specs/cas.md` (`CAS-ARCH-001`, `CAS-CON-001`) and
+  [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md);
+  `Pending implementation` for an actual manifest
+- **Support notes:** TypeScript `strict` mode is confirmed (see o01); exact compiler version
+  `Pending implementation`
 
 ---
 
 ## Frameworks And Libraries
 
-### {dependency-name}
+### React + TypeScript
 
-- **Version:** `{version}`
-- **Type:** {runtime | development | test}
-- **Used for:** {purpose}
-- **Source:** `{manifest path}`
-- **Notes:** {why it is needed, special configuration, or upgrade risk}
+- **Version:** `Pending implementation`
+- **Type:** runtime
+- **Used for:** Frontend SPA
+- **Source:** confirmed via `docs/specs/cas.md`, `docs/specs/css.md` (`PK-FE-001`,
+  `PK-FE-002`); `Pending implementation` for `package.json`
+- **Notes:** Confirmed direction, not yet implemented.
+
+### FastAPI
+
+- **Version:** `Pending implementation`
+- **Type:** runtime
+- **Used for:** Backend REST API
+- **Source:** confirmed via `docs/specs/cas.md`, `docs/specs/css.md` (`PK-BE-001`);
+  `Pending implementation` for `requirements.txt`
+- **Notes:** Confirmed direction, not yet implemented.
 
 ---
 
 ## Package And Build Tools
 
-### {tool-name}
+### npm
 
-- **Version:** `{version}`
-- **Used for:** {purpose}
-- **Source:** `{manifest or config path}`
-- **Notes:** {commands, generated outputs, or setup requirements}
+- **Version:** `Pending implementation`
+- **Used for:** Frontend package manager
+- **Source:** confirmed via
+  [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md) §3 Q1
+- **Notes:** Chosen over pnpm/yarn — ships with Node.js, minimizing install steps for
+  OSS self-hosted deployment. `Pending implementation` — no `package.json`/`package-lock.json`
+  exists yet.
+
+### Vite
+
+- **Version:** `Pending implementation`
+- **Used for:** Frontend build tool and dev server
+- **Source:** confirmed via
+  [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md) §3 Q1
+- **Notes:** `Pending implementation`.
+
+### ESLint + Prettier
+
+- **Version:** `Pending implementation`
+- **Used for:** Frontend lint and format
+- **Source:** confirmed via
+  [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md) §3 Q1
+- **Notes:** `Pending implementation`.
+
+### pip + requirements.txt
+
+- **Version:** `Pending implementation`
+- **Used for:** Backend package manager
+- **Source:** confirmed via
+  [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md) §3 Q2
+- **Notes:** Chosen over Poetry/uv for the same minimal-install-footprint reasoning as npm.
+  `Pending implementation` — no `requirements.txt` exists yet.
+
+### ruff
+
+- **Version:** `Pending implementation`
+- **Used for:** Backend lint and format
+- **Source:** confirmed via
+  [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md) §3 Q2
+- **Notes:** `Pending implementation`.
+
+### mypy
+
+- **Version:** `Pending implementation`
+- **Used for:** Backend type checking
+- **Source:** confirmed via
+  [o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md) §3 Q2
+- **Notes:** Recommended to be enabled; `Pending implementation`.
 
 ---
 
 ## Storage And Data Services
 
-### {storage-name}
+### SQLite
 
-- **Version:** `{version}`
-- **Data stored:** {data category}
-- **Source:** `{source path}`
-- **Notes:** {schema ownership, persistence, migration, backup, or retention detail}
+- **Version:** `Pending implementation`
+- **Data stored:** structured application data (users, accounts, roles, audit records, feedback,
+  New Issue records, file metadata, lifecycle state) per `docs/specs/srs.md` `CON-DATA-001`
+- **Source:** confirmed via `docs/specs/cas.md` (`CAS-CON-002`); `Pending implementation` for
+  an actual database file/connection
+- **Notes:** Local-first, self-hosted; no external database server.
+
+### ChromaDB
+
+- **Version:** `Pending implementation`
+- **Data stored:** vector retrieval data for Problem Trace evidence chunks
+- **Source:** confirmed via `docs/specs/cas.md` (`CAS-CON-002`); `Pending implementation`
+- **Notes:** Local-first vector store; no mandatory external vector service.
 
 ---
 
 ## External Services
 
-### {service-name}
+### OpenAI API
 
-- **Used for:** {purpose}
-- **Configuration:** `{env var or config path}`
-- **Notes:** {credentials, environments, limits, fallback behavior, or ownership}
+- **Used for:** Default LLM and embedding provider (extraction, clarification, answer
+  generation, self-evaluation)
+- **Configuration:** `Pending implementation` (expected: environment variable holding the API
+  key, per `CAS-INT-002`)
+- **Notes:** Adapter-isolated per CAS; `Pending implementation`.
+
+### User-configured SMTP
+
+- **Used for:** Password reset, account notifications
+- **Configuration:** `Pending implementation` (admin-configured via application settings, per
+  `CAS-INT-003`)
+- **Notes:** Not a mandatory third-party mail SaaS; `Pending implementation`.
 
 ---
 
 ## Environment Variables
 
-### `{ENV_VAR}`
-
-- **Required:** {yes | no}
-- **Used by:** {component}
-- **Description:** {description}
-- **Example:** `{example value or placeholder}`
+`Pending implementation` — no runtime configuration exists yet. Expected variables (per CAS
+adapter contracts) include an OpenAI API key and SMTP connection settings; exact names will be
+recorded here once implemented.
 
 ---
 
 ## Version Support Policy
 
-{Supported versions, upgrade policy, and compatibility expectations.}
+Dependency versions are pinned **exactly** (frontend `package-lock.json`, backend
+`requirements.txt` with explicit version numbers), not as ranges — confirmed via
+[o01-engineering-baseline](../formulation/objectives/o01-engineering-baseline.md) §3 Q4. This
+favors reproducibility for OSS self-hosted deployments over automatic minor/patch updates.
+`Pending implementation` for the actual pinned versions, which will be recorded here once the
+manifests exist.
 
 ---
 
 ## Upgrade Risks
 
-- {Dependency, runtime, or service upgrade risk and mitigation.}
+- `Pending implementation` — no dependencies are implemented yet, so no upgrade risk can be
+  assessed. Record real risks here once the manifests and lockfiles exist.

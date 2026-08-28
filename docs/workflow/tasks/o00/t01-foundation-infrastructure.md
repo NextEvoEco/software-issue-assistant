@@ -29,6 +29,7 @@ refs:
   primary: "docs/specs/css.md"
   related:
     - "docs/workflow/tasks/o00/plan.md"
+    - "docs/design/components.html"
 relations:
   depends_on: []
   supersedes: []
@@ -95,7 +96,7 @@ relations:
 | Coding Structure Specification          | `docs/specs/css.md`（`PK-FE-001`、`PK-BE-001`–`PK-BE-004`、`FL-FE-001`、`FL-BE-001`–`FL-BE-004`） |
 | Coding Architecture Specification       | `docs/specs/cas.md`（`CAS-ARCH-001`–`003`、`CAS-CON-001`、`CAS-CON-002`）                         |
 | Conceptual Implementation Specification | `docs/specs/cis.md`（`DC-FOUND-001`、`DC-FOUND-002`）                                             |
-| UI 設計契約                             | `docs/design/ui-components.md`（只涉及共用 token 與 shell 層級的元件狀態）                        |
+| UI 設計契約                             | `docs/design/ui-components.md`（只涉及共用 token 與 shell 層級的元件狀態）、`docs/design/components.html`（`ui-components.md` 的視覺對照版共用元件目錄） |
 
 ---
 
@@ -121,6 +122,11 @@ relations:
 * [ ] ChromaDB adapter 可以開啟一個與 collection 無關的連線。
 * [ ] OpenAI API adapter 與 SMTP adapter 在結構上存在（config-driven），但因為尚無 feature 程式碼，不會被任何 feature 程式碼呼叫。
 * [ ] 沒有任何 feature 模組（Auth/Settings/Files/Search/Feedback）直接 import SQLite、ChromaDB、OpenAI 或 SMTP client library——只有對應的 adapter 才會。
+* [ ] App shell 提供 theme/language application scaffold：可以在九種支援語系（English、Traditional
+      Chinese、Simplified Chinese、Japanese、Korean、French、Spanish、Russian、Arabic）之間切換
+      套用的語言 context/provider 機制、以及套用 `light`/`dark`/`system` 主題的機制都存在且可運作
+      （即使尚無實際翻譯字串或功能頁面），供 T04 的語言/主題選擇器直接插入使用；Arabic 切換時
+      根元素套用 RTL 方向。
 
 ---
 
@@ -142,3 +148,8 @@ feature 行為存在。
 
 本任務刻意只產出一個最小、功能空白的骨架。目的是讓 T02 至 T07 能在一個穩定、符合
 CAS/CSS 的結構基礎上建構 feature 行為，而不是讓每個任務各自重新決定分層或 adapter 邊界。
+
+Theme/language application scaffold 本身沒有對應的 STS test case（`STS-TC-INT-007`/
+`STS-TC-INT-008` 只涵蓋 infra 邊界與分層架構），其行為層級驗證由 T04 的
+`STS-TC-E2E-003`（personal settings workflow，涵蓋語言切換與 RTL 呈現）負責；本任務只需驗證
+scaffold 機制本身存在並可運作。

@@ -4,7 +4,7 @@ meta:
   id: "o00-software-issue-assistant-product-baseline"
   title: "Software Issue Assistant Product Baseline"
   track: "requirement"
-  status: "draft"
+  status: "confirmed"
   author: human user
   generate: AI Model
   owner_role: "product-manager"
@@ -132,7 +132,7 @@ Software Issue Assistant 是面向 FAE、CTS 與技術支援工程師的 AI 輔�
 
 ## 7. Confirmation
 
-**Confirmed by:** Not confirmed yet
-**Confirmed at:** Not confirmed yet
+**Confirmed by:** user
+**Confirmed at:** 2026-08-27
 
-> Signature: Draft objective generated from approved goal, clarified intent, and resolved intent interview. Human confirmation is required before task splitting or implementation planning.
+> Signature: Confirmed via explicit selection in interactive session — user approved this Objective as-is (full product baseline scope: Auth, Settings, Files, Search, Feedback; confirmed technical constraints; RAG 15-field model; retention/rating/AI-self-review policies), clearing the way for task execution to begin per `docs/workflow/tasks/o00/plan.md`.

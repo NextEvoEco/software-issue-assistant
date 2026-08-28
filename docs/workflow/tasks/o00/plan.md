@@ -136,7 +136,8 @@ T01（基礎建設）
 * 每個任務都執行完整鏈路：產生其 Execution Task Boundary（已依每個任務草擬，見 `.adc/skills/plan/task.md` §6.3）、產生原始碼、產生測試碼、執行測試，並產出一份 evidence 檔於 `docs/workflow/evidence/o00-t{NN}-{slug}.md`。
 * 任務開始前，其 `relations.depends_on` 所列的所有任務都必須已 `completed`。
 * 任務的 Execution Task Boundary 只控制該任務自己的原始碼、測試碼、設定與 evidence；絕不能用來修訂 specification Boundary。
-* UI 相關任務（T02–T07）必須把適用的 `docs/design/*.html` 畫面與 `docs/design/ui-components.md` 狀態轉換成該任務的 Acceptance Criteria。
+* UI 相關任務（T02–T07）必須把適用的 `docs/design/*.html` 畫面與 `docs/design/ui-components.md` 狀態轉換成該任務的 Acceptance Criteria；共用元件必須同時遵循 `docs/design/ui-components.md`（規格文字）與 `docs/design/components.html`（其視覺對照版共用元件目錄），兩者由 T01 建立的共用元件基礎供後續任務引用。
+* `docs/design/App.html` 是設計資料夾的導覽索引頁（連結到其他所有設計畫面），不是產品本身要實作的畫面，刻意不分配到任何任務，與 SRS/Objective/Boundary 的 `refs.related` 排除方式一致。
 * 任何任務都不得引入 CAS/CIS/CSS 尚未確認的依賴、endpoint、schema 或技術選擇；任何尚未在那裡決定的事項，必須在該任務上提出為 blocker，而不是在執行期間臨時決定。
 * Repository source layout、dependency manifests 與 framework bootstrapping 目前尚未存在（CAS/CIS/CSS/STS 訪談中已確認為非阻擋性 scaffold gap）；T01 是第一個建立這些內容的任務。
 

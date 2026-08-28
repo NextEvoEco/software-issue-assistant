@@ -12,14 +12,14 @@ Keep it lightweight and current.
 | Field                                      | Value                                                                                                                                                                      |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Current Intent                             | i00-software-issue-assistant-product-baseline (approved)                                                                                                                   |
-| Current Objective                          | o00-software-issue-assistant-product-baseline (approved; not yet human-confirmed — see plan.md §7) |
+| Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed 2026-08-27)                                                                                                       |
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
 | Current Task                               | T01 `foundation-infrastructure` (first in dependency order; status: pending)                                                                                              |
-| Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Delivery Planner                                                                                                                                                          |
-| Progress                                   | Full specification chain (SRS/SDS/CAS/CIS/CSS/STS) approved. `/adc-plan task` complete: 7-task implementation plan created (T01–T07), each with a task file and draft Execution Task Boundary, covering 100% of the approved Trace IDs. |
-| Resume Point                               | Obtain explicit human confirmation of Objective o00, then confirm each task's Execution Task Boundary in dependency order starting with T01, then begin execution.        |
-| Next Action                                | Confirm Objective o00; confirm `docs/workflow/boundaries/o00-t01-foundation-infrastructure.md`; begin T01 execution (generate source, generate test, run test, evidence). |
+| Current Technical Objective (`o{NN}`)      | o01-engineering-baseline (confirmed)                                                                                                                                        |
+| Current Role                               | Technical Architect (just completed) / Delivery Planner (next)                                                                                                             |
+| Progress                                   | Full specification chain (SRS/SDS/CAS/CIS/CSS/STS) approved. `/adc-plan task` complete: 7-task plan (T01–T07) with draft Execution Task Boundaries, 100% Trace ID coverage. `/adc-interview engineering` complete: technical Objective o01 confirmed (npm/Vite/TS-strict/ESLint+Prettier frontend; pip+requirements.txt/ruff/mypy backend; Vitest+Testing Library+Playwright / pytest+TestClient testing; exact-pin dependency strategy). `docs/engineering/{architecture,stack,testing}.md` updated accordingly. |
+| Resume Point                               | All three execution blockers are resolved: Objective o00 confirmed, T01's Execution Task Boundary confirmed, engineering baseline (o01) confirmed. T01 is ready to execute. |
+| Next Action                                | Begin T01 execution: generate source code, generate test code, run tests, produce evidence at `docs/workflow/evidence/o00-t01-foundation-infrastructure.md`.              |
 
 ---
 
@@ -33,10 +33,10 @@ Fill paths only when the corresponding artifact exists.
 | Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md |
 | Task Plan           | docs/workflow/tasks/o00/plan.md                                             |
 | Task                | docs/workflow/tasks/o00/t01-foundation-infrastructure.md                    |
-| Technical Goal      |                                                                              |
-| Technical Intent    |                                                                              |
-| Technical Interview |                                                                              |
-| Technical Objective |                                                                              |
+| Technical Goal      | docs/formulation/goals/o01-engineering-baseline.md                          |
+| Technical Intent    | docs/formulation/intents/o01-engineering-baseline.md                        |
+| Technical Interview | docs/workflow/interviews/o01-engineering-baseline.md                        |
+| Technical Objective | docs/formulation/objectives/o01-engineering-baseline.md                     |
 | UI Design           | docs/design/ui-components.md                                                 |
 | Related Evidence    | docs/specs/sts.md (no task evidence yet — execution has not started)         |
 
@@ -49,7 +49,7 @@ requirement-track item (`i{NN}`/`o{NN}`). Leave empty when there are none.
 
 | Requirement Artifact | Technical Artifact | Relationship |
 | -------------------- | ------------------ | ------------ |
-|                      |                    |              |
+| o00-software-issue-assistant-product-baseline (esp. T01 task/Boundary) | o01-engineering-baseline | o01 supplies the toolchain/testing/dependency-pinning decisions T01 needs before it can execute; o01 does not alter o00's product scope. |
 
 ---
 

@@ -8,7 +8,7 @@ meta:
   input_requirements_baseline: "not_applicable"
   output_requirements_baseline: "not_applicable"
   phase: "implementation"
-  status: "draft"
+  status: "confirmed"
   creation_method: "plan"
   author: human user
   generate: AI Model
@@ -31,6 +31,7 @@ refs:
     - "docs/specs/srs.md"
     - "docs/specs/sds.md"
     - "docs/specs/sts.md"
+    - "docs/design/components.html"
 relations:
   depends_on: []
   supersedes: []
@@ -112,11 +113,17 @@ specification Boundary。
 
 ## 8. 確認
 
-**Confirmed by:** Not confirmed yet
-**Confirmed at:** Not confirmed yet
+**Confirmed by:** user
+**Confirmed at:** 2026-08-27
 
-> Signature: 由 `/adc-plan task` 建立的草稿 Execution Task Boundary。執行前需要人工確認
-> （另見 plan.md §7 對 Objective 本身確認的阻擋項）。
+> Signature: 透過互動式對話明確選擇確認——使用者同意本 Boundary 的範圍與內容維持不變，T01
+> 可以開始執行。Objective o00 本身已於同一次確認中一併簽署（見
+> `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md` §7），
+> engineering baseline blocker 已由 `docs/formulation/objectives/o01-engineering-baseline.md`
+> 解除。確認後、T01 執行前，發現並補上 `docs/design/components.html`（已被 SRS/Objective/SRS
+> Boundary 引用、但先前遺漏未列入本任務 Inputs 的共用元件視覺目錄）；此為確認範圍內容的小幅
+> 修正，不影響已簽署的範圍決策本身。
+> 解除。
 
 ## 9. 變更控制
 

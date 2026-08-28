@@ -141,4 +141,5 @@ relations:
 
 ## 8. Notes
 
-無。
+本任務的語言/主題選擇器直接插入 T01 已建立的 theme/language application scaffold
+（`frontend/src/app/`）；本任務不重建該機制，只負責選擇器 UI、九種語系選項與偏好持久化。
