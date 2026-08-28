@@ -9,7 +9,7 @@ import {
   type LocaleCode,
 } from '@shared/i18n/locales';
 
-import { LanguageContext, type LanguageContextValue } from './languageContext';
+import { LanguageContext, type LanguageContextValue } from '@shared/i18n/languageContext';
 
 const STORAGE_KEY = 'sia.locale';
 

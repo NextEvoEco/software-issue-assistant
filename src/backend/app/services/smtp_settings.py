@@ -116,7 +116,9 @@ class SmtpSettingsService:
                     detail=error.message,
                 )
             )
-            return Outcome.failure(OutcomeStatus.MAIL_FAILURE, error.message, {"smtp": "test_failed"})
+            return Outcome.failure(
+                OutcomeStatus.MAIL_FAILURE, error.message, {"smtp": "test_failed"}
+            )
 
         now = self._clock()
         self._store.mark_tested(now)

@@ -23,10 +23,16 @@ export function createFakeApi(routes: FakeRoutes): FakeApi {
     const path = String(input);
     const method = (init?.method ?? 'GET').toUpperCase();
     const headers = new Headers(init?.headers);
+    let parsed: unknown;
+    if (typeof init?.body === 'string') {
+      parsed = JSON.parse(init.body);
+    } else {
+      parsed = init?.body;
+    }
     calls.push({
       path,
       method,
-      body: init?.body ? JSON.parse(String(init.body)) : undefined,
+      body: parsed,
       authorization: headers.get('Authorization'),
     });
 

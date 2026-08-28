@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 
+import { PreferenceHydrator } from '@features/settings/PreferenceHydrator';
 import { useIsAdmin } from '@shared/session/sessionContext';
 
 import { NavigationRail } from './NavigationRail';
@@ -8,6 +9,7 @@ import { NavigationRail } from './NavigationRail';
 export function AuthenticatedLayout() {
   return (
     <div className="app-shell">
+      <PreferenceHydrator />
       <NavigationRail isAdmin={useIsAdmin()} />
       <main className="app-shell__main" id="main-content">
         <Outlet />

@@ -12,10 +12,10 @@ import pytest
 from fastapi import Depends, FastAPI
 from fastapi.testclient import TestClient
 
-from app.persistence.audit_repository import SqliteAuditRecorder
 from app.api.security import current_identity, require_admin
 from app.domain.audit import AuditEventType
 from app.domain.identity import AuthFailure, IdentityContext, UserAccount
+from app.persistence.audit_repository import SqliteAuditRecorder
 from app.services.auth_session import AuthSessionService
 
 from .conftest import ADMIN_PASSWORD, USER_PASSWORD, auth_header, sign_in

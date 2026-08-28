@@ -41,6 +41,31 @@ Add new entries at the top using this structure:
 
 ## Entries
 
+## 2026-08-28 - Settings APIs Are Current-User Only
+
+- Type: constraint
+- Scope: T04 and any later feature that reads profile, locale, theme, or avatar
+- Detail: `GET`/`PUT /api/settings` and avatar routes take no user id. Ownership is the
+  session identity. `PersonalSettingsService` still rejects a mismatched `subject_id` with
+  `ownership_denied`. Language and theme React contexts live in `src/frontend/shared/` so
+  feature modules can call `useLanguage` / `useTheme` without importing `@app` (ESLint
+  `no-restricted-imports`). Playwright seed deletes `user_preferences` and `audit_events`
+  between runs.
+- Source: T04 execution, 2026-08-28
+
+## 2026-08-28 - SMTP Adapter Must Not Import Persistence
+
+- Type: constraint
+- Scope: T03 SMTP wiring and any later mail work
+- Detail: `src/backend/app/adapters/smtp_mailer.py` may depend on `core` and `domain`
+  only. Credentials are applied from the composition root via `use_credentials()`.
+  Importing persistence from the adapter fails `test_layering.py`. GET `/api/admin/smtp`
+  never returns the password; the public shape uses `password_configured`. The last
+  remaining active admin cannot be demoted or deactivated. Playwright admin forbidden
+  checks use `operator.e2e@example.com` because `viewer.lee@example.com` is locked by
+  the auth E2E worker.
+- Source: T03 execution, 2026-08-28
+
 ## 2026-08-28 - Backend Must Run On The Project Venv, Not System Python
 
 - Type: constraint

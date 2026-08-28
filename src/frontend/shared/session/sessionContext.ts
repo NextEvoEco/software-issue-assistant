@@ -32,6 +32,7 @@ export interface SessionContextValue {
   client: ApiClient;
   signIn: (email: string, password: string) => Promise<SignInResult>;
   signOut: () => Promise<void>;
+  updateUser: (patch: Partial<SignedInUser>) => void;
 }
 
 export const SessionContext = createContext<SessionContextValue | null>(null);

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { LOCALE_CODES, type LocaleCode } from '@shared/i18n/locales';
 
 import { LanguageProvider } from './LanguageProvider';
-import { useLanguage } from './languageContext';
+import { useLanguage } from '@shared/i18n/languageContext';
 
 function LanguageProbe() {
   const { locale, direction, available, setLocale } = useLanguage();

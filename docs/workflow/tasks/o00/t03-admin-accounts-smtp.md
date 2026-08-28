@@ -4,14 +4,14 @@ meta:
   id: "o00-t03-admin-accounts-smtp"
   title: "Admin Account Management and SMTP-Backed Notifications"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "尚未估算——目前為 planning phase"
   source: "srs + sds + cas + cis + css + sts"
   author: human user
   generate: AI Model
   created: "2026-08-27"
-  updated: "2026-08-27"
+  updated: "2026-08-28"
   owner_role: "delivery-planner"
 refs:
   goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
@@ -106,28 +106,28 @@ relations:
 
 ## 5. Outputs
 
-| Artifact                       | Path                                                                         |
-| ------------------------------ | ---------------------------------------------------------------------------- |
+| Artifact                       | Path                                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------ |
 | 帳號管理 + 稽核 service 原始碼 | `src/backend/app/services/`、`src/backend/app/domain/` 內                            |
 | SMTP adapter 實作              | `src/backend/app/adapters/`、`src/backend/app/persistence/` 內，對應 CSS `PK-BE-004` |
-| Admin UI 畫面                  | `src/frontend/features/admin/` 內                                            |
-| 測試檔                         | 依未來 CSS 核准的測試佈局並置                                                |
-| Execution Task Boundary        | `docs/workflow/boundaries/o00-t03-admin-accounts-smtp.md`                    |
-| Evidence                       | `docs/workflow/evidence/o00-t03-admin-accounts-smtp.md`                      |
+| Admin UI 畫面                  | `src/frontend/features/admin/` 內                                                    |
+| 測試檔                         | 依未來 CSS 核准的測試佈局並置                                                        |
+| Execution Task Boundary        | `docs/workflow/boundaries/o00-t03-admin-accounts-smtp.md`                            |
+| Evidence                       | `docs/workflow/evidence/o00-t03-admin-accounts-smtp.md`                              |
 
 ---
 
 ## 6. Acceptance Criteria
 
-* [ ] Admin 可以檢視並依 email、角色、狀態搜尋/篩選帳號，符合 `docs/design/user_management.html`
+* [x] Admin 可以檢視並依 email、角色、狀態搜尋/篩選帳號，符合 `docs/design/user_management.html`
       （total/active/inactive 統計卡、列表欄位）。
-* [ ] Admin 可以建立帳號（email、密碼、角色）、變更單一角色、啟用、停用、解鎖與重設密碼；
+* [x] Admin 可以建立帳號（email、密碼、角色）、變更單一角色、啟用、停用、解鎖與重設密碼；
       每項變更都需要確認。
-* [ ] 成功/失敗的登入以及帳號/角色變更都會記錄時間戳、使用者、操作類型、結果與 IP address；
+* [x] 成功/失敗的登入以及帳號/角色變更都會記錄時間戳、使用者、操作類型、結果與 IP address；
       稽核日誌僅限 admin 存取，符合 `docs/design/audit_log.html`。
-* [ ] Admin 可以設定 SMTP（host、port、username、password、encryption）並測試連線，符合
+* [x] Admin 可以設定 SMTP（host、port、username、password、encryption）並測試連線，符合
       `docs/design/smtp_settings.html`。
-* [ ] 密碼重設與帳號通知信件透過已設定的 SMTP 寄送；郵件失敗會被記錄，且不阻斷不相關操作。
+* [x] 密碼重設與帳號通知信件透過已設定的 SMTP 寄送；郵件失敗會被記錄，且不阻斷不相關操作。
 
 ---
 

@@ -19,6 +19,7 @@ from app.adapters.smtp_mailer import SmtpMailerAdapter
 from app.adapters.vector_index import ChromaVectorIndexAdapter
 from app.core.config import Settings, get_settings
 from app.persistence.audit_repository import SqliteAuditRecorder
+from app.persistence.preference_repository import SqlitePreferenceRepository
 from app.persistence.smtp_settings_repository import SqliteSmtpSettingsRepository
 from app.persistence.sqlite import SqliteConnectionProvider
 from app.persistence.user_repository import SqliteUserRepository
@@ -26,6 +27,7 @@ from app.services.account_admin import AccountAdminService
 from app.services.audit_log import AuditLogService
 from app.services.auth_session import AuthSessionService
 from app.services.foundation_health import FoundationHealthService
+from app.services.personal_settings import PersonalSettingsService
 from app.services.smtp_settings import SmtpSettingsService
 
 
@@ -117,7 +119,8 @@ def build_account_admin_service(
         users=users or build_user_repository(settings, connections=connections),
         password_hasher=BcryptPasswordHasher(),
         audit=audit or build_audit_recorder(settings, connections=connections),
-        mail=mail or build_mail_sender(settings, store=build_smtp_store(settings, connections=connections)),
+        mail=mail
+        or build_mail_sender(settings, store=build_smtp_store(settings, connections=connections)),
     )
 
 
@@ -127,6 +130,32 @@ def build_audit_log_service(
     audit: SqliteAuditRecorder | None = None,
 ) -> AuditLogService:
     return AuditLogService(audit or build_audit_recorder(settings))
+
+
+def build_preference_repository(
+    settings: Settings,
+    *,
+    connections: SqliteConnectionProvider | None = None,
+) -> SqlitePreferenceRepository:
+    repository = SqlitePreferenceRepository(connections or build_connections(settings))
+    repository.initialize()
+    return repository
+
+
+def build_personal_settings_service(
+    settings: Settings,
+    *,
+    users: SqliteUserRepository | None = None,
+    preferences: SqlitePreferenceRepository | None = None,
+    files: LocalFileStorageAdapter | None = None,
+) -> PersonalSettingsService:
+    connections = build_connections(settings)
+    return PersonalSettingsService(
+        users=users or build_user_repository(settings, connections=connections),
+        preferences=preferences
+        or build_preference_repository(settings, connections=connections),
+        files=files or LocalFileStorageAdapter(settings),
+    )
 
 
 def build_smtp_settings_service(
@@ -195,6 +224,20 @@ def get_account_admin_service() -> AccountAdminService:
 @lru_cache(maxsize=1)
 def get_audit_log_service() -> AuditLogService:
     return build_audit_log_service(get_settings(), audit=get_audit_recorder())
+
+
+@lru_cache(maxsize=1)
+def get_preference_repository() -> SqlitePreferenceRepository:
+    return build_preference_repository(get_settings(), connections=get_connections())
+
+
+@lru_cache(maxsize=1)
+def get_personal_settings_service() -> PersonalSettingsService:
+    return build_personal_settings_service(
+        get_settings(),
+        users=get_user_repository(),
+        preferences=get_preference_repository(),
+    )
 
 
 @lru_cache(maxsize=1)

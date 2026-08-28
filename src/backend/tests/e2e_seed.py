@@ -29,6 +29,8 @@ def seed() -> None:
     # Windows will not let a locked SQLite file be removed.
     build_user_repository(settings)
     with SqliteConnectionProvider(settings).session() as connection:
+        connection.execute("DELETE FROM user_preferences")
+        connection.execute("DELETE FROM audit_events")
         connection.execute("DELETE FROM user_accounts")
 
     service = build_auth_session_service(settings)
@@ -43,6 +45,12 @@ def seed() -> None:
         email=USER_EMAIL,
         password=PASSWORD,
         display_name="Viewer Lee",
+        role=UserRole.USER,
+    )
+    service.provision_account(
+        email="operator.e2e@example.com",
+        password=PASSWORD,
+        display_name="Operator",
         role=UserRole.USER,
     )
     service.provision_account(

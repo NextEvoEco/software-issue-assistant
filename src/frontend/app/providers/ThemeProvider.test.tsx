@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { setSystemPrefersDark } from '../../test-setup';
 import { ThemeProvider } from './ThemeProvider';
-import { useTheme } from './themeContext';
+import { useTheme } from '@shared/theme/themeContext';
 
 function ThemeProbe() {
   const { preference, resolved, setPreference } = useTheme();

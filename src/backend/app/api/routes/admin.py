@@ -34,6 +34,7 @@ Smtp = Annotated[SmtpSettingsService, Depends(get_smtp_settings_service)]
 ClientIp = Annotated[str | None, Depends(client_ip)]
 
 RangeName = Literal["7d", "30d", "90d"]
+TIME_RANGE_QUERY = Query(default="90d", alias="range")
 
 
 class CreateAccountBody(BaseModel):
@@ -220,7 +221,7 @@ def reset_password(
 def list_audit(
     _admin: AdminIdentity,
     service: Audits,
-    time_range: RangeName = Query(default="90d", alias="range"),
+    time_range: RangeName = TIME_RANGE_QUERY,
     event_type: AuditEventType | None = None,
     actor_email: str | None = None,
     result: AuditResult | None = None,

@@ -81,7 +81,9 @@ describe('Logout confirmation', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Log out' }));
 
-    await waitFor(() => expect(api.calls).toHaveLength(1));
-    expect(api.calls[0]?.authorization).toBe('Bearer issued-token');
+    await waitFor(() => expect(api.calls.some((call) => call.path === '/api/auth/logout')).toBe(true));
+    expect(api.calls.find((call) => call.path === '/api/auth/logout')?.authorization).toBe(
+      'Bearer issued-token',
+    );
   });
 });

@@ -4,14 +4,14 @@ meta:
   id: "o00-t04-personal-settings"
   title: "Personal Settings and Preferences"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "S"
   estimated_duration: "尚未估算——目前為 planning phase"
   source: "srs + sds + cas + cis + css + sts"
   author: human user
   generate: AI Model
   created: "2026-08-27"
-  updated: "2026-08-27"
+  updated: "2026-08-28"
   owner_role: "delivery-planner"
 refs:
   goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
@@ -105,7 +105,7 @@ relations:
 
 | Artifact                | Path                                                                   |
 | ----------------------- | ---------------------------------------------------------------------- |
-| Settings service 原始碼 | `src/backend/app/services/` 內，對應 CSS `PK-BE-003`                       |
+| Settings service 原始碼 | `src/backend/app/services/` 內，對應 CSS `PK-BE-003`                   |
 | Settings UI             | `src/frontend/features/settings/` 內，對應 CSS `PK-FE-002`/`FL-FE-002` |
 | 測試檔                  | 依未來 CSS 核准的測試佈局並置                                          |
 | Execution Task Boundary | `docs/workflow/boundaries/o00-t04-personal-settings.md`                |
@@ -115,15 +115,15 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] 已驗證使用者可以開啟個人設定，且只看到自己的資料。
-* [ ] 顯示名稱編輯儲存時有成功/失敗回饋。
-* [ ] 頭像上傳支援拖放與檔案選擇；拒絕不支援格式或過大檔案並顯示清楚錯誤；顯示上傳進度與結果。
-* [ ] 使用者可以選擇九種支援語言中的任一種；阿拉伯文以由右至左呈現；偏好跨 session 保留。
-* [ ] 使用者可以選擇 `light`、`dark` 或 `system` 主題；`system` 跟隨作業系統偏好；主題立即套用
+* [x] 已驗證使用者可以開啟個人設定，且只看到自己的資料。
+* [x] 顯示名稱編輯儲存時有成功/失敗回饋。
+* [x] 頭像上傳支援拖放與檔案選擇；拒絕不支援格式或過大檔案並顯示清楚錯誤；顯示上傳進度與結果。
+* [x] 使用者可以選擇九種支援語言中的任一種；阿拉伯文以由右至左呈現；偏好跨 session 保留。
+* [x] 使用者可以選擇 `light`、`dark` 或 `system` 主題；`system` 跟隨作業系統偏好；主題立即套用
       並保留。
-* [ ] 未儲存（dirty）狀態可見；離開有未儲存內容的頁面時提供儲存/放棄/停留選項；儲存成功與失敗
+* [x] 未儲存（dirty）狀態可見；離開有未儲存內容的頁面時提供儲存/放棄/停留選項；儲存成功與失敗
       狀態具可及性。
-* [ ] 使用者無法透過 UI 或直接 API 呼叫檢視或編輯其他使用者的設定。
+* [x] 使用者無法透過 UI 或直接 API 呼叫檢視或編輯其他使用者的設定。
 
 ---
 

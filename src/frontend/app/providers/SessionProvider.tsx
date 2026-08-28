@@ -99,9 +99,13 @@ export function SessionProvider({ children, client, initialUser }: SessionProvid
     }
   }, [resolvedClient]);
 
+  const updateUser = useCallback((patch: Partial<SignedInUser>) => {
+    setUser((current) => (current ? { ...current, ...patch } : current));
+  }, []);
+
   const value = useMemo<SessionContextValue>(
-    () => ({ user, status, client: resolvedClient, signIn, signOut }),
-    [user, status, resolvedClient, signIn, signOut],
+    () => ({ user, status, client: resolvedClient, signIn, signOut, updateUser }),
+    [user, status, resolvedClient, signIn, signOut, updateUser],
   );
 
   return <SessionContext value={value}>{children}</SessionContext>;

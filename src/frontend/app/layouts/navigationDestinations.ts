@@ -15,5 +15,6 @@ export const DEFAULT_DESTINATIONS: readonly NavigationDestination[] = [
   { to: '/users', label: 'Users', glyph: '☺', adminOnly: true },
   { to: '/audit', label: 'Audit Log', glyph: '☰', adminOnly: true },
   { to: '/smtp', label: 'SMTP', glyph: '✉', adminOnly: true },
+  { to: '/settings', label: 'Settings', glyph: '⚙' },
   { to: '/logout', label: 'Logout', glyph: '⇥' },
 ];

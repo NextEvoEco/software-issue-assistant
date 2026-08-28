@@ -1,10 +1,15 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
+import type { ReactNode } from 'react';
 
+import { AuditLogPage } from '@features/admin/AuditLogPage';
+import { SmtpSettingsPage } from '@features/admin/SmtpSettingsPage';
+import { UserManagementPage } from '@features/admin/UserManagementPage';
 import { AccountLockedPage } from '@features/auth/AccountLockedPage';
 import { ForbiddenPage } from '@features/auth/ForbiddenPage';
 import { LogoutConfirmationPage } from '@features/auth/LogoutConfirmationPage';
 import { SignInPage } from '@features/auth/SignInPage';
-import { useSession } from '@shared/session/sessionContext';
+import { PersonalSettingsPage } from '@features/settings/PersonalSettingsPage';
+import { useIsAdmin, useSession } from '@shared/session/sessionContext';
 
 import { AuthenticatedLayout } from './layouts/AuthenticatedLayout';
 import { UnauthenticatedLayout } from './layouts/UnauthenticatedLayout';
@@ -32,6 +37,10 @@ export function AppRoutes() {
       {status === 'signed_in' ? (
         <Route element={<AuthenticatedLayout />}>
           <Route index element={<WorkspacePlaceholder />} />
+          <Route path="/users" element={<RequireAdmin><UserManagementPage /></RequireAdmin>} />
+          <Route path="/audit" element={<RequireAdmin><AuditLogPage /></RequireAdmin>} />
+          <Route path="/smtp" element={<RequireAdmin><SmtpSettingsPage /></RequireAdmin>} />
+          <Route path="/settings" element={<PersonalSettingsPage />} />
           <Route path="/logout" element={<LogoutConfirmationPage />} />
           <Route path="/forbidden" element={<ForbiddenPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
@@ -47,6 +56,14 @@ export function AppRoutes() {
   );
 }
 
+function RequireAdmin({ children }: { children: ReactNode }) {
+  if (!useIsAdmin()) {
+    return <Navigate to="/forbidden" replace />;
+  }
+  return children;
+}
+
 function WorkspacePlaceholder() {
   return <h1>Workspace</h1>;
 }
+

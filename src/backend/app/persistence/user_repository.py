@@ -170,7 +170,8 @@ class SqliteUserRepository:
     def count_admins(self) -> int:
         with self._connections.session() as connection:
             row = connection.execute(
-                "SELECT COUNT(*) AS total FROM user_accounts WHERE role = 'admin' AND status = 'active'"
+                "SELECT COUNT(*) AS total FROM user_accounts "
+                "WHERE role = 'admin' AND status = 'active'"
             ).fetchone()
         return int(row["total"])
 

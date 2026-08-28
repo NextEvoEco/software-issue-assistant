@@ -118,15 +118,16 @@ def client(
     )
     application.dependency_overrides[dependencies.get_auth_session_service] = lambda: auth_service
     application.dependency_overrides[dependencies.get_account_admin_service] = lambda: (
-        dependencies.build_account_admin_service(
-            settings, users=users, audit=audit, mail=mail
-        )
+        dependencies.build_account_admin_service(settings, users=users, audit=audit, mail=mail)
     )
     application.dependency_overrides[dependencies.get_audit_log_service] = lambda: (
         dependencies.build_audit_log_service(settings, audit=audit)
     )
     application.dependency_overrides[dependencies.get_smtp_settings_service] = lambda: (
         dependencies.build_smtp_settings_service(settings, mail=mail, audit=audit)
+    )
+    application.dependency_overrides[dependencies.get_personal_settings_service] = lambda: (
+        dependencies.build_personal_settings_service(settings, users=users)
     )
     with TestClient(application) as test_client:
         yield test_client

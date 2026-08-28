@@ -5,6 +5,7 @@ Feature schemas belong to T02-T07. T01 provides connection and session handling 
 """
 
 from app.persistence.audit_repository import SqliteAuditRecorder
+from app.persistence.preference_repository import SqlitePreferenceRepository
 from app.persistence.schema import ensure_schema
 from app.persistence.smtp_settings_repository import SqliteSmtpSettingsRepository
 from app.persistence.sqlite import SqliteConnectionProvider
@@ -14,6 +15,7 @@ __all__ = [
     "AccountCounts",
     "SqliteAuditRecorder",
     "SqliteConnectionProvider",
+    "SqlitePreferenceRepository",
     "SqliteSmtpSettingsRepository",
     "SqliteUserRepository",
     "ensure_schema",

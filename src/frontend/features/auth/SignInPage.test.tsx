@@ -104,8 +104,10 @@ describe('Sign in', () => {
 
     await submit();
 
-    await waitFor(() => expect(api.calls).toHaveLength(1));
-    expect(api.calls[0]?.path).toBe('/api/auth/login');
-    expect(api.calls[0]?.path).not.toContain('correct-horse-battery');
+    await waitFor(() =>
+      expect(api.calls.some((call) => call.path === '/api/auth/login')).toBe(true),
+    );
+    const loginCall = api.calls.find((call) => call.path === '/api/auth/login');
+    expect(loginCall?.path).not.toContain('correct-horse-battery');
   });
 });

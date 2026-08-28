@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 
-import type { LocaleCode, LocaleDefinition, TextDirection } from '@shared/i18n/locales';
+import type { LocaleCode, LocaleDefinition, TextDirection } from './locales';
 
 export interface LanguageContextValue {
   locale: LocaleCode;

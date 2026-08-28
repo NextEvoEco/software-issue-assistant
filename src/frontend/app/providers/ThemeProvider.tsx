@@ -8,7 +8,7 @@ import {
   type ThemePreference,
 } from '@shared/theme/theme';
 
-import { ThemeContext, type ThemeContextValue } from './themeContext';
+import { ThemeContext, type ThemeContextValue } from '@shared/theme/themeContext';
 
 const STORAGE_KEY = 'sia.theme-preference';
 

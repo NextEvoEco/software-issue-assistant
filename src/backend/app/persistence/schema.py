@@ -56,11 +56,22 @@ CREATE TABLE IF NOT EXISTS smtp_settings (
 )
 """
 
+USER_PREFERENCES = """
+CREATE TABLE IF NOT EXISTS user_preferences (
+    user_id              TEXT PRIMARY KEY,
+    locale               TEXT NOT NULL,
+    theme                TEXT NOT NULL,
+    avatar_key           TEXT,
+    avatar_content_type  TEXT
+)
+"""
+
 STATEMENTS: tuple[str, ...] = (
     USER_ACCOUNTS,
     AUDIT_EVENTS,
     AUDIT_EVENTS_OCCURRED_AT,
     SMTP_SETTINGS,
+    USER_PREFERENCES,
 )
 
 

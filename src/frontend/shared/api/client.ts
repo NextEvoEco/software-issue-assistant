@@ -89,6 +89,23 @@ export class ApiClient {
 
     return (await response.json()) as T;
   }
+
+    async upload<T>(path: string, body: FormData, signal?: AbortSignal): Promise<T> {
+    const headers = new Headers({ Accept: 'application/json' });
+    const token = this.getSessionToken();
+    if (token) {
+      headers.set('Authorization', `Bearer ${token}`);
+    }
+    const requestInit: RequestInit = { method: 'POST', headers, body };
+    if (signal) {
+      requestInit.signal = signal;
+    }
+    const response = await this.fetchImpl(`${this.basePath}${path}`, requestInit);
+    if (!response.ok) {
+      throw new ApiError(response.status, await readErrorEnvelope(response));
+    }
+    return (await response.json()) as T;
+  }
 }
 
 async function readErrorEnvelope(response: Response): Promise<ApiErrorEnvelope> {

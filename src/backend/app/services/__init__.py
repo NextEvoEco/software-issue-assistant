@@ -10,6 +10,7 @@ from app.services.account_admin import AccountAdminService, AccountChange, Accou
 from app.services.audit_log import AuditLogService
 from app.services.auth_session import AuthSessionService, LoginRequest
 from app.services.foundation_health import FoundationHealthService
+from app.services.personal_settings import PersonalSettingsService
 from app.services.smtp_settings import SmtpSettingsService
 
 __all__ = [
@@ -20,5 +21,6 @@ __all__ = [
     "AuthSessionService",
     "FoundationHealthService",
     "LoginRequest",
+    "PersonalSettingsService",
     "SmtpSettingsService",
 ]
