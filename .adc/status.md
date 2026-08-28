@@ -12,14 +12,14 @@ Keep it lightweight and current.
 | Field                                      | Value                                                                                                                                                                      |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Current Intent                             | i00-software-issue-assistant-product-baseline (approved)                                                                                                                   |
-| Current Objective                          | o00-software-issue-assistant-product-baseline (approved)                                                                                                                   |
+| Current Objective                          | o00-software-issue-assistant-product-baseline (approved; not yet human-confirmed — see plan.md §7) |
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
-| Current Task                               | None (formulation phase complete)                                                                                                                                          |
+| Current Task                               | T01 `foundation-infrastructure` (first in dependency order; status: pending)                                                                                              |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Test Analyst                                                                                                                                                               |
-| Progress                                   | STS generation complete: draft STS Boundary and Software Test Specification created from the full specification graph.                                                     |
-| Resume Point                               | Review and confirm `docs/specs/sts.md` and `docs/workflow/boundaries/sts-b00-software-issue-assistant-product-baseline.md`; then proceed to implementation task splitting. |
-| Next Action                                | `/adc-review sts` or `/adc-plan task`                                                                                                                                      |
+| Current Role                               | Delivery Planner                                                                                                                                                          |
+| Progress                                   | Full specification chain (SRS/SDS/CAS/CIS/CSS/STS) approved. `/adc-plan task` complete: 7-task implementation plan created (T01–T07), each with a task file and draft Execution Task Boundary, covering 100% of the approved Trace IDs. |
+| Resume Point                               | Obtain explicit human confirmation of Objective o00, then confirm each task's Execution Task Boundary in dependency order starting with T01, then begin execution.        |
+| Next Action                                | Confirm Objective o00; confirm `docs/workflow/boundaries/o00-t01-foundation-infrastructure.md`; begin T01 execution (generate source, generate test, run test, evidence). |
 
 ---
 
@@ -31,13 +31,14 @@ Fill paths only when the corresponding artifact exists.
 | ------------------- | ---------------------------------------------------------------------------- |
 | Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md    |
 | Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md |
-| Task                |                                                                              |
+| Task Plan           | docs/workflow/tasks/o00/plan.md                                             |
+| Task                | docs/workflow/tasks/o00/t01-foundation-infrastructure.md                    |
 | Technical Goal      |                                                                              |
 | Technical Intent    |                                                                              |
 | Technical Interview |                                                                              |
 | Technical Objective |                                                                              |
 | UI Design           | docs/design/ui-components.md                                                 |
-| Related Evidence    | docs/specs/sts.md                                                            |
+| Related Evidence    | docs/specs/sts.md (no task evidence yet — execution has not started)         |
 
 ---
 
