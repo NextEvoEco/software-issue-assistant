@@ -1,0 +1,9 @@
+# Prettier governs frontend source only. Markdown artifacts under docs/ and .adc/ are
+# authored to the adc writing rules and must not be reflowed by the formatter.
+*
+!src/frontend/**
+src/frontend/**/*.md
+
+node_modules/
+dist/
+coverage/

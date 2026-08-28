@@ -41,6 +41,39 @@ Add new entries at the top using this structure:
 
 ## Entries
 
+## 2026-08-28 - Backend Must Run On The Project Venv, Not System Python
+
+- Type: constraint
+- Scope: every backend task (T01-T07), local execution, test commands
+- Detail: This machine has two interpreters. System `python` is 3.13.11
+  (`C:\Programs\Python313`), which violates `CAS-CON-001` (Python 3.12). Python 3.12.10 was
+  installed via winget to
+  `C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe` and the project venv at
+  `.venv` was created from it. Always run backend commands through `.venv\Scripts\python.exe`
+  (or `py -3.12`), never bare `python`.
+- Source: discovered during `/adc-loop task --objective o00` precondition validation, 2026-08-28
+
+## 2026-08-28 - TypeScript Is Pinned Below Latest Because Of typescript-eslint
+
+- Type: caveat
+- Scope: frontend dependency upgrades
+- Detail: `typescript` is pinned to `6.0.3` rather than the latest `7.0.2`, because
+  `typescript-eslint@8.68.0` declares a peer range of `>=4.8.4 <6.1.0`. Installing TypeScript 7
+  produces an `ERESOLVE` failure against the ESLint tooling confirmed in `o01`. Revisit only
+  when typescript-eslint ships a release supporting TypeScript 7.
+- Source: npm ERESOLVE during T01 execution, 2026-08-28
+
+## 2026-08-28 - Layer Direction Is Enforced By A Test, Not Only By Documentation
+
+- Type: handoff
+- Scope: every backend task
+- Detail: `src/backend/tests/test_layering.py` encodes `CAS-ARCH-003` as a machine-readable
+  `ALLOWED_LAYER_IMPORTS` table and statically scans every module's imports. It also confines
+  `sqlite3`, `chromadb`, `openai`, and `smtplib` to `adapters/` and `persistence/`. A new module
+  that breaks the layering fails the suite. Treat a failure there as a design signal; extend the
+  table only when a specification change authorizes it.
+- Source: T01 execution, 2026-08-28
+
 ## 2026-08-10 - Specification Requirements Baseline Has Two Routes
 
 - Type: decision

@@ -1,0 +1,123 @@
+@import './tokens.css';
+@import '../../shared/ui/components.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+h1 {
+  color: var(--color-heading);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100%;
+}
+
+.app-shell__main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-6) 22px var(--space-8);
+}
+
+.nav-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: var(--nav-width-desktop);
+  padding: var(--space-3) var(--space-2);
+  background: var(--color-nav);
+  border-inline-end: 1px solid var(--color-border);
+}
+
+.nav-rail__item {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.nav-rail__item[aria-current='page'] {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.centered-shell {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: var(--space-6);
+}
+
+.centered-shell__panel {
+  width: min(460px, 100%);
+  padding: var(--space-5);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.subtitle,
+.muted {
+  color: var(--color-muted);
+}
+
+.subtitle {
+  margin: var(--space-1) 0 var(--space-5);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (max-width: 720px) {
+  .app-shell__main {
+    padding: var(--space-3);
+  }
+
+  .nav-rail {
+    width: var(--nav-width-mobile);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

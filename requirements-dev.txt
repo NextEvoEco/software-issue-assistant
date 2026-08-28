@@ -1,0 +1,10 @@
+# Backend development dependencies: lint, type-check, test.
+# Versions are pinned exactly per docs/engineering/dependencies.md.
+
+-r requirements.txt
+
+pytest==9.1.1
+pytest-asyncio==1.4.0
+httpx==0.28.1
+ruff==0.16.5
+mypy==2.3.1

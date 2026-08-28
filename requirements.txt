@@ -1,0 +1,14 @@
+# Backend runtime dependencies.
+# Versions are pinned exactly per docs/engineering/dependencies.md.
+# Python 3.12 is required (docs/specs/cas.md CAS-CON-001).
+
+fastapi==0.141.1
+uvicorn[standard]==0.52.4
+pydantic==2.13.4
+pydantic-settings==2.15.0
+email-validator==2.3.0
+bcrypt==5.0.0
+PyJWT==2.13.0
+chromadb==1.5.9
+openai==3.5.0
+python-multipart==0.0.32

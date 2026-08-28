@@ -68,6 +68,9 @@ chromadb/
 tmp/
 temp/
 uploads/
+var/
+test-results/
+playwright-report/
 
 # Extract Spec Build Verify
 #.adc/

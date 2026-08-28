@@ -4,14 +4,15 @@ meta:
   id: "o00-t02-authentication-access-control"
   title: "Authentication, Session, and Access Control"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "尚未估算——目前為 planning phase"
+  actual_duration: "2026-08-28 14:15-15:35 (UTC+8)，約 1h20m"
   source: "srs + sds + cas + cis + css + sts"
   author: human user
   generate: AI Model
   created: "2026-08-27"
-  updated: "2026-08-27"
+  updated: "2026-08-28"
   owner_role: "delivery-planner"
 refs:
   goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
@@ -125,17 +126,17 @@ protected-route 授權、密碼安全（雜湊、不暴露明文）、單一角�
 
 ## 6. Acceptance Criteria
 
-* [ ] 使用有效且帳號為 active 的憑證，使用者可以登入並進入已驗證的應用程式區域。
-* [ ] 使用無效憑證時，顯示清楚的登入失敗狀態，符合 `docs/design/login.html`。
-* [ ] 登出顯示確認對話框（依 `docs/design/logout_confirmation.html`）；確認後結束 session 並
+* [x] 使用有效且帳號為 active 的憑證，使用者可以登入並進入已驗證的應用程式區域。
+* [x] 使用無效憑證時，顯示清楚的登入失敗狀態，符合 `docs/design/login.html`。
+* [x] 登出顯示確認對話框（依 `docs/design/logout_confirmation.html`）；確認後結束 session 並
       導向 `/login`；取消則保留目前 session。
-* [ ] Session 採 JWT，有明確過期時間；過期的 session 會讓使用者回到登入流程。
-* [ ] 未驗證的使用者存取受保護頁面時會被導向 `/login`；未授權的後端請求回傳 403；forbidden
+* [x] Session 採 JWT，有明確過期時間；過期的 session 會讓使用者回到登入流程。
+* [x] 未驗證的使用者存取受保護頁面時會被導向 `/login`；未授權的後端請求回傳 403；forbidden
       畫面（`docs/design/forbidden.html`）顯示所需角色、目前角色、返回操作與聯繫管理員操作。
-* [ ] 密碼以雜湊形式儲存；登入驗證過程不會暴露或記錄明文。
-* [ ] 沒有帳號同時持有 `admin` 與 `user`；admin-only UI 對 `user` 帳號隱藏；後端權限檢查會拒絕
+* [x] 密碼以雜湊形式儲存；登入驗證過程不會暴露或記錄明文。
+* [x] 沒有帳號同時持有 `admin` 與 `user`；admin-only UI 對 `user` 帳號隱藏；後端權限檢查會拒絕
       `user` 嘗試執行 admin-only 操作。
-* [ ] 鎖定帳號會顯示帳號鎖定畫面（`docs/design/account_locked.html`），內容包含帳號、鎖定時間、
+* [x] 鎖定帳號會顯示帳號鎖定畫面（`docs/design/account_locked.html`），內容包含帳號、鎖定時間、
       失敗次數、預計解鎖時間、返回登入操作與聯繫管理員操作；未激活帳號無法登入。
 
 ---

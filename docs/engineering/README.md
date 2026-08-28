@@ -26,12 +26,15 @@ system. Keep these files factual, source-backed, and suitable for human readers.
 
 ## Files
 
-| File                               | Purpose                                                            |
-| ---------------------------------- | ------------------------------------------------------------------ |
-| [architecture.md](architecture.md) | System structure, runtime boundaries, components, and data flow.   |
-| [stack.md](stack.md)               | Languages, frameworks, dependencies, tools, storage, and services. |
-| [api.md](api.md)                   | Implemented API or public interface contract.                      |
-| [testing.md](testing.md)           | Test levels, commands, coverage expectations, and CI gates.        |
+| File                                   | Purpose                                                            |
+| -------------------------------------- | ------------------------------------------------------------------ |
+| [architecture.md](architecture.md)     | System structure, runtime boundaries, components, and data flow.   |
+| [stack.md](stack.md)                   | Languages, frameworks, dependencies, tools, storage, and services. |
+| [api.md](api.md)                       | Implemented API or public interface contract.                      |
+| [testing.md](testing.md)               | Test levels, commands, coverage expectations, and CI gates.        |
+| [dependencies.md](dependencies.md)     | Manifests, version pinning strategy, and prohibited dependencies.  |
+| [conventions.md](conventions.md)       | Lint, format, type-check, layering, naming, and secret handling.   |
+| [repo-structure.md](repo-structure.md) | Repository layout and directory ownership.                         |
 
 ---
 
