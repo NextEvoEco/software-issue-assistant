@@ -57,8 +57,8 @@ specification Boundary。
 
 ### 範圍內
 
-* `frontend/src/app/`、`backend/app/api/`、`backend/app/domain/`、`backend/app/services/`、
-  `backend/app/adapters/`、`backend/app/persistence/` 在任務檔所描述之 scaffold 層級的原始碼。
+* `src/frontend/app/`、`src/backend/app/api/`、`src/backend/app/domain/`、`src/backend/app/services/`、
+  `src/backend/app/adapters/`、`src/backend/app/persistence/` 在任務檔所描述之 scaffold 層級的原始碼。
 * 驗證分層與 adapter 邊界的測試碼（`STS-TC-INT-007`、`STS-TC-INT-008`）。
 * 讓前端 build 與後端 app 能在本地執行所需的設定。
 * 記錄 T01 建構與驗證內容的 evidence。
@@ -93,7 +93,7 @@ specification Boundary。
 
 | 輸出     | 路徑                                                                           | Trace IDs                                         | 驗收條件                                           |
 | -------- | ------------------------------------------------------------------------------ | ------------------------------------------------- | -------------------------------------------------- |
-| 原始碼   | `frontend/src/app/`、`backend/app/{api,domain,services,adapters,persistence}/` | n/a（結構性任務，非 specification Trace ID 目標） | 符合任務的 Acceptance Criteria；前後端都能開機。   |
+| 原始碼   | `src/frontend/app/`、`src/backend/app/{api,domain,services,adapters,persistence}/` | n/a（結構性任務，非 specification Trace ID 目標） | 符合任務的 Acceptance Criteria；前後端都能開機。   |
 | 測試碼   | 依未來 CSS 核准的測試佈局並置                                                  | `STS-TC-INT-007`、`STS-TC-INT-008`                | 產生的測試驗證分層與 adapter 邊界並通過。          |
 | Evidence | `docs/workflow/evidence/o00-t01-foundation-infrastructure.md`                  | n/a                                               | 依 evidence 範本記錄變更檔案、新增行為與測試結果。 |
 
@@ -122,8 +122,9 @@ specification Boundary。
 > engineering baseline blocker 已由 `docs/formulation/objectives/o01-engineering-baseline.md`
 > 解除。確認後、T01 執行前，發現並補上 `docs/design/components.html`（已被 SRS/Objective/SRS
 > Boundary 引用、但先前遺漏未列入本任務 Inputs 的共用元件視覺目錄）；此為確認範圍內容的小幅
-> 修正，不影響已簽署的範圍決策本身。
-> 解除。
+> 修正，不影響已簽署的範圍決策本身。另依使用者明確要求，把 source root 從並列的
+> `frontend/`、`backend/` 改為單一 `src/` 之下的 `src/frontend/`、`src/backend/`（同步更新
+> CSS v0.1.2），本任務的 Inputs/Outputs path 已同步修正。
 
 ## 9. 變更控制
 

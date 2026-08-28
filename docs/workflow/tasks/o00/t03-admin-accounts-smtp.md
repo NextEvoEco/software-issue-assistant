@@ -108,9 +108,9 @@ relations:
 
 | Artifact                       | Path                                                                         |
 | ------------------------------ | ---------------------------------------------------------------------------- |
-| 帳號管理 + 稽核 service 原始碼 | `backend/app/services/`、`backend/app/domain/` 內                            |
-| SMTP adapter 實作              | `backend/app/adapters/`、`backend/app/persistence/` 內，對應 CSS `PK-BE-004` |
-| Admin UI 畫面                  | `frontend/src/features/admin/` 內                                            |
+| 帳號管理 + 稽核 service 原始碼 | `src/backend/app/services/`、`src/backend/app/domain/` 內                            |
+| SMTP adapter 實作              | `src/backend/app/adapters/`、`src/backend/app/persistence/` 內，對應 CSS `PK-BE-004` |
+| Admin UI 畫面                  | `src/frontend/features/admin/` 內                                            |
 | 測試檔                         | 依未來 CSS 核准的測試佈局並置                                                |
 | Execution Task Boundary        | `docs/workflow/boundaries/o00-t03-admin-accounts-smtp.md`                    |
 | Evidence                       | `docs/workflow/evidence/o00-t03-admin-accounts-smtp.md`                      |

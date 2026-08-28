@@ -114,9 +114,9 @@ protected-route 授權、密碼安全（雜湊、不暴露明文）、單一角�
 
 | Artifact                    | Path                                                                        |
 | --------------------------- | --------------------------------------------------------------------------- |
-| Auth session service 原始碼 | `backend/app/services/` 與 `backend/app/domain/` 內，對應 CSS `CL-AUTH-001` |
-| Auth API route 原始碼       | `backend/app/api/` 內，對應 CSS `PK-BE-001`                                 |
-| Auth UI 畫面                | `frontend/src/features/auth/` 內                                            |
+| Auth session service 原始碼 | `src/backend/app/services/` 與 `src/backend/app/domain/` 內，對應 CSS `CL-AUTH-001` |
+| Auth API route 原始碼       | `src/backend/app/api/` 內，對應 CSS `PK-BE-001`                                 |
+| Auth UI 畫面                | `src/frontend/features/auth/` 內                                            |
 | 測試檔                      | 依未來 CSS 核准的測試佈局並置                                               |
 | Execution Task Boundary     | `docs/workflow/boundaries/o00-t02-authentication-access-control.md`         |
 | Evidence                    | `docs/workflow/evidence/o00-t02-authentication-access-control.md`           |

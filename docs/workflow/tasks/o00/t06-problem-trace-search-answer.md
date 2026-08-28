@@ -108,8 +108,8 @@ relations:
 
 | Artifact                           | Path                                                                        |
 | ---------------------------------- | --------------------------------------------------------------------------- |
-| Consultation/answer service 原始碼 | `backend/app/services/`、`backend/app/domain/` 內，對應 CSS `CL-SEARCH-001` |
-| Search/chat UI                     | `frontend/src/features/search/` 內                                          |
+| Consultation/answer service 原始碼 | `src/backend/app/services/`、`src/backend/app/domain/` 內，對應 CSS `CL-SEARCH-001` |
+| Search/chat UI                     | `src/frontend/features/search/` 內                                          |
 | 測試檔                             | 依未來 CSS 核准的測試佈局並置                                               |
 | Execution Task Boundary            | `docs/workflow/boundaries/o00-t06-problem-trace-search-answer.md`           |
 | Evidence                           | `docs/workflow/evidence/o00-t06-problem-trace-search-answer.md`             |

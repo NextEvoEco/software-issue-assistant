@@ -53,9 +53,9 @@ relations:
 
 ### In Scope
 
-* 前端 app shell：SPA bootstrap、routing skeleton、已驗證/未驗證 layout 分離、global providers、theme/language application scaffold、navigation rail skeleton（`frontend/src/app/`，對應 CSS `PK-FE-001`/`FL-FE-001`）。
-* 後端 app shell：FastAPI application bootstrap、API route grouping skeleton、error envelope 形狀、request/response model binding scaffold（`backend/app/api/`，對應 CSS `PK-BE-001`/`FL-BE-001`）。
-* 後端 domain/service/adapter/persistence 根套件，具備結構化但功能空白的模組邊界（`backend/app/domain/`、`backend/app/services/`、`backend/app/adapters/`、`backend/app/persistence/`，對應 CSS `PK-BE-002`–`PK-BE-004`/`FL-BE-002`–`FL-BE-004`）。
+* 前端 app shell：SPA bootstrap、routing skeleton、已驗證/未驗證 layout 分離、global providers、theme/language application scaffold、navigation rail skeleton（`src/frontend/app/`，對應 CSS `PK-FE-001`/`FL-FE-001`）。
+* 後端 app shell：FastAPI application bootstrap、API route grouping skeleton、error envelope 形狀、request/response model binding scaffold（`src/backend/app/api/`，對應 CSS `PK-BE-001`/`FL-BE-001`）。
+* 後端 domain/service/adapter/persistence 根套件，具備結構化但功能空白的模組邊界（`src/backend/app/domain/`、`src/backend/app/services/`、`src/backend/app/adapters/`、`src/backend/app/persistence/`，對應 CSS `PK-BE-002`–`PK-BE-004`/`FL-BE-002`–`FL-BE-004`）。
 * SQLite-backed structured persistence adapter（只需 connection/session 邊界，尚不需要 feature schema）。
 * Local file storage adapter 邊界。
 * ChromaDB-backed vector retrieval adapter 邊界。
@@ -104,9 +104,9 @@ relations:
 
 | Artifact                                         | Path                                                                                                |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| 前端 app shell 原始碼                            | `frontend/src/app/`                                                                                 |
-| 後端 API shell 原始碼                            | `backend/app/api/`                                                                                  |
-| 後端 domain/service/adapter/persistence scaffold | `backend/app/domain/`、`backend/app/services/`、`backend/app/adapters/`、`backend/app/persistence/` |
+| 前端 app shell 原始碼                            | `src/frontend/app/`                                                                                 |
+| 後端 API shell 原始碼                            | `src/backend/app/api/`                                                                                  |
+| 後端 domain/service/adapter/persistence scaffold | `src/backend/app/domain/`、`src/backend/app/services/`、`src/backend/app/adapters/`、`src/backend/app/persistence/` |
 | 測試檔                                           | 依未來 CSS 核准的測試佈局，與上述程式碼並置                                                         |
 | Execution Task Boundary                          | `docs/workflow/boundaries/o00-t01-foundation-infrastructure.md`                                     |
 | Evidence                                         | `docs/workflow/evidence/o00-t01-foundation-infrastructure.md`                                       |

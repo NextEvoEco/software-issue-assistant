@@ -105,8 +105,8 @@ relations:
 
 | Artifact                | Path                                                                   |
 | ----------------------- | ---------------------------------------------------------------------- |
-| Settings service 原始碼 | `backend/app/services/` 內，對應 CSS `PK-BE-003`                       |
-| Settings UI             | `frontend/src/features/settings/` 內，對應 CSS `PK-FE-002`/`FL-FE-002` |
+| Settings service 原始碼 | `src/backend/app/services/` 內，對應 CSS `PK-BE-003`                       |
+| Settings UI             | `src/frontend/features/settings/` 內，對應 CSS `PK-FE-002`/`FL-FE-002` |
 | 測試檔                  | 依未來 CSS 核准的測試佈局並置                                          |
 | Execution Task Boundary | `docs/workflow/boundaries/o00-t04-personal-settings.md`                |
 | Evidence                | `docs/workflow/evidence/o00-t04-personal-settings.md`                  |
@@ -142,4 +142,4 @@ relations:
 ## 8. Notes
 
 本任務的語言/主題選擇器直接插入 T01 已建立的 theme/language application scaffold
-（`frontend/src/app/`）；本任務不重建該機制，只負責選擇器 UI、九種語系選項與偏好持久化。
+（`src/frontend/app/`）；本任務不重建該機制，只負責選擇器 UI、九種語系選項與偏好持久化。

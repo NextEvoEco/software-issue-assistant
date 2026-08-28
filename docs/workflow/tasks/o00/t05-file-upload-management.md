@@ -112,9 +112,9 @@ relations:
 
 | Artifact                    | Path                                                                       |
 | --------------------------- | -------------------------------------------------------------------------- |
-| 檔案生命週期 service 原始碼 | `backend/app/services/`、`backend/app/domain/` 內，對應 CSS `CL-FILES-001` |
-| 擷取/索引整合               | `backend/app/adapters/`、`backend/app/persistence/` 內                     |
-| 檔案上傳 + 檔案列表 UI      | `frontend/src/features/files/` 內                                          |
+| 檔案生命週期 service 原始碼 | `src/backend/app/services/`、`src/backend/app/domain/` 內，對應 CSS `CL-FILES-001` |
+| 擷取/索引整合               | `src/backend/app/adapters/`、`src/backend/app/persistence/` 內                     |
+| 檔案上傳 + 檔案列表 UI      | `src/frontend/features/files/` 內                                          |
 | 測試檔                      | 依未來 CSS 核准的測試佈局並置                                              |
 | Execution Task Boundary     | `docs/workflow/boundaries/o00-t05-file-upload-management.md`               |
 | Evidence                    | `docs/workflow/evidence/o00-t05-file-upload-management.md`                 |

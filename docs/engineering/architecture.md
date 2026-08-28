@@ -54,7 +54,7 @@ flowchart LR
 - **Owns:** SPA composition, routing, authenticated layout, navigation, theme/language
   application, global providers
 - **Depends on:** API client contracts, design assets
-- **Location:** `frontend/src/app/` (planned; `Pending implementation`)
+- **Location:** `src/frontend/app/` (planned; `Pending implementation`)
 - **Boundary notes:** Must not bypass backend authorization (CSS `PK-FE-001`)
 
 ### Frontend feature modules
@@ -62,7 +62,7 @@ flowchart LR
 - **Owns:** Screen-specific state, forms, and view models for Auth, Settings, Files, Search,
   Feedback, Admin
 - **Depends on:** shared UI primitives, API client abstractions
-- **Location:** `frontend/src/features/` (planned; `Pending implementation`)
+- **Location:** `src/frontend/features/` (planned; `Pending implementation`)
 - **Boundary notes:** Must not directly access storage, vector index, SMTP, or OpenAI API
   (CSS `PK-FE-002`)
 
@@ -71,7 +71,7 @@ flowchart LR
 - **Owns:** Route grouping, request/response binding, authentication/authorization dispatch,
   error envelope shape
 - **Depends on:** identity/authorization services, application service contracts
-- **Location:** `backend/app/api/` (planned; `Pending implementation`)
+- **Location:** `src/backend/app/api/` (planned; `Pending implementation`)
 - **Boundary notes:** Must not contain domain workflow internals (CSS `PK-BE-001`)
 
 ### Backend domain, services, adapters, persistence
@@ -79,7 +79,7 @@ flowchart LR
 - **Owns:** Domain records/state, application service orchestration, external infrastructure
   adapters (SQLite, ChromaDB, OpenAI API, SMTP), persistence access
 - **Depends on:** infrastructure boundaries only through adapters
-- **Location:** `backend/app/{domain,services,adapters,persistence}/` (planned;
+- **Location:** `src/backend/app/{domain,services,adapters,persistence}/` (planned;
   `Pending implementation`)
 - **Boundary notes:** Feature services depend on adapters via interfaces, not provider-specific
   details (CSS `PK-BE-002`–`PK-BE-004`)
@@ -144,6 +144,17 @@ sequenceDiagram
 - **Rationale:** Keeps feature modules from directly coupling to infrastructure details;
   supports independent testing and adapter substitution.
 - **Tradeoffs:** More upfront structural discipline than a flat/ad hoc module layout.
+
+### Single `src/` root: `src/frontend/`, `src/backend/`
+
+- **Status:** pending
+- **Evidence:** `docs/specs/css.md` (v0.1.2, §2.1, §2.3), explicit user directive
+- **Rationale:** Confines all generated source code to one top-level `src/` directory instead
+  of parallel top-level `frontend/`/`backend/` directories, keeping the repository root
+  reserved for manifests/config (`package.json`, `requirements.txt`, `vite.config.ts`, etc.).
+- **Tradeoffs:** Frontend build tooling (Vite) must be configured to treat `src/frontend/` as
+  its app root rather than the more conventional `<app-root>/src/`; this is a T01 execution
+  concern, not a CSS-level one.
 
 ### Toolchain: npm + Vite (frontend), pip + requirements.txt (backend)
 

@@ -111,8 +111,8 @@ Feedback History 中瀏覽所有回饋/New Issue 記錄。
 
 | Artifact                                          | Path                                                                          |
 | ------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Feedback/enrichment service 原始碼                | `backend/app/services/`、`backend/app/domain/` 內，對應 CSS `CL-FEEDBACK-001` |
-| Feedback panel、Chat History、Feedback History UI | `frontend/src/features/feedback/` 內                                          |
+| Feedback/enrichment service 原始碼                | `src/backend/app/services/`、`src/backend/app/domain/` 內，對應 CSS `CL-FEEDBACK-001` |
+| Feedback panel、Chat History、Feedback History UI | `src/frontend/features/feedback/` 內                                          |
 | 測試檔                                            | 依未來 CSS 核准的測試佈局並置                                                 |
 | Execution Task Boundary                           | `docs/workflow/boundaries/o00-t07-feedback-knowledge-enrichment.md`           |
 | Evidence                                          | `docs/workflow/evidence/o00-t07-feedback-knowledge-enrichment.md`             |

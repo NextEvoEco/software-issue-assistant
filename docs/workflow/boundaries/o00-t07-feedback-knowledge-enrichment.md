@@ -8,7 +8,7 @@ meta:
   input_requirements_baseline: "srs"
   output_requirements_baseline: "not_applicable"
   phase: "implementation"
-  status: "draft"
+  status: "confirmed"
   creation_method: "plan"
   author: human user
   generate: AI Model
@@ -101,7 +101,7 @@ AI 自評與 New Issue 補充。本 Boundary 不控制、也不修訂任何 spec
 
 | 輸出     | 路徑                                                                | Trace IDs                                             | 驗收條件                         |
 | -------- | ------------------------------------------------------------------- | ----------------------------------------------------- | -------------------------------- |
-| 原始碼   | `backend/app/{services,domain}/`、`frontend/src/features/feedback/` | `FR-FEEDBACK-001`–`008`、`BA-FEEDBACK-001`            | 符合任務的 Acceptance Criteria。 |
+| 原始碼   | `src/backend/app/{services,domain}/`、`src/frontend/features/feedback/` | `FR-FEEDBACK-001`–`008`、`BA-FEEDBACK-001`            | 符合任務的 Acceptance Criteria。 |
 | 測試碼   | 依未來 CSS 核准的測試佈局並置                                       | `STS-TC-UNIT-006`、`STS-TC-INT-005`、`STS-TC-E2E-006` | 產生的測試通過。                 |
 | Evidence | `docs/workflow/evidence/o00-t07-feedback-knowledge-enrichment.md`   | n/a                                                   | 依 evidence 範本。               |
 
@@ -119,10 +119,13 @@ AI 自評與 New Issue 補充。本 Boundary 不控制、也不修訂任何 spec
 
 ## 8. 確認
 
-**Confirmed by:** Not confirmed yet
-**Confirmed at:** Not confirmed yet
+**Confirmed by:** user
+**Confirmed at:** 2026-08-28
 
-> Signature: 由 `/adc-plan task` 建立的草稿 Execution Task Boundary。
+> Signature: 透過互動式對話明確選擇確認——與 T01 同一批一次性確認，使用者同意本 Boundary
+> 的範圍與內容維持不變，可以開始執行（待其 depends_on 的上游任務完成後）。所有 source
+> path 已依使用者要求更新為單一 `src/` root 下的 `src/frontend/`、`src/backend/`（同步
+> 更新 CSS v0.1.2）。
 
 ## 9. 變更控制
 

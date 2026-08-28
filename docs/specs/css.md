@@ -1,7 +1,7 @@
 ---
 id: css-software-issue-assistant-product-baseline
 document: Coding Structure Specification
-version: 0.1.1
+version: 0.1.2
 status: draft
 requirements_baseline: srs
 author: human user
@@ -61,6 +61,7 @@ updated: 2026-08-27
 | ----- | ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0.1.0 | 2026-08-27 | AI Model | 依據 `docs/specs/cas.md` 與 `docs/specs/cis.md` 產生初版 CSS。                                                                                                                                                                                                                   |
 | 0.1.1 | 2026-08-27 | AI Model | 依據 `css-i00-software-issue-assistant-product-baseline` interview 的確認結果，將 `CAS-ARCH-001`、`CAS-ARCH-003`、`CAS-CON-001`、`CAS-ASSURE-001` 這 4 個先前未被引用的全域 CAS 約束，補上 trace 到既有 `PK-FE-001`、`PK-BE-001`、`FL-BE-002` 項目，避免上游變更時遺漏下游影響。 |
+| 0.1.2 | 2026-08-28 | AI Model | 依使用者明確要求，把 source code 產出根目錄從並列的 `frontend/`、`backend/` 收斂為單一 `src/` 之下的 `src/frontend/`、`src/backend/`，限制所有原始碼只能落在 `src/` 內。更新 §2.1 Structural Context、§2.3 Structural Hierarchy 與全部 `PK-*`/`FL-*` 項目的 path；不新增或移除任何 Trace ID，CAS/CIS trace 關係不變。 |
 
 ---
 
@@ -105,7 +106,7 @@ updated: 2026-08-27
 
 ### 2.1 Structural Context
 
-Software Issue Assistant 的 planned structure 分為 frontend 與 backend 兩個 source roots。Frontend root 承擔 React SPA、screen composition、feature UI、API client contract 與 design-system alignment。Backend root 承擔 FastAPI entry boundary、application services、domain workflows、persistence/retrieval adapters、AI/SMTP adapters 與 operational lifecycle structures。
+Software Issue Assistant 的 planned structure 統一收斂在單一 `src/` root 之下，分為 `src/frontend/` 與 `src/backend/` 兩個 source root，限制所有產生的原始碼只能落在 `src/` 之內。Frontend root 承擔 React SPA、screen composition、feature UI、API client contract 與 design-system alignment。Backend root 承擔 FastAPI entry boundary、application services、domain workflows、persistence/retrieval adapters、AI/SMTP adapters 與 operational lifecycle structures。
 
 ### 2.2 Structural Responsibilities
 
@@ -118,22 +119,24 @@ Software Issue Assistant 的 planned structure 分為 frontend 與 backend 兩�
 ### 2.3 Structural Hierarchy
 
 ```text
-frontend/
-  src/
+src/
+  frontend/
     app/
     features/
     shared/
-backend/
-  app/
-    api/
-    core/
-    domain/
-    services/
-    adapters/
-    persistence/
+  backend/
+    app/
+      api/
+      core/
+      domain/
+      services/
+      adapters/
+      persistence/
 ```
 
-以上 path 是 planned structure，不代表目前檔案已存在。
+以上 path 是 planned structure，不代表目前檔案已存在。所有 source code 的產出都限制在 `src/`
+之內；`src/` 之外只允許 build/package manifest（如 `package.json`、`requirements.txt`、
+`vite.config.ts`）等非 source-code 設定檔案。
 
 ---
 
@@ -149,7 +152,7 @@ backend/
 Frontend application shell package
 
 **描述**
-`frontend/src/app/` owns SPA-level composition：routing、authenticated layout、navigation rail、theme/language application、global providers 與 screen mounting boundaries。
+`src/frontend/app/` owns SPA-level composition：routing、authenticated layout、navigation rail、theme/language application、global providers 與 screen mounting boundaries。
 
 **TRACE**
 - CAS: `CAS-ARCH-001`, `CAS-CON-001`, `CAS-MOD-001`, `CAS-MOD-002`, `CAS-INT-001`
@@ -163,7 +166,7 @@ Frontend application shell package
 Frontend feature packages
 
 **描述**
-`frontend/src/features/` owns feature-level UI structures for auth、settings、files、search、feedback、admin。每個 feature package owns screen-specific state、forms、view models 與 API client usage，但不得直接 access storage、SMTP、OpenAI API 或 vector index。
+`src/frontend/features/` owns feature-level UI structures for auth、settings、files、search、feedback、admin。每個 feature package owns screen-specific state、forms、view models 與 API client usage，但不得直接 access storage、SMTP、OpenAI API 或 vector index。
 
 **TRACE**
 - CAS: `CAS-MOD-001`, `CAS-MOD-002`
@@ -177,7 +180,7 @@ Frontend feature packages
 Backend API package
 
 **描述**
-`backend/app/api/` owns FastAPI route grouping、request/response model binding、authentication dependency binding、authorization dispatch 與 error envelope structure。它不得包含 domain workflow internals。
+`src/backend/app/api/` owns FastAPI route grouping、request/response model binding、authentication dependency binding、authorization dispatch 與 error envelope structure。它不得包含 domain workflow internals。
 
 **TRACE**
 - CAS: `CAS-ARCH-001`, `CAS-ARCH-003`, `CAS-CON-001`, `CAS-MOD-003`, `CAS-CON-003`, `CAS-INT-001`
@@ -191,7 +194,7 @@ Backend API package
 Backend domain package
 
 **描述**
-`backend/app/domain/` owns domain records and state names for identity、account、file lifecycle、Problem Trace fragments、consultation outcomes、feedback records、New Issue records、audit events 與 retention markers。
+`src/backend/app/domain/` owns domain records and state names for identity、account、file lifecycle、Problem Trace fragments、consultation outcomes、feedback records、New Issue records、audit events 與 retention markers。
 
 **TRACE**
 - CAS: `CAS-ARCH-002`, `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`
@@ -205,7 +208,7 @@ Backend domain package
 Backend service package
 
 **描述**
-`backend/app/services/` owns application service boundaries for auth/account、settings、file ingestion、search consultation、answer assembly、feedback/enrichment、audit 與 retention orchestration。Services depend on domain records and adapters, not on UI implementation.
+`src/backend/app/services/` owns application service boundaries for auth/account、settings、file ingestion、search consultation、answer assembly、feedback/enrichment、audit 與 retention orchestration。Services depend on domain records and adapters, not on UI implementation.
 
 **TRACE**
 - CAS: `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`, `CAS-CON-004`
@@ -219,7 +222,7 @@ Backend service package
 Backend adapter and persistence package
 
 **描述**
-`backend/app/adapters/` 與 `backend/app/persistence/` own infrastructure boundaries for SQLite、file storage、ChromaDB、OpenAI API、SMTP 與 secret-aware configuration access。Feature services interact through interfaces rather than provider-specific details.
+`src/backend/app/adapters/` 與 `src/backend/app/persistence/` own infrastructure boundaries for SQLite、file storage、ChromaDB、OpenAI API、SMTP 與 secret-aware configuration access。Feature services interact through interfaces rather than provider-specific details.
 
 **TRACE**
 - CAS: `CAS-CON-002`, `CAS-INT-002`, `CAS-INT-003`, `CAS-INT-004`
@@ -384,7 +387,7 @@ Public service operation shape for creating feedback records, rating conversion 
 #### FL-FE-001
 
 **PATH**
-`frontend/src/app/`
+`src/frontend/app/`
 
 **描述**
 Planned frontend app root for SPA composition, providers, routing, authenticated layout, navigation, theme and language application. This path owns app-level structure, not feature business behavior.
@@ -398,7 +401,7 @@ Planned frontend app root for SPA composition, providers, routing, authenticated
 #### FL-FE-002
 
 **PATH**
-`frontend/src/features/`
+`src/frontend/features/`
 
 **描述**
 Planned frontend feature root with substructures for `auth/`, `settings/`, `files/`, `search/`, `feedback/`, and `admin/`. Each feature owns screen state and API client usage for its product capability.
@@ -412,7 +415,7 @@ Planned frontend feature root with substructures for `auth/`, `settings/`, `file
 #### FL-BE-001
 
 **PATH**
-`backend/app/api/`
+`src/backend/app/api/`
 
 **描述**
 Planned backend API root for FastAPI route grouping, request/response binding, auth dependencies, authorization checks and error response envelope structure.
@@ -426,7 +429,7 @@ Planned backend API root for FastAPI route grouping, request/response binding, a
 #### FL-BE-002
 
 **PATH**
-`backend/app/domain/`
+`src/backend/app/domain/`
 
 **描述**
 Planned backend domain root for domain records, trace references, lifecycle states, value objects and domain result envelopes.
@@ -440,7 +443,7 @@ Planned backend domain root for domain records, trace references, lifecycle stat
 #### FL-BE-003
 
 **PATH**
-`backend/app/services/`
+`src/backend/app/services/`
 
 **描述**
 Planned backend service root for auth/account, settings, file lifecycle, consultation, answer assembly, feedback/enrichment, audit and retention service boundaries.
@@ -454,7 +457,7 @@ Planned backend service root for auth/account, settings, file lifecycle, consult
 #### FL-BE-004
 
 **PATH**
-`backend/app/adapters/` and `backend/app/persistence/`
+`src/backend/app/adapters/` and `src/backend/app/persistence/`
 
 **描述**
 Planned backend infrastructure roots for SQLite persistence, local file storage, ChromaDB retrieval, OpenAI API, SMTP and secret-aware configuration adapters.
