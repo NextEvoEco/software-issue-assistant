@@ -9,17 +9,17 @@ Keep it lightweight and current.
 
 ## Current State
 
-| Field                                      | Value                                                                                                                                                                                                               |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Current Intent                             | i00-software-issue-assistant-product-baseline (approved)                                                                                                                                                            |
-| Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed 2026-08-27)                                                                                                                                                |
-| Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                                                                        |
-| Current Task                               | Objective task loop complete. T01–T07 all have evidence.                                                                                                                                                            |
-| Current Technical Objective (`o{NN}`)      | o01-engineering-baseline (confirmed)                                                                                                                                                                                |
-| Current Role                               | Software Engineer / Quality Engineer (task execution loop)                                                                                                                                                          |
-| Progress                                   | `/adc-loop task --objective o00` finished 2026-08-29. T01–T07 completed with evidence.                                                                                                                              |
-| Resume Point                               | Objective implementation set is done. Next: `/adc-loop test` for the o00 system test report, or commit the uncommitted T05–T07 source.                                                                              |
-| Next Action                                | Optional: `/adc-loop test --objective docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`.                                                                                                |
+| Field                                      | Value                                                                                                                                        |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Current Intent                             | i00-software-issue-assistant-product-baseline (approved)                                                                                     |
+| Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed 2026-08-27)                                                                         |
+| Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                 |
+| Current Task                               | o00 system test complete. Report at `docs/reports/tests/o00-system-test.md`.                                                                 |
+| Current Technical Objective (`o{NN}`)      | o01-engineering-baseline (confirmed)                                                                                                         |
+| Current Role                               | Quality Engineer (system test loop)                                                                                                          |
+| Progress                                   | `/adc-loop task` and `/adc-loop test` for o00 finished 2026-08-29. T01–T07 evidence + system test report (260 passed, 0 failed, 19 skipped). |
+| Resume Point                               | o00 product baseline delivery is verified. Optional: commit system test report, Objective sign-off, or continue o01 / CI work.               |
+| Next Action                                | Optional: commit `docs/reports/tests/o00-system-test.md` and `.adc/status.md`; manual Objective confirmation per plan §7.                    |
 
 ---
 
@@ -44,17 +44,17 @@ as a loop blocker.
 
 Fill paths only when the corresponding artifact exists.
 
-| Artifact            | Path                                                                         |
-| ------------------- | ---------------------------------------------------------------------------- |
-| Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md    |
-| Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md |
-| Task Plan           | docs/workflow/tasks/o00/plan.md                                              |
-| Task                | (loop complete; last task was T07)                                           |
-| Technical Goal      | docs/formulation/goals/o01-engineering-baseline.md                           |
-| Technical Intent    | docs/formulation/intents/o01-engineering-baseline.md                         |
-| Technical Interview | docs/workflow/interviews/o01-engineering-baseline.md                         |
-| Technical Objective | docs/formulation/objectives/o01-engineering-baseline.md                      |
-| UI Design           | docs/design/chat_history.html, docs/design/feedback_history.html             |
+| Artifact            | Path                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md                                    |
+| Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md                                 |
+| Task Plan           | docs/workflow/tasks/o00/plan.md                                                                              |
+| Task                | (loop complete; last task was T07)                                                                           |
+| Technical Goal      | docs/formulation/goals/o01-engineering-baseline.md                                                           |
+| Technical Intent    | docs/formulation/intents/o01-engineering-baseline.md                                                         |
+| Technical Interview | docs/workflow/interviews/o01-engineering-baseline.md                                                         |
+| Technical Objective | docs/formulation/objectives/o01-engineering-baseline.md                                                      |
+| UI Design           | docs/design/chat_history.html, docs/design/feedback_history.html                                             |
 | Related Evidence    | docs/workflow/evidence/o00-t01-foundation-infrastructure.md through o00-t07-feedback-knowledge-enrichment.md |
 
 ---
