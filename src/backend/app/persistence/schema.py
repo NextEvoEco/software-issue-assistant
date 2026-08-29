@@ -66,12 +66,113 @@ CREATE TABLE IF NOT EXISTS user_preferences (
 )
 """
 
+UPLOADED_FILES = """
+CREATE TABLE IF NOT EXISTS uploaded_files (
+    id              TEXT PRIMARY KEY,
+    owner_id        TEXT NOT NULL,
+    owner_email     TEXT NOT NULL,
+    file_name       TEXT NOT NULL,
+    document_type   TEXT NOT NULL,
+    content_type    TEXT NOT NULL,
+    size_bytes      INTEGER NOT NULL,
+    storage_key     TEXT NOT NULL,
+    lifecycle       TEXT NOT NULL,
+    coverage        TEXT NOT NULL DEFAULT '',
+    error_message   TEXT,
+    chunk_count     INTEGER NOT NULL DEFAULT 0,
+    created_at      TEXT NOT NULL,
+    uploaded_at     TEXT,
+    parsed_at       TEXT,
+    indexed_at      TEXT,
+    deleted_at      TEXT,
+    cancelled       INTEGER NOT NULL DEFAULT 0
+)
+"""
+
+UPLOADED_FILES_OWNER = """
+CREATE INDEX IF NOT EXISTS idx_uploaded_files_owner ON uploaded_files (owner_id)
+"""
+
+EVIDENCE_CHUNKS = """
+CREATE TABLE IF NOT EXISTS evidence_chunks (
+    id           TEXT PRIMARY KEY,
+    file_id      TEXT NOT NULL,
+    fields       TEXT NOT NULL,
+    text         TEXT NOT NULL,
+    source_file  TEXT NOT NULL,
+    location     TEXT NOT NULL,
+    vector_id    TEXT,
+    FOREIGN KEY (file_id) REFERENCES uploaded_files(id)
+)
+"""
+
+EVIDENCE_CHUNKS_FILE = """
+CREATE INDEX IF NOT EXISTS idx_evidence_chunks_file ON evidence_chunks (file_id)
+"""
+
+FEEDBACK_RECORDS = """
+CREATE TABLE IF NOT EXISTS feedback_records (
+    id                 TEXT PRIMARY KEY,
+    created_at         TEXT NOT NULL,
+    actor_id           TEXT NOT NULL,
+    actor_email        TEXT NOT NULL,
+    actor_name         TEXT NOT NULL,
+    stars              REAL NOT NULL,
+    rating_10          REAL NOT NULL,
+    tags               TEXT NOT NULL DEFAULT '',
+    comment            TEXT,
+    query              TEXT NOT NULL,
+    answer_summary     TEXT NOT NULL,
+    self_eval_status   TEXT NOT NULL,
+    self_eval_error    TEXT,
+    relevance          INTEGER,
+    accuracy           INTEGER,
+    completeness       INTEGER,
+    traceability       INTEGER,
+    actionability      INTEGER
+)
+"""
+
+FEEDBACK_RECORDS_CREATED = """
+CREATE INDEX IF NOT EXISTS idx_feedback_records_created ON feedback_records (created_at)
+"""
+
+NEW_ISSUES = """
+CREATE TABLE IF NOT EXISTS new_issues (
+    id               TEXT PRIMARY KEY,
+    created_at       TEXT NOT NULL,
+    actor_id         TEXT NOT NULL,
+    actor_email      TEXT NOT NULL,
+    actor_name       TEXT NOT NULL,
+    query            TEXT NOT NULL,
+    answer_summary   TEXT NOT NULL,
+    linked_evidence  TEXT NOT NULL DEFAULT '',
+    fields_json      TEXT NOT NULL,
+    status           TEXT NOT NULL,
+    file_id          TEXT,
+    coverage         TEXT NOT NULL DEFAULT '',
+    document_type    TEXT NOT NULL DEFAULT 'issue'
+)
+"""
+
+NEW_ISSUES_CREATED = """
+CREATE INDEX IF NOT EXISTS idx_new_issues_created ON new_issues (created_at)
+"""
+
 STATEMENTS: tuple[str, ...] = (
     USER_ACCOUNTS,
     AUDIT_EVENTS,
     AUDIT_EVENTS_OCCURRED_AT,
     SMTP_SETTINGS,
     USER_PREFERENCES,
+    UPLOADED_FILES,
+    UPLOADED_FILES_OWNER,
+    EVIDENCE_CHUNKS,
+    EVIDENCE_CHUNKS_FILE,
+    FEEDBACK_RECORDS,
+    FEEDBACK_RECORDS_CREATED,
+    NEW_ISSUES,
+    NEW_ISSUES_CREATED,
 )
 
 

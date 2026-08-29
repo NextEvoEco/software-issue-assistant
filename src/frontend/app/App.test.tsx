@@ -16,7 +16,7 @@ describe('App shell', () => {
   it('renders the authenticated layout with the navigation rail', () => {
     render(<App initialUser={SIGNED_IN_ADMIN} initialEntries={['/']} />);
 
-    expect(screen.getByRole('heading', { name: 'Workspace' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Problem Trace Search' })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Primary' })).toBeInTheDocument();
     expect(document.querySelector('.app-shell')).not.toBeNull();
   });
@@ -57,7 +57,7 @@ describe('App shell', () => {
   it('keeps a signed-in visitor away from the login screen', () => {
     render(<App initialUser={SIGNED_IN_ADMIN} initialEntries={['/login']} />);
 
-    expect(screen.getByRole('heading', { name: 'Workspace' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Problem Trace Search' })).toBeInTheDocument();
   });
 
   it('shows a restoring state while a stored token is being confirmed', () => {

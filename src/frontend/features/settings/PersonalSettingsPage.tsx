@@ -252,7 +252,7 @@ export function PersonalSettingsPage() {
     <section className="workspace">
       <div className="workspace__topline">
         <div>
-          Workspace <span className="muted">/</span> <strong>Personal Settings</strong>
+          Search <span className="muted">/</span> <strong>Personal Settings</strong>
         </div>
         <div className="workspace__top-actions">
           {dirty ? (

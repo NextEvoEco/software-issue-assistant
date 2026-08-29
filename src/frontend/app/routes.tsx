@@ -8,6 +8,11 @@ import { AccountLockedPage } from '@features/auth/AccountLockedPage';
 import { ForbiddenPage } from '@features/auth/ForbiddenPage';
 import { LogoutConfirmationPage } from '@features/auth/LogoutConfirmationPage';
 import { SignInPage } from '@features/auth/SignInPage';
+import { FileListPage } from '@features/files/FileListPage';
+import { FileUploadPage } from '@features/files/FileUploadPage';
+import { SearchPage } from '@features/search/SearchPage';
+import { ChatHistoryPage } from '@features/feedback/ChatHistoryPage';
+import { FeedbackHistoryPage } from '@features/feedback/FeedbackHistoryPage';
 import { PersonalSettingsPage } from '@features/settings/PersonalSettingsPage';
 import { useIsAdmin, useSession } from '@shared/session/sessionContext';
 
@@ -36,9 +41,13 @@ export function AppRoutes() {
     <Routes>
       {status === 'signed_in' ? (
         <Route element={<AuthenticatedLayout />}>
-          <Route index element={<WorkspacePlaceholder />} />
+          <Route index element={<SearchPage />} />
+          <Route path="/history" element={<ChatHistoryPage />} />
+          <Route path="/files" element={<FileListPage />} />
+          <Route path="/upload" element={<FileUploadPage />} />
           <Route path="/users" element={<RequireAdmin><UserManagementPage /></RequireAdmin>} />
           <Route path="/audit" element={<RequireAdmin><AuditLogPage /></RequireAdmin>} />
+          <Route path="/feedback" element={<FeedbackHistoryPage />} />
           <Route path="/smtp" element={<RequireAdmin><SmtpSettingsPage /></RequireAdmin>} />
           <Route path="/settings" element={<PersonalSettingsPage />} />
           <Route path="/logout" element={<LogoutConfirmationPage />} />
@@ -61,9 +70,5 @@ function RequireAdmin({ children }: { children: ReactNode }) {
     return <Navigate to="/forbidden" replace />;
   }
   return children;
-}
-
-function WorkspacePlaceholder() {
-  return <h1>Workspace</h1>;
 }
 

@@ -14,12 +14,12 @@ Keep it lightweight and current.
 | Current Intent                             | i00-software-issue-assistant-product-baseline (approved)                                                                                                                                                            |
 | Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed 2026-08-27)                                                                                                                                                |
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                                                                        |
-| Current Task                               | T04 `personal-settings` **completed** 2026-08-28. Next: T05 `file-upload-management`.                                                                                                                               |
+| Current Task                               | Objective task loop complete. T01–T07 all have evidence.                                                                                                                                                            |
 | Current Technical Objective (`o{NN}`)      | o01-engineering-baseline (confirmed)                                                                                                                                                                                |
 | Current Role                               | Software Engineer / Quality Engineer (task execution loop)                                                                                                                                                          |
-| Progress                                   | `/adc-loop task --objective o00` running continuously (user: run T02–T07, stop only on failure or blocker). T01–T04 have evidence. T05 is next.                                                                     |
-| Resume Point                               | T05 `file-upload-management`. T04 evidence at `docs/workflow/evidence/o00-t04-personal-settings.md`. Settings APIs are current-user only (no user-id path). Language/theme contexts live in `src/frontend/shared/`. |
-| Next Action                                | Execute T05 (file upload, Problem Trace extraction, file management).                                                                                                                                               |
+| Progress                                   | `/adc-loop task --objective o00` finished 2026-08-29. T01–T07 completed with evidence.                                                                                                                              |
+| Resume Point                               | Objective implementation set is done. Next: `/adc-loop test` for the o00 system test report, or commit the uncommitted T05–T07 source.                                                                              |
+| Next Action                                | Optional: `/adc-loop test --objective docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`.                                                                                                |
 
 ---
 
@@ -49,13 +49,13 @@ Fill paths only when the corresponding artifact exists.
 | Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md    |
 | Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md |
 | Task Plan           | docs/workflow/tasks/o00/plan.md                                              |
-| Task                | docs/workflow/tasks/o00/t05-file-upload-management.md                        |
+| Task                | (loop complete; last task was T07)                                           |
 | Technical Goal      | docs/formulation/goals/o01-engineering-baseline.md                           |
 | Technical Intent    | docs/formulation/intents/o01-engineering-baseline.md                         |
 | Technical Interview | docs/workflow/interviews/o01-engineering-baseline.md                         |
 | Technical Objective | docs/formulation/objectives/o01-engineering-baseline.md                      |
-| UI Design           | docs/design/personal_settings.html                                           |
-| Related Evidence    | docs/workflow/evidence/o00-t04-personal-settings.md                          |
+| UI Design           | docs/design/chat_history.html, docs/design/feedback_history.html             |
+| Related Evidence    | docs/workflow/evidence/o00-t01-foundation-infrastructure.md through o00-t07-feedback-knowledge-enrichment.md |
 
 ---
 

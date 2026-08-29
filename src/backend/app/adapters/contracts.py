@@ -11,6 +11,9 @@ from datetime import datetime
 from typing import Protocol, runtime_checkable
 
 from app.domain.audit import AuditEvent
+from app.domain.consultation import Clarification, ScoredChunk
+from app.domain.feedback import SelfEvaluation
+from app.domain.files import EvidenceChunk
 from app.domain.health import ComponentHealth
 from app.domain.identity import IdentityContext, SessionToken
 from app.domain.mail import SmtpCredentials
@@ -44,6 +47,12 @@ class VectorIndex(HealthReporting, Protocol):
 
     def collection_names(self) -> tuple[str, ...]: ...
 
+    def upsert_chunks(self, chunks: Iterable[EvidenceChunk]) -> None: ...
+
+    def delete_by_file(self, file_id: str) -> None: ...
+
+    def query(self, text: str, *, limit: int = 8) -> tuple[ScoredChunk, ...]: ...
+
 
 @runtime_checkable
 class AiProvider(HealthReporting, Protocol):
@@ -55,6 +64,18 @@ class AiProvider(HealthReporting, Protocol):
 
     @property
     def configured(self) -> bool: ...
+
+    def suggest_clarification(
+        self, question: str, history: tuple[str, ...]
+    ) -> Clarification | None: ...
+
+    def evaluate_answer(
+        self,
+        *,
+        query: str,
+        answer_summary: str,
+        field_ids: tuple[str, ...],
+    ) -> SelfEvaluation | None: ...
 
 
 @runtime_checkable

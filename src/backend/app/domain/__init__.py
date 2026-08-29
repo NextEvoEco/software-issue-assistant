@@ -12,6 +12,13 @@ from app.domain.authorization import (
     OperationScope,
     authorize,
 )
+from app.domain.files import (
+    DocumentType,
+    EvidenceChunk,
+    FieldCoverage,
+    FileLifecycle,
+    StoredFile,
+)
 from app.domain.health import ComponentHealth, FoundationHealth, HealthState
 from app.domain.identity import (
     AccountLockState,
@@ -37,6 +44,10 @@ __all__ = [
     "AuthorizationDecision",
     "ComponentHealth",
     "DenialReason",
+    "DocumentType",
+    "EvidenceChunk",
+    "FieldCoverage",
+    "FileLifecycle",
     "FoundationHealth",
     "HealthState",
     "IdentityContext",
@@ -47,6 +58,7 @@ __all__ = [
     "SessionToken",
     "SmtpEncryption",
     "SmtpSettings",
+    "StoredFile",
     "UserAccount",
     "UserRole",
     "authorize",

@@ -4,14 +4,14 @@ meta:
   id: "o00-t05-file-upload-management"
   title: "File Upload, Problem Trace Extraction, and File Management"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "L"
   estimated_duration: "尚未估算——目前為 planning phase"
   source: "srs + sds + cas + cis + css + sts"
   author: human user
   generate: AI Model
   created: "2026-08-27"
-  updated: "2026-08-27"
+  updated: "2026-08-29"
   owner_role: "delivery-planner"
 refs:
   goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
@@ -123,18 +123,18 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] 使用者可以透過檔案選擇對話框或拖放上傳單檔或多檔，並選擇必要的文件類型，符合
+* [x] 使用者可以透過檔案選擇對話框或拖放上傳單檔或多檔，並選擇必要的文件類型，符合
       `docs/design/file_upload.html`。
-* [ ] 上傳佇列顯示名稱、大小、進度、目前階段與錯誤；上傳中/解析中/索引中提供取消，
+* [x] 上傳佇列顯示名稱、大小、進度、目前階段與錯誤；上傳中/解析中/索引中提供取消，
       已就緒項目提供移除/欄位顯示切換；就緒項目顯示 `N / 15 fields parsed`。
-* [ ] 每個檔案可見地經歷 Upload -> Parsing -> Indexing -> Ready，就緒項目顯示 15 欄位、
+* [x] 每個檔案可見地經歷 Upload -> Parsing -> Indexing -> Ready，就緒項目顯示 15 欄位、
       三分類的覆蓋度，附綠色/灰色語意。
-* [ ] 上傳內容持久化至 local storage，metadata 存於 SQLite；fragment 保留 source-file 參照。
-* [ ] Markdown/TXT/PDF/DOCX 且 20 MB 以內會被接受；過大、不支援、掃描版 PDF 或 image-only
+* [x] 上傳內容持久化至 local storage，metadata 存於 SQLite；fragment 保留 source-file 參照。
+* [x] Markdown/TXT/PDF/DOCX 且 20 MB 以內會被接受；過大、不支援、掃描版 PDF 或 image-only
       文件會被拒絕或標記，並顯示清楚訊息。
-* [ ] 檔案列表支援依狀態、欄位覆蓋數與文件類型搜尋/篩選；選取後右側詳情面板更新，符合
+* [x] 檔案列表支援依狀態、欄位覆蓋數與文件類型搜尋/篩選；選取後右側詳情面板更新，符合
       `docs/design/file_list.html`。
-* [ ] 刪除需要確認，軟刪除附 30 天可恢復期，90 天後清除檔案內容與索引內容。
+* [x] 刪除需要確認，軟刪除附 30 天可恢復期，90 天後清除檔案內容與索引內容。
 
 ---
 

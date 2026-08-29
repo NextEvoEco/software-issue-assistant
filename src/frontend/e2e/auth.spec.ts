@@ -28,13 +28,13 @@ test('login, protected navigation, reload, and logout', async ({ page }) => {
   await page.goto('/login');
   await signIn(page, ADMIN, PASSWORD);
 
-  await expect(page.getByRole('heading', { name: 'Workspace' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Problem Trace Search' })).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
 
   // The session must survive a reload, which is what makes it a session rather than
   // in-memory state.
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Workspace' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Problem Trace Search' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Logout' }).click();
   const dialog = page.getByRole('dialog');
@@ -42,7 +42,7 @@ test('login, protected navigation, reload, and logout', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Cancel' }).click();
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole('heading', { name: 'Workspace' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Problem Trace Search' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Logout' }).click();
   await page.getByRole('button', { name: 'Log out' }).click();

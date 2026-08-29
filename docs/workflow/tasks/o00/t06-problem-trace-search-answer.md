@@ -4,14 +4,14 @@ meta:
   id: "o00-t06-problem-trace-search-answer"
   title: "Problem Trace Search, Clarification, and Structured Answers"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "L"
   estimated_duration: "尚未估算——目前為 planning phase"
   source: "srs + sds + cas + cis + css + sts"
   author: human user
   generate: AI Model
   created: "2026-08-27"
-  updated: "2026-08-27"
+  updated: "2026-08-29"
   owner_role: "delivery-planner"
 refs:
   goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
@@ -118,16 +118,16 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] 使用者可以提交支援問題，並在 UI 中看到保留的對話歷史。
-* [ ] 當上下文不足時出現澄清問題（自由文字或快速選項）；使用者可以回答或跳過以進入檢索。
-* [ ] 檢索回傳相關度排序的證據 chunk，附來源標示。
-* [ ] 答案包含全部 15 個欄位，分組為 `Problem Profile`/`Cause & Scope`/`Resolution`；已填欄位
+* [x] 使用者可以提交支援問題，並在 UI 中看到保留的對話歷史。
+* [x] 當上下文不足時出現澄清問題（自由文字或快速選項）；使用者可以回答或跳過以進入檢索。
+* [x] 檢索回傳相關度排序的證據 chunk，附來源標示。
+* [x] 答案包含全部 15 個欄位，分組為 `Problem Profile`/`Cause & Scope`/`Resolution`；已填欄位
       引用來源；缺失欄位清楚標示。
-* [ ] UI 清楚區分 `clarifying`、`answering`、`lowConfidence`、`no_results` 狀態。
-* [ ] 信心度以 0–100% 呈現，附文字加視覺指示；平均相似度低於 0.6 時觸發可見的低信心度警告。
-* [ ] Trace 區塊（欄位、值、來源、信心度、相似度）在 chat 頁面內可展開/收合，符合
+* [x] UI 清楚區分 `clarifying`、`answering`、`lowConfidence`、`no_results` 狀態。
+* [x] 信心度以 0–100% 呈現，附文字加視覺指示；平均相似度低於 0.6 時觸發可見的低信心度警告。
+* [x] Trace 區塊（欄位、值、來源、信心度、相似度）在 chat 頁面內可展開/收合，符合
       `docs/design/issue_trace_chat.html`。
-* [ ] 沒有任何後端請求依賴伺服器端保存的先前對話狀態——每個請求都只用它自己攜帶的上下文
+* [x] 沒有任何後端請求依賴伺服器端保存的先前對話狀態——每個請求都只用它自己攜帶的上下文
       獨立處理。
 
 ---

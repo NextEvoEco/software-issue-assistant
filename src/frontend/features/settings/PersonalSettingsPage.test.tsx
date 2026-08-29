@@ -62,7 +62,7 @@ describe('Personal settings', () => {
     await screen.findByRole('heading', { name: 'Personal Settings' });
 
     await userEvent.type(screen.getByLabelText('Display name'), ' Jr');
-    await userEvent.click(screen.getByRole('link', { name: 'Workspace' }));
+    await userEvent.click(screen.getByRole('link', { name: 'Search' }));
 
     const dialog = screen.getByRole('dialog', { name: 'Unsaved changes' });
     expect(within(dialog).getByRole('button', { name: 'Stay on page' })).toBeInTheDocument();

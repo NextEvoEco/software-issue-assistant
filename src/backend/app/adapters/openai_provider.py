@@ -12,6 +12,8 @@ from typing import Any
 from openai import OpenAI
 
 from app.core.config import Settings
+from app.domain.consultation import Clarification
+from app.domain.feedback import SelfEvaluation
 from app.domain.health import ComponentHealth, HealthState
 
 COMPONENT_NAME = "ai_provider"
@@ -35,6 +37,22 @@ class OpenAiProviderAdapter:
         if self._client is None:
             self._client = OpenAI(api_key=self._api_key, base_url=self._base_url)
         return self._client
+
+    def suggest_clarification(
+        self, question: str, history: tuple[str, ...]
+    ) -> Clarification | None:
+        del question, history
+        return None
+
+    def evaluate_answer(
+        self,
+        *,
+        query: str,
+        answer_summary: str,
+        field_ids: tuple[str, ...],
+    ) -> SelfEvaluation | None:
+        del query, answer_summary, field_ids
+        return None
 
     def check_health(self) -> ComponentHealth:
         if not self.configured:

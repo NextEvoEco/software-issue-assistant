@@ -9,6 +9,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings
+from app.domain.consultation import Clarification
+from app.domain.feedback import SelfEvaluation
 from app.domain.health import ComponentHealth, HealthState
 from app.domain.identity import UserAccount, UserRole
 from app.domain.mail import MailDeliveryError, SmtpCredentials
@@ -28,12 +30,37 @@ class FakeAiProvider:
     test and no feature module needs a real provider client.
     """
 
-    def __init__(self, *, configured: bool = False) -> None:
+    def __init__(self, *, configured: bool = False, fail_evaluation: bool = False) -> None:
         self._configured = configured
+        self.fail_evaluation = fail_evaluation
 
     @property
     def configured(self) -> bool:
         return self._configured
+
+    def suggest_clarification(
+        self, question: str, history: tuple[str, ...]
+    ) -> Clarification | None:
+        del question, history
+        return None
+
+    def evaluate_answer(
+        self,
+        *,
+        query: str,
+        answer_summary: str,
+        field_ids: tuple[str, ...],
+    ) -> SelfEvaluation | None:
+        del query, answer_summary, field_ids
+        if self.fail_evaluation:
+            raise RuntimeError("self-evaluation adapter failed")
+        return SelfEvaluation(
+            relevance=8,
+            accuracy=8,
+            completeness=7,
+            traceability=9,
+            actionability=8,
+        )
 
     def check_health(self) -> ComponentHealth:
         state = HealthState.READY if self._configured else HealthState.NOT_CONFIGURED
@@ -128,6 +155,19 @@ def client(
     )
     application.dependency_overrides[dependencies.get_personal_settings_service] = lambda: (
         dependencies.build_personal_settings_service(settings, users=users)
+    )
+    application.dependency_overrides[dependencies.get_file_lifecycle_service] = lambda: (
+        dependencies.build_file_lifecycle_service(settings, audit=audit)
+    )
+    application.dependency_overrides[dependencies.get_consultation_service] = lambda: (
+        dependencies.build_consultation_service(settings)
+    )
+    application.dependency_overrides[dependencies.get_feedback_enrichment_service] = lambda: (
+        dependencies.build_feedback_enrichment_service(
+            settings,
+            ai=FakeAiProvider(configured=True),
+            files=dependencies.build_file_lifecycle_service(settings, audit=audit),
+        )
     )
     with TestClient(application) as test_client:
         yield test_client

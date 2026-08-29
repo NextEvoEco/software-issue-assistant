@@ -18,7 +18,7 @@ test('a signed-in user can edit settings, see a dirty warning, and persist langu
 }) => {
   await page.goto('/login');
   await signIn(page);
-  await expect(page.getByRole('heading', { name: 'Workspace' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Problem Trace Search' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Settings' }).click();
   await expect(page.getByRole('heading', { name: 'Personal Settings' })).toBeVisible();
@@ -27,7 +27,7 @@ test('a signed-in user can edit settings, see a dirty warning, and persist langu
   await page.getByLabel('Display name').fill('Operator E2E');
   await expect(page.getByText('Unsaved changes')).toBeVisible();
 
-  await page.getByRole('link', { name: 'Workspace' }).click();
+  await page.getByRole('link', { name: 'Search' }).click();
   const leave = page.getByRole('dialog', { name: 'Unsaved changes' });
   await expect(leave).toBeVisible();
   await leave.getByRole('button', { name: 'Stay on page' }).click();

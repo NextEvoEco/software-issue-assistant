@@ -24,6 +24,9 @@ class AuditEventType(StrEnum):
     MAIL_FAILED = "mail_failed"
     SMTP_SETTINGS_SAVED = "smtp_settings_saved"
     SMTP_TESTED = "smtp_tested"
+    FILE_DELETED = "file_deleted"
+    FILE_RECOVERED = "file_recovered"
+    FILE_PURGED = "file_purged"
 
 
 class AuditResult(StrEnum):

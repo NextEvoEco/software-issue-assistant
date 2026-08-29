@@ -55,7 +55,7 @@ describe('Sign in', () => {
     await submit();
 
     await waitFor(() =>
-      expect(screen.getByRole('heading', { name: 'Workspace' })).toBeInTheDocument(),
+      expect(screen.getByRole('heading', { name: 'Problem Trace Search' })).toBeInTheDocument(),
     );
     expect(api.calls[0]?.body).toEqual({
       email: 'wei.chen@example.com',

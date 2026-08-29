@@ -39,9 +39,46 @@ Add new entries at the top using this structure:
 
 ---
 
-## Entries
+## 2026-08-29 - Feedback Persists; Ordinary Chat Does Not
 
-## 2026-08-28 - Settings APIs Are Current-User Only
+- Type: constraint
+- Scope: T07 feedback/New Issue and any later analytics
+- Detail: `POST /api/feedback` stores rating (stars × 2 = 10-point), tags, comment, query,
+  answer summary, and self-eval state. `AiProvider.evaluate_answer` returning `None` or raising
+  still keeps the feedback (`self_eval_status=failed`). New Issue uses only the 15 Problem Trace
+  fields plus query/answer/evidence, then calls T05 `FileLifecycleService.intake` as markdown
+  `Issue`. Workflow status `linked` is metadata, not a RAG field. Chat History reads feedback
+  records only. Playwright seed deletes `feedback_records` and `new_issues`. Upload filenames
+  must be unique across E2E specs because seed runs once per suite.
+- Source: T07 execution, 2026-08-29
+
+## 2026-08-29 - Problem Trace Search Is Stateless And Lexical
+
+- Type: constraint
+- Scope: T06 search and T07 feedback that scores answers
+- Detail: Home route `/` is Problem Trace Search (rail label Search, not Workspace).
+  `POST /api/search` is stateless; the frontend sends `messages` and optional
+  `skip_clarification`. Retrieval uses token overlap against Chroma documents, then SQLite
+  `all_chunks()` if the vector query is empty. Hash embeddings remain non-semantic, so tests
+  and E2E questions must share tokens with indexed chunk text. API answer state is
+  `low_confidence` (underscore). Playwright locators for a source filename in the trace need
+  `.first()` because every covered field repeats the file name. Ordinary chat is not stored
+  on the backend; T07 may persist only feedback / New Issue records.
+- Source: T06 execution, 2026-08-29
+
+## 2026-08-29 - File Intake Uses Heuristic Extraction And Hash Embeddings
+
+- Type: constraint
+- Scope: T05 file pipeline and T06 search/index consumption
+- Detail: Problem Trace fragments are extracted with a heading/`field_id:` heuristic in
+  `app.domain.extraction`, not a live OpenAI call. Chroma collection `evidence_chunks` is written
+  with explicit SHA-256 hash embeddings (`HashEmbeddingFunction`) so tests never download the
+  default ONNX model. Soft delete is recoverable for 30 days and purge-eligible at 90 days; purge
+  deletes local bytes, SQLite chunks, and vector ids. File list is owner-scoped for `user` role;
+  admin lists all files. Dialog CSS `z-index` must stay above the file-detail drawer (40 vs 21).
+  Playwright seed deletes `uploaded_files` and `evidence_chunks`.
+- Source: T05 execution, 2026-08-29
+
 
 - Type: constraint
 - Scope: T04 and any later feature that reads profile, locale, theme, or avatar

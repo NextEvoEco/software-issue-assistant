@@ -10,7 +10,7 @@ from datetime import timedelta
 from functools import lru_cache
 
 from app import __version__
-from app.adapters.contracts import AuditRecorder, MailSender
+from app.adapters.contracts import AiProvider, AuditRecorder, MailSender, VectorIndex
 from app.adapters.file_storage import LocalFileStorageAdapter
 from app.adapters.jwt_tokens import JwtSessionTokenCodec
 from app.adapters.openai_provider import OpenAiProviderAdapter
@@ -19,6 +19,8 @@ from app.adapters.smtp_mailer import SmtpMailerAdapter
 from app.adapters.vector_index import ChromaVectorIndexAdapter
 from app.core.config import Settings, get_settings
 from app.persistence.audit_repository import SqliteAuditRecorder
+from app.persistence.feedback_repository import SqliteFeedbackRepository
+from app.persistence.file_repository import SqliteFileRepository
 from app.persistence.preference_repository import SqlitePreferenceRepository
 from app.persistence.smtp_settings_repository import SqliteSmtpSettingsRepository
 from app.persistence.sqlite import SqliteConnectionProvider
@@ -26,6 +28,9 @@ from app.persistence.user_repository import SqliteUserRepository
 from app.services.account_admin import AccountAdminService
 from app.services.audit_log import AuditLogService
 from app.services.auth_session import AuthSessionService
+from app.services.consultation import ConsultationService
+from app.services.feedback import FeedbackEnrichmentService
+from app.services.file_lifecycle import FileLifecycleService
 from app.services.foundation_health import FoundationHealthService
 from app.services.personal_settings import PersonalSettingsService
 from app.services.smtp_settings import SmtpSettingsService
@@ -174,6 +179,73 @@ def build_smtp_settings_service(
     )
 
 
+def build_file_repository(
+    settings: Settings,
+    *,
+    connections: SqliteConnectionProvider | None = None,
+) -> SqliteFileRepository:
+    repository = SqliteFileRepository(connections or build_connections(settings))
+    repository.initialize()
+    return repository
+
+
+def build_file_lifecycle_service(
+    settings: Settings,
+    *,
+    files: SqliteFileRepository | None = None,
+    storage: LocalFileStorageAdapter | None = None,
+    vectors: VectorIndex | None = None,
+    audit: AuditRecorder | None = None,
+) -> FileLifecycleService:
+    connections = build_connections(settings)
+    return FileLifecycleService(
+        files=files or build_file_repository(settings, connections=connections),
+        storage=storage or LocalFileStorageAdapter(settings),
+        vectors=vectors or ChromaVectorIndexAdapter(settings),
+        audit=audit or build_audit_recorder(settings, connections=connections),
+    )
+
+
+def build_consultation_service(
+    settings: Settings,
+    *,
+    vectors: VectorIndex | None = None,
+    ai: AiProvider | None = None,
+    files: SqliteFileRepository | None = None,
+) -> ConsultationService:
+    connections = build_connections(settings)
+    return ConsultationService(
+        vectors=vectors or ChromaVectorIndexAdapter(settings),
+        ai=ai or OpenAiProviderAdapter(settings),
+        files=files or build_file_repository(settings, connections=connections),
+    )
+
+
+def build_feedback_repository(
+    settings: Settings,
+    *,
+    connections: SqliteConnectionProvider | None = None,
+) -> SqliteFeedbackRepository:
+    repository = SqliteFeedbackRepository(connections or build_connections(settings))
+    repository.initialize()
+    return repository
+
+
+def build_feedback_enrichment_service(
+    settings: Settings,
+    *,
+    store: SqliteFeedbackRepository | None = None,
+    ai: AiProvider | None = None,
+    files: FileLifecycleService | None = None,
+) -> FeedbackEnrichmentService:
+    connections = build_connections(settings)
+    return FeedbackEnrichmentService(
+        store=store or build_feedback_repository(settings, connections=connections),
+        ai=ai or OpenAiProviderAdapter(settings),
+        files=files or build_file_lifecycle_service(settings),
+    )
+
+
 @lru_cache(maxsize=1)
 def get_connections() -> SqliteConnectionProvider:
     return build_connections(get_settings())
@@ -247,4 +319,40 @@ def get_smtp_settings_service() -> SmtpSettingsService:
         store=get_smtp_store(),
         mail=get_mail_sender(),
         audit=get_audit_recorder(),
+    )
+
+
+@lru_cache(maxsize=1)
+def get_file_repository() -> SqliteFileRepository:
+    return build_file_repository(get_settings(), connections=get_connections())
+
+
+@lru_cache(maxsize=1)
+def get_file_lifecycle_service() -> FileLifecycleService:
+    return build_file_lifecycle_service(
+        get_settings(),
+        files=get_file_repository(),
+        audit=get_audit_recorder(),
+    )
+
+
+@lru_cache(maxsize=1)
+def get_consultation_service() -> ConsultationService:
+    return build_consultation_service(
+        get_settings(),
+        files=get_file_repository(),
+    )
+
+
+@lru_cache(maxsize=1)
+def get_feedback_repository() -> SqliteFeedbackRepository:
+    return build_feedback_repository(get_settings(), connections=get_connections())
+
+
+@lru_cache(maxsize=1)
+def get_feedback_enrichment_service() -> FeedbackEnrichmentService:
+    return build_feedback_enrichment_service(
+        get_settings(),
+        store=get_feedback_repository(),
+        files=get_file_lifecycle_service(),
     )

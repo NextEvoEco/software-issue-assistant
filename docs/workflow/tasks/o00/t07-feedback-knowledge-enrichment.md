@@ -4,14 +4,14 @@ meta:
   id: "o00-t07-feedback-knowledge-enrichment"
   title: "Feedback, AI Self-Evaluation, and New Issue Enrichment"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "尚未估算——目前為 planning phase"
   source: "srs + sds + cas + cis + css + sts"
   author: human user
   generate: AI Model
   created: "2026-08-27"
-  updated: "2026-08-27"
+  updated: "2026-08-29"
   owner_role: "delivery-planner"
 refs:
   goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
@@ -121,15 +121,15 @@ Feedback History 中瀏覽所有回饋/New Issue 記錄。
 
 ## 6. Acceptance Criteria
 
-* [ ] 使用者選擇 5 星半星評分；換算為 10 分制；在選擇評分前 Submit 保持 disabled。
-* [ ] 使用者可以多選快速標籤並輸入選填評論。
-* [ ] 提交回饋會觸發五個維度的 AI 自評（各 0–10 分）；自評失敗仍保留可追溯的回饋記錄。
-* [ ] Chat History 顯示 10 分制平均評分、已評分對話數、低分對話、New Issues created 與維度趨勢，
+* [x] 使用者選擇 5 星半星評分；換算為 10 分制；在選擇評分前 Submit 保持 disabled。
+* [x] 使用者可以多選快速標籤並輸入選填評論。
+* [x] 提交回饋會觸發五個維度的 AI 自評（各 0–10 分）；自評失敗仍保留可追溯的回饋記錄。
+* [x] Chat History 顯示 10 分制平均評分、已評分對話數、低分對話、New Issues created 與維度趨勢，
       符合 `docs/design/chat_history.html`。
-* [ ] 使用者可以從答案建立 New Issue，捕捉來源查詢、相關答案、連結證據，且僅限 15 欄位、
+* [x] 使用者可以從答案建立 New Issue，捕捉來源查詢、相關答案、連結證據，且僅限 15 欄位、
       三分類模型。
-* [ ] New Issue 建立顯示附新 issue ID 的確認，並出現在 Feedback History。
-* [ ] Feedback History 支援篩選（creator、fields、status、search）、顯示統計摘要（open count、
+* [x] New Issue 建立顯示附新 issue ID 的確認，並出現在 Feedback History。
+* [x] Feedback History 支援篩選（creator、fields、status、search）、顯示統計摘要（open count、
       fields captured），並提供含 issue ID、文件類型與欄位覆蓋度的詳情面板，符合
       `docs/design/feedback_history.html`。
 

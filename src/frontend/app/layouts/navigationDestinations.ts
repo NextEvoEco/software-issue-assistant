@@ -11,9 +11,13 @@ export interface NavigationDestination {
 }
 
 export const DEFAULT_DESTINATIONS: readonly NavigationDestination[] = [
-  { to: '/', label: 'Workspace', glyph: '□' },
+  { to: '/', label: 'Search', glyph: '⌕' },
+  { to: '/history', label: 'Chat History', glyph: '▣' },
+  { to: '/files', label: 'Files', glyph: '▤' },
+  { to: '/upload', label: 'Upload', glyph: '↑' },
   { to: '/users', label: 'Users', glyph: '☺', adminOnly: true },
   { to: '/audit', label: 'Audit Log', glyph: '☰', adminOnly: true },
+  { to: '/feedback', label: 'Feedback History', glyph: '★' },
   { to: '/smtp', label: 'SMTP', glyph: '✉', adminOnly: true },
   { to: '/settings', label: 'Settings', glyph: '⚙' },
   { to: '/logout', label: 'Logout', glyph: '⇥' },

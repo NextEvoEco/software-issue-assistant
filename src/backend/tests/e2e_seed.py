@@ -31,6 +31,10 @@ def seed() -> None:
     with SqliteConnectionProvider(settings).session() as connection:
         connection.execute("DELETE FROM user_preferences")
         connection.execute("DELETE FROM audit_events")
+        connection.execute("DELETE FROM evidence_chunks")
+        connection.execute("DELETE FROM uploaded_files")
+        connection.execute("DELETE FROM feedback_records")
+        connection.execute("DELETE FROM new_issues")
         connection.execute("DELETE FROM user_accounts")
 
     service = build_auth_session_service(settings)

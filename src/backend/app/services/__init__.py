@@ -9,6 +9,9 @@ end to end.
 from app.services.account_admin import AccountAdminService, AccountChange, AccountList
 from app.services.audit_log import AuditLogService
 from app.services.auth_session import AuthSessionService, LoginRequest
+from app.services.consultation import ConsultationService
+from app.services.feedback import FeedbackEnrichmentService
+from app.services.file_lifecycle import FileDetail, FileLifecycleService, FileList
 from app.services.foundation_health import FoundationHealthService
 from app.services.personal_settings import PersonalSettingsService
 from app.services.smtp_settings import SmtpSettingsService
@@ -19,6 +22,11 @@ __all__ = [
     "AccountList",
     "AuditLogService",
     "AuthSessionService",
+    "ConsultationService",
+    "FeedbackEnrichmentService",
+    "FileDetail",
+    "FileLifecycleService",
+    "FileList",
     "FoundationHealthService",
     "LoginRequest",
     "PersonalSettingsService",

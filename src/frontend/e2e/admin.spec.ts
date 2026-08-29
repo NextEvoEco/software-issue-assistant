@@ -16,7 +16,7 @@ async function signIn(page: import('@playwright/test').Page, email: string, pass
 test('admin can list accounts, confirm a create, and open audit and smtp', async ({ page }) => {
   await page.goto('/login');
   await signIn(page, ADMIN, PASSWORD);
-  await expect(page.getByRole('heading', { name: 'Workspace' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Problem Trace Search' })).toBeVisible();
 
   await page.getByRole('link', { name: 'Users' }).click();
   await expect(page.getByRole('heading', { name: 'User Management' })).toBeVisible();
@@ -46,7 +46,7 @@ test('admin can list accounts, confirm a create, and open audit and smtp', async
 test('a user-role account cannot open admin screens', async ({ page }) => {
   await page.goto('/login');
   await signIn(page, 'operator.e2e@example.com', PASSWORD);
-  await expect(page.getByRole('heading', { name: 'Workspace' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Problem Trace Search' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Users' })).toHaveCount(0);
 
   await page.goto('/users');
