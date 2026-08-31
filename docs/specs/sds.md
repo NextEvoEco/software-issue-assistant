@@ -1,7 +1,7 @@
 ---
 id: sds-software-issue-assistant-product-baseline
 document: Software Design Specification
-version: 0.1.0
+version: 0.2.0
 status: confirmed
 requirements_baseline: docs/specs/srs.md
 author: human user
@@ -16,6 +16,10 @@ refs:
   upstream:
     - docs/specs/srs.md
     - docs/workflow/boundaries/srs-b00-software-issue-assistant-product-baseline.md
+    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/sds-i01-llm-connection-model-configuration.md
   primary: docs/specs/srs.md
   related:
     - docs/design/ui-components.md
@@ -32,6 +36,8 @@ refs:
     - docs/design/issue_trace_chat.html
     - docs/design/chat_history.html
     - docs/design/feedback_history.html
+    - docs/design/llm_settings.html
+    - docs/design/zh-tw/llm_settings.html
 trace_ids:
   - SDS-DES-001
   - SDS-DES-002
@@ -44,15 +50,19 @@ trace_ids:
   - SDS-CMP-007
   - SDS-CMP-008
   - SDS-CMP-009
+  - SDS-CMP-010
   - SDS-FLOW-001
   - SDS-FLOW-002
   - SDS-FLOW-003
   - SDS-FLOW-004
   - SDS-FLOW-005
+  - SDS-FLOW-006
+  - SDS-FLOW-007
   - SDS-INT-001
   - SDS-INT-002
   - SDS-INT-003
   - SDS-INT-004
+  - SDS-INT-005
   - SDS-XCUT-001
   - SDS-XCUT-002
   - SDS-XCUT-003
@@ -60,8 +70,9 @@ trace_ids:
   - SDS-ERR-001
   - SDS-OPS-001
   - SDS-OPS-002
+  - SDS-OPS-003
 created: 2026-08-27
-updated: 2026-08-27
+updated: 2026-08-31
 ---
 
 # 軟體設計規格書（SDS）
@@ -100,6 +111,7 @@ updated: 2026-08-27
 | 版本  | 日期       | 作者     | 說明                                    |
 | ----- | ---------- | -------- | --------------------------------------- |
 | 0.1.0 | 2026-08-27 | AI Model | 依據 `docs/specs/srs.md` 產生初版 SDS。 |
+| 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md` 與已 confirmed 的 `docs/specs/srs.md` v0.2.0（`srs-b01` 範圍），新增 LLM Provider and Model Configuration 抽象設計：`SDS-CMP-010`、`SDS-FLOW-006`、`SDS-FLOW-007`、`SDS-INT-005`、`SDS-OPS-003`；並延伸既有 `SDS-OPS-001`、`SDS-XCUT-001` 涵蓋多 provider family。既有 `sds-b00` 範圍內容與 Trace ID 保持不變。 |
 
 ---
 
@@ -111,7 +123,7 @@ updated: 2026-08-27
 
 ### 1.2 範圍
 
-本 SDS 涵蓋 Auth、Settings、Files、Search、Feedback、UI shell、storage、AI adapter、SMTP adapter 與 operation concerns 的抽象設計。它不定義具體 endpoint paths、database schemas、vector collection schemas、class/function/module structure、dependency versions、deployment scripts、test cases 或 implementation tasks。
+本 SDS 涵蓋 Auth、Settings、Files、Search、Feedback、LLM Provider/Model Configuration、UI shell、storage、AI adapter、admin configuration adapter、SMTP adapter 與 operation concerns 的抽象設計。它不定義具體 endpoint paths、database schemas、vector collection schemas、class/function/module structure、dependency versions、deployment scripts、test cases 或 implementation tasks。
 
 ---
 
@@ -385,6 +397,33 @@ Feedback and enrichment component 負責 answer rating、quick tags、comments�
 
 ---
 
+### 3.6 LLM Provider And Model Configuration Components
+
+#### SDS-CMP-010
+
+**標題**
+LLM provider and model configuration component
+
+**描述**
+LLM provider and model configuration component 負責 admin-only 全域 LLM provider/model 設定的抽象設計：provider family 選擇（OpenAI、Claude、Ollama）、generation model 與 embedding model 分離設定，以及 per-provider model list / allowlist 管理（static defaults、admin-maintained entries、provider discovery、Ollama local discovery 四種來源）。一般 user 不可檢視或修改此設定；所有 authenticated users 共用 admin 設定的 active provider/model。
+
+**責任**
+* 提供 provider family 與 model 的全域、admin-only 設定介面設計。
+* 分離 generation model 與 embedding model 兩組獨立設定。
+* 管理每個 provider family 的 model list / allowlist，整合四種來源。
+* 保持設定變更僅由 admin 觸發，並交由 authorization component 驗證權限。
+
+**互動**
+* 使用 authorization component（`SDS-CMP-002`）驗證 admin 權限。
+* 與 LLM admin configuration adapter（`SDS-INT-005`）交接設定的讀取與保存。
+* 與 audit component 記錄設定變更（比照既有 account administration 記錄慣例）。
+* 與 UI shell 呈現 LLM settings 畫面狀態。
+
+**TRACE**
+- SRS: `FR-LLM-001`, `FR-LLM-002`, `FR-LLM-003`, `FR-LLM-009`, `CON-LLM-001`
+
+---
+
 ## 4. Interaction & Data Flow
 
 #### SDS-FLOW-001
@@ -452,6 +491,32 @@ Audit records、deleted file markers、stored file content 與 indexed content �
 
 ---
 
+#### SDS-FLOW-006
+
+**標題**
+LLM configuration save and test-connection flow
+
+**描述**
+Admin 在 LLM settings 畫面選擇 provider family、model 與必要參數後，可將「儲存設定」與「測試連線」視為兩個分離操作：即使目前無法連線到 provider，admin 仍可儲存 configuration；儲存後可針對目前輸入或已儲存的設定隨時執行 test connection。Test connection 結果只做為診斷性的 test-connection state 呈現，系統不保存「configuration 是否已驗證」這個狀態。
+
+**TRACE**
+- SRS: `FR-LLM-004`, `FR-LLM-005`, `FR-LLM-006`
+
+---
+
+#### SDS-FLOW-007
+
+**標題**
+LLM-dependent workflow blocked and unblocked flow
+
+**描述**
+系統以 active provider/model 是否已設定、`.env` provider secret 是否可讀取，以及最近一次 runtime connection state 是否成功，作為 blocked/unblocked 判定基礎。當判定為無有效 LLM configuration 時，upload、search 等 LLM-dependent workflows 整體進入 blocked 狀態並顯示明確原因；判定恢復有效後，這些 workflows 應可重新使用。此判定邏輯集中設計，供 upload flow（`SDS-FLOW-002`）與 consultation flow（`SDS-FLOW-003`）共用，避免各自重複定義判定基礎。
+
+**TRACE**
+- SRS: `FR-LLM-008`, `BA-LLM-001`
+
+---
+
 ## 5. Interfaces & Adapters
 
 #### ID: SDS-INT-001
@@ -494,15 +559,25 @@ SMTP adapter interface 抽象化 mail configuration、connectivity testing、pas
 
 ---
 
+#### ID: SDS-INT-005
+
+**描述**
+LLM admin configuration adapter interface 抽象化 admin-only LLM provider/model 設定的讀取與保存：provider family 選擇、generation/embedding model 分離設定、per-provider model list 管理、`.env` provider secret 讀取（不回傳明文）、save configuration 與 test connection 的分離操作。此 adapter 與 `SDS-INT-003`（runtime AI service adapter）語意分開：`SDS-INT-005` 處理 admin 設定時機的讀寫，`SDS-INT-003` 處理 runtime AI 呼叫時機的服務互動；兩者共用同一組底層 provider client，但介面契約與呼叫時機不同。
+
+**TRACE**
+- SRS: `FR-LLM-001`, `FR-LLM-002`, `FR-LLM-003`, `FR-LLM-004`, `FR-LLM-005`, `FR-LLM-009`, `CON-LLM-001`
+
+---
+
 ## 6. Cross-Cutting Concerns
 
 #### ID: SDS-XCUT-001
 
 **描述**
-Security concern 要求所有 protected backend operations 經 authorization component 判斷，passwords 與 SMTP secrets 不得 plaintext exposed，account status 必須在 login 與 protected access flows 中被尊重。
+Security concern 要求所有 protected backend operations 經 authorization component 判斷，passwords、SMTP secrets 與 LLM provider secrets 不得 plaintext exposed，account status 必須在 login 與 protected access flows 中被尊重。任何讀取路徑（admin UI、API response、log）都不得回傳或記錄 LLM provider secret 明文。
 
 **TRACE**
-- SRS: `NFR-SEC-001`, `NFR-SEC-002`, `FR-AUTH-004`, `FR-AUTH-005`, `FR-AUTH-006`, `FR-AUTH-011`
+- SRS: `NFR-SEC-001`, `NFR-SEC-002`, `NFR-LLM-001`, `FR-AUTH-004`, `FR-AUTH-005`, `FR-AUTH-006`, `FR-AUTH-011`, `FR-LLM-004`
 
 ---
 
@@ -553,10 +628,10 @@ Error handling design 將 errors 與 exceptional outcomes 視為可呈現狀態�
 #### ID: SDS-OPS-001
 
 **描述**
-Operational design 保留 self-hosted local-first execution model。Core data 與 vector retrieval stay local；external interactions 經 OpenAI API adapter 與 SMTP adapter。系統設計不得要求 Redis、mandatory mail SaaS、SSR 或其他未核准 infrastructure。
+Operational design 保留 self-hosted local-first execution model。Core data 與 vector retrieval stay local；external interactions 經可設定的 AI provider adapter（OpenAI、Claude、Ollama 三個初始 provider families，由 admin 設定 active provider/model）與 SMTP adapter。系統設計不得要求 Redis、mandatory mail SaaS、SSR 或其他未核准 infrastructure。
 
 **TRACE**
-- SRS: `NFR-PORT-001`, `CON-STACK-001`, `FR-AUTH-003`, `FR-AUTH-008`, `FR-FILES-004`
+- SRS: `NFR-PORT-001`, `CON-STACK-001`, `CON-LLM-001`, `FR-AUTH-003`, `FR-AUTH-008`, `FR-FILES-004`
 
 ---
 
@@ -567,6 +642,16 @@ Observability and lifecycle design 要求 long-running operations、audit events
 
 **TRACE**
 - SRS: `NFR-PERF-001`, `FR-AUTH-007`, `FR-FILES-002`, `FR-FILES-003`, `FR-FILES-008`, `FR-FEEDBACK-004`, `CON-DATA-001`
+
+---
+
+#### ID: SDS-OPS-003
+
+**描述**
+LLM runtime connection observability 要求系統記錄實際 runtime 呼叫 active LLM provider（upload extraction、search answer generation、embedding、AI self-evaluation）時的連線結果，作為與 test connection 診斷結果分開的 runtime connection state log。此 log 是 `SDS-FLOW-007` blocked/unblocked 判定的依據之一，且不得記錄 provider secret 明文。
+
+**TRACE**
+- SRS: `FR-LLM-007`, `NFR-LLM-001`
 
 ---
 
@@ -588,3 +673,5 @@ Observability and lifecycle design 要求 long-running operations、audit events
 ## Appendix C. Notes
 
 目前沒有阻塞 SDS 的未決問題。Objective front matter 仍標為 `draft`，但 `.adc/status.md` 標示 current objective approved，且本次 user command 明確要求 `/adc-generate sds`。
+
+**v0.2.0 補充：** 本次修訂由 `docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md` 治理，人類已透過直接執行 `/adc-generate sds` 確認該 Boundary（見其 §8 確認）。新增的 `SDS-INT-005` 與既有 `SDS-INT-003` 語意分開的決策、`SDS-FLOW-007` 維持獨立、以及 `refs.objective` 主值維持 `o00`，均已於 `docs/workflow/interviews/sds-i01-llm-connection-model-configuration.md` 訪談中由使用者確認。`/adc-review sds` 已 `approved`（見 `docs/reports/review/review-sds-o01-llm-connection-model-configuration.md`），依 `.adc/skills/review/sds.md` §5 執行規則第 4 項，approved 結果直接將本文件 `meta.status` 更新為 `confirmed`。

@@ -1,7 +1,7 @@
 ---
 id: srs-software-issue-assistant-product-baseline
 document: Software Requirements Specification
-version: 0.1.0
+version: 0.2.0
 status: confirmed
 requirements_baseline: srs
 author: human user
@@ -21,6 +21,13 @@ refs:
     - docs/formulation/intents/i00-software-issue-assistant-product-baseline.md
     - docs/workflow/interviews/i00-g00-product-goals-roadmap.md
     - docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md
+    - docs/formulation/goals/g01-llm-connection-model-configuration.md
+    - docs/formulation/intents/i01-llm-connection-model-configuration.md
+    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md
   primary: docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
   related:
     - docs/design/login.html
@@ -38,6 +45,8 @@ refs:
     - docs/design/feedback_history.html
     - docs/design/components.html
     - docs/design/ui-components.md
+    - docs/design/llm_settings.html
+    - docs/design/zh-tw/llm_settings.html
 trace_ids:
   - FR-AUTH-001
   - FR-AUTH-002
@@ -98,8 +107,20 @@ trace_ids:
   - CON-STACK-001
   - CON-DATA-001
   - CON-UI-001
+  - FR-LLM-001
+  - FR-LLM-002
+  - FR-LLM-003
+  - FR-LLM-004
+  - FR-LLM-005
+  - FR-LLM-006
+  - FR-LLM-007
+  - FR-LLM-008
+  - FR-LLM-009
+  - NFR-LLM-001
+  - BA-LLM-001
+  - CON-LLM-001
 created: 2026-08-27
-updated: 2026-08-27
+updated: 2026-08-31
 ---
 
 # 軟體需求規格書（SRS）
@@ -112,9 +133,10 @@ updated: 2026-08-27
 
 ## 變更紀錄
 
-| 版本  | 日期       | 作者     | 說明                                                                                              |
-| ----- | ---------- | -------- | ------------------------------------------------------------------------------------------------- |
-| 0.1.0 | 2026-08-27 | AI Model | 依據 objective `o00-software-issue-assistant-product-baseline` 產生初版 SRS，並轉為繁體中文內容。 |
+| 版本  | 日期       | 作者     | 說明                                                                                                                                                                                                                                                                                                                                                                           |
+| ----- | ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0.1.0 | 2026-08-27 | AI Model | 依據 objective `o00-software-issue-assistant-product-baseline` 產生初版 SRS，並轉為繁體中文內容。                                                                                                                                                                                                                                                                              |
+| 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md` 與已 confirmed 的 objective `o01-llm-connection-model-configuration`，新增 LLM Provider and Model Configuration 功能區（`FR-LLM-001`–`009`、`NFR-LLM-001`、`BA-LLM-001`、`CON-LLM-001`），並延伸 `FR-UI-001` 納入 `docs/design/llm_settings.html`。既有 `srs-b00` 範圍內容與 Trace ID 保持不變。 |
 
 ---
 
@@ -128,15 +150,16 @@ updated: 2026-08-27
 
 ### 1.2 範圍
 
-Software Issue Assistant 涵蓋五個功能區：
+Software Issue Assistant 涵蓋六個功能區：
 
 * Auth：使用者認證、JWT session 行為、protected access、role management、audit logging、SMTP-backed mail flows 與 account management。
 * Settings：個人 profile、avatar、language、theme、unsaved-change handling 與 personal privacy。
 * Files：document upload、upload queue、parsing/indexing lifecycle、file persistence、supported formats、evidence chunking、file list、file detail 與 soft deletion。
 * Search：problem-centered chat、clarification、retrieval、structured Problem Trace answers、answer states、confidence scoring、inline trace display 與 stateless backend conversation handling。
 * Feedback：answer rating、tags、comments、AI self-evaluation、feedback history、New Issue creation 與 knowledge enrichment。
+* LLM Configuration：admin-only 全域 LLM provider 與 model 設定、per-provider model list / allowlist 管理、save/test connection 分離、runtime connection state log，以及 LLM-dependent workflows 的 blocked/unblocked 行為。
 
-本 SRS 不定義詳細 API endpoints、database schemas、vector collection schemas、UI component implementation、task decomposition、source code、test code 或 deployment automation。
+本 SRS 不定義詳細 API endpoints、database schemas、vector collection schemas、UI component implementation、task decomposition、source code、test code、deployment automation，或精確 LLM provider model allowlist 內容。
 
 ### 1.3 定義、縮寫與術語
 
@@ -154,8 +177,12 @@ Software Issue Assistant 涵蓋五個功能區：
 | JWT                         | JSON Web Token。                                                                                                                   |
 | SMTP                        | Simple Mail Transfer Protocol。                                                                                                    |
 | OSS                         | Open-source software。                                                                                                             |
-| Admin                       | 可管理帳號、角色、audit logs、SMTP settings、文件上傳與搜尋的使用者角色。                                                          |
+| Admin                       | 可管理帳號、角色、audit logs、SMTP settings、LLM provider/model settings、文件上傳與搜尋的使用者角色。                             |
 | User                        | 可管理個人設定、上傳文件、搜尋、檢視答案、提交回饋與建立 New Issue 的一般 authenticated role。                                     |
+| Provider family             | 一組 LLM provider 的分類，本 SRS 初始支援 OpenAI、Claude、Ollama 三個 provider families。                                          |
+| Generation model            | 用於 clarification、answer generation 與 AI self-evaluation 的 LLM model 設定。                                                    |
+| Embedding model             | 用於 document indexing 與 retrieval 的 embedding model 設定，與 generation model 分開設定。                                        |
+| Runtime connection state    | 系統對 active LLM provider/model 實際呼叫時觀察到的連線結果，與一次性的 test connection 結果分開記錄。                             |
 
 ### 1.4 參考
 
@@ -165,6 +192,13 @@ Software Issue Assistant 涵蓋五個功能區：
 * `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/interviews/i00-g00-product-goals-roadmap.md`
 * `docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`
+* `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+* `docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md`
+* `docs/formulation/goals/g01-llm-connection-model-configuration.md`
+* `docs/formulation/intents/i01-llm-connection-model-configuration.md`
+* `docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md`
+* `docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md`
+* `docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md`
 * `docs/design/ui-components.md`
 * front matter `refs.related` 所列的 `docs/design/*.html`
 
@@ -193,6 +227,7 @@ Software Issue Assistant 是一個 self-hosted web application，服務需要從
 * Evidence citation、confidence scoring 與 inline trace display。
 * Answer rating、AI self-evaluation、feedback history 與 New Issue enrichment。
 * 在 files、answers、upload completion、New Issue 與 feedback history 中一致呈現 RAG field coverage。
+* Admin-only 全域 LLM provider/model 設定，包含 save/test connection 分離、per-provider model list 管理與 runtime connection state log。
 
 ### 2.3 使用者類型與特性
 
@@ -204,7 +239,7 @@ Software Issue Assistant 是一個 self-hosted web application，服務需要從
 
 ### 2.4 操作環境
 
-產品預期採 OSS self-hosted deployment。已確認產品約束包含 React + TypeScript SPA frontend、Python 3.12 + FastAPI REST API backend、SQLite structured storage、ChromaDB vector storage、OpenAI API 作為 default LLM and embedding provider、JWT sessions，以及 administrator-configured SMTP。
+產品預期採 OSS self-hosted deployment。已確認產品約束包含 React + TypeScript SPA frontend、Python 3.12 + FastAPI REST API backend、SQLite structured storage、ChromaDB vector storage、JWT sessions，以及 administrator-configured SMTP。LLM 與 embedding provider 已由 `CON-LLM-001`（延伸 `CON-STACK-001`）擴充為 admin 可設定的 OpenAI、Claude、Ollama 三個初始 provider families，不再限定單一 OpenAI API provider。
 
 ### 2.5 設計與實作約束
 
@@ -214,7 +249,7 @@ Software Issue Assistant 是一個 self-hosted web application，服務需要從
 * Backend baseline 是 Python 3.12 + FastAPI REST API。
 * Structured application data、session-related records 與 audit logs 使用 SQLite。
 * Vector retrieval data 使用 ChromaDB。
-* OpenAI API 是 default LLM and embedding provider。
+* LLM and embedding provider 支援 OpenAI、Claude、Ollama 三個初始 provider families，由 admin 全域設定；secret configuration 保存於 `.env`。
 * Session 使用 JWT。
 * Mail delivery 使用 user-configured SMTP。
 * UI behavior、state、responsive behavior、accessibility 與 design tokens 必須遵循 `docs/design/` 與 `docs/design/ui-components.md`。
@@ -225,8 +260,9 @@ Software Issue Assistant 是一個 self-hosted web application，服務需要從
 * 上傳文件可能無法完整覆蓋 15 個 Problem Trace fields。
 * Clarification 可在 retrieval 前或 New Issue enrichment 期間補足缺失的 problem context。
 * Admin 可在依賴 mail 的流程完成前設定 SMTP。
-* 需要 AI extraction、answer generation、clarification、embedding 或 self-evaluation 時，OpenAI API 可用。
+* 需要 AI extraction、answer generation、clarification、embedding 或 self-evaluation 時，admin 已設定且目前判定為有效的 LLM configuration 可用；若無有效設定，相關 LLM-dependent workflows 依 `FR-LLM-008` 整體 blocked。
 * 系統能區分 missing information 與 evidence-backed information。
+* Admin 可存取 `.env` 或部署環境，以設定 provider secret configuration。
 
 ---
 
@@ -1018,6 +1054,166 @@ Feedback History 支援 answer quality 與 knowledge enrichment state 的 review
 
 ---
 
+### 3.6 LLM Provider and Model Configuration
+
+#### FR-LLM-001
+
+**標題**
+Admin-only 全域 LLM 設定
+
+**描述**
+系統應提供 admin-only 的全域 LLM provider 與 model 設定能力。一般 user 不得檢視或修改 provider/model 選擇；所有 authenticated users 共用 admin 設定的 active provider/model。
+
+**理由**
+模型選擇會影響成本、品質、延遲與資料路由政策，屬於 operator-level 責任，不應由每位使用者各自決定。
+
+**驗收條件**
+* 只有 admin 角色可以檢視與修改 LLM provider/model 設定。
+* User 角色無法透過 UI 或直接 API 呼叫選擇或變更 provider/model。
+* LLM settings 畫面遵循 `docs/design/llm_settings.html`。
+
+---
+
+#### FR-LLM-002
+
+**標題**
+Generation model 與 embedding model 分離設定
+
+**描述**
+系統應分別設定 generation model（用於 clarification、answer generation、AI self-evaluation）與 embedding model（用於 indexing 與 retrieval）。兩者不得共用單一設定欄位。
+
+**理由**
+Generation 與 embedding models 具有不同 API、成本與相容性限制；產品現有功能同時依賴兩者。
+
+**驗收條件**
+* Admin 可分別設定 generation model 與 embedding model。
+* 系統不得把兩者視為同一個設定值。
+
+---
+
+#### FR-LLM-003
+
+**標題**
+初始 provider families
+
+**描述**
+系統應支援 OpenAI、Claude、Ollama 三個初始 provider families 作為 LLM 與 embedding provider 選項。
+
+**理由**
+`g01` interview（Q1）已核准把 provider 範圍從單一 OpenAI 擴充為三個 provider families，延伸原先 `CON-STACK-001` 只列 OpenAI 的產品約束。
+
+**驗收條件**
+* Admin 可從 OpenAI、Claude、Ollama 三個 provider families 中選擇。
+* 系統不因新增 provider families 而移除既有 OpenAI 支援。
+
+---
+
+#### FR-LLM-004
+
+**標題**
+Secret configuration 讀取與保護
+
+**描述**
+系統應從 `.env` 讀取 provider secret configuration（例如 API key）。Admin UI 與 API 不得顯示或允許編輯 secret 原文；讀取操作應以遮蔽或省略方式呈現 secret 狀態。
+
+**理由**
+`i01`/`i04` 已確認 secret 保存於 `.env`，且 admin UI 不應成為 secret 外洩管道。
+
+**驗收條件**
+* 系統可從 `.env` 讀取 provider secret。
+* Admin UI 與 API 回應都不包含 secret 明文。
+* Secret 狀態以「已設定/未設定」等遮蔽方式呈現。
+
+---
+
+#### FR-LLM-005
+
+**標題**
+Save configuration 與 test connection 分離
+
+**描述**
+系統應把「儲存設定」與「測試連線」視為兩個分離操作。即使目前無法連線到 provider，admin 仍可儲存 configuration；儲存後可隨時針對目前輸入或已儲存的設定執行 test connection。
+
+**理由**
+`i02`（Q4）與 `i03`（Q1）已確認 save 與 test 必須分離，允許 admin 在離線或 provider 暫不可用時先保存草稿設定。
+
+**驗收條件**
+* 儲存 configuration 不要求先通過 test connection。
+* Test connection 可在儲存前或儲存後，針對目前設定值執行。
+* Provider 目前無法連線時，configuration 仍可成功儲存。
+
+---
+
+#### FR-LLM-006
+
+**標題**
+Test connection state 與 configure state 的區別
+
+**描述**
+系統應把 test connection 結果視為診斷性的 test connection state，不得作為系統保存的 configure state。系統不保存「configuration 是否已驗證」這個狀態。
+
+**理由**
+`i03`（Q2）已確認：即使 test connection 曾經成功，實際 runtime connection 仍可能因故失敗；保存一個過期的「已驗證」狀態沒有意義，反而可能誤導 admin。
+
+**驗收條件**
+* Test connection 執行後，其結果只顯示為當次診斷結果，不寫入 configuration 的持久化欄位。
+* 系統不提供「已驗證」或「configure state」這類需要長期保存判定結果的欄位。
+
+---
+
+#### FR-LLM-007
+
+**標題**
+Runtime connection state log
+
+**描述**
+系統應記錄實際 runtime 呼叫 active LLM provider（例如 upload extraction、search answer generation、embedding、AI self-evaluation）時的連線結果，作為可觀察的 runtime connection state log，與 test connection 的診斷結果分開。
+
+**理由**
+`i03`（Q2）已確認：test connection 成功後，實際 runtime connection 仍可能失敗，因此系統需要獨立於 test connection 的 runtime 觀察機制。
+
+**驗收條件**
+* 每次 runtime LLM 呼叫失敗時，系統記錄可觀察的 connection state。
+* Runtime connection state log 與 test connection 結果在資料與呈現上都可區分。
+
+---
+
+#### FR-LLM-008
+
+**標題**
+無有效 LLM 設定時的 blocked workflow 行為
+
+**描述**
+當系統判定沒有有效 LLM configuration 時，upload、search 與其他 LLM-dependent workflows 應整體 blocked，並向使用者顯示清楚的原因與後續動作（例如聯繫 admin）。「有效」的判定基礎見 `FR-LLM-009` 與 `BA-LLM-001`。
+
+**理由**
+`i02`（Q5）已確認：無有效 LLM 設定時，相關 workflows 應整體 blocked，而非只停用部分 AI-dependent actions。
+
+**驗收條件**
+* 沒有有效 LLM configuration 時，upload 與 search 等 LLM-dependent workflows 顯示 blocked 狀態，而非允許使用者進入功能後才失敗。
+* Blocked 狀態顯示清楚原因與（如適用）聯繫 admin 的操作路徑。
+* 有效 LLM configuration 恢復後，blocked workflows 應可重新使用。
+
+---
+
+#### FR-LLM-009
+
+**標題**
+Per-provider model list / allowlist 管理
+
+**描述**
+系統應為每個 provider family 提供 model list / allowlist 管理能力，至少支援四種來源：內建 static defaults、admin-maintained custom entries、provider API discovery（可用時），以及 Ollama local model discovery。
+
+**理由**
+`i01`（Q3、Q4）已確認：admin 需要管理「可連接哪些模型」的能力，而非只能輸入單一 model ID；`i04`（Q3）進一步確認四種來源。
+
+**驗收條件**
+* Admin 可檢視並管理每個 provider 的 model list。
+* Model list 來源至少涵蓋 static defaults、admin-maintained entries、provider discovery（可用時）與 Ollama local discovery。
+* 系統不要求精確 model 名稱寫死於本 SRS——實際預設值與更新策略留待 SDS/CAS 定義。
+
+---
+
 ## 4. 非功能需求
 
 ### 4.1 Performance
@@ -1066,6 +1262,21 @@ Sensitive data protection
 * User passwords 必須 hashed。
 * Password responses 不得包含 plaintext passwords。
 * SMTP credential retrieval 會 mask 或 omit secret values。
+
+---
+
+#### NFR-LLM-001
+
+**標題**
+LLM provider secret 保護
+
+**描述**
+系統應保護 LLM provider secret configuration（例如 API key）。任何讀取路徑（admin UI、API response、log）都不得回傳或記錄 secret 明文。
+
+**驗收條件**
+* Admin UI 與 API 回應都不包含 provider secret 明文。
+* 系統 log 不記錄 provider secret 明文。
+* Secret 狀態只以遮蔽或「已設定/未設定」方式呈現。
 
 ---
 
@@ -1201,17 +1412,47 @@ Feedback 與 New Issue creation 應支援 knowledge improvement loop，讓 missi
 
 ---
 
+#### BA-LLM-001: Blocked/Unblocked Determination Basis
+
+**Trace ID**
+`BA-LLM-001`
+
+**描述**
+LLM-dependent workflows 的 blocked/unblocked 判定，應以 active provider/model 是否已設定、`.env` provider secret 是否可讀取，以及最近一次 runtime connection state 是否成功，作為主要判定基礎。系統不得以「曾經 test connection 成功」單獨作為判定依據。
+
+**驗收條件**
+* Blocked/unblocked 判定同時考量 active provider/model 設定、secret 可讀性與 runtime connection state。
+* 判定邏輯不得只依賴 test connection 的歷史結果。
+* 判定結果與其依據可被追溯（例如透過 runtime connection state log）。
+
+---
+
 #### CON-STACK-001: Confirmed Technology Stack
 
 **Trace ID**
 `CON-STACK-001`
 
 **描述**
-Product baseline 將 frontend 約束為 React + TypeScript SPA，backend 約束為 Python 3.12 + FastAPI REST API，vector retrieval 約束為 ChromaDB，structured storage 約束為 SQLite，default AI and embeddings 約束為 OpenAI API，sessions 約束為 JWT，mail delivery 約束為 user-configured SMTP。
+Product baseline 將 frontend 約束為 React + TypeScript SPA，backend 約束為 Python 3.12 + FastAPI REST API，vector retrieval 約束為 ChromaDB，structured storage 約束為 SQLite，sessions 約束為 JWT，mail delivery 約束為 user-configured SMTP。LLM and embedding provider 約束見 `CON-LLM-001`。
 
 **驗收條件**
 * Downstream design 保留 confirmed stack，除非變更被明確核准。
 * SRS 不導入 Redis、SSR、mandatory third-party mail SaaS 或其他未核准 infrastructure。
+
+---
+
+#### CON-LLM-001: Multi-Provider LLM Constraint
+
+**Trace ID**
+`CON-LLM-001`
+
+**描述**
+延伸並取代 `CON-STACK-001` 原先僅列 OpenAI API 的 LLM/embedding provider 範圍：LLM and embedding provider 約束為 admin 可設定的 OpenAI、Claude、Ollama 三個初始 provider families，secret configuration 保存於 `.env`。此擴充的核准來源為 `docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md` Q1。
+
+**驗收條件**
+* Downstream design 保留 OpenAI、Claude、Ollama 三個 provider families 作為初始基線。
+* 新增 provider family 之外的其他 provider 需要明確核准，比照本約束的擴充方式處理。
+* 變更本約束時必須同步檢視 `CON-STACK-001` 與相依的 SDS/CAS 內容。
 
 ---
 
@@ -1252,7 +1493,7 @@ User-facing UI requirements 應保留 `docs/design/` 與 `docs/design/ui-compone
 #### FR-UI-001
 
 **描述**
-User interface 應提供 authenticated navigation 與 screen flows，涵蓋 login、logout confirmation、account locked、forbidden、user management、audit log、SMTP settings、personal settings、file upload、file list、issue trace chat、chat history、feedback history 與 shared components。
+User interface 應提供 authenticated navigation 與 screen flows，涵蓋 login、logout confirmation、account locked、forbidden、user management、audit log、SMTP settings、LLM settings、personal settings、file upload、file list、issue trace chat、chat history、feedback history 與 shared components。
 
 **驗收條件**
 * 每個 referenced screen 遵循對應的 `docs/design/` file。
@@ -1266,16 +1507,16 @@ User interface 應提供 authenticated navigation 與 screen flows，涵蓋 logi
 #### FR-API-001
 
 **描述**
-系統應提供足以支援 authentication、account management、settings、SMTP configuration、file upload and processing、retrieval、answer generation、feedback、AI self-evaluation 與 New Issue records 的 backend API capabilities。
+系統應提供足以支援 authentication、account management、settings、SMTP configuration、LLM provider/model configuration、file upload and processing、retrieval、answer generation、feedback、AI self-evaluation 與 New Issue records 的 backend API capabilities。
 
 **Endpoints**
 具體 endpoint paths 不屬於本 SRS 範圍，應由 downstream system design 定義。
 
 **資料格式**
-Requests 與 responses 應保留足以支援 SRS requirements 的 structured data，包含 user identity、role、session state、file metadata、Problem Trace fields、evidence references、confidence scores、feedback records 與 New Issue records。
+Requests 與 responses 應保留足以支援 SRS requirements 的 structured data，包含 user identity、role、session state、file metadata、Problem Trace fields、evidence references、confidence scores、feedback records、New Issue records，以及 LLM provider/model configuration、model list entries 與 runtime connection state（皆不包含 secret 明文）。
 
 **錯誤處理**
-APIs 應暴露 authentication failure、authorization failure、validation failure、unsupported files、processing failure、no retrieval results、適用時的 low confidence、mail failure 與 unavailable AI operations 等清楚 error states。
+APIs 應暴露 authentication failure、authorization failure、validation failure、unsupported files、processing failure、no retrieval results、適用時的 low confidence、mail failure、LLM configuration invalid/blocked 與 unavailable AI operations 等清楚 error states。
 
 ---
 
@@ -1284,10 +1525,10 @@ APIs 應暴露 authentication failure、authorization failure、validation failu
 #### FR-DATA-001
 
 **描述**
-系統應管理 structured product data、stored files、extracted Problem Trace fragments、vector retrieval data、audit records、feedback records 與 New Issue records，並保留 source evidence 與 derived outputs 之間的 stable references。
+系統應管理 structured product data、stored files、extracted Problem Trace fragments、vector retrieval data、audit records、feedback records、New Issue records，以及 LLM provider/model configuration 與 model list entries，並保留 source evidence 與 derived outputs 之間的 stable references。
 
 **資料綱要**
-Concrete schemas 不屬於本 SRS 範圍，應由 downstream system design 定義。Data model 至少應保留 users、roles、account state、SMTP settings、file metadata、file lifecycle state、Problem Trace fragment references、RAG field coverage、answer evidence references、feedback ratings、AI self-evaluation dimensions 與 New Issue field values。
+Concrete schemas 不屬於本 SRS 範圍，應由 downstream system design 定義。Data model 至少應保留 users、roles、account state、SMTP settings、file metadata、file lifecycle state、Problem Trace fragment references、RAG field coverage、answer evidence references、feedback ratings、AI self-evaluation dimensions、New Issue field values，以及 active LLM provider/model selection、per-provider model list entries 與 runtime connection state log（不含 secret 明文；secret 保存於 `.env`）。
 
 **方向**
-Uploaded documents 流向 stored file content、structured metadata、extracted evidence chunks 與 vector retrieval data。Search requests 從 frontend-maintained context 流向 retrieval 與 answer generation。Feedback 與 New Issue records 從 answers 與 user input 流向 persistent structured records，並在 validation 後成為 retrievable Issue evidence。
+Uploaded documents 流向 stored file content、structured metadata、extracted evidence chunks 與 vector retrieval data。Search requests 從 frontend-maintained context 流向 retrieval 與 answer generation。Feedback 與 New Issue records 從 answers 與 user input 流向 persistent structured records，並在 validation 後成為 retrievable Issue evidence。Admin 設定的 LLM provider/model configuration 流向 runtime LLM 呼叫（extraction、clarification、answer generation、embedding、self-evaluation），並產生 runtime connection state log。

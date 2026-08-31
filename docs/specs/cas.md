@@ -1,7 +1,7 @@
 ---
 id: cas-software-issue-assistant-product-baseline
 document: Coding Architecture Specification
-version: 0.1.0
+version: 0.2.0
 status: confirmed
 requirements_baseline: srs
 author: human user
@@ -21,6 +21,11 @@ refs:
     - docs/engineering/stack.md
     - docs/engineering/api.md
     - docs/engineering/testing.md
+    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md
 trace_ids:
   - CAS-ARCH-001
   - CAS-ARCH-002
@@ -32,18 +37,22 @@ trace_ids:
   - CAS-MOD-005
   - CAS-MOD-006
   - CAS-MOD-007
+  - CAS-MOD-008
   - CAS-CON-001
   - CAS-CON-002
   - CAS-CON-003
   - CAS-CON-004
   - CAS-CON-005
+  - CAS-CON-006
+  - CAS-CON-007
   - CAS-INT-001
   - CAS-INT-002
   - CAS-INT-003
   - CAS-INT-004
+  - CAS-INT-005
   - CAS-ASSURE-001
 created: 2026-08-27
-updated: 2026-08-27
+updated: 2026-08-31
 ---
 
 # Coding Architecture Specification（CAS）
@@ -74,6 +83,7 @@ updated: 2026-08-27
 | 版本  | 日期       | 作者     | 說明                                                         |
 | ----- | ---------- | -------- | ------------------------------------------------------------ |
 | 0.1.0 | 2026-08-27 | AI Model | 依據 Objective 與 confirmed technical context 產生初版 CAS。 |
+| 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md` 與已 confirmed 的 Objective `o01-llm-connection-model-configuration`，新增 LLM Provider and Model Configuration 架構護欄：`CAS-MOD-008`、`CAS-CON-006`、`CAS-CON-007`、`CAS-INT-005`；並延伸既有 `CAS-ARCH-001`、`CAS-INT-002`、`CAS-ASSURE-001` 涵蓋多 provider family。既有 `cas-b00` 範圍內容與 Trace ID 保持不變。 |
 
 ---
 
@@ -81,11 +91,11 @@ updated: 2026-08-27
 
 ### 1.1 目的
 
-本 CAS 定義 Software Issue Assistant 後續 implementation 必須遵循的 coding architecture constraints。它把 Objective 中已確認的 React + TypeScript SPA、Python 3.12 + FastAPI REST API、SQLite、ChromaDB、OpenAI API、JWT 與 user-configured SMTP 轉換成 module boundary、dependency、integration、security 與 assurance guardrails。
+本 CAS 定義 Software Issue Assistant 後續 implementation 必須遵循的 coding architecture constraints。它把 Objective 中已確認的 React + TypeScript SPA、Python 3.12 + FastAPI REST API、SQLite、ChromaDB、可設定的 AI provider（OpenAI、Claude、Ollama）、JWT 與 user-configured SMTP 轉換成 module boundary、dependency、integration、security 與 assurance guardrails。
 
 ### 1.2 範圍
 
-本 CAS 涵蓋 frontend application boundary、backend API/service boundary、identity/account、file ingestion、Problem Trace retrieval/answer、feedback/enrichment、storage、external adapters 與 operational guardrails。它不定義 concrete endpoint paths、database schemas、vector collection schemas、package/class/function/file structure、algorithms、test cases 或 deployment scripts。
+本 CAS 涵蓋 frontend application boundary、backend API/service boundary、identity/account、file ingestion、Problem Trace retrieval/answer、feedback/enrichment、LLM provider/model configuration、storage、external adapters 與 operational guardrails。它不定義 concrete endpoint paths、database schemas、vector collection schemas、package/class/function/file structure、algorithms、test cases 或 deployment scripts。
 
 ### 1.3 定義、縮寫與術語
 
@@ -108,6 +118,8 @@ updated: 2026-08-27
 * `docs/engineering/stack.md`
 * `docs/engineering/api.md`
 * `docs/engineering/testing.md`
+* `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+* `docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md`
 
 ### 1.5 文件概覽
 
@@ -124,11 +136,11 @@ updated: 2026-08-27
 #### CAS-ARCH-001
 
 **描述**
-系統 coding architecture 以 self-hosted local-first web application 為邊界。Frontend 是 React + TypeScript SPA；backend 是 Python 3.12 + FastAPI REST API；structured data 使用 SQLite；vector retrieval 使用 ChromaDB；AI/embedding 使用 OpenAI API adapter；mail delivery 使用 user-configured SMTP adapter。
+系統 coding architecture 以 self-hosted local-first web application 為邊界。Frontend 是 React + TypeScript SPA；backend 是 Python 3.12 + FastAPI REST API；structured data 使用 SQLite；vector retrieval 使用 ChromaDB；AI/embedding 使用可設定的 AI provider adapter（OpenAI、Claude、Ollama 三個初始 provider families，由 admin 設定 active provider/model）；mail delivery 使用 user-configured SMTP adapter。
 
 **TRACE**
-- Objective: `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
-- Related SRS: `CON-STACK-001`, `NFR-PORT-001`
+- Objective: `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`, `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+- Related SRS: `CON-STACK-001`, `NFR-PORT-001`, `CON-LLM-001`
 - Related SDS: `SDS-DES-002`, `SDS-OPS-001`
 
 ---
@@ -287,6 +299,25 @@ Feedback and enrichment module owns rating conversion、feedback persistence、A
 
 ---
 
+### 3.3 LLM Configuration Modules
+
+#### CAS-MOD-008
+
+**描述**
+LLM provider and model configuration module owns admin-only global LLM provider/model configuration: provider family selection (OpenAI, Claude, Ollama), generation model and embedding model separation, per-provider model list / allowlist management, and `.env` secret configuration read access. It is a distinct logical module from identity/account/audit (`CAS-MOD-004`) because its data shape (provider/model selection, model lists) differs from account/session/audit records, and from the runtime AI adapter (`CAS-INT-002`) because it governs admin-time configuration rather than runtime invocation.
+
+**DEPENDENCIES**
+* 依賴 identity/authorization services（`CAS-MOD-004` 提供的 admin role 驗證）to enforce admin-only access。
+* 依賴 LLM admin configuration adapter（`CAS-INT-005`）進行設定的讀取與保存。
+* 不直接依賴 consultation UI state 或 file ingestion internals。
+
+**TRACE**
+- Objective: admin-only LLM configuration, provider family expansion
+- Related SRS: `FR-LLM-001`, `FR-LLM-002`, `FR-LLM-003`, `FR-LLM-009`, `CON-LLM-001`
+- Related SDS: `SDS-CMP-010`, `SDS-INT-005`
+
+---
+
 ## 4. Architectural Constraints
 
 > 每個 architectural constraint 必須可唯一識別、declarative，且能在 structural level 檢查。
@@ -381,6 +412,47 @@ Audit log retention is 90 days; deleted files have 30-day recovery window; delet
 
 ---
 
+#### CAS-CON-006
+
+**TYPE**
+Multi-provider LLM adapter constraint
+
+**描述**
+AI/embedding provider architecture must support OpenAI, Claude, and Ollama as admin-configurable initial provider families, with provider secret configuration stored in `.env`.
+
+**CONSTRAINT**
+任何讀取路徑（admin UI、API response、log）都不得回傳或記錄 LLM provider secret 明文。新增
+provider family 之外的其他 provider 需要明確架構核准，比照本約束的擴充方式處理。
+
+**TRACE**
+- Objective: multi-provider LLM configuration
+- Related SRS: `CON-LLM-001`, `NFR-LLM-001`, `FR-LLM-004`
+- Related SDS: `SDS-INT-005`, `SDS-XCUT-001`
+
+---
+
+#### CAS-CON-007
+
+**TYPE**
+LLM-dependent workflow blocking constraint
+
+**描述**
+LLM-dependent workflow 的 blocked/unblocked 判定基礎（active provider/model 是否已設定、
+`.env` provider secret 是否可讀取、最近一次 runtime connection state 是否成功）必須在架構
+層級集中定義，供 file ingestion module（`CAS-MOD-005`）與 consultation module
+（`CAS-MOD-006`）共用，不得各自重複實作判定邏輯。
+
+**CONSTRAINT**
+File ingestion 與 consultation module 不得各自維護獨立的 blocking 判定邏輯；兩者必須依賴
+同一個架構級判定來源。判定邏輯不得只依賴 test connection 的歷史結果。
+
+**TRACE**
+- Objective: LLM-dependent workflow blocking
+- Related SRS: `FR-LLM-008`, `BA-LLM-001`
+- Related SDS: `SDS-FLOW-007`
+
+---
+
 ## 5. Interface Architecture
 
 > 本節只定義 boundary-level interaction rules。
@@ -409,14 +481,14 @@ API responses must distinguish success、validation failure、authentication fai
 AI adapter contract
 
 **描述**
-AI interaction must be isolated behind an adapter boundary for extraction、clarification、answer generation、embedding-related operations and self-evaluation.
+AI interaction must be isolated behind an adapter boundary for extraction、clarification、answer generation、embedding-related operations and self-evaluation. This contract governs runtime invocation only; admin-time provider/model configuration is governed separately by `CAS-INT-005`.
 
 **CONTRACT**
 Domain modules receive structured outcomes and explicit failure/low-confidence/missing-information states rather than raw provider-specific behavior.
 
 **TRACE**
-- Objective: OpenAI API
-- Related SRS: `FR-SEARCH-002`, `FR-SEARCH-004`, `FR-FEEDBACK-004`, `CON-STACK-001`
+- Objective: OpenAI API, multi-provider LLM configuration
+- Related SRS: `FR-SEARCH-002`, `FR-SEARCH-004`, `FR-FEEDBACK-004`, `CON-STACK-001`, `CON-LLM-001`
 - Related SDS: `SDS-INT-003`
 
 ---
@@ -457,6 +529,31 @@ Domain modules interact with persistence through logical repositories/adapters; 
 
 ---
 
+#### CAS-INT-005
+
+**TYPE**
+LLM admin configuration adapter contract
+
+**描述**
+LLM admin configuration interaction must be isolated behind an adapter boundary distinct from
+`CAS-INT-002`（runtime AI adapter contract）：provider family selection、generation/embedding
+model 分離設定、per-provider model list 管理、`.env` secret 讀取（不回傳明文）、save
+configuration 與 test connection 分離操作。兩者共用同一組底層 provider client，但介面契約與
+呼叫時機不同：`CAS-INT-005` 處理 admin 設定時機的讀寫，`CAS-INT-002` 處理 runtime AI 呼叫
+時機的服務互動。
+
+**CONTRACT**
+Feature modules request configuration read/write outcomes and explicit
+save-succeeded/test-connection-result/secret-unreadable states rather than raw provider
+client behavior. Save configuration must succeed independently of test connection result.
+
+**TRACE**
+- Objective: admin-only LLM configuration, save/test connection separation
+- Related SRS: `FR-LLM-001`, `FR-LLM-004`, `FR-LLM-005`, `FR-LLM-006`, `CON-LLM-001`
+- Related SDS: `SDS-INT-005`
+
+---
+
 ## 6. Assurance Criteria
 
 #### CAS-ASSURE-001
@@ -465,12 +562,12 @@ Domain modules interact with persistence through logical repositories/adapters; 
 Architecture verification criteria
 
 **描述**
-後續 implementation 或 CSS review 應能檢查 CAS guardrails 是否被遵守，包括 dependency direction、adapter isolation、backend authorization enforcement、conversation state ownership、retention lifecycle representation 與 traceable evidence references。
+後續 implementation 或 CSS review 應能檢查 CAS guardrails 是否被遵守，包括 dependency direction、adapter isolation、backend authorization enforcement、conversation state ownership、retention lifecycle representation 與 traceable evidence references。此驗證範圍也涵蓋 LLM admin configuration adapter（`CAS-INT-005`）與 runtime AI adapter（`CAS-INT-002`）之間的隔離是否維持，以及 LLM-dependent workflow blocking 邏輯（`CAS-CON-007`）是否確實由 file ingestion 與 consultation module 共用而非各自重複實作。
 
 **CONSTRAINT**
 若 repository source layout、dependency manifests、API routes 或 schemas 尚未存在，verification result 必須標記為 `Pending implementation`，不得把 planned architecture 當成 implemented evidence。
 
 **TRACE**
-- Objective: implementation guardrails、engineering docs pending
-- Related SRS: `NFR-MAINT-001`, `CON-UI-001`, `CON-DATA-001`
-- Related SDS: `SDS-XCUT-002`, `SDS-OPS-002`
+- Objective: implementation guardrails、engineering docs pending、LLM configuration guardrails
+- Related SRS: `NFR-MAINT-001`, `CON-UI-001`, `CON-DATA-001`, `NFR-LLM-001`
+- Related SDS: `SDS-XCUT-002`, `SDS-OPS-002`, `SDS-OPS-003`

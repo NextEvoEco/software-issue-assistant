@@ -16,10 +16,10 @@ Keep it lightweight and current.
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
 | Current Task                               | None for i01                                                                                                                                                               |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Product Manager (o01 confirmed; next stage is specification Boundary planning)                                                                                            |
-| Progress                                   | `/adc-review objective o01` complete: `approved`, no findings. User then explicitly instructed confirmation, waiving the "other-model review" condition. `o01` is now `confirmed` (see review report addendum). |
-| Resume Point                               | `g01` -> `i01` -> `o01` chain is fully confirmed. Ready to begin specification Boundary planning (SRS, or in parallel CAS/CIS/CSS route selection) for `o01`.            |
-| Next Action                                | Decide requirements-baseline route (consolidated `srs` vs. role-split) and begin the corresponding specification Boundary for `o01-llm-connection-model-configuration`.  |
+| Current Role                               | Coding Architect (`docs/specs/cas.md` v0.2.0 confirmed for o01)                                                                                                            |
+| Progress                                   | `/adc-review cas` `approved`, no findings; `docs/specs/cas.md` v0.2.0 `meta.status` updated to `confirmed` per `.adc/skills/review/cas.md` §5 rule 4 (same auto-confirm pattern as SDS). SRS, SDS, and CAS are now all `confirmed` for `o01`. |
+| Resume Point                               | `o01`'s SRS, SDS, and CAS are all confirmed. Ready to plan the next specification Boundary (CIS, which depends on both SDS and CAS).                                      |
+| Next Action                                | Run `/adc-plan cis` for `o01`; CSS/STS planning can follow once CIS is confirmed.                                                                                          |
 
 ---
 
