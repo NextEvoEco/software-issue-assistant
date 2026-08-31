@@ -11,15 +11,15 @@ Keep it lightweight and current.
 
 | Field                                      | Value                                                                                                                                                                      |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Current Intent                             | i00-software-issue-assistant-product-baseline (approved)                                                                                                                   |
-| Current Objective                          | o00-software-issue-assistant-product-baseline (approved)                                                                                                                   |
+| Current Intent                             | i01-llm-connection-model-configuration (confirmed)                                                                                                                         |
+| Current Objective                          | o01-llm-connection-model-configuration (confirmed 2026-08-31)                                                                                                              |
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
-| Current Task                               | None (formulation phase complete)                                                                                                                                          |
+| Current Task                               | None for i01                                                                                                                                                               |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Test Analyst                                                                                                                                                               |
-| Progress                                   | STS generation complete: draft STS Boundary and Software Test Specification created from the full specification graph.                                                     |
-| Resume Point                               | Review and confirm `docs/specs/sts.md` and `docs/workflow/boundaries/sts-b00-software-issue-assistant-product-baseline.md`; then proceed to implementation task splitting. |
-| Next Action                                | `/adc-review sts` or `/adc-plan task`                                                                                                                                      |
+| Current Role                               | Product Manager (o01 confirmed; next stage is specification Boundary planning)                                                                                            |
+| Progress                                   | `/adc-review objective o01` complete: `approved`, no findings. User then explicitly instructed confirmation, waiving the "other-model review" condition. `o01` is now `confirmed` (see review report addendum). |
+| Resume Point                               | `g01` -> `i01` -> `o01` chain is fully confirmed. Ready to begin specification Boundary planning (SRS, or in parallel CAS/CIS/CSS route selection) for `o01`.            |
+| Next Action                                | Decide requirements-baseline route (consolidated `srs` vs. role-split) and begin the corresponding specification Boundary for `o01-llm-connection-model-configuration`.  |
 
 ---
 
@@ -29,15 +29,20 @@ Fill paths only when the corresponding artifact exists.
 
 | Artifact            | Path                                                                         |
 | ------------------- | ---------------------------------------------------------------------------- |
-| Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md    |
-| Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md |
+| Intent              | docs/formulation/intents/i01-llm-connection-model-configuration.md           |
+| Objective           | docs/formulation/objectives/o01-llm-connection-model-configuration.md        |
 | Task                |                                                                              |
 | Technical Goal      |                                                                              |
 | Technical Intent    |                                                                              |
 | Technical Interview |                                                                              |
 | Technical Objective |                                                                              |
-| UI Design           | docs/design/ui-components.md                                                 |
+| UI Design           | docs/design/ui-components.md; docs/design/llm_settings.html (new draft screen for `i01-llm-connection-model-configuration`, not yet spec-referenced); also localized into docs/design/{ar,es,fr,ja,ko,ru,zh-cn,zh-tw}/llm_settings.html with the nav icon added to all existing pages in every locale |
 | Related Evidence    | docs/specs/sts.md                                                            |
+| Goal Interview      | docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md       |
+| Goal                | docs/formulation/goals/g01-llm-connection-model-configuration.md             |
+| Goal Review         | docs/reports/review/review-goal-g01-llm-connection-model-configuration.md    |
+| Intent Interview    | docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md       |
+| Objective Interview | docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md       |
 
 ---
 
