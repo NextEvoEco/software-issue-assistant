@@ -2,7 +2,7 @@
 id: css-software-issue-assistant-product-baseline
 document: Coding Structure Specification
 version: 0.1.1
-status: draft
+status: confirmed
 requirements_baseline: srs
 author: human user
 generate: AI Model

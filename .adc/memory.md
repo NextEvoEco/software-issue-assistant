@@ -41,6 +41,21 @@ Add new entries at the top using this structure:
 
 ## Entries
 
+## 2026-08-31 - Objective And Full Spec Chain Confirmed Without Formal Review
+
+- Type: decision
+- Scope: `o00-software-issue-assistant-product-baseline` Objective and its downstream SRS, SDS,
+  STS, CAS, CIS, CSS specifications and Boundaries
+- Detail: All seven artifacts were still `status: draft` (Objective unconfirmed) while
+  `.adc/status.md` incorrectly labeled the Objective "approved". Rather than running
+  `/adc-review` on each of the 7 artifacts individually, the human user explicitly instructed
+  marking all of them confirmed directly so `/adc-plan task` could proceed. Status/confirmation
+  fields were updated in the Objective, the six `docs/specs/*.md` files, and the six
+  `docs/workflow/boundaries/*-b00-*.md` Boundary files. Content of the artifacts was not
+  otherwise changed. Future sessions should not assume `/adc-review` was ever run on these
+  artifacts even though they are marked confirmed.
+- Source: user instruction
+
 ## 2026-08-10 - Specification Requirements Baseline Has Two Routes
 
 - Type: decision

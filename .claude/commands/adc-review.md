@@ -11,8 +11,8 @@ est_execution_time: 180
 ## 1. DESCRIPTION
 
 Review exactly one formulation or specification artifact selected by a required positional
-target. Reviews write a review report and report whether the artifact is approved, requires
-changes, or is stale.
+target. Reviews write a review report, report whether the artifact is approved, requires
+changes, or is stale, and mark an approved target artifact `confirmed`.
 
 ## 2. SYNTAX
 
@@ -55,19 +55,22 @@ The target is required; do not infer a default when it is omitted.
    reporting findings.
 5. Preserve artifact identity, Trace IDs, Objective links, Boundary links, and upstream
    references when proposing or applying changes.
-6. By default, write a review report and return its path, findings, and proposed adjustments
-   without modifying the reviewed artifact.
-7. Apply changes only when `--apply` is explicitly provided and only to files permitted by
-   the selected review stage.
-8. Execute exactly one review target per invocation.
-9. Stop and report an error for an invalid or missing target, a missing stage file, a failed
+6. By default, write a review report and return its path, findings, and proposed adjustments.
+7. When the overall result is `approved`, update the reviewed target artifact status to
+   `confirmed` and record that status change in the review report. This confirmation update is
+   part of completing an approved review and does not require `--apply`.
+8. Apply content changes beyond the `confirmed` status update only when `--apply` is
+   explicitly provided and only to files permitted by the selected review stage.
+9. Execute exactly one review target per invocation.
+10. Stop and report an error for an invalid or missing target, a missing stage file, a failed
    stage, or ambiguous artifact resolution.
 
 ## 5. REVIEW RESULT
 
 Return one overall result:
 
-- `approved`: no blocking findings and the artifact can proceed to its next workflow stage.
+- `approved`: no blocking findings; the target artifact status is updated to `confirmed`, and
+  the artifact can proceed to its next workflow stage.
 - `changes_requested`: one or more findings must be corrected before the next stage.
 - `stale`: upstream changes require review or regeneration of this artifact or downstream
   artifacts.

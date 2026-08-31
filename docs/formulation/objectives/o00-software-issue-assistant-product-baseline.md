@@ -4,7 +4,7 @@ meta:
   id: "o00-software-issue-assistant-product-baseline"
   title: "Software Issue Assistant Product Baseline"
   track: "requirement"
-  status: "draft"
+  status: "confirmed"
   author: human user
   generate: AI Model
   owner_role: "product-manager"
@@ -132,7 +132,7 @@ Software Issue Assistant 是面向 FAE、CTS 與技術支援工程師的 AI 輔�
 
 ## 7. Confirmation
 
-**Confirmed by:** Not confirmed yet
-**Confirmed at:** Not confirmed yet
+**Confirmed by:** spark.tsai@gmail.com
+**Confirmed at:** 2026-08-31
 
-> Signature: Draft objective generated from approved goal, clarified intent, and resolved intent interview. Human confirmation is required before task splitting or implementation planning.
+> Signature: Confirmed by human user without a formal review pass, so task planning can proceed. Objective content unchanged from the drafted version generated from approved goal, clarified intent, and resolved intent interview.

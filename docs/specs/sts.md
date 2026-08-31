@@ -2,7 +2,7 @@
 id: sts-software-issue-assistant-product-baseline
 document: Software Test Specification
 version: 0.1.1
-status: draft
+status: confirmed
 requirements_baseline: docs/specs/srs.md
 author: human user
 generate: AI Model

@@ -2,7 +2,7 @@
 id: cis-software-issue-assistant-product-baseline
 document: Conceptual Implementation Specification
 version: 0.1.1
-status: draft
+status: confirmed
 requirements_baseline: srs
 author: human user
 generate: AI Model

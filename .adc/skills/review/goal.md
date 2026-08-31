@@ -62,8 +62,9 @@ Check all of the following:
 - confirmed decisions are supported by the source or linked interview record;
 - any changed Goal is checked for impact on its linked Intent and Objective.
 
-Do not mark the Goal `confirmed` without explicit human confirmation. Do not silently rewrite
-the Goal, its Intent, or its Objective during review.
+When the review result is `approved`, set the Goal `status` to `confirmed`; the approved
+review is the confirmation action for the target artifact. Do not silently rewrite the Goal,
+its Intent, or its Objective during review.
 
 ## 4. Review Result
 
@@ -84,7 +85,9 @@ the violated contract, and a concrete corrective action. Use stable IDs such as
 2. Load the target, template, role, linked artifacts, and applicable interview record before
    reporting findings.
 3. Preserve existing metadata and references when proposing an adjustment.
-4. By default, do not modify files; return findings and a proposed patch or content change.
+4. By default, do not modify files except setting the selected Goal status to `confirmed`
+   when the review result is `approved`; return findings and a proposed patch or content
+   change for any other adjustment.
 5. With `--apply`, modify only the selected Goal and preserve its artifact identity. Never
    create or modify Intent, Objective, task, specification, source, test, or evidence files.
 6. Stop when the Goal, its source, or its linked chain is missing or ambiguous.
@@ -95,6 +98,6 @@ the violated contract, and a concrete corrective action. Use stable IDs such as
 | ------------- | ------------------------------------------------------------------------------------------ |
 | Review report | Markdown report written to `docs/reports/review/` using `.adc/templates/reports/review.md` |
 | Review result | Overall status, findings, traceability impact, and proposed or applied changes             |
-| Goal artifact | Updated only when `--apply` is explicitly provided                                         |
+| Goal artifact | Status updated to `confirmed` when approved; other changes require `--apply`               |
 
 The handoff is to Intent review or Goal generation after all blocking findings are resolved.

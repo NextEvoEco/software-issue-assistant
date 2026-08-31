@@ -277,7 +277,7 @@ decisions into requirements, and do not create `docs/specs/snfr.md` from this in
 | Artifact                                      | Purpose                                  |
 | --------------------------------------------- | ---------------------------------------- |
 | `docs/formulation/goals/o{NN}-{slug}.md`      | technical goal record                    |
-| `docs/formulation/intents/o{NN}-{slug}.md`    | technical intent record                  |
+| `docs/formulation/intents/o{NN}-{slug}.md`       | technical intent record                  |
 | `docs/workflow/interviews/o{NN}-{slug}.md`    | clarified engineering baseline interview |
 | `docs/formulation/objectives/o{NN}-{slug}.md` | confirmed technical objective            |
 | `docs/engineering/*.md`                       | updated technical baseline               |

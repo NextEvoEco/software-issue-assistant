@@ -56,8 +56,10 @@ section, violated contract, Trace ID impact, and corrective action. Use IDs such
 Write the result as a Markdown report in `docs/reports/review/` using
 `.adc/templates/reports/review.md`, and return the report path with the overall result.
 
-By default, report findings without modifying files. With `--apply`, modify only
+By default, report findings without modifying files except setting the SFR status to
+`confirmed` when the review result is `approved`. With `--apply`, modify only
 `docs/specs/sfr.md`; do not modify the interview, Boundary, Objective, sibling specifications,
-engineering context, task, source, test, or evidence artifacts.
+engineering context, task, source, test, or evidence artifacts. Do not mark a Boundary
+confirmed during artifact review.
 
 An approved SFR can proceed with SBA and SNFR review, then downstream SDS/STS generation.

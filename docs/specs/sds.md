@@ -2,7 +2,7 @@
 id: sds-software-issue-assistant-product-baseline
 document: Software Design Specification
 version: 0.1.0
-status: draft
+status: confirmed
 requirements_baseline: docs/specs/srs.md
 author: human user
 generate: AI Model

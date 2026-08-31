@@ -63,10 +63,14 @@ Use the selected review skill's finding ID prefix, such as `REVIEW-SRS-001`.
 {{proposed_changes}}
 
 If `--apply` was provided, record the applied file changes instead of proposed changes.
+When the overall result is `approved`, record the target artifact status update to
+`confirmed` even when no other file changes were applied.
 
 ## 5. Decision
 
 **Result:** `approved | changes_requested | stale`
+
+**Target artifact status after review:** `confirmed | unchanged`
 
 **Rationale:** {{decision_rationale}}
 

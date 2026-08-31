@@ -47,18 +47,21 @@ review report under `docs/reports/review/`.
 3. Resolve exactly one target artifact from explicit options or the active artifact chain.
 4. Preserve artifact identity, Trace IDs, Objective links, Boundary links, and upstream
    references when proposing or applying changes.
-5. By default, write a review report and return its path, findings, and proposed adjustments
-   without modifying the reviewed artifact.
-6. Modify reviewed artifacts only when the selected review skill permits it and `--apply` is explicitly
-   provided.
-7. Stop on missing, stale, conflicting, or ambiguous artifact, Objective, Boundary, upstream,
+5. By default, write a review report and return its path, findings, and proposed adjustments.
+6. When the overall result is `approved`, update the reviewed target artifact status to
+   `confirmed` and record that status change in the review report. This confirmation update is
+   part of completing an approved review and does not require `--apply`.
+7. Modify reviewed artifact content beyond the `confirmed` status update only when the selected
+   review skill permits it and `--apply` is explicitly provided.
+8. Stop on missing, stale, conflicting, or ambiguous artifact, Objective, Boundary, upstream,
    template, role, report-template, or evidence references.
 
 ## Review Result
 
 Return one overall result from the selected review skill:
 
-- `approved`: no blocking findings and the artifact can proceed to its next workflow stage.
+- `approved`: no blocking findings; the target artifact status is updated to `confirmed`, and
+  the artifact can proceed to its next workflow stage.
 - `changes_requested`: one or more findings must be corrected before the next stage.
 - `stale`: upstream changes require review or regeneration of this artifact or downstream
   artifacts.

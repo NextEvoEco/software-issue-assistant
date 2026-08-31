@@ -71,10 +71,12 @@ Write the result as a Markdown report in `docs/reports/review/` using
 ## 5. Execution Rules
 
 1. Review exactly one CAS per invocation.
-2. By default, return findings and a proposed adjustment without modifying files.
+2. By default, return findings and a proposed adjustment without modifying files except
+   setting the CAS status to `confirmed` when the review result is `approved`.
 3. With `--apply`, modify only `docs/specs/cas.md`; never modify the Objective, Boundary,
    interview, impact evidence, or downstream specifications.
-4. Do not mark a Boundary or CAS confirmed without explicit human confirmation.
+4. When the review result is `approved`, update the CAS status to `confirmed`. Do not mark a
+   Boundary confirmed during artifact review.
 5. Stop rather than guess when architecture scope, Objective Trace IDs, or Boundary status is
    ambiguous.
 

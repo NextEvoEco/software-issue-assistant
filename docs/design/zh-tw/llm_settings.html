@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LLM 設定 - Software Issue Assistant</title><style>
+*{box-sizing:border-box}html{font-size:14px}body{margin:0;font-family:"DM Sans","Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f4f1ec;color:#111827;font-size:14px;line-height:1.45}a{color:inherit;text-decoration:none}.shell{min-height:100vh;display:flex;background:#f4f1ec}.side-nav{width:52px;flex-shrink:0;background:#eeebe3;border-right:1px solid #dbd4c8;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 0}.nav-brand,.nav-item{width:28px;height:28px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#a09a91}.nav-brand,.nav-item.active{background:#4a6fa5;color:#fff}.nav-item:hover{background:#ded9cf;color:#4a6fa5}.nav-spacer{flex:1}.main{flex:1;min-width:0;padding:24px 22px 32px}.workspace{background:#fffefa;border:1px solid #e1d9cf;border-radius:12px;overflow:hidden;min-height:calc(100vh - 48px)}.topline{min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 34px;border-bottom:1px solid #e5ded4;color:#5f5b55;font-size:13px}.admin-pill{display:inline-flex;align-items:center;border-radius:999px;background:#eaf2ff;color:#315f9f;padding:4px 10px;font-size:12px;font-weight:600}.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 34px 22px;border-bottom:1px solid #e5ded4}h1{margin:0 0 6px;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:0;color:#0f172a}h2{margin:0 0 14px;font-size:15px;color:#111827}h3{margin:0 0 10px;font-size:13px;color:#111827;font-weight:700}.subtitle,.muted{color:#5f5b55}.content{padding:26px 34px 34px}.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card,.panel,.table-card{background:#fff;border:1px solid #e2dbd1;border-radius:12px}.card,.panel{padding:20px}.stack{display:grid;gap:16px}.stat{background:#fff;border:1px solid #e2dbd1;border-radius:12px;padding:18px 20px;min-height:92px}.stat-label{color:#5f5b55;font-size:13px;margin-bottom:8px}.stat-value{font-size:22px;line-height:1.2;font-weight:700;color:#111827}.ok{color:#15803d}.bad{color:#b91c1c}.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end}label,.label{display:grid;gap:8px;color:#111827;font-size:14px;font-weight:600}input,select,textarea{width:100%;border:1px solid #ded7cd;border-radius:9px;background:#fffefa;color:#111827;padding:0 12px;font:inherit}input,select{height:44px}input[readonly]{background:#f4f1ec;color:#5f5b55}textarea{min-height:96px;padding-top:10px;resize:vertical}.actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{height:40px;border-radius:8px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent}.btn-secondary{border:1px solid #ded7cd;background:#fff;color:#111827}.btn-primary{border:0;background:#4a6fa5;color:#fff}.btn-danger{border:1px solid #fecaca;background:#fff1f1;color:#b91c1c}.btn[disabled]{opacity:.5;cursor:not-allowed}.segmented{display:inline-flex;background:#f4f1ec;border-radius:10px;padding:4px;gap:4px}.segment{height:34px;border:0;border-radius:8px;background:transparent;padding:0 13px;font:inherit;color:#5f5b55;cursor:pointer}.segment.active{background:#fff;color:#111827;box-shadow:0 0 0 1px #4a6fa5 inset;font-weight:700}.table-card{overflow:hidden}.pill,.tag{display:inline-flex;align-items:center;gap:6px;min-height:26px;border-radius:8px;padding:0 10px;background:#f4f1ec;border:1px solid #e2dbd1;color:#4b5563;font-size:13px;font-weight:600}.tag-blue{background:#eaf2ff;border-color:#cddcf0;color:#315f9f}.tag-green{background:#ecfdf3;border-color:#bbf7d0;color:#15803d}.tag-red{background:#fff1f1;border-color:#fecaca;color:#b91c1c}.tag-amber{background:#fdf9ee;border-color:#fde68a;color:#92400e}.tag-remove{background:none;border:0;color:inherit;cursor:pointer;font:inherit;padding:0;line-height:1;font-weight:700}.model-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.model-add{display:flex;gap:8px}.model-add input{flex:1}.callout{display:flex;gap:10px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.5;background:#f4f8fd;border:1px solid #cddcf0;color:#315f9f}.callout.ok{background:#ecfdf3;border-color:#bbf7d0;color:#15803d}.callout.err{background:#fff1f1;border-color:#fecaca;color:#b91c1c}.callout.warn{background:#fdf9ee;border-color:#fde68a;color:#92400e}.divider{height:1px;background:#eee9e2;margin:18px 0}.log-list{display:grid;gap:10px}.log-item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;font-size:13px}.log-time{color:#5f5b55;font-variant-numeric:tabular-nums}.log-target{color:#111827;font-weight:600}ul.plain{margin:0;padding-left:18px;color:#5f5b55}ul.plain li{margin-bottom:6px}@media(max-width:1040px){.grid-4,.grid-3,.grid-2,.form-grid{grid-template-columns:1fr 1fr}.content,.hero,.topline{padding-left:22px;padding-right:22px}}@media(max-width:720px){.side-nav{width:48px}.main{padding:12px}.grid-4,.grid-3,.grid-2,.form-grid{grid-template-columns:1fr}.hero,.topline{align-items:flex-start;flex-direction:column;padding-top:18px;padding-bottom:18px}.model-add{flex-direction:column}}
+</style></head>
+<body><div class="shell"><nav class="side-nav" aria-label="Main navigation">
+<a class="nav-brand" href="App.html" title="Software Issue Assistant"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h14M5 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="issue_trace_chat.html" title="Search UI"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m21 21-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="chat_history.html" title="對話歷史"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 19V9M12 19V5M19 19v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="file_list.html" title="檔案"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l4 4v14H7V3Z" stroke="currentColor" stroke-width="1.8"/><path d="M14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="file_upload.html" title="Upload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 17V4m0 0 5 5m-5-5L7 9M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="nav-item" href="user_management.html" title="使用者"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM21 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="audit_log.html" title="稽核記錄"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4V4Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="feedback_history.html" title="回饋歷史"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v14H4V5Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h5M17 17l2 2 3-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="nav-item" href="smtp_settings.html" title="SMTP"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="nav-item active" href="llm_settings.html" title="LLM" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="8" y="8" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.8"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+<a class="nav-item" href="logout_confirmation.html" title="登出" aria-label="登出"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M10 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h4M14 8l4 4-4 4M18 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<div class="nav-spacer"></div><a class="nav-item" href="personal_settings.html" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Z" stroke="currentColor" stroke-width="1.8"/></svg></a></nav>
+<main class="main"><section class="workspace">
+
+<div class="topline"><div>管理員 <span style="color:#b0aaa1">/</span> <strong style="color:#111827">LLM 設定</strong></div><div style="display:flex;align-items:center;gap:14px"><span class="admin-pill">僅限管理員</span><span>wei.chen@example.com</span></div></div>
+
+<header class="hero"><div><h1>LLM 設定</h1><div class="subtitle">設定整個系統使用的 AI 供應商、生成模型與嵌入模型。這些設定為全域設定，套用至所有使用者。</div></div></header>
+
+<div class="content">
+
+<div class="callout warn" style="margin-bottom:20px" role="status">設計草案，尚未在規格中確認：已儲存的設定何時被視為「有效」（並解除對 LLM 相關工作流程的阻擋）的確切規則，仍在 <code>i01-llm-connection-model-configuration</code> 中懸而未決，將在後續的 objective/規格文件中確定，而非本頁面。</div>
+
+<div class="grid-2">
+<div class="stack">
+
+<section class="card">
+<h2>生成模型</h2>
+<div class="subtitle" style="margin-bottom:14px">用於澄清問題、答案生成與 AI 自我評估。</div>
+<div class="segmented" role="tablist" aria-label="生成模型供應商">
+<button class="segment active" role="tab" aria-selected="true">OpenAI</button>
+<button class="segment" role="tab" aria-selected="false">Claude</button>
+<button class="segment" role="tab" aria-selected="false">Ollama</button>
+</div>
+<div class="grid-2" style="margin-top:16px">
+<label>基礎 URL（選填）<input placeholder="https://api.openai.com/v1"></label>
+<label>使用中的模型<select><option>gpt-4.1</option><option>gpt-4.1-mini</option><option>o4-mini</option></select></label>
+</div>
+<div class="divider"></div>
+<h3>此供應商的模型清單</h3>
+<div class="subtitle" style="margin-bottom:0">管理員在此管理上方可選的模型 ID。確切的允許清單來源與更新策略由後續 objective/規格決定。</div>
+<div class="model-list">
+<span class="tag tag-blue">gpt-4.1 <button class="tag-remove" aria-label="移除 gpt-4.1">&times;</button></span>
+<span class="tag tag-blue">gpt-4.1-mini <button class="tag-remove" aria-label="移除 gpt-4.1-mini">&times;</button></span>
+<span class="tag tag-blue">o4-mini <button class="tag-remove" aria-label="移除 o4-mini">&times;</button></span>
+</div>
+<div class="model-add"><input placeholder="新增模型 ID，例如 gpt-4.1-nano"><button class="btn btn-secondary">新增</button></div>
+</section>
+
+<section class="card">
+<h2>嵌入模型</h2>
+<div class="subtitle" style="margin-bottom:14px">用於索引已上傳的檔案與向量檢索，與上方的生成模型分開設定。</div>
+<div class="segmented" role="tablist" aria-label="嵌入模型供應商">
+<button class="segment active" role="tab" aria-selected="true">OpenAI</button>
+<button class="segment" role="tab" aria-selected="false">Claude</button>
+<button class="segment" role="tab" aria-selected="false">Ollama</button>
+</div>
+<div class="grid-2" style="margin-top:16px">
+<label>基礎 URL（選填）<input placeholder="https://api.openai.com/v1"></label>
+<label>使用中的模型<select><option>text-embedding-3-large</option><option>text-embedding-3-small</option></select></label>
+</div>
+<div class="divider"></div>
+<h3>此供應商的模型清單</h3>
+<div class="model-list">
+<span class="tag tag-blue">text-embedding-3-large <button class="tag-remove" aria-label="移除 text-embedding-3-large">&times;</button></span>
+<span class="tag tag-blue">text-embedding-3-small <button class="tag-remove" aria-label="移除 text-embedding-3-small">&times;</button></span>
+</div>
+<div class="model-add"><input placeholder="新增模型 ID，例如 text-embedding-3-small"><button class="btn btn-secondary">新增</button></div>
+</section>
+
+<section class="card">
+<h2>密鑰</h2>
+<div class="subtitle" style="margin-bottom:14px">供應商的 API 金鑰與憑證以環境變數設定，不透過此頁面設定。</div>
+<div class="grid-2">
+<label>OPENAI_API_KEY<input readonly value="已透過 .env 設定"></label>
+<label>ANTHROPIC_API_KEY<input readonly value="已透過 .env 設定"></label>
+</div>
+<div class="grid-2" style="margin-top:16px">
+<label>OLLAMA_BASE_URL<input readonly value="已透過 .env 設定"></label>
+<label>狀態<input readonly value="已偵測到 3/3 個供應商金鑰"></label>
+</div>
+<div class="callout ok" style="margin-top:16px">測試連線會使用目前可從環境變數讀取到的金鑰。儲存設定不會編輯或顯示金鑰內容。</div>
+<div class="actions">
+<button class="btn btn-secondary">測試連線</button>
+<button class="btn btn-primary">儲存設定</button>
+</div>
+</section>
+
+</div>
+
+<aside class="stack">
+
+<section class="card">
+<h2>系統狀態</h2>
+<div class="grid-2" style="margin-bottom:14px">
+<div class="stat"><div class="stat-label">生成模型</div><div class="stat-value ok">OpenAI &middot; gpt-4.1</div></div>
+<div class="stat"><div class="stat-label">嵌入模型</div><div class="stat-value ok">OpenAI &middot; text-embedding-3-large</div></div>
+</div>
+<p><span class="tag tag-green">最近一次測試連線：成功</span></p>
+<p class="muted">由 wei.chen@example.com 於 2026/08/31 09:12 測試</p>
+<div class="callout err" style="margin-top:14px" role="alert">被阻擋狀態範例：若沒有任何設定成功建立過執行期連線，上傳、搜尋及其他所有依賴 LLM 的工作流程都會顯示阻擋橫幅，直到管理員在此修正設定為止。</div>
+</section>
+
+<section class="card">
+<h2>測試連線 與 執行期連線 的差異</h2>
+<ul class="plain">
+<li><strong>測試連線</strong>是管理員在此頁面隨時手動執行的檢查，其結果不會作為設定的一部分被儲存。</li>
+<li><strong>執行期連線</strong>是指真實的上傳、搜尋或回饋自我評估實際呼叫供應商時發生的情況。測試通過並不保證之後每一次執行期呼叫都會成功。</li>
+<li>系統會保留執行期連線結果的紀錄（右側），讓管理員能夠看出「測試通過」與「實際運作中」之間的落差。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>執行期連線紀錄</h2>
+<div class="log-list">
+<div class="log-item"><span class="log-time">09:41</span><span class="log-target">搜尋 &middot; 答案生成</span><span class="tag tag-green">成功</span></div>
+<div class="log-item"><span class="log-time">09:38</span><span class="log-target">檔案 &middot; 嵌入索引</span><span class="tag tag-green">成功</span></div>
+<div class="log-item"><span class="log-time">08:55</span><span class="log-target">回饋 &middot; 自我評估</span><span class="tag tag-red">失敗</span></div>
+<div class="log-item"><span class="log-time">08:20</span><span class="log-target">搜尋 &middot; 答案生成</span><span class="tag tag-green">成功</span></div>
+</div>
+</section>
+
+<section class="card">
+<h2>以下情況會阻擋依賴 LLM 的工作流程</h2>
+<ul class="plain">
+<li>目前使用中的生成模型或嵌入模型，無法從環境變數讀取到對應的供應商金鑰。</li>
+<li>目前使用中的設定從未成功通過測試連線或執行期連線。</li>
+<li>管理員變更了使用中的供應商或模型，但尚未重新測試。</li>
+</ul>
+</section>
+
+</aside>
+</div>
+</div>
+</section></main></div></body></html>

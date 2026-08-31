@@ -115,6 +115,6 @@ Use `.adc/templates/workflow/interview.md` and set:
 
 | Artifact                                      | Purpose                                |
 | --------------------------------------------- | -------------------------------------- |
-| `docs/formulation/intents/i{NN}-{slug}.md`    | original request record                |
+| `docs/formulation/intents/i{NN}-{slug}.md`       | original request record                |
 | `docs/workflow/interviews/i{NN}-{slug}.md`    | clarified interview record             |
 | `docs/formulation/objectives/o{NN}-{slug}.md` | objective draft or confirmed objective |

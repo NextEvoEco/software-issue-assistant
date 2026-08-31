@@ -72,10 +72,12 @@ Write the result as a Markdown report in `docs/reports/review/` using
 ## 5. Execution Rules
 
 1. Review exactly one SDS per invocation.
-2. By default, return findings and a proposed adjustment without modifying files.
+2. By default, return findings and a proposed adjustment without modifying files except
+   setting the SDS status to `confirmed` when the review result is `approved`.
 3. With `--apply`, modify only `docs/specs/sds.md`; never modify SRS, Objective, Boundaries,
    interview, impact evidence, or downstream specifications.
-4. Do not mark a Boundary or SDS confirmed without explicit human confirmation.
+4. When the review result is `approved`, update the SDS status to `confirmed`. Do not mark a
+   Boundary confirmed during artifact review.
 5. Stop rather than guess when upstream Trace IDs or Boundary scope cannot be resolved.
 
 ## 6. Handoff

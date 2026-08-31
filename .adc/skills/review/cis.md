@@ -75,10 +75,12 @@ Write the result as a Markdown report in `docs/reports/review/` using
 ## 5. Execution Rules
 
 1. Review exactly one CIS per invocation.
-2. By default, return findings and a proposed adjustment without modifying files.
+2. By default, return findings and a proposed adjustment without modifying files except
+   setting the CIS status to `confirmed` when the review result is `approved`.
 3. With `--apply`, modify only `docs/specs/cis.md`; never modify SDS, CAS, Objective,
    Boundaries, interview, impact evidence, or downstream specifications.
-4. Do not mark a Boundary or CIS confirmed without explicit human confirmation.
+4. When the review result is `approved`, update the CIS status to `confirmed`. Do not mark a
+   Boundary confirmed during artifact review.
 5. Stop rather than guess when upstream Trace IDs, dependency links, or Boundary scope are
    ambiguous.
 

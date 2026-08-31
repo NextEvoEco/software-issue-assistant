@@ -2,7 +2,7 @@
 id: srs-software-issue-assistant-product-baseline
 document: Software Requirements Specification
 version: 0.1.0
-status: draft
+status: confirmed
 requirements_baseline: srs
 author: human user
 generate: AI Model

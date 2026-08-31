@@ -72,8 +72,9 @@ Check all of the following:
 - any changed Objective is checked for impact on all six specification Boundaries and linked
   downstream artifacts.
 
-Do not mark the Objective `confirmed` without explicit human confirmation. Do not silently
-rewrite the linked Goal or Intent during review.
+When the review result is `approved`, set the Objective `status` to `confirmed`; the approved
+review is the confirmation action for the target artifact. Do not silently rewrite the linked
+Goal or Intent during review.
 
 ## 4. Review Result
 
@@ -95,7 +96,9 @@ such as `REVIEW-OBJECTIVE-001`.
 2. Load the target, template, role, linked artifacts, interview record, and applicable design
    or engineering references before reporting findings.
 3. Preserve existing metadata and references when proposing an adjustment.
-4. By default, do not modify files; return findings and a proposed patch or content change.
+4. By default, do not modify files except setting the selected Objective status to `confirmed`
+   when the review result is `approved`; return findings and a proposed patch or content
+   change for any other adjustment.
 5. With `--apply`, modify only the selected Objective and preserve its artifact identity. Never
    create or modify Goal, Intent, task, Boundary, specification, source, test, or evidence
    files.
@@ -107,7 +110,7 @@ such as `REVIEW-OBJECTIVE-001`.
 | ------------------ | ------------------------------------------------------------------------------------------ |
 | Review report      | Markdown report written to `docs/reports/review/` using `.adc/templates/reports/review.md` |
 | Review result      | Overall status, findings, traceability impact, and proposed or applied changes             |
-| Objective artifact | Updated only when `--apply` is explicitly provided                                         |
+| Objective artifact | Status updated to `confirmed` when approved; other changes require `--apply`               |
 
 The handoff is to Objective confirmation, `/adc-plan srs`, or direct generation after all
 blocking findings are resolved.
