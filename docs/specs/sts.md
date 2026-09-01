@@ -1,7 +1,7 @@
 ---
 id: sts-software-issue-assistant-product-baseline
 document: Software Test Specification
-version: 0.1.1
+version: 0.2.0
 status: confirmed
 requirements_baseline: docs/specs/srs.md
 author: human user
@@ -19,12 +19,26 @@ refs:
     - docs/specs/cas.md
     - docs/specs/cis.md
     - docs/specs/css.md
+    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/sts-b01-llm-connection-model-configuration.md
   primary: docs/specs/srs.md
   related:
     - docs/workflow/interviews/sds-i00-software-issue-assistant-product-baseline.md
     - docs/workflow/interviews/cas-i00-software-issue-assistant-product-baseline.md
     - docs/workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md
     - docs/workflow/interviews/css-i00-software-issue-assistant-product-baseline.md
+    - docs/workflow/interviews/sds-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/cis-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/css-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/sts-i01-llm-connection-model-configuration.md
+    - docs/design/llm_settings.html
+    - docs/design/zh-tw/llm_settings.html
 trace_ids:
   - STS-TC-UNIT-001
   - STS-TC-UNIT-002
@@ -32,6 +46,9 @@ trace_ids:
   - STS-TC-UNIT-004
   - STS-TC-UNIT-005
   - STS-TC-UNIT-006
+  - STS-TC-UNIT-007
+  - STS-TC-UNIT-008
+  - STS-TC-UNIT-009
   - STS-TC-INT-001
   - STS-TC-INT-002
   - STS-TC-INT-003
@@ -40,14 +57,19 @@ trace_ids:
   - STS-TC-INT-006
   - STS-TC-INT-007
   - STS-TC-INT-008
+  - STS-TC-INT-009
+  - STS-TC-INT-010
+  - STS-TC-INT-011
   - STS-TC-E2E-001
   - STS-TC-E2E-002
   - STS-TC-E2E-003
   - STS-TC-E2E-004
   - STS-TC-E2E-005
   - STS-TC-E2E-006
+  - STS-TC-E2E-007
+  - STS-TC-E2E-008
 created: 2026-08-27
-updated: 2026-08-27
+updated: 2026-08-31
 ---
 
 # Software Test Specification（STS）
@@ -65,6 +87,7 @@ updated: 2026-08-27
 | ----- | ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0.1.0 | 2026-08-27 | AI Model | 依據 SRS、SDS、CAS、CIS、CSS 產生初版 STS。                                                                                                                                                                                                                                                  |
 | 0.1.1 | 2026-08-27 | AI Model | 依據 `sts-i00-software-issue-assistant-product-baseline` interview 的確認結果：為 `CON-UI-001`、`NFR-PERF-001`、`CAS-CON-004` 補上既有 test case 的 trace；新增 `STS-TC-INT-007`、`STS-TC-INT-008` 涵蓋自主託管邊界與分層架構/API-data 基礎；在 Appendix A.3 補上 `NFR-MAINT-001` 例外說明。 |
+| 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/sts-b01-llm-connection-model-configuration.md` 與已 confirmed 的 `srs-b01`/`sds-b01`/`cas-b01`/`cis-b01`/`css-b01`，新增 LLM Provider and Model Configuration 測試規格：`STS-TC-UNIT-007`–`009`、`STS-TC-INT-009`–`011`、`STS-TC-E2E-007`–`008`；並延伸既有 `STS-TC-INT-007` 涵蓋多 provider family。既有 `sts-b00` 範圍內容與 Trace ID 保持不變。 |
 
 ---
 
@@ -76,7 +99,7 @@ updated: 2026-08-27
 
 ### 1.2 範圍
 
-本 STS 覆蓋 Auth、Settings、Files、Search、Feedback、UI state、traceability、retention、adapter boundary 與 planned structure。它不產生 executable tests，不指定 test framework，不執行測試，也不檢查尚不存在的 source code。
+本 STS 覆蓋 Auth、Settings、Files、Search、Feedback、LLM Provider/Model Configuration、UI state、traceability、retention、adapter boundary 與 planned structure。它不產生 executable tests，不指定 test framework，不執行測試，也不檢查尚不存在的 source code。
 
 ### 1.3 定義、縮寫與術語
 
@@ -97,6 +120,9 @@ updated: 2026-08-27
 * `docs/specs/cas.md`
 * `docs/specs/cis.md`
 * `docs/specs/css.md`
+* `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+* `docs/workflow/boundaries/sts-b01-llm-connection-model-configuration.md`
+* `docs/design/llm_settings.html`
 
 ### 1.5 文件概覽
 
@@ -121,6 +147,7 @@ updated: 2026-08-27
 * Files：upload queue、document type、supported formats、processing lifecycle、Problem Trace extraction、field coverage、soft deletion、retention/purge。
 * Search：clarification、retrieval、structured 15-field answer、confidence/similarity、inline trace、stateless backend conversation handling。
 * Feedback：rating conversion、tags/comments、AI self-evaluation、Chat History、New Issue enrichment、Feedback History。
+* LLM Provider/Model Configuration：admin-only provider/model 設定、generation/embedding model 分離、model list 管理、save/test-connection 分離、secret 保護、LLM-dependent workflow blocking、runtime connection state 可觀察性。
 * Cross-cutting：backend authorization、secret handling、traceability、RAG field consistency、accessibility、observability、adapter isolation。
 
 ### 2.3 Test Roles and Responsibilities
@@ -340,6 +367,103 @@ UNIT - 驗證 isolated feedback conversion 與 record state。
 
 ---
 
+#### STS-TC-UNIT-007
+
+**標題**
+LLM provider/model configuration 狀態模型規格
+
+**LAYER**
+UNIT - 驗證 isolated LLM 設定狀態模型。
+
+**描述**
+驗證 provider family 選擇（OpenAI、Claude、Ollama）、generation model 與 embedding model
+分離設定，以及 per-provider model list（static defaults、admin-maintained、provider
+discovery、Ollama local discovery 四種來源）可被正確表示為獨立設定狀態。
+
+**GIVEN / 前置條件**
+存在 mock provider family 選項、generation/embedding model 輸入，以及四種來源的 model
+list 項目。
+
+**WHEN / 測試動作**
+對 LLM 設定 structural operation 提供 provider/model 組合與 model list 來源輸入。
+
+**THEN / 預期結果**
+系統回傳正確的 provider/model 設定狀態，generation 與 embedding model 保持獨立欄位，
+model list 依來源正確分類且不重複。
+
+**TRACE**
+- SRS: `FR-LLM-001`, `FR-LLM-002`, `FR-LLM-003`, `FR-LLM-009`
+- SDS: `SDS-CMP-010`
+- CAS: `CAS-MOD-008`
+- CIS: `DC-LLM-001`
+- CSS: `CL-LLM-001`
+
+---
+
+#### STS-TC-UNIT-008
+
+**標題**
+Save/test-connection 分離與 secret 保護規格
+
+**LAYER**
+UNIT - 驗證 isolated save/test-connection 操作與 secret 保護規則。
+
+**描述**
+驗證 save configuration 與 test connection 為兩個分離操作：save 不受連線成敗影響；test
+connection 結果只作為診斷性 test-connection state，不落為系統保存的 configure state；任何
+讀取路徑都不回傳 provider secret 明文。
+
+**GIVEN / 前置條件**
+存在 mock 已儲存設定、未儲存輸入、成功/失敗連線結果，以及 `.env` secret 值。
+
+**WHEN / 測試動作**
+分別觸發 save configuration（連線可用/不可用兩種情境）與 test connection（對目前輸入或
+已儲存設定）。
+
+**THEN / 預期結果**
+Save 操作在連線不可用時仍成功；test connection 結果不影響已保存的 configure state；任何
+回傳結果都不包含 secret 明文。
+
+**TRACE**
+- SRS: `FR-LLM-004`, `FR-LLM-005`, `FR-LLM-006`, `NFR-LLM-001`
+- SDS: `SDS-FLOW-006`
+- CAS: `CAS-INT-005`, `CAS-CON-006`
+- CIS: `DC-LLM-002`
+- CSS: `CL-LLM-001`, `FN-LLM-001`, `FN-LLM-002`
+
+---
+
+#### STS-TC-UNIT-009
+
+**標題**
+LLM runtime connection state 記錄規格
+
+**LAYER**
+UNIT - 驗證 isolated runtime connection state 記錄行為。
+
+**描述**
+驗證實際 runtime 呼叫 active LLM provider 的連線結果，能被正確記錄為 runtime connection
+state，與 test connection 的診斷結果分開，且不包含 secret 明文。
+
+**GIVEN / 前置條件**
+存在 mock runtime 呼叫結果（成功、失敗、逾時），與獨立的 test connection 診斷結果。
+
+**WHEN / 測試動作**
+對 connection monitor structural operation 提供不同 runtime 呼叫結果。
+
+**THEN / 預期結果**
+系統記錄對應的 runtime connection state，且與 test connection 結果保持獨立、不互相覆蓋；
+記錄內容不含 secret 明文。
+
+**TRACE**
+- SRS: `FR-LLM-007`, `NFR-LLM-001`
+- SDS: `SDS-OPS-003`
+- CAS: `CAS-ASSURE-001`
+- CIS: `DC-LLM-003`
+- CSS: `CL-LLM-002`
+
+---
+
 ### 3.2 Integration Test Suite
 
 > Integration tests 驗證 components、services、adapters 與 data flow 的互動。測試仍不指定 framework 或 executable code。
@@ -527,10 +651,10 @@ Audit logs 在 retention 到期後可 purge；deleted file 在 30 天內 recover
 INTEGRATION - 驗證 self-hosted、local-first 基礎設施邊界的整合。
 
 **描述**
-驗證核心 state（結構化資料、檔案內容、向量索引）維持 local-first，僅透過明確 adapter 邊界與 OpenAI API、SMTP 等 external service 互動，且不引入 Redis、SSR-first frontend 或 mandatory third-party mail SaaS 等未核准依賴。
+驗證核心 state（結構化資料、檔案內容、向量索引）維持 local-first，僅透過明確 adapter 邊界與可設定的 AI provider（OpenAI、Claude、Ollama）、SMTP 等 external service 互動，且不引入 Redis、SSR-first frontend 或 mandatory third-party mail SaaS 等未核准依賴。
 
 **GIVEN / 前置條件**
-存在 SQLite-backed structured persistence boundary、local file storage boundary、ChromaDB-backed vector retrieval boundary，以及 OpenAI API adapter 與 SMTP adapter 的 test double。
+存在 SQLite-backed structured persistence boundary、local file storage boundary、ChromaDB-backed vector retrieval boundary，以及可設定的 AI provider adapter（OpenAI、Claude、Ollama）與 SMTP adapter 的 test double。
 
 **WHEN / 測試動作**
 針對 structured data、file storage、vector retrieval 執行 read/write 操作，並透過 adapter 邊界觸發 AI 與 mail 相關操作。
@@ -539,7 +663,7 @@ INTEGRATION - 驗證 self-hosted、local-first 基礎設施邊界的整合。
 結構化資料、檔案內容與向量索引皆可在 local boundary 內觀察到一致狀態；AI 與 mail 互動只透過對應 adapter 進行，且系統不依賴任何未核准的 external infrastructure（如 Redis session store 或 mandatory mail SaaS）。
 
 **TRACE**
-- SRS: `NFR-PORT-001`, `CON-STACK-001`
+- SRS: `NFR-PORT-001`, `CON-STACK-001`, `CON-LLM-001`
 - SDS: `SDS-DES-002`, `SDS-OPS-001`
 - CAS: `CAS-ARCH-001`, `CAS-CON-001`
 - CIS: `DC-FOUND-002`
@@ -573,6 +697,104 @@ INTEGRATION - 驗證 UI/API/domain/persistence/adapter 分層 dependency directi
 - CAS: `CAS-ARCH-002`, `CAS-ARCH-003`
 - CIS: `DC-FOUND-001`
 - CSS: `PK-BE-001`, `PK-BE-002`, `PK-BE-003`, `PK-BE-004`
+
+---
+
+#### STS-TC-INT-009
+
+**標題**
+LLM admin configuration adapter integration 規格
+
+**LAYER**
+INTEGRATION - 驗證 LLM 設定 service、admin configuration adapter、authorization interaction。
+
+**描述**
+驗證 admin-only 授權、LLM provider/model 設定讀寫，以及 save configuration 與 test
+connection 分離操作，能透過 LLM admin configuration adapter boundary 整合。
+
+**GIVEN / 前置條件**
+存在 admin/user contexts、LLM 設定 adapter boundary、`.env` secret 讀取 test double，與
+成功/失敗連線的 provider client test double。
+
+**WHEN / 測試動作**
+以 admin 與 non-admin context 分別嘗試讀寫 LLM 設定，並執行 save 與 test connection。
+
+**THEN / 預期結果**
+Non-admin 請求回傳 403/forbidden outcome；admin 請求成功讀寫設定；save 與 test connection
+結果分別可觀察，且皆不回傳 secret 明文。
+
+**TRACE**
+- SRS: `FR-LLM-001`, `FR-LLM-004`, `FR-LLM-005`
+- SDS: `SDS-INT-005`
+- CAS: `CAS-INT-005`, `CAS-CON-006`
+- CIS: `DC-LLM-001`, `DC-LLM-002`
+- CSS: `CL-LLM-001`, `PK-BE-003`, `PK-BE-004`
+
+---
+
+#### STS-TC-INT-010
+
+**標題**
+LLM-dependent workflow blocking integration 規格
+
+**LAYER**
+INTEGRATION - 驗證 LLM 設定狀態與 upload/search workflow 的 blocking 整合。
+
+**描述**
+驗證無有效 LLM configuration（active provider/model 未設定、`.env` secret 不可讀取，或最近
+一次 runtime connection state 失敗）時，upload 與 search 等 LLM-dependent workflows 整體
+進入 blocked 狀態；恢復有效設定後，這些 workflows 可重新使用。
+
+**GIVEN / 前置條件**
+存在有效與無效兩種 LLM configuration 狀態組合，以及 upload、search API boundary。
+
+**WHEN / 測試動作**
+在無效 LLM configuration 狀態下嘗試 upload 與 search；恢復有效狀態後重試。
+
+**THEN / 預期結果**
+無效狀態下 upload 與 search 回傳一致的 blocked outcome 與原因；恢復有效狀態後，兩者皆可
+正常執行，判定邏輯來源一致（不各自重複實作）。
+
+**TRACE**
+- SRS: `FR-LLM-008`, `BA-LLM-001`
+- SDS: `SDS-FLOW-007`
+- CAS: `CAS-CON-007`
+- CIS: `DC-LLM-002`
+- CSS: `CL-LLM-001`
+
+---
+
+#### STS-TC-INT-011
+
+**標題**
+LLM runtime connection state 可觀察性 integration 規格
+
+**LAYER**
+INTEGRATION - 驗證 runtime AI adapter 呼叫與 connection monitor 的整合。
+
+**描述**
+驗證實際 runtime 呼叫 active LLM provider（upload extraction、search answer generation、
+embedding、AI self-evaluation）時的連線結果，能透過 connection monitor 記錄，並與 test
+connection 的診斷結果分開觀察。
+
+**GIVEN / 前置條件**
+存在 runtime AI adapter test double（成功/失敗/逾時結果）與獨立的 test connection 診斷
+結果。
+
+**WHEN / 測試動作**
+觸發 upload extraction、search answer generation 等 runtime AI 呼叫，並個別執行 test
+connection。
+
+**THEN / 預期結果**
+每次 runtime 呼叫的連線結果都被記錄為可觀察的 runtime connection state，與 test
+connection 結果分開呈現，且不包含 secret 明文。
+
+**TRACE**
+- SRS: `FR-LLM-007`, `NFR-LLM-001`
+- SDS: `SDS-OPS-003`
+- CAS: `CAS-ASSURE-001`
+- CIS: `DC-LLM-003`
+- CSS: `CL-LLM-002`
 
 ---
 
@@ -751,6 +973,72 @@ Submit 在 rating 前 disabled；rating 轉為 10-point scale；self-evaluation 
 - CAS: `CAS-MOD-007`, `CAS-INT-002`, `CAS-INT-004`
 - CIS: `DC-FEEDBACK-001`, `DC-FEEDBACK-002`, `DC-UI-001`
 - CSS: `PK-FE-002`, `CL-FEEDBACK-001`, `FN-FEEDBACK-001`
+
+---
+
+#### STS-TC-E2E-007
+
+**標題**
+Admin LLM settings 完整操作 workflow
+
+**LAYER**
+E2E - 驗證 admin-only LLM provider/model 設定完整使用者流程。
+
+**描述**
+驗證 admin 可進入 LLM settings 畫面（`docs/design/llm_settings.html`）、選擇 provider
+family 與 model、分別設定 generation 與 embedding model、管理 model list、儲存設定，並
+執行 test connection 查看診斷結果。
+
+**GIVEN / 前置條件**
+存在 admin account 與 LLM settings UI。
+
+**WHEN / 測試動作**
+Admin login 後進入 LLM settings，選擇 provider/model、編輯 model list、儲存設定，並執行
+test connection（連線可用與不可用兩種情境）。
+
+**THEN / 預期結果**
+一般 user 無法看到或存取此畫面；admin 可見 provider/model 選項與 model list 管理介面；
+save 成功即使 test connection 失敗；test connection 結果以獨立診斷狀態呈現，且不顯示
+secret 明文。
+
+**TRACE**
+- SRS: `FR-LLM-001`, `FR-LLM-002`, `FR-LLM-003`, `FR-LLM-004`, `FR-LLM-005`, `FR-LLM-006`, `FR-LLM-009`, `FR-UI-001`
+- SDS: `SDS-CMP-010`, `SDS-FLOW-006`
+- CAS: `CAS-MOD-008`
+- CIS: `DC-LLM-001`, `DC-LLM-002`
+- CSS: `PK-FE-002`, `CL-LLM-001`
+
+---
+
+#### STS-TC-E2E-008
+
+**標題**
+無有效 LLM 設定時的 blocked workflow 體驗
+
+**LAYER**
+E2E - 驗證使用者端 LLM-dependent workflow blocked/unblocked 體驗。
+
+**描述**
+驗證一般 user 在系統無有效 LLM configuration 時，嘗試 upload 或 search 會看到清楚的
+blocked 狀態與原因（例如聯繫 admin）；admin 修正設定後，這些 workflow 恢復可用。
+
+**GIVEN / 前置條件**
+存在 authenticated user、file upload UI、search UI，以及可由 admin 切換的有效/無效 LLM
+configuration 狀態。
+
+**WHEN / 測試動作**
+在無效 LLM configuration 狀態下嘗試 upload 與 search；admin 修正設定後，user 重新嘗試。
+
+**THEN / 預期結果**
+Blocked 狀態顯示清楚原因與後續動作指引，而非讓使用者進入功能後才失敗；設定恢復有效後，
+upload 與 search 可正常使用。
+
+**TRACE**
+- SRS: `FR-LLM-008`, `BA-LLM-001`, `FR-UI-001`
+- SDS: `SDS-FLOW-007`
+- CAS: `CAS-CON-007`
+- CIS: `DC-LLM-002`
+- CSS: `PK-FE-002`
 
 ---
 

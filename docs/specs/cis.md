@@ -1,7 +1,7 @@
 ---
 id: cis-software-issue-assistant-product-baseline
 document: Conceptual Implementation Specification
-version: 0.1.1
+version: 0.2.0
 status: confirmed
 requirements_baseline: srs
 author: human user
@@ -15,11 +15,18 @@ refs:
   upstream:
     - docs/specs/sds.md
     - docs/specs/cas.md
+    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md
   primary: docs/specs/sds.md
   related:
     - docs/specs/srs.md
     - docs/workflow/interviews/sds-i00-software-issue-assistant-product-baseline.md
     - docs/workflow/interviews/cas-i00-software-issue-assistant-product-baseline.md
+    - docs/workflow/interviews/sds-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/cis-i01-llm-connection-model-configuration.md
 trace_ids:
   - DC-FOUND-001
   - DC-FOUND-002
@@ -34,8 +41,11 @@ trace_ids:
   - DC-FEEDBACK-002
   - DC-UI-001
   - DC-OPS-001
+  - DC-LLM-001
+  - DC-LLM-002
+  - DC-LLM-003
 created: 2026-08-27
-updated: 2026-08-27
+updated: 2026-08-31
 ---
 
 # Conceptual Implementation Specification（CIS）
@@ -62,6 +72,7 @@ updated: 2026-08-27
 | ----- | ---------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0.1.0 | 2026-08-27 | AI Model | 依據 `docs/specs/sds.md` 與 `docs/specs/cas.md` 產生初版 CIS。                                                                                                                                             |
 | 0.1.1 | 2026-08-27 | AI Model | 依據 `cis-i00-software-issue-assistant-product-baseline` interview 的確認缺口，新增 `DC-SETTINGS-001`，補齊 Settings 功能區的 conceptual implementation guidance；同步更新 Boundary 範圍與預期 Trace IDs。 |
+| 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md` 與已 confirmed 的 `sds-b01`/`cas-b01`，新增 LLM Provider and Model Configuration conceptual guidance：`DC-LLM-001`、`DC-LLM-002`、`DC-LLM-003`；並延伸既有 `DC-FOUND-002`、`DC-AUTH-001`、`DC-OPS-001` 涵蓋多 provider family 情境。既有 `cis-b00` 範圍內容與 Trace ID 保持不變。 |
 
 ---
 
@@ -73,7 +84,7 @@ updated: 2026-08-27
 
 ### 1.2 範圍
 
-本 CIS 涵蓋 foundation、identity/access、settings、file/evidence、search/answer、feedback/enrichment、UI/state 與 operations。每個 guidance item 以 `DC-*` ID 表示，並 trace 到 SDS 與/或 CAS items。
+本 CIS 涵蓋 foundation、identity/access、settings、file/evidence、search/answer、feedback/enrichment、LLM provider/model configuration、UI/state 與 operations。每個 guidance item 以 `DC-*` ID 表示，並 trace 到 SDS 與/或 CAS items。
 
 ### 1.3 定義、縮寫與術語
 
@@ -94,6 +105,10 @@ updated: 2026-08-27
 * `docs/specs/srs.md`
 * `docs/workflow/interviews/sds-i00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/interviews/cas-i00-software-issue-assistant-product-baseline.md`
+* `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+* `docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md`
+* `docs/workflow/interviews/sds-i01-llm-connection-model-configuration.md`
+* `docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md`
 
 ### 1.5 文件概覽
 
@@ -158,22 +173,22 @@ Frontend 經 API contract 與 backend 互動；backend 經 adapters 與 storage�
 保留 self-hosted local-first implementation interpretation
 
 **描述**
-Implementation 應把 SQLite、ChromaDB、local file storage、JWT、OpenAI API adapter 與 SMTP adapter 視為 confirmed architecture boundaries。所有 infrastructure interaction 都應經 explicit boundary，而不是散落在 feature implementation 中。
+Implementation 應把 SQLite、ChromaDB、local file storage、JWT、可設定的 AI provider adapter（OpenAI、Claude、Ollama）與 SMTP adapter 視為 confirmed architecture boundaries。所有 infrastructure interaction 都應經 explicit boundary，而不是散落在 feature implementation 中。
 
 **IMPLEMENTATION APPROACH**
-把 local persistence、vector retrieval、AI provider 與 SMTP delivery 分別視為 replaceable conceptual adapters；domain workflows 只依賴 adapter outcomes 與 domain records。
+把 local persistence、vector retrieval、AI provider 與 SMTP delivery 分別視為 replaceable conceptual adapters；domain workflows 只依賴 adapter outcomes 與 domain records。AI provider adapter 進一步區分 admin-time configuration（見 `DC-LLM-001`）與 runtime invocation 兩種概念性介面，兩者共用底層 provider client 但契約與呼叫時機不同。
 
 **DESIGN-TO-ARCHITECTURE MAPPING**
 SDS self-hosted boundary 對應 CAS stack/storage constraints；CIS 解釋為 local-first infrastructure adapter strategy。
 
 **TECHNICAL CONSIDERATIONS**
-不得因 implementation convenience 引入 Redis、mandatory mail SaaS、SSR-first frontend 或未核准 backend runtime。
+不得因 implementation convenience 引入 Redis、mandatory mail SaaS、SSR-first frontend 或未核准 backend runtime。AI provider adapter 的具體 provider family 選擇（OpenAI/Claude/Ollama）由 admin 設定驅動，不得寫死於 domain workflow 中。
 
 **INTEGRATION PATTERNS**
 Domain workflow -> adapter contract -> infrastructure/service outcome -> domain/UI state。
 
 **TRACE**
-- SRS: `CON-STACK-001`, `NFR-PORT-001`
+- SRS: `CON-STACK-001`, `NFR-PORT-001`, `CON-LLM-001`
 - SDS: `SDS-DES-002`, `SDS-OPS-001`
 - CAS: `CAS-CON-001`, `CAS-CON-002`, `CAS-INT-002`, `CAS-INT-003`
 
@@ -194,13 +209,13 @@ Login flow 產生 session state；API/application service boundary 每次 reques
 SDS identity/session 與 authorization components 對應 CAS identity/account/audit module、backend API module 與 security constraint。
 
 **TECHNICAL CONSIDERATIONS**
-Password handling 與 SMTP secrets 不得由 UI 或 unrelated feature modules 直接處理。Locked/inactive state 必須在 login 與 protected access behavior 中保持一致。
+Password handling、SMTP secrets 與 LLM provider secrets 不得由 UI 或 unrelated feature modules 直接處理；任何讀取路徑都不得回傳或記錄這些 secret 明文。Locked/inactive state 必須在 login 與 protected access behavior 中保持一致。
 
 **INTEGRATION PATTERNS**
 UI auth screen -> API auth contract -> identity service -> audit event -> session/locked/forbidden UI state。
 
 **TRACE**
-- SRS: `FR-AUTH-001`, `FR-AUTH-003`, `FR-AUTH-004`, `FR-AUTH-011`, `NFR-SEC-001`
+- SRS: `FR-AUTH-001`, `FR-AUTH-003`, `FR-AUTH-004`, `FR-AUTH-011`, `NFR-SEC-001`, `NFR-LLM-001`
 - SDS: `SDS-CMP-001`, `SDS-CMP-002`, `SDS-FLOW-001`, `SDS-XCUT-001`
 - CAS: `CAS-MOD-003`, `CAS-MOD-004`, `CAS-CON-003`, `CAS-INT-001`
 
@@ -455,7 +470,7 @@ Feature UI state -> API client contract -> domain outcome -> accessible UI rende
 Operational observability 與 implementation evidence gap 的概念實作
 
 **描述**
-Implementation 應把 long-running operations、audit events、file lifecycle states、AI/self-evaluation state、retention eligibility 與 purge outcomes 視為 observable lifecycle states。由於目前 source layout、manifests、routes、schemas 與 test commands 尚未存在，這些項目在 CSS/source 階段必須以 `Pending implementation` 方式驗證。
+Implementation 應把 long-running operations、audit events、file lifecycle states、AI/self-evaluation state、retention eligibility、purge outcomes 與 LLM runtime connection state（見 `DC-LLM-003`）視為 observable lifecycle states。由於目前 source layout、manifests、routes、schemas 與 test commands 尚未存在，這些項目在 CSS/source 階段必須以 `Pending implementation` 方式驗證。
 
 **IMPLEMENTATION APPROACH**
 每個 lifecycle domain 應有可觀察 status 與 failure outcome。後續 CSS/source work 應把 observability points 放入對應 boundary，而不是散落在 UI-only or ad hoc scripts。
@@ -470,6 +485,123 @@ CAS interview 已確認 implementation evidence gap 是 non-blocking scaffold ga
 Domain lifecycle event -> observable state/audit/record -> UI or admin/operational surface -> future verification evidence。
 
 **TRACE**
-- SRS: `NFR-PERF-001`, `NFR-REL-001`, `NFR-MAINT-001`
-- SDS: `SDS-OPS-002`, `SDS-ERR-001`, `SDS-FLOW-005`
+- SRS: `NFR-PERF-001`, `NFR-REL-001`, `NFR-MAINT-001`, `NFR-LLM-001`
+- SDS: `SDS-OPS-002`, `SDS-ERR-001`, `SDS-FLOW-005`, `SDS-OPS-003`
 - CAS: `CAS-ASSURE-001`, `CAS-CON-005`
+
+---
+
+> 以下三個 guidance items 說明如何在 `CAS-MOD-008`/`CAS-INT-005` 架構護欄內實作
+> `SDS-CMP-010`/`SDS-INT-005` 描述的 admin-only LLM provider/model configuration abstract
+> design，並將其與既有 runtime AI adapter guidance（`DC-SEARCH-002`、`DC-FEEDBACK-001` 所
+> 依賴的 `CAS-INT-002`）保持分開。
+
+#### DC-LLM-001
+
+**標題**
+LLM provider/model configuration 的概念實作
+
+**描述**
+LLM 設定 implementation 應把 admin-only 全域 provider/model 設定視為獨立於一般 account/
+session 資料的 conceptual lifecycle：provider family 選擇（OpenAI、Claude、Ollama）、
+generation model 與 embedding model 分離設定、per-provider model list / allowlist 管理，
+以及 `.env` secret 讀取（不回傳明文）。此 guidance 對應獨立的 `CAS-MOD-008` module 與
+`CAS-INT-005` adapter，不與既有 runtime AI adapter guidance（`DC-SEARCH-002`、
+`DC-FEEDBACK-001`）合併。
+
+**IMPLEMENTATION APPROACH**
+LLM 設定 feature module 概念上先通過 admin 權限驗證（比照 `DC-AUTH-001` 的 authorization
+pattern），再透過 `CAS-INT-005` 描述的 admin configuration adapter 讀寫設定；model list 的
+四種來源（static defaults、admin-maintained、provider discovery、Ollama local discovery）
+概念上視為同一個 model list 抽象的不同 populate 策略。
+
+**DESIGN-TO-ARCHITECTURE MAPPING**
+SDS `SDS-CMP-010`（LLM provider/model configuration component）與 `SDS-INT-005`（admin
+configuration adapter interface）對應 CAS `CAS-MOD-008`（module boundary）與 `CAS-INT-005`
+（adapter contract）。
+
+**TECHNICAL CONSIDERATIONS**
+Model list 儲存 schema、provider client 實作與 endpoint path 留給 CSS/source 階段；本
+guidance 只定義概念性的資料形態與依賴方向，不得預先決定 schema。
+
+**INTEGRATION PATTERNS**
+LLM settings UI -> protected API（admin-only）-> LLM admin configuration adapter -> 設定
+持久化/model list -> 設定畫面 success/failure UI state。
+
+**TRACE**
+- SRS: `FR-LLM-001`, `FR-LLM-002`, `FR-LLM-003`, `FR-LLM-004`, `FR-LLM-009`
+- SDS: `SDS-CMP-010`, `SDS-INT-005`
+- CAS: `CAS-MOD-008`, `CAS-INT-005`, `CAS-CON-006`
+
+---
+
+#### DC-LLM-002
+
+**標題**
+Save/test-connection 分離與 LLM-dependent workflow blocking 的概念實作
+
+**描述**
+LLM 設定 implementation 應把「儲存設定」與「測試連線」視為兩個分離操作：即使目前無法連線
+到 provider，admin 仍可儲存 configuration；test connection 結果只作為診斷性狀態，系統不
+保存「configuration 是否已驗證」這個狀態。同時，implementation 應把 LLM-dependent
+workflow 的 blocked/unblocked 判定（active provider/model 是否已設定、`.env` secret 是否
+可讀取、最近一次 runtime connection state 是否成功）視為一個橫跨 file ingestion
+（`DC-FILE-001`）與 consultation（`DC-SEARCH-001`）module 共用的架構級判定來源，而非各自
+重複實作。這兩個概念在實作上高度相關（都描述「這組 LLM 設定是否可用」），CIS 層維持合併
+為單一 guidance item（訪談 `cis-i01` 已確認，不比照 SDS/CAS 層拆分成獨立 Trace ID）。
+
+**IMPLEMENTATION APPROACH**
+Save configuration 與 test connection 概念上是兩個獨立 API 操作，互不阻塞彼此的成功路徑。
+Blocking 判定邏輯概念上放在一個共用的判定來源，由 `DC-FILE-001`/`DC-SEARCH-001` 在進入
+LLM-dependent 行為前查詢，而不是各自維護判定副本。
+
+**DESIGN-TO-ARCHITECTURE MAPPING**
+SDS `SDS-FLOW-006`（save/test-connection flow）與 `SDS-FLOW-007`（blocked/unblocked flow）
+對應 CAS `CAS-CON-007`（blocking architectural constraint）。
+
+**TECHNICAL CONSIDERATIONS**
+判定邏輯不得只依賴 test connection 的歷史結果；必須同時考量 active provider/model 設定與
+secret 可讀性。Blocked 狀態顯示的原因與後續動作留給 UI/CSS 階段定義。
+
+**INTEGRATION PATTERNS**
+LLM settings UI -> save 操作 / test connection 操作（分離）-> 設定持久化 + 診斷狀態；
+Upload/Search UI -> 共用 blocking 判定來源 -> blocked/unblocked UI state。
+
+**TRACE**
+- SRS: `FR-LLM-005`, `FR-LLM-006`, `FR-LLM-008`, `BA-LLM-001`
+- SDS: `SDS-FLOW-006`, `SDS-FLOW-007`
+- CAS: `CAS-CON-007`
+
+---
+
+#### DC-LLM-003
+
+**標題**
+LLM runtime connection state 可觀察性的概念實作
+
+**描述**
+Implementation 應把實際 runtime 呼叫 active LLM provider（upload extraction、search
+answer generation、embedding、AI self-evaluation）時的連線結果，記錄為可觀察的 runtime
+connection state log，與 test connection 的診斷結果分開。此 log 是 `DC-LLM-002` blocking
+判定的依據之一。
+
+**IMPLEMENTATION APPROACH**
+每次 runtime AI adapter 呼叫（`DC-SEARCH-002`/`DC-FEEDBACK-001` 所描述的呼叫路徑）概念上
+應回報連線結果給共用的 runtime connection state 記錄；此記錄不得包含 provider secret 明文。
+
+**DESIGN-TO-ARCHITECTURE MAPPING**
+SDS `SDS-OPS-003`（LLM runtime connection observability）對應 CAS `CAS-ASSURE-001`（延伸
+部分：LLM adapter 隔離與 blocking 邏輯可驗證性）。
+
+**TECHNICAL CONSIDERATIONS**
+與 `DC-OPS-001` 相同，具體 log schema 與保留政策留給 CSS/source 階段；目前只能定義
+「必須可觀察」的概念性需求，不得聲稱已實作。
+
+**INTEGRATION PATTERNS**
+Runtime AI adapter 呼叫結果 -> runtime connection state 記錄 -> `DC-LLM-002` blocking 判定
+來源 / 未來 operational 監控介面。
+
+**TRACE**
+- SRS: `FR-LLM-007`, `NFR-LLM-001`
+- SDS: `SDS-OPS-003`
+- CAS: `CAS-ASSURE-001`

@@ -1,7 +1,7 @@
 ---
 id: css-software-issue-assistant-product-baseline
 document: Coding Structure Specification
-version: 0.1.1
+version: 0.2.0
 status: confirmed
 requirements_baseline: srs
 author: human user
@@ -15,12 +15,19 @@ refs:
   upstream:
     - docs/specs/cas.md
     - docs/specs/cis.md
+    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md
+    - docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md
   primary: docs/specs/cis.md
   related:
     - docs/specs/srs.md
     - docs/specs/sds.md
     - docs/workflow/interviews/cas-i00-software-issue-assistant-product-baseline.md
     - docs/workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md
+    - docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/cis-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/css-i01-llm-connection-model-configuration.md
 trace_ids:
   - PK-FE-001
   - PK-FE-002
@@ -32,10 +39,14 @@ trace_ids:
   - CL-FILES-001
   - CL-SEARCH-001
   - CL-FEEDBACK-001
+  - CL-LLM-001
+  - CL-LLM-002
   - FN-AUTH-001
   - FN-FILES-001
   - FN-SEARCH-001
   - FN-FEEDBACK-001
+  - FN-LLM-001
+  - FN-LLM-002
   - FL-FE-001
   - FL-FE-002
   - FL-BE-001
@@ -43,7 +54,7 @@ trace_ids:
   - FL-BE-003
   - FL-BE-004
 created: 2026-08-27
-updated: 2026-08-27
+updated: 2026-08-31
 ---
 
 # Coding Structure Specification（CSS）
@@ -61,6 +72,7 @@ updated: 2026-08-27
 | ----- | ---------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0.1.0 | 2026-08-27 | AI Model | 依據 `docs/specs/cas.md` 與 `docs/specs/cis.md` 產生初版 CSS。                                                                                                                                                                                                                   |
 | 0.1.1 | 2026-08-27 | AI Model | 依據 `css-i00-software-issue-assistant-product-baseline` interview 的確認結果，將 `CAS-ARCH-001`、`CAS-ARCH-003`、`CAS-CON-001`、`CAS-ASSURE-001` 這 4 個先前未被引用的全域 CAS 約束，補上 trace 到既有 `PK-FE-001`、`PK-BE-001`、`FL-BE-002` 項目，避免上游變更時遺漏下游影響。 |
+| 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md` 與已 confirmed 的 `cas-b01`/`cis-b01`，新增 LLM Provider and Model Configuration 結構藍圖：`CL-LLM-001`（LLMConfigurationService）、`CL-LLM-002`（LLMConnectionMonitor）、`FN-LLM-001`（`save_llm_configuration`）、`FN-LLM-002`（`test_llm_connection`）；並延伸既有 `PK-BE-003`、`PK-BE-004`、`PK-FE-002`、`FL-BE-002`、`FL-BE-003`、`FL-BE-004`、`FL-FE-002` 涵蓋 LLM 設定情境。既有 `css-b00` 範圍內容與 Trace ID 保持不變。 |
 
 ---
 
@@ -92,6 +104,8 @@ updated: 2026-08-27
 * `docs/specs/cis.md`
 * `docs/specs/sds.md`
 * `docs/specs/srs.md`
+* `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+* `docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md`
 
 ### 1.5 文件概覽
 
@@ -163,11 +177,11 @@ Frontend application shell package
 Frontend feature packages
 
 **描述**
-`frontend/src/features/` owns feature-level UI structures for auth、settings、files、search、feedback、admin。每個 feature package owns screen-specific state、forms、view models 與 API client usage，但不得直接 access storage、SMTP、OpenAI API 或 vector index。
+`frontend/src/features/` owns feature-level UI structures for auth、settings、files、search、feedback、admin。每個 feature package owns screen-specific state、forms、view models 與 API client usage，但不得直接 access storage、SMTP、AI provider 或 vector index。既有 `admin/` substructure 涵蓋 LLM provider/model 設定畫面（LLM settings），不需另立 feature substructure。
 
 **TRACE**
 - CAS: `CAS-MOD-001`, `CAS-MOD-002`
-- CIS: `DC-AUTH-001`, `DC-SETTINGS-001`, `DC-FILE-001`, `DC-SEARCH-001`, `DC-FEEDBACK-001`, `DC-UI-001`
+- CIS: `DC-AUTH-001`, `DC-SETTINGS-001`, `DC-FILE-001`, `DC-SEARCH-001`, `DC-FEEDBACK-001`, `DC-UI-001`, `DC-LLM-001`
 
 ---
 
@@ -205,11 +219,11 @@ Backend domain package
 Backend service package
 
 **描述**
-`backend/app/services/` owns application service boundaries for auth/account、settings、file ingestion、search consultation、answer assembly、feedback/enrichment、audit 與 retention orchestration。Services depend on domain records and adapters, not on UI implementation.
+`backend/app/services/` owns application service boundaries for auth/account、settings、file ingestion、search consultation、answer assembly、feedback/enrichment、audit、retention orchestration，以及 admin-only LLM provider/model configuration（`CL-LLM-001`）與 runtime connection observability（`CL-LLM-002`）。Services depend on domain records and adapters, not on UI implementation.
 
 **TRACE**
-- CAS: `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`, `CAS-CON-004`
-- CIS: `DC-AUTH-001`, `DC-SETTINGS-001`, `DC-FILE-002`, `DC-SEARCH-001`, `DC-FEEDBACK-001`, `DC-OPS-001`
+- CAS: `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`, `CAS-CON-004`, `CAS-MOD-008`
+- CIS: `DC-AUTH-001`, `DC-SETTINGS-001`, `DC-FILE-002`, `DC-SEARCH-001`, `DC-FEEDBACK-001`, `DC-OPS-001`, `DC-LLM-001`, `DC-LLM-002`
 
 ---
 
@@ -219,11 +233,11 @@ Backend service package
 Backend adapter and persistence package
 
 **描述**
-`backend/app/adapters/` 與 `backend/app/persistence/` own infrastructure boundaries for SQLite、file storage、ChromaDB、OpenAI API、SMTP 與 secret-aware configuration access。Feature services interact through interfaces rather than provider-specific details.
+`backend/app/adapters/` 與 `backend/app/persistence/` own infrastructure boundaries for SQLite、file storage、ChromaDB、可設定的 AI provider adapter（OpenAI、Claude、Ollama）、SMTP 與 secret-aware configuration access。此外，本 package 也 own LLM admin configuration adapter（`CAS-INT-005`）——與既有 runtime AI provider adapter 分開的獨立 adapter boundary，負責 `.env` secret 讀取（不回傳明文）與 save/test-connection 分離操作。Feature services interact through interfaces rather than provider-specific details。
 
 **TRACE**
-- CAS: `CAS-CON-002`, `CAS-INT-002`, `CAS-INT-003`, `CAS-INT-004`
-- CIS: `DC-FOUND-002`, `DC-FILE-001`, `DC-SEARCH-002`, `DC-AUTH-002`
+- CAS: `CAS-CON-002`, `CAS-INT-002`, `CAS-INT-003`, `CAS-INT-004`, `CAS-INT-005`, `CAS-CON-006`
+- CIS: `DC-FOUND-002`, `DC-FILE-001`, `DC-SEARCH-002`, `DC-AUTH-002`, `DC-LLM-001`
 
 ---
 
@@ -309,6 +323,53 @@ FeedbackEnrichmentService
 
 ---
 
+#### CL-LLM-001
+
+**標題**
+LLMConfigurationService
+
+**描述**
+`LLMConfigurationService` represents the structural boundary for admin-only LLM provider/
+model configuration：provider family 選擇（OpenAI、Claude、Ollama）、generation/embedding
+model 分離設定、per-provider model list / allowlist 管理、`.env` secret 讀取，以及 save
+configuration 與 test connection 的分離操作。與 `CL-LLM-002`（唯讀觀察）責任分開（訪談
+`css-i01` 確認）。
+
+**責任**
+* Own LLM provider/model configuration structural state（不含 secret 明文）。
+* Coordinate save configuration 與 test connection 兩個分離操作。
+* Manage per-provider model list 的四種來源（static defaults、admin-maintained、provider
+  discovery、Ollama local discovery）。
+* Enforce admin-only access through the authorization boundary（`CL-AUTH-001`）。
+
+**TRACE**
+- CAS: `CAS-MOD-008`, `CAS-INT-005`, `CAS-CON-006`, `CAS-CON-007`
+- CIS: `DC-LLM-001`, `DC-LLM-002`
+
+---
+
+#### CL-LLM-002
+
+**標題**
+LLMConnectionMonitor
+
+**描述**
+`LLMConnectionMonitor` represents the structural boundary for runtime LLM connection state
+觀察：記錄實際 runtime 呼叫 active LLM provider（upload extraction、search answer
+generation、embedding、AI self-evaluation）時的連線結果，與 test connection 的診斷結果分開。
+此 monitor 是唯讀觀察角色，不修改 `CL-LLM-001` 擁有的 configuration state。
+
+**責任**
+* Own runtime connection state 的結構化記錄（不含 secret 明文）。
+* Provide connection state 給 blocked/unblocked 判定邏輯與未來 operational 監控介面使用。
+* Remain read-only with respect to LLM configuration state.
+
+**TRACE**
+- CAS: `CAS-ASSURE-001`
+- CIS: `DC-LLM-003`
+
+---
+
 ### 3.3 Functions
 
 #### FN-AUTH-001
@@ -379,6 +440,42 @@ Public service operation shape for creating feedback records, rating conversion 
 
 ---
 
+#### FN-LLM-001
+
+**標題**
+save_llm_configuration
+
+**描述**
+Public service operation shape for persisting admin-submitted LLM provider/model
+configuration, independent of test connection outcome.
+
+**SIGNATURE**
+`save_llm_configuration(configuration_input, admin_context) -> LLMConfigurationOutcome`
+
+**TRACE**
+- CAS: `CAS-MOD-008`, `CAS-INT-005`
+- CIS: `DC-LLM-001`, `DC-LLM-002`
+
+---
+
+#### FN-LLM-002
+
+**標題**
+test_llm_connection
+
+**描述**
+Public service operation shape for running a diagnostic connection test against current
+input or saved LLM provider configuration, without persisting a configure state.
+
+**SIGNATURE**
+`test_llm_connection(configuration_input_or_reference, admin_context) -> LLMConnectionTestOutcome`
+
+**TRACE**
+- CAS: `CAS-INT-005`, `CAS-CON-007`
+- CIS: `DC-LLM-002`
+
+---
+
 ### 3.4 Files
 
 #### FL-FE-001
@@ -401,11 +498,11 @@ Planned frontend app root for SPA composition, providers, routing, authenticated
 `frontend/src/features/`
 
 **描述**
-Planned frontend feature root with substructures for `auth/`, `settings/`, `files/`, `search/`, `feedback/`, and `admin/`. Each feature owns screen state and API client usage for its product capability.
+Planned frontend feature root with substructures for `auth/`, `settings/`, `files/`, `search/`, `feedback/`, and `admin/`. Each feature owns screen state and API client usage for its product capability. The existing `admin/` substructure covers LLM provider/model configuration (LLM settings screen); no new substructure is introduced.
 
 **TRACE**
 - CAS: `CAS-MOD-002`
-- CIS: `DC-AUTH-001`, `DC-SETTINGS-001`, `DC-FILE-001`, `DC-SEARCH-001`, `DC-FEEDBACK-001`
+- CIS: `DC-AUTH-001`, `DC-SETTINGS-001`, `DC-FILE-001`, `DC-SEARCH-001`, `DC-FEEDBACK-001`, `DC-LLM-001`
 
 ---
 
@@ -429,11 +526,11 @@ Planned backend API root for FastAPI route grouping, request/response binding, a
 `backend/app/domain/`
 
 **描述**
-Planned backend domain root for domain records, trace references, lifecycle states, value objects and domain result envelopes.
+Planned backend domain root for domain records, trace references, lifecycle states, value objects and domain result envelopes. This root also owns LLM provider/model configuration domain records and runtime connection state records (read-only from `CL-LLM-002`'s perspective).
 
 **TRACE**
-- CAS: `CAS-ARCH-002`, `CAS-ASSURE-001`, `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`
-- CIS: `DC-FOUND-001`, `DC-FILE-002`, `DC-OPS-001`
+- CAS: `CAS-ARCH-002`, `CAS-ASSURE-001`, `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`, `CAS-MOD-008`
+- CIS: `DC-FOUND-001`, `DC-FILE-002`, `DC-OPS-001`, `DC-LLM-003`
 
 ---
 
@@ -443,11 +540,11 @@ Planned backend domain root for domain records, trace references, lifecycle stat
 `backend/app/services/`
 
 **描述**
-Planned backend service root for auth/account, settings, file lifecycle, consultation, answer assembly, feedback/enrichment, audit and retention service boundaries.
+Planned backend service root for auth/account, settings, file lifecycle, consultation, answer assembly, feedback/enrichment, audit, retention, and LLM provider/model configuration (`CL-LLM-001`) and connection observability (`CL-LLM-002`) service boundaries.
 
 **TRACE**
-- CAS: `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`
-- CIS: `DC-AUTH-002`, `DC-SETTINGS-001`, `DC-FILE-001`, `DC-SEARCH-002`, `DC-FEEDBACK-002`
+- CAS: `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`, `CAS-MOD-008`
+- CIS: `DC-AUTH-002`, `DC-SETTINGS-001`, `DC-FILE-001`, `DC-SEARCH-002`, `DC-FEEDBACK-002`, `DC-LLM-001`, `DC-LLM-002`
 
 ---
 
@@ -457,8 +554,8 @@ Planned backend service root for auth/account, settings, file lifecycle, consult
 `backend/app/adapters/` and `backend/app/persistence/`
 
 **描述**
-Planned backend infrastructure roots for SQLite persistence, local file storage, ChromaDB retrieval, OpenAI API, SMTP and secret-aware configuration adapters.
+Planned backend infrastructure roots for SQLite persistence, local file storage, ChromaDB retrieval, a configurable AI provider adapter (OpenAI, Claude, Ollama), SMTP, and secret-aware configuration adapters — including the LLM admin configuration adapter (distinct from the runtime AI provider adapter) that backs `CL-LLM-001`.
 
 **TRACE**
-- CAS: `CAS-CON-002`, `CAS-INT-002`, `CAS-INT-003`, `CAS-INT-004`
-- CIS: `DC-FOUND-002`, `DC-FILE-001`, `DC-SEARCH-002`, `DC-AUTH-002`
+- CAS: `CAS-CON-002`, `CAS-INT-002`, `CAS-INT-003`, `CAS-INT-004`, `CAS-INT-005`, `CAS-CON-006`
+- CIS: `DC-FOUND-002`, `DC-FILE-001`, `DC-SEARCH-002`, `DC-AUTH-002`, `DC-LLM-001`

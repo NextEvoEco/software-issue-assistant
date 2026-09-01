@@ -16,10 +16,10 @@ Keep it lightweight and current.
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
 | Current Task                               | None for i01                                                                                                                                                               |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Coding Architect (`docs/specs/cas.md` v0.2.0 confirmed for o01)                                                                                                            |
-| Progress                                   | `/adc-review cas` `approved`, no findings; `docs/specs/cas.md` v0.2.0 `meta.status` updated to `confirmed` per `.adc/skills/review/cas.md` §5 rule 4 (same auto-confirm pattern as SDS). SRS, SDS, and CAS are now all `confirmed` for `o01`. |
-| Resume Point                               | `o01`'s SRS, SDS, and CAS are all confirmed. Ready to plan the next specification Boundary (CIS, which depends on both SDS and CAS).                                      |
-| Next Action                                | Run `/adc-plan cis` for `o01`; CSS/STS planning can follow once CIS is confirmed.                                                                                          |
+| Current Role                               | Test Analyst (`docs/specs/sts.md` v0.2.0 confirmed for o01)                                                                                                                |
+| Progress                                   | `/adc-review sts` `approved`, no findings (all 43 changed upstream Trace IDs across all 5 `*-b01` Boundaries individually checked for representation). `docs/specs/sts.md` v0.2.0 `meta.status` updated to `confirmed`. All 6 specification stages (SRS/SDS/CAS/CIS/CSS/STS) are now `confirmed` for `o01`. |
+| Resume Point                               | Specification phase complete for `o01`. Ready for implementation task decomposition.                                                                                      |
+| Next Action                                | Run `/adc-plan task` for `o01` to create the Objective-level task plan and Execution Task Boundaries.                                                                     |
 
 ---
 
