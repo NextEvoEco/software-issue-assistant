@@ -35,90 +35,82 @@ relations:
   superseded_by: null
 ---
 
-# Review Report: Conceptual Implementation Specification (CIS)
+# 審查報告：Conceptual Implementation Specification（CIS）
 
-## 1. Summary
+## 1. 摘要
 
-**Review target:** cis
-**Target artifact:** docs/specs/cis.md
-**Review date:** 2026-08-27
-**Reviewer role:** implementation-analyst
-**Overall result:** `approved`
-**Highest severity:** `blocker` (found; corrected)
+**審查目標：** cis
+**目標產出：** docs/specs/cis.md
+**審查日期：** 2026-08-27
+**審查角色：** implementation-analyst
+**最高嚴重度：** `blocker`（已發現並修正）
 
-This report was originally produced from a run invoked as `/adc-review cis --appply`.
-`--appply` was not a recognized flag (the only apply flag is `--apply`), so that run executed
-in default (no-modification) mode and returned `changes_requested` with one blocking finding.
-The user then explicitly confirmed applying the fix, so the CIS Boundary and CIS were revised
-directly (outside the `--apply` single-file restriction, since the fix required both the
-Boundary and the CIS) and this report was updated to reflect the corrected state.
+本報告原本由一次以 `/adc-review cis --appply` 呼叫的執行產生。`--appply` 不是合法旗標
+（唯一的 apply 旗標是 `--apply`），因此那次執行以預設（不修改）模式運行，回傳
+`changes_requested`，並附帶一個 blocking 發現。使用者隨後明確確認要套用修正，於是直接修訂
+了 CIS Boundary 與 CIS（超出 `--apply` 單一檔案限制的範圍，因為此修正同時需要 Boundary 與
+CIS），本報告已更新以反映修正後的狀態。
 
-The CIS now contains 13 `DC-*` items covering foundation, identity/access, settings,
-file/evidence, search/answer, feedback/enrichment, general UI/state, and operations. All 13
-Trace IDs match the CIS Boundary's expected list exactly and are embedded in the body. Every
-SRS, SDS, and CAS ID cited by CIS resolves to a real Trace ID, and `SDS-CMP-004` (Personal
-settings component) — previously uncovered — is now referenced by the new `DC-SETTINGS-001`
-item. This closes the gap confirmed as an unintentional omission in the CIS interview
-([cis-i00-...](../../workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md)).
+CIS 現在包含 13 個 `DC-*` 項目，涵蓋 foundation、identity/access、settings、file/evidence、
+search/answer、feedback/enrichment、general UI/state 與 operations。全部 13 個 Trace ID 與
+CIS Boundary 的預期清單完全相符，且已嵌入內文。CIS 引用的每一個 SRS、SDS、CAS ID 都能對應到
+真實的 Trace ID，而 `SDS-CMP-004`（Personal settings component）——先前未被涵蓋——現在已被
+新增的 `DC-SETTINGS-001` 項目引用。此舉補上了在 CIS 訪談
+（[cis-i00-...](../../workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md)）
+中確認為非蓄意遺漏的缺口。
 
-## 2. Scope And Inputs
+## 2. 範圍與輸入
 
-| Input Type      | Path                                                                          | Status   | Notes                                                                                                                                                   |
-| --------------- | ----------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Target artifact | docs/specs/cis.md                                                             | resolved | v0.1.1, draft                                                                                                                                           |
-| Template        | .adc/templates/specification/cis.md                                           | resolved | Section structure and placeholders match                                                                                                                |
-| Role            | .adc/roles/implementation-analyst.md                                          | resolved | CIS-only conceptual-guidance responsibilities followed                                                                                                  |
-| Objective       | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md  | resolved | approved (2026-08-27 review)                                                                                                                            |
-| SDS             | docs/specs/sds.md                                                             | resolved | approved (2026-08-27 review); 27 Trace IDs, all 27 now referenced by CIS                                                                                |
-| CAS             | docs/specs/cas.md                                                             | resolved | approved (2026-08-27 review); 20 Trace IDs, all 20 referenced by CIS                                                                                    |
-| CIS Boundary    | docs/workflow/boundaries/cis-b00-software-issue-assistant-product-baseline.md | resolved | revised: §2 In Scope now includes Settings, §6.1 now includes `DC-SETTINGS-001`; Expected Trace IDs match CIS exactly (13/13); `refs.interview` now set |
-| Interview       | docs/workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md | resolved | status `clarified`, outcome `ready_for_boundary`; the confirmed gap has now been closed                                                                 |
+| 輸入類型      | 路徑                                                                          | 狀態     | 備註                                                                                                                                   |
+| --------------- | ----------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 目標產出       | docs/specs/cis.md                                                             | resolved | v0.1.1，draft                                                                                                                           |
+| Template        | .adc/templates/specification/cis.md                                           | resolved | 章節結構與 placeholder 相符                                                                                                    |
+| Role            | .adc/roles/implementation-analyst.md                                          | resolved | CIS-only 概念性 guidance 責任已遵循                                                                                       |
+| Objective       | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md  | resolved | approved（2026-08-27 審查）                                                                                                            |
+| SDS             | docs/specs/sds.md                                                             | resolved | approved（2026-08-27 審查）；27 個 Trace ID，全部 27 個現已被 CIS 引用                                                                |
+| CAS             | docs/specs/cas.md                                                             | resolved | approved（2026-08-27 審查）；20 個 Trace ID，全部 20 個已被 CIS 引用                                                                    |
+| CIS Boundary    | docs/workflow/boundaries/cis-b00-software-issue-assistant-product-baseline.md | resolved | 已修訂：§2 範圍內現包含 Settings，§6.1 現包含 `DC-SETTINGS-001`；預期 Trace ID 與 CIS 完全相符（13/13）；`refs.interview` 已設定 |
+| 訪談            | docs/workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md | resolved | 狀態 `clarified`，結果 `ready_for_boundary`；已確認的缺口現已補上                                                            |
 
-## 3. Findings
+## 3. 發現
 
-| ID             | Severity | File / Section                                                                   | Violated Contract                                                                                                                                                           | Traceability Impact                                                                                                                                                                  | Corrective Action                                                                                                                                                                                                                                                                                                                       |
-| -------------- | -------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| REVIEW-CIS-001 | blocker  | docs/specs/cis.md (missing item); docs/workflow/boundaries/cis-b00-...md §2/§6.1 | Review Contract: guidance should represent the design it is scoped to cover; Boundary §2 In Scope should describe one coherent, complete conceptual-guidance responsibility | `SDS-CMP-004` (Personal settings: display name, avatar, language, theme, dirty-state, privacy) had no `DC-*` counterpart, and "Settings" was absent from the Boundary's §2 In Scope. | **Applied:** Boundary §2 In Scope now lists "settings"; §6.1 and `trace_ids.expected` now include `DC-SETTINGS-001`. `docs/specs/cis.md` v0.1.1 adds the `DC-SETTINGS-001` item (tracing to `SDS-CMP-004`, `CAS-MOD-001`, `CAS-MOD-002`, `FR-SETTINGS-001`–`FR-SETTINGS-007`), positioned after `DC-AUTH-002` and before `DC-FILE-001`. |
-| REVIEW-CIS-002 | warning  | docs/specs/cis.md, front matter `refs.interview`                                 | Review Contract: "front matter matches template and preserves ... interview ... references"                                                                                 | `refs.interview` was `null`, but a clarifying interview for this exact Boundary (`cis-i00-...`) now exists.                                                                          | **Applied:** `refs.interview` updated to `docs/workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md`.                                                                                                                                                                                                               |
-| REVIEW-CIS-003 | note     | docs/workflow/boundaries/cis-b00-...md, front matter `refs.interview`            | Same observation as REVIEW-CIS-002, on the Boundary rather than the CIS.                                                                                                    | Boundary's `refs.interview` was also still `null`.                                                                                                                                   | **Applied:** Boundary's `refs.interview` also updated to point to `cis-i00-...md`, since fixing REVIEW-CIS-001 required a direct Boundary revision regardless.                                                                                                                                                                          |
+| ID             | 嚴重度 | 檔案／章節                                                                   | 違反的契約                                                                                                                                                           | 追溯性影響                                                                                                                                                                  | 修正動作                                                                                                                                                                                                                                                                                                                       |
+| -------------- | -------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| REVIEW-CIS-001 | blocker  | docs/specs/cis.md（缺少項目）；docs/workflow/boundaries/cis-b00-...md §2/§6.1 | 審查契約：guidance 應該代表其被規劃要涵蓋的設計；Boundary §2 範圍內應描述一個連貫、完整的概念性 guidance 責任 | `SDS-CMP-004`（Personal settings：display name、avatar、language、theme、dirty-state、隱私）沒有對應的 `DC-*` 項目，且 Boundary §2 範圍內缺少「Settings」。 | **已套用：** Boundary §2 範圍內現已列出「settings」；§6.1 與 `trace_ids.expected` 現已包含 `DC-SETTINGS-001`。`docs/specs/cis.md` v0.1.1 新增 `DC-SETTINGS-001` 項目（追溯 `SDS-CMP-004`、`CAS-MOD-001`、`CAS-MOD-002`、`FR-SETTINGS-001`–`FR-SETTINGS-007`），置於 `DC-AUTH-002` 之後、`DC-FILE-001` 之前。 |
+| REVIEW-CIS-002 | warning  | docs/specs/cis.md，front matter `refs.interview`                                 | 審查契約：「front matter 需符合 template 並保留...訪談...引用」                                                                                 | `refs.interview` 原為 `null`，但此 Boundary 已存在對應的澄清訪談（`cis-i00-...`）。                                                                                          | **已套用：** `refs.interview` 更新為 `docs/workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md`。                                                                                                                                                                                                       |
+| REVIEW-CIS-003 | note     | docs/workflow/boundaries/cis-b00-...md，front matter `refs.interview`            | 與 REVIEW-CIS-002 相同觀察，但對象是 Boundary 而非 CIS。                                                                                                            | Boundary 的 `refs.interview` 也仍是 `null`。                                                                                                                                     | **已套用：** Boundary 的 `refs.interview` 也已更新為指向 `cis-i00-...md`，因為修正 REVIEW-CIS-001 本來就需要直接修訂 Boundary。                                                                                                                                                                                        |
 
-## 4. Proposed Changes
+## 4. 建議變更
 
-The first pass of this review (with the misspelled `--appply`) ran read-only and modified
-nothing. The user then explicitly confirmed applying the fix. Because REVIEW-CIS-001 required
-changes to both the CIS Boundary and the CIS — wider than the CIS-only `--apply` restriction
-this review stage normally allows — the fix was applied directly at the user's explicit
-request rather than through the single-file `--apply` path:
+本次審查的第一輪（拼字錯誤的 `--appply`）以唯讀模式執行，未做任何修改。使用者隨後明確確認
+套用修正。由於 REVIEW-CIS-001 需要同時修改 CIS Boundary 與 CIS——超出此審查階段通常允許的
+CIS-only `--apply` 限制——修正是應使用者明確要求而直接套用，而非透過單一檔案的 `--apply`
+路徑：
 
-1. `docs/workflow/boundaries/cis-b00-...md`: §2 In Scope now includes "settings"; §6.1 and
-   `trace_ids.expected` now include `DC-SETTINGS-001`; `refs.interview` set to
-   `docs/workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md`.
-2. `docs/specs/cis.md`: version bumped to `0.1.1` with a Change History entry; new
-   `DC-SETTINGS-001` item added (tracing to `SDS-CMP-004`, `CAS-MOD-001`, `CAS-MOD-002`,
-   `FR-SETTINGS-001`–`FR-SETTINGS-007`); `refs.interview` set to the same interview record;
-   §1.2 Scope prose updated to list "settings".
+1. `docs/workflow/boundaries/cis-b00-...md`：§2 範圍內現已包含「settings」；§6.1 與
+   `trace_ids.expected` 現已包含 `DC-SETTINGS-001`；`refs.interview` 設為
+   `docs/workflow/interviews/cis-i00-software-issue-assistant-product-baseline.md`。
+2. `docs/specs/cis.md`：版本升為 `0.1.1` 並附上變更紀錄項目；新增 `DC-SETTINGS-001` 項目
+   （追溯 `SDS-CMP-004`、`CAS-MOD-001`、`CAS-MOD-002`、`FR-SETTINGS-001`–`FR-SETTINGS-007`）；
+   `refs.interview` 設為同一份訪談紀錄；§1.2 範圍敘述更新以列出「settings」。
 
-No changes were made to the Objective, SDS, CAS, SRS, or any downstream specification.
+未對 Objective、SDS、CAS、SRS 或任何下游 specification 做任何變更。
 
-## 5. Decision
+## 5. 決定
 
-**Result:** `approved`
+**結果：** `approved`
 
-**Rationale:** After the fix, the CIS Boundary and CIS are both complete and mutually
-consistent: all 13 Trace IDs match exactly between them, all SRS/SDS/CAS citations resolve to
-real IDs, all 27 SDS Trace IDs (including the previously-missing `SDS-CMP-004`) are now
-referenced by at least one `DC-*` item, and content remains conceptual with no executable
-algorithms, file structure, or source code. The gap independently confirmed in the CIS
-interview is closed.
+**理由：** 修正後，CIS Boundary 與 CIS 皆已完整並互相一致：兩者的 13 個 Trace ID 完全相符，
+所有 SRS/SDS/CAS 引用皆能對應到真實 ID，全部 27 個 SDS Trace ID（包含先前缺漏的
+`SDS-CMP-004`）現在都至少被一個 `DC-*` 項目引用，內容維持概念性，未含可執行 algorithm、
+file structure 或 source code。CIS 訪談中獨立確認的缺口已補上。
 
-**Next action:** CIS may proceed to CSS generation/review.
+**下一步：** CIS 可進入 CSS 的產生／審查階段。
 
-## 6. Limitations
+## 6. 限制
 
-This review validated front-matter/template conformance, Trace ID set equality between the CIS
-and its Boundary, forward SRS/SDS/CAS-reference validity, and abstraction-level compliance. It
-relied on the CIS interview's determination that the Settings gap was a real omission rather
-than independently re-deriving product scope from SRS/SDS/CAS from scratch, and did not assess
-the content quality of the pre-existing 12 `DC-*` items beyond trace validity and structural
-conformance. The new `DC-SETTINGS-001` item's wording was authored during this review/apply
-step rather than through a separate `.adc/skills/generate/cis.md` regeneration pass.
+本次審查驗證了 front-matter/template 一致性、CIS 與其 Boundary 之間的 Trace ID 集合相等性、
+向前的 SRS/SDS/CAS 引用有效性，以及抽象層級的合規性。本審查採信 CIS 訪談對 Settings 缺口是
+真實遺漏（而非重新從頭推導產品範圍）的判定，也未評估既有 12 個 `DC-*` 項目在 trace
+有效性與結構一致性之外的內容品質。新增的 `DC-SETTINGS-001` 項目文字是在本次審查/套用步驟中
+撰寫，而非透過另外一輪 `.adc/skills/generate/cis.md` 重新產生流程。

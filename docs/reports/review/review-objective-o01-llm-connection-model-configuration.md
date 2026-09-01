@@ -10,7 +10,7 @@ meta:
   target_artifact: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
   created: "2026-08-31"
   updated: "2026-08-31"
-  confirmation_update: "applied 2026-08-31 — user explicitly waived the other-model-review condition and instructed confirmation; see Decision §5 addendum"
+  confirmation_update: "2026-08-31 套用 — 使用者明確放棄「其他模型審查」條件並指示確認；詳見第 5 節決定的附記"
 refs:
   goal: "docs/formulation/goals/g01-llm-connection-model-configuration.md"
   intent: "docs/formulation/intents/i01-llm-connection-model-configuration.md"
@@ -37,132 +37,120 @@ relations:
   superseded_by: null
 ---
 
-# Review Report: Objective
+# 審查報告：Objective
 
-## 1. Summary
+## 1. 摘要
 
-**Review target:** objective
-**Target artifact:** docs/formulation/objectives/o01-llm-connection-model-configuration.md
-**Review date:** 2026-08-31
-**Reviewer role:** product-manager
-**Overall result:** `approved`
-**Highest severity:** `none`
+**審查目標：** objective
+**目標產出：** docs/formulation/objectives/o01-llm-connection-model-configuration.md
+**審查日期：** 2026-08-31
+**審查角色：** product-manager
+**最高嚴重度：** `none`
 
-`o01-llm-connection-model-configuration` is well-formed against
-`.adc/templates/formulation/objective.md`: front matter is complete and valid, it belongs to
-exactly one Goal (`g01`, confirmed) and exactly one Intent (`i01`, confirmed), and every
-`refs.*` field resolves to a real, existing file — including the two dedicated LLM Settings
-design mockups whose absence-from-the-record was corrected in the prior Intent review. Goal,
-Background, Scope, Constraints, Success Criteria, Open Questions, and Confirmation are complete
-and mutually consistent. In Scope / Out of Scope define one bounded deliverable (admin-managed
-LLM provider/model configuration, save/test separation, runtime connection logging, and
-LLM-dependent workflow blocking) without drifting into task splitting, API/DB schema, or
-provider-client implementation. All 12 Success Criteria are observable/testable at the
-downstream-specification level, including UI-design traceability. All 13 Constraints and every
-In-Scope item trace to an explicitly answered question in `i04-o01-...` (or are carried forward
-from `g01`/`i01`), so nothing here is invented. No findings.
+`o01-llm-connection-model-configuration` 依照
+`.adc/templates/formulation/objective.md` 格式良好：front matter 完整且有效，恰好屬於一個
+Goal（`g01`，confirmed）與恰好一個 Intent（`i01`，confirmed），且每個 `refs.*` 欄位都能
+解析到真實存在的檔案——包括兩份專屬的 LLM Settings 設計 mockup，其在紀錄中缺席的問題已在
+先前的 Intent 審查中修正。Goal、Background、Scope、Constraints、Success Criteria、未決
+問題與 Confirmation 皆完整且互相一致。範圍內／範圍外定義了一個有界的交付範疇（admin 管理
+LLM provider/model 設定、save/test 分離、runtime connection 記錄，以及 LLM-dependent
+workflow blocking），未偏離到 task splitting、API/DB schema 或 provider-client 實作。全部
+12 項 Success Criteria 在下游 specification 層級皆可觀察/可測試，包含 UI-design
+追溯性。全部 13 項 Constraints 與每一個範圍內項目都追溯到 `i04-o01-...` 中已明確回答的問題
+（或從 `g01`/`i01` 帶入），因此沒有任何一項是憑空杜撰。無發現。
 
-**On confirmation:** this review initially withheld the `meta.status` update to `confirmed`
-despite no blocking findings, per the reasoning in §5. The user subsequently reviewed that
-reasoning and explicitly instructed confirmation, waiving the "other-model review" condition
-themselves — see the §5 addendum. `o01` is now `confirmed`.
+**關於確認：** 儘管沒有阻塞性發現，本次審查最初仍保留了 `meta.status` 更新為 `confirmed`
+的動作，理由詳見 §5。使用者隨後審視了這項理由，並明確指示確認，親自放棄了「其他模型審查」
+的條件——詳見 §5 的附記。`o01` 現已 `confirmed`。
 
-## 2. Scope And Inputs
+## 2. 範圍與輸入
 
-| Input Type                | Path                                                                          | Status    | Notes                                                                    |
+| 輸入類型                  | 路徑                                                                          | 狀態      | 備註                                                                    |
 | --------------------------- | ---------------------------------------------------------------------------------| --------- | ---------------------------------------------------------------------------- |
-| Target artifact             | docs/formulation/objectives/o01-llm-connection-model-configuration.md            | resolved  | draft (deliberately, per interview Q5 — see §5)                             |
-| Template                    | .adc/templates/formulation/objective.md                                         | resolved  | Section structure and required fields match                                 |
-| Role                        | .adc/roles/product-manager.md                                                    | resolved  | requirement-track Objective ownership confirmed                             |
-| Goal                        | docs/formulation/goals/g01-llm-connection-model-configuration.md                 | resolved  | confirmed (approved 2026-08-31 review); `refs.intent`/`refs.objective` already point to real files, resolving the prior review's REVIEW-GOAL-002 style note |
-| Intent                      | docs/formulation/intents/i01-llm-connection-model-configuration.md               | resolved  | confirmed (approved 2026-08-31 review, after the design-reference fix)      |
-| Interview                   | docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md           | resolved  | status `clarified`, outcome `ready_for_objective`, 5/5 questions answered   |
-| Upstream interviews         | docs/workflow/interviews/i02-g01-...md, docs/workflow/interviews/i03-i01-...md   | resolved  | both `clarified`; Q1 provider-expansion approval correctly carried forward  |
-| Design references (3)       | docs/design/llm_settings.html, docs/design/zh-tw/llm_settings.html, docs/design/zh-tw/smtp_settings.html | resolved  | all exist; correctly split into primary (LLM-specific) vs. secondary (SMTP pattern analog) |
+| 目標產出                    | docs/formulation/objectives/o01-llm-connection-model-configuration.md            | resolved  | draft（刻意如此，依訪談 Q5——詳見 §5）                             |
+| Template                    | .adc/templates/formulation/objective.md                                         | resolved  | 章節結構與必要欄位相符                                                 |
+| Role                        | .adc/roles/product-manager.md                                                    | resolved  | requirement-track Objective ownership 已確認                             |
+| Goal                        | docs/formulation/goals/g01-llm-connection-model-configuration.md                 | resolved  | confirmed（approved，2026-08-31 審查）；`refs.intent`/`refs.objective` 已指向真實檔案，解決了先前審查中類似 REVIEW-GOAL-002 的 note |
+| Intent                      | docs/formulation/intents/i01-llm-connection-model-configuration.md               | resolved  | confirmed（approved，2026-08-31 審查，經設計參考修正後）      |
+| 訪談                        | docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md           | resolved  | 狀態 `clarified`，結果 `ready_for_objective`，5/5 問題已回答   |
+| 上游訪談                    | docs/workflow/interviews/i02-g01-...md、docs/workflow/interviews/i03-i01-...md   | resolved  | 皆為 `clarified`；Q1 provider-擴充核准已正確帶入  |
+| 設計參考（3 份）              | docs/design/llm_settings.html、docs/design/zh-tw/llm_settings.html、docs/design/zh-tw/smtp_settings.html | resolved  | 皆存在；正確劃分為主要（LLM 專屬）與次要（SMTP 模式類比） |
 
-## 3. Findings
+## 3. 發現
 
-No findings. All checked dimensions passed.
+無發現。所有檢查面向皆通過。
 
-## 4. Detailed Verification
+## 4. 詳細驗證
 
-* **Front matter:** `meta.type: objective`, valid `id` format (`o01-{slug}`), `track: requirement`,
-  `status: draft`, `author`/`generate`/`owner_role`/`source`/`created`/`updated` all present.
-* **Single Goal + Intent:** `refs.goal` → `g01` (one), `refs.intent` → `i01` (one). No
-  ambiguity, no second Goal or Intent implied anywhere in the body.
-* **Scope boundary discipline:** §3 Out of Scope explicitly excludes task splitting, source/test
-  code, API/DB schema, provider-client implementation, exact model-name allowlists, model-list
-  update scheduling/cache policy, discovery-protocol detail, runtime-log schema/retention, and
-  general-user model selection — i.e., every item a downstream SRS/SDS/CAS/CIS/CSS/STS or task
-  plan would need to define is explicitly deferred, not decided here.
-* **Constraints ↔ interview traceability:** spot-checked all 13 rows against `i04-o01-...`
-  Q1–Q4 answers (provider families, admin-only authorization, model separation, model-list
-  sources, secret handling, save/test separation, blocked-state basis, UI references) — each
-  traces to an explicit "是" answer, none is asserted without a source.
-* **Success Criteria:** all 12 are phrased as future-SRS-content requirements ("SRS 明確定義...")
-  rather than premature spec content itself, are individually falsifiable, and criterion 11
-  explicitly requires UI-spec alignment with the design references or an explicit documented
-  deviation — satisfying the UI-objective observability requirement.
-* **Open Questions:** both rows are legitimately open (not silently resolved) and both concern
-  the confirmation *process* itself, not unresolved product content — consistent with the
-  Objective correctly withholding its own confirmation while they stand.
-* **No premature spec/task/evidence content:** confirmed absent throughout — the document stays
-  at outcome/boundary level.
+* **Front matter：** `meta.type: objective`、`id` 格式有效（`o01-{slug}`）、
+  `track: requirement`、`status: draft`、`author`/`generate`/`owner_role`/`source`/
+  `created`/`updated` 皆存在。
+* **單一 Goal + Intent：** `refs.goal` → `g01`（一個）、`refs.intent` → `i01`（一個）。無
+  歧義，內文任何地方都未暗示第二個 Goal 或 Intent。
+* **範圍邊界 discipline：** §3 範圍外明確排除 task splitting、source/test code、API/DB
+  schema、provider-client 實作、精確的 model-name allowlist、model-list 更新排程/快取
+  政策、discovery-protocol 細節、runtime-log schema/保留政策，以及一般 user 的 model
+  選擇——也就是說，下游 SRS/SDS/CAS/CIS/CSS/STS 或 task plan 需要定義的每一項，都明確留給
+  後續階段，不在此決定。
+* **Constraints 與訪談的追溯性：** 抽樣核對全部 13 列與 `i04-o01-...` Q1–Q4 回答（provider
+  families、admin-only 授權、model 分離、model-list 來源、secret 處理、save/test
+  分離、blocked-state 基礎、UI 引用）——每一項都追溯到明確的「是」回答，沒有任何一項是無
+  來源斷言。
+* **Success Criteria：** 全部 12 項都以未來 SRS 內容的形式描述（「SRS 明確定義...」），而非
+  提前寫成 spec 內容本身，個別皆可證偽，且第 11 項明確要求 UI-spec 與設計參考對齊，或明確
+  記錄偏離——滿足 UI-objective 的可觀察性要求。
+* **未決問題：** 兩列都是真正未決的（未被悄悄解決），且都關於確認這個*流程*本身，而非未解決
+  的產品內容——與 Objective 在這些問題懸而未決時正確保留自身確認狀態的做法一致。
+* **未提前引入 spec/task/evidence 內容：** 全文皆確認無此情形——文件維持在 outcome/boundary
+  層級。
 
-## 5. Decision
+## 5. 決定
 
-**Result:** `approved`
+**結果：** `approved`
 
-**Rationale:** Every review-contract check in `.adc/skills/review/objective.md` passes with no
-blocking or warning-level findings. The Objective is concrete enough to serve as the shared
-upstream boundary for SRS/SDS/CAS/CIS/CSS/STS generation, and both env-neutral (Constraints
-`Status` row, Open Question #2) and interview-recorded (`i04-o01-...` Q5) evidence show the
-`draft` status is a deliberate, informed choice — not an oversight.
+**理由：** `.adc/skills/review/objective.md` 中的每一項審查契約檢查都通過，沒有阻塞性或
+warning 層級的發現。這份 Objective 具體到足以作為 SRS/SDS/CAS/CIS/CSS/STS 產生的共用上游
+邊界，而環境中立（Constraints 的 `Status` 列、未決問題 #2）與訪談紀錄（`i04-o01-...` Q5）
+兩方面的證據都顯示，`draft` 狀態是一個刻意、知情的選擇——而非疏漏。
 
-**On the `confirmed` status update (Rule 7 exception):** this command's Rule 7 says an approved
-review updates the target artifact to `confirmed` without requiring `--apply`. This review
-declines to do so, for two independent reasons found directly in the artifact chain:
+**關於 `confirmed` 狀態更新（Rule 7 例外）：** 本指令的 Rule 7 規定，approved 的審查會將
+目標產出更新為 `confirmed`，不需要 `--apply`。本次審查基於在 artifact chain 中直接找到的
+兩項獨立理由，決定不這麼做：
 
-1. `.adc/skills/review/objective.md` §3 (this stage's own review contract) states: "Do not mark
-   the Objective `confirmed` without explicit human confirmation" — an explicit, stage-specific
-   override of the generic auto-confirm behavior.
-2. The Objective's own content requests this deferral three times independently: §4 Constraints
-   ("此 objective 依使用者指示保持 `draft`，等待其他模型 review 後再決定是否 confirmed"), §6
-   Open Question #2 ("Objective review 後是否將 `o01` 從 `draft` 更新為 `confirmed`？" — Owner:
-   Human, Status: open), and the source interview `i04-o01-...` Q5 answer, where the user
-   explicitly chose "先保持 `draft`，等待其他模型 review 後再決定" over the offered alternative
-   of immediate confirmation.
+1. `.adc/skills/review/objective.md` §3（本階段自身的審查契約）指出：「未經明確人類確認，
+   不得將 Objective 標記為 `confirmed`」——這是針對本階段的明確、特定規則，覆蓋了通用的
+   自動確認行為。
+2. Objective 本身的內容三次獨立要求這項延後：§4 Constraints（「此 objective 依使用者指示
+   保持 `draft`，等待其他模型 review 後再決定是否 confirmed」）、§6 未決問題 #2
+   （「Objective review 後是否將 `o01` 從 `draft` 更新為 `confirmed`？」——Owner：Human，
+   Status：open），以及來源訪談 `i04-o01-...` Q5 的回答，使用者在其中明確選擇「先保持
+   `draft`，等待其他模型 review 後再決定」，而非提供的立即確認選項。
 
-This review may itself be the "other-model review" referenced in Q5 — but the question's own
-wording frames confirmation as a *separate decision after* that review, not an automatic
-consequence of it, and Open Question #2 explicitly assigns that decision to a Human owner. Since
-overriding an explicit, doubly-recorded human deferral would defeat the purpose of the deferral
-itself, `meta.status` remains `draft`.
+本次審查本身或許就是 Q5 所指的「其他模型審查」——但問題本身的文字把確認框定為審查*之後*的
+一個*獨立*決定，而非審查的自動後果，且未決問題 #2 明確把這項決定指派給 Human owner。由於
+覆蓋一項明確、被兩處記錄的人類延後決定，會違背延後本身的目的，因此 `meta.status` 維持
+`draft`。
 
-**Next action:** Ask the user whether this review satisfies the "other-model review" condition
-from `i04-o01-...` Q5 and whether they now want `o01` marked `confirmed`. If yes, update
-`docs/formulation/objectives/o01-llm-connection-model-configuration.md` §7 Confirmation and
-`meta.status` directly (or re-run this review with an explicit instruction to confirm). Once
-confirmed, `o01` may proceed to specification Boundary planning (SRS, and in parallel CAS/CIS/CSS
-route selection).
+**下一步：** 詢問使用者本次審查是否滿足 `i04-o01-...` Q5 所指的「其他模型審查」條件，以及
+是否現在要將 `o01` 標記為 `confirmed`。若是，直接更新
+`docs/formulation/objectives/o01-llm-connection-model-configuration.md` 的 §7 Confirmation
+與 `meta.status`（或以明確指示要求確認重新執行本審查）。確認後，`o01` 即可進入 specification
+Boundary 規劃階段（SRS，並可並行選擇 CAS/CIS/CSS route）。
 
-**Addendum (2026-08-31, same session):** The user responded directly — "更新為 confirmed，其他
-模型 暫不考量" (update to confirmed; do not consider the other-model condition for now) — an
-explicit human instruction that both satisfies `.adc/skills/review/objective.md`'s "explicit
-human confirmation" requirement and waives the self-imposed condition recorded in §4/§6/`i04` Q5.
-Applied directly to `docs/formulation/objectives/o01-llm-connection-model-configuration.md`:
-`meta.status` → `confirmed`; §7 Confirmation filled in with the user's instruction as signature;
-§2 Background sentence updated to describe the actual confirmation event instead of the
-now-superseded "waiting for other-model review" framing; §4 Constraints `Status` row and §6 Open
-Questions #1–#2 updated to `resolved`; §5 Success Criterion 12 checked off. `o01` is now
-`confirmed` and ready for specification Boundary planning.
+**附記（2026-08-31，同一 session）：** 使用者直接回覆——「更新為 confirmed，其他模型 暫不
+考量」——這是一項明確的人類指示，同時滿足了 `.adc/skills/review/objective.md` 的「明確人類
+確認」要求，也放棄了 §4/§6/`i04` Q5 中記錄的自我設限條件。已直接套用於
+`docs/formulation/objectives/o01-llm-connection-model-configuration.md`：`meta.status` →
+`confirmed`；§7 Confirmation 以使用者的指示作為簽署填入；§2 Background 句子已更新，改為
+描述實際的確認事件，而非已被取代的「等待其他模型審查」框架；§4 Constraints 的 `Status` 列與
+§6 未決問題 #1–#2 已更新為 `resolved`；§5 Success Criterion 12 已勾選。`o01` 現已
+`confirmed`，可進入 specification Boundary 規劃階段。
 
-## 6. Limitations
+## 6. 限制
 
-This review validated front-matter/template conformance, single-Goal/single-Intent chain
-integrity, Constraint-to-interview traceability, scope-boundary discipline, and Success-Criteria
-observability. It did not independently assess the feasibility of the four model-list-source
-requirements (static/admin-maintained/provider-discovery/Ollama-local-discovery) or the
-completeness of the blocked/unblocked determination basis beyond confirming both are explicitly
-user-confirmed decisions, not AI-invented ones — that substantive design assessment belongs to
-downstream SRS/SDS/CAS review, not Objective review.
+本次審查驗證了 front-matter/template 一致性、單一 Goal/單一 Intent 鏈完整性、Constraint 對
+訪談的追溯性、範圍邊界 discipline，以及 Success Criteria 的可觀察性。本次審查未獨立評估
+四項 model-list-source 需求（static/admin-maintained/provider-discovery/Ollama-local-
+discovery）的可行性，也未評估 blocked/unblocked 判定基礎的完整性，僅確認兩者皆為使用者
+明確確認的決策，而非 AI 憑空發明——那項實質設計評估屬於下游 SRS/SDS/CAS 審查的範疇，而非
+Objective 審查。

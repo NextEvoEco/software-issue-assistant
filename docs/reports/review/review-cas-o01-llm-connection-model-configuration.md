@@ -32,87 +32,78 @@ relations:
   superseded_by: null
 ---
 
-# Review Report: Coding Architecture Specification (CAS) — o01 Revision
+# 審查報告：Coding Architecture Specification（CAS）— o01 修訂
 
-## 1. Summary
+## 1. 摘要
 
-**Review target:** cas
-**Target artifact:** docs/specs/cas.md (v0.2.0)
-**Review date:** 2026-08-31
-**Reviewer role:** coding-architect
-**Overall result:** `approved`
-**Highest severity:** `none`
+**審查目標：** cas
+**目標產出：** docs/specs/cas.md（v0.2.0）
+**審查日期：** 2026-08-31
+**審查角色：** coding-architect
+**最高嚴重度：** `none`
 
-This review covers the v0.2.0 revision of the consolidated `docs/specs/cas.md`, made under
-`cas-b01-llm-connection-model-configuration` to add LLM Provider and Model Configuration
-architecture guardrails for Objective `o01`. CAS has no upstream specification Boundary; `o01`
-is the sole change-impact source, with `docs/specs/srs.md`/`docs/specs/sds.md` (including the
-confirmed `srs-b01`/`sds-b01`) used only as related context. This review complements the
-existing v0.1.0 baseline covered by `cas-b00`.
+本次審查涵蓋 consolidated `docs/specs/cas.md` 的 v0.2.0 修訂，該修訂由
+`cas-b01-llm-connection-model-configuration` 治理，為 Objective `o01` 新增 LLM Provider and
+Model Configuration 架構護欄。CAS 沒有上游 specification Boundary；`o01` 是唯一的
+change-impact 來源，`docs/specs/srs.md`/`docs/specs/sds.md`（含已確認的 `srs-b01`/`sds-b01`）
+僅作為 related context 使用。本次審查與 `cas-b00` 涵蓋的既有 v0.1.0 基線互補。
 
-Verification confirms: all 4 expected new Trace IDs from `cas-b01` (`CAS-MOD-008`,
-`CAS-CON-006`, `CAS-CON-007`, `CAS-INT-005`) are present, uniquely headed, and embedded in the
-body; the 3 expected additive extensions (`CAS-ARCH-001`, `CAS-INT-002`, `CAS-ASSURE-001`)
-preserve their original sentences and Trace mappings while adding LLM-related coverage; all
-20 pre-existing `cas-b00` Trace IDs are unchanged in identity and fully preserved; the combined
-24-ID set matches the front matter exactly with no duplicates or gaps; every new/extended item
-declares an explicit Objective source and (where applicable) related SRS/SDS trace; the
-interview decisions recorded in `cas-i01` (module independence for `CAS-MOD-008`, interface
-independence for `CAS-INT-005` vs. `CAS-INT-002`, constraint independence for `CAS-CON-007`)
-are correctly and unchanged reflected in the generated content; and no SRS/SDS/CIS/CSS/STS/
-source-code/test-code content was introduced — all new items stay at module-boundary,
-constraint, and interface-contract abstraction level.
+驗證確認：`cas-b01` 預期的 4 個新 Trace ID（`CAS-MOD-008`、`CAS-CON-006`、`CAS-CON-007`、
+`CAS-INT-005`）全數存在、標題唯一，且已嵌入內文；3 個預期的增量延伸項目（`CAS-ARCH-001`、
+`CAS-INT-002`、`CAS-ASSURE-001`）保留原有句子與 Trace 對應，同時加入 LLM 相關內容；`cas-b00`
+既有的 20 個 Trace ID 身分不變且完整保留；合併後的 24 個 ID 與 front matter 完全一致，無重複
+或遺漏；每個新增/延伸的項目都宣告明確的 Objective 來源，並在適用時附帶 related SRS/SDS
+trace；`cas-i01` 訪談中記錄的決策（`CAS-MOD-008` 獨立成 module、`CAS-INT-005` 相對於
+`CAS-INT-002` 獨立成 interface、`CAS-CON-007` 獨立成 constraint）已正確且未變地反映在產生的
+內容中；未引入任何 SRS/SDS/CIS/CSS/STS/source-code/test-code 內容——所有新項目都維持在
+module-boundary、constraint 與 interface-contract 的抽象層級。
 
-## 2. Scope And Inputs
+## 2. 範圍與輸入
 
-| Input Type                     | Path                                                                          | Status    | Notes                                                                          |
+| 輸入類型                     | 路徑                                                                          | 狀態      | 備註                                                                          |
 | -------------------------------- | ---------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------- |
-| Target artifact                 | docs/specs/cas.md                                                                   | resolved  | v0.2.0, draft                                                                   |
-| Template                        | .adc/templates/specification/cas.md                                                | resolved  | Section structure (§1–6) and placeholders match                                |
-| Role                             | .adc/roles/coding-architect.md                                                     | resolved  | Consolidated CAS ownership confirmed                                           |
-| Objective (this revision)       | docs/formulation/objectives/o01-llm-connection-model-configuration.md              | resolved  | confirmed 2026-08-31                                                           |
-| Objective (primary, preserved)  | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md       | resolved  | confirmed; `refs.objective` unchanged, consistent with `sds.md` handling       |
-| CAS Boundary (this revision)    | docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md             | resolved  | confirmed 2026-08-31; Expected Trace IDs match CAS exactly (4 new + 3 extended) |
-| CAS Boundary (prior)            | docs/workflow/boundaries/cas-b00-software-issue-assistant-product-baseline.md      | resolved  | confirmed status recorded via prior generation; Expected Trace IDs match CAS exactly (20/20), fully preserved |
-| Interview                       | docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md             | resolved  | status `clarified`, outcome `ready_for_boundary`, 3/3 questions answered        |
-| Related SRS/SDS context         | docs/specs/srs.md v0.2.0, docs/specs/sds.md v0.2.0                                 | resolved  | both `confirmed`; used as related context only, not hidden dependency          |
+| 目標產出                        | docs/specs/cas.md                                                                   | resolved  | v0.2.0，draft                                                                   |
+| Template                        | .adc/templates/specification/cas.md                                                | resolved  | 章節結構（§1–6）與 placeholder 相符                                |
+| Role                             | .adc/roles/coding-architect.md                                                     | resolved  | Consolidated CAS ownership 已確認                                           |
+| Objective（本次修訂）           | docs/formulation/objectives/o01-llm-connection-model-configuration.md              | resolved  | 2026-08-31 confirmed                                                           |
+| Objective（主要，保留）         | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md       | resolved  | confirmed；`refs.objective` 未變，與 `sds.md` 的處理方式一致       |
+| CAS Boundary（本次修訂）        | docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md             | resolved  | 2026-08-31 confirmed；預期 Trace ID 與 CAS 完全相符（4 新 + 3 延伸） |
+| CAS Boundary（先前）            | docs/workflow/boundaries/cas-b00-software-issue-assistant-product-baseline.md      | resolved  | 已透過先前的產生流程記錄為 confirmed；預期 Trace ID 與 CAS 完全相符（20/20），完整保留 |
+| 訪談                             | docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md             | resolved  | 狀態 `clarified`，結果 `ready_for_boundary`，3/3 問題已回答        |
+| Related SRS/SDS context         | docs/specs/srs.md v0.2.0、docs/specs/sds.md v0.2.0                                 | resolved  | 皆為 `confirmed`；僅作為 related context 使用，非隱含依賴          |
 
-## 3. Findings
+## 3. 發現
 
-No findings. The revision stays fully within `cas-b01` scope, preserves all `cas-b00` content
-and Trace IDs, and remains architecture-level (no design/implementation/structure content from
-other specification stages).
+無發現。本次修訂完全落在 `cas-b01` 範圍內，保留全部 `cas-b00` 內容與 Trace ID，且維持在架構
+層級（未混入其他 specification 階段的設計/實作/結構內容）。
 
-## 4. Proposed Changes
+## 4. 建議變更
 
-None required for approval.
+核准不需要任何變更。
 
-## 5. Decision
+## 5. 決定
 
-**Result:** `approved`
+**結果：** `approved`
 
-**Target artifact status after review:** `confirmed`
+**目標產出審查後狀態：** `confirmed`
 
-**Rationale:** All 4 new `cas-b01` Trace IDs (`CAS-MOD-008`, `CAS-CON-006`, `CAS-CON-007`,
-`CAS-INT-005`) are present, declare explicit Objective/related-SRS/related-SDS traces, and are
-non-duplicated. The 3 extended items (`CAS-ARCH-001`, `CAS-INT-002`, `CAS-ASSURE-001`) add
-LLM-related coverage without removing or contradicting their original `cas-b00` content or
-Trace mappings. All 20 `cas-b00` Trace IDs remain intact. No SRS/SDS/CIS/CSS/STS/source-code/
-test-code content was introduced. Template structure and existing IDs are preserved throughout
-the revision. `.adc/skills/review/cas.md` §5 Execution Rules item 4 directs this review to
-update the CAS status to `confirmed` directly upon approval — the same pattern as the SDS
-review stage, with no separate explicit-human-confirmation gate for the artifact itself (the
-Boundary confirmation gate was already satisfied by the user's explicit "confirmed" reply prior
-to `/adc-generate cas`). `docs/specs/cas.md` `meta.status` is updated to `confirmed`.
+**理由：** 4 個新的 `cas-b01` Trace ID（`CAS-MOD-008`、`CAS-CON-006`、`CAS-CON-007`、
+`CAS-INT-005`）全數存在，宣告明確的 Objective/related-SRS/related-SDS trace，且無重複。3 個
+延伸項目（`CAS-ARCH-001`、`CAS-INT-002`、`CAS-ASSURE-001`）加入 LLM 相關內容，且未移除或牴觸
+原有的 `cas-b00` 內容或 Trace 對應。`cas-b00` 的 20 個 Trace ID 全數保持完整。未引入任何
+SRS/SDS/CIS/CSS/STS/source-code/test-code 內容。Template 結構與既有 ID 在整個修訂過程中都
+獲得保留。`.adc/skills/review/cas.md` §5 執行規則第 4 項指示，approved 結果應直接把 CAS 狀態
+更新為 `confirmed`——與 SDS 審查階段的模式相同，本產出本身不需要另外的明確人類確認關卡
+（Boundary 的確認關卡已由使用者在執行 `/adc-generate cas` 之前明確回覆「confirmed」而滿足）。
+`docs/specs/cas.md` 的 `meta.status` 已更新為 `confirmed`。
 
-**Next action:** With SRS, SDS, and CAS all confirmed for `o01`, CIS Boundary planning may
-proceed (CIS depends on both SDS and CAS).
+**下一步：** 隨著 SRS、SDS、CAS 皆已為 `o01` 確認，可進行 CIS Boundary 規劃（CIS 同時依賴
+SDS 與 CAS）。
 
-## 6. Limitations
+## 6. 限制
 
-This review validated front-matter/template conformance, Trace ID set equality against both
-governing Boundaries (`cas-b00` and `cas-b01`), Objective/related-SRS/related-SDS traceability
-for the new/extended items, abstraction-level compliance (module/constraint/interface level,
-no file/schema/code detail), and internal consistency between old and extended content. It did
-not re-verify the `cas-b00` portion's substantive architecture content beyond confirming no
-Trace ID was altered.
+本次審查驗證了 front-matter/template 一致性、與兩個治理 Boundary（`cas-b00` 與 `cas-b01`）的
+Trace ID 集合相等性、新增/延伸項目的 Objective/related-SRS/related-SDS 追溯性、抽象層級的
+合規性（module/constraint/interface 層級，不含檔案/schema/程式碼細節），以及新舊延伸內容之間
+的內部一致性。除確認沒有 Trace ID 被改動之外，本次審查未重新驗證 `cas-b00` 部分的實質架構
+內容。

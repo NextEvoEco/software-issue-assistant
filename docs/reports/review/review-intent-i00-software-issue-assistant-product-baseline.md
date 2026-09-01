@@ -51,86 +51,84 @@ relations:
   superseded_by: null
 ---
 
-# Review Report: Intent
+# 審查報告：Intent
 
-## 1. Summary
+## 1. 摘要
 
-**Review target:** intent
-**Target artifact:** docs/formulation/intents/i00-software-issue-assistant-product-baseline.md
-**Review date:** 2026-08-27
-**Reviewer role:** product-manager
-**Overall result:** `approved`
-**Highest severity:** `warning` (found; corrected by `--apply`)
+**審查目標：** intent
+**目標產出：** docs/formulation/intents/i00-software-issue-assistant-product-baseline.md
+**審查日期：** 2026-08-27
+**審查角色：** product-manager
+**最高嚴重度：** `warning`（已發現並由 `--apply` 修正）
 
-This re-review supersedes the 2026-08-26 review. Since that prior review, the interview
-record moved from `docs/formulation/interviews/` to `docs/workflow/interviews/` (confirmed
-against the current `.adc/templates/formulation/intent.md` template, which declares
-`refs.interview: docs/workflow/interviews/i{NN}-{slug}.md`), and
-`docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md` no longer
-exists at its old path. The Intent's `refs.interview` still cited the deleted path, breaking
-traceability to an existing file. This run was invoked with `--apply`; `refs.interview` was
-corrected in place to `docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`,
-and `meta.updated` was bumped to `2026-08-27`. All other content (Original Request, Motivation,
-23 Known Constraints, Unknowns, boundary discipline) was re-verified against the prior review
-and remains sound — no other findings.
+本次重新審查取代 2026-08-26 的審查。自上次審查以來，訪談紀錄目錄已從
+`docs/formulation/interviews/` 移到 `docs/workflow/interviews/`（已對照目前的
+`.adc/templates/formulation/intent.md` template 確認，其宣告
+`refs.interview: docs/workflow/interviews/i{NN}-{slug}.md`），而
+`docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md` 在舊路徑
+已不存在。Intent 的 `refs.interview` 仍引用已刪除的路徑，破壞了對一個實際存在檔案的
+追溯性。本次執行使用了 `--apply`；`refs.interview` 已就地修正為
+`docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`，
+`meta.updated` 也已升為 `2026-08-27`。其餘所有內容（Original Request、Motivation、23 項
+Known Constraints、Unknowns、boundary discipline）皆已對照先前審查重新驗證並維持健全——
+無其他發現。
 
-## 2. Scope And Inputs
+## 2. 範圍與輸入
 
-| Input Type                 | Path                                                                          | Status   | Notes                                                                |
+| 輸入類型                  | 路徑                                                                          | 狀態     | 備註                                                                |
 | -------------------------- | ----------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------- |
-| Target artifact            | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md     | resolved | draft; 23 Known Constraints; Unknowns: None                          |
-| Template                   | .adc/templates/formulation/intent.md                                          | resolved | `refs.interview` canonical path is `docs/workflow/interviews/...`    |
-| Role                       | .adc/roles/product-manager.md                                                 | resolved | requirement-track Intent ownership confirmed                         |
-| Goal                       | docs/formulation/goals/g00-product-goals-roadmap.md                           | resolved | already reviewed and corrected (2026-08-27)                          |
-| Interview                  | docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md | resolved | exists at current location; now correctly referenced after `--apply` |
-| Upstream goal interview    | docs/workflow/interviews/i00-g00-product-goals-roadmap.md                     | resolved | exists at current location                                           |
-| Objective                  | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md  | resolved | exists; already reviewed and corrected (2026-08-27)                  |
-| Design references (14)     | docs/design/{login.html, ..., ui-components.md}                               | resolved | all verified present                                                 |
-| Engineering references (4) | docs/engineering/{architecture.md, stack.md, api.md, testing.md}              | resolved | all verified present                                                 |
+| 目標產出                    | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md     | resolved | draft；23 項 Known Constraints；Unknowns：無                          |
+| Template                   | .adc/templates/formulation/intent.md                                          | resolved | `refs.interview` 的正規路徑為 `docs/workflow/interviews/...`    |
+| Role                       | .adc/roles/product-manager.md                                                 | resolved | requirement-track Intent ownership 已確認                         |
+| Goal                       | docs/formulation/goals/g00-product-goals-roadmap.md                           | resolved | 已審查並修正（2026-08-27）                          |
+| 訪談                       | docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md | resolved | 存在於目前位置；`--apply` 後已正確引用 |
+| 上游 goal 訪談              | docs/workflow/interviews/i00-g00-product-goals-roadmap.md                     | resolved | 存在於目前位置                                           |
+| Objective                  | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md  | resolved | 存在；已審查並修正（2026-08-27）                  |
+| 設計參考（14 份）             | docs/design/{login.html, ..., ui-components.md}                               | resolved | 全數驗證存在                                                 |
+| Engineering 參考（4 份）      | docs/engineering/{architecture.md, stack.md, api.md, testing.md}              | resolved | 全數驗證存在                                                 |
 
-## 3. Findings
+## 3. 發現
 
-| ID                | Severity | File / Section                                     | Violated Contract                                                                                                                                   | Traceability Impact                                                                                                                                 | Corrective Action                                                                                        |
+| ID                | 嚴重度 | 檔案／章節                                     | 違反的契約                                                                                                                                   | 追溯性影響                                                                                                                                 | 修正動作                                                                        |
 | ----------------- | -------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| REVIEW-INTENT-001 | warning  | i00-...md, front matter `refs.interview` (line 16) | Review Contract: "`refs.goal`, `refs.interview`, `refs.objective`, `refs.design`, and `refs.tech` are preserved when those relationships are known" | `refs.interview` pointed to the deleted path `docs/formulation/interviews/i01-...md`; the file exists only at `docs/workflow/interviews/i01-...md`. | **Applied:** updated to `docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`. |
+| REVIEW-INTENT-001 | warning  | i00-...md，front matter `refs.interview`（第 16 行） | 審查契約：「`refs.goal`、`refs.interview`、`refs.objective`、`refs.design` 與 `refs.tech` 在關係已知時應予以保留」 | `refs.interview` 指向已刪除的路徑 `docs/formulation/interviews/i01-...md`；該檔案僅存在於 `docs/workflow/interviews/i01-...md`。 | **已套用：** 更新為 `docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`。 |
 
-## 4. Detailed Verification
+## 4. 詳細驗證
 
-All sections verified in the prior 2026-08-26 review (front matter type/track/status/dates,
-single-Goal/single-Objective chain, Original Request framing, Motivation, 23 Known Constraints
-cross-checked against Goal and Interview, Unknowns = None, boundary discipline against
-Objective/task/specification/evidence content, 14 design + 4 engineering references) were
-re-checked against the current repository state and remain valid. No regressions were found
-beyond the stale interview path in Findings §3.
+先前 2026-08-26 審查中已驗證的所有章節（front matter type/track/status/dates、單一
+Goal/單一 Objective 鏈、Original Request 框架、Motivation、23 項 Known Constraints
+已對照 Goal 與 Interview 交叉檢查、Unknowns = 無、boundary discipline 對照
+Objective/task/specification/evidence 內容、14 份設計 + 4 份 engineering 引用）已對照目前
+repository 狀態重新檢查，並確認仍然有效。除發現 §3 中的訪談路徑陳舊問題外，未發現任何退步。
 
-## 5. Proposed Changes
+## 5. 建議變更
 
-Applied (this run used `--apply`, scoped to
-`docs/formulation/intents/i00-software-issue-assistant-product-baseline.md` only):
+已套用（本次執行使用 `--apply`，範圍僅限
+`docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`）：
 
-1. `refs.interview`: `docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md` → `docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`
-2. `meta.updated`: `2026-08-26` → `2026-08-27`
+1. `refs.interview`：
+   `docs/formulation/interviews/i01-i00-software-issue-assistant-product-baseline.md` →
+   `docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`
+2. `meta.updated`：`2026-08-26` → `2026-08-27`
 
-No changes were made to Goal, Objective, task, specification, source, test, or evidence files,
-per the review stage's `--apply` restriction.
+依照本審查階段的 `--apply` 限制，未對 Goal、Objective、task、specification、source、test 或
+evidence 檔案做任何變更。
 
-## 6. Decision
+## 6. 決定
 
-**Result:** `approved`
+**結果：** `approved`
 
-**Rationale:** After applying the path correction, `refs.interview` resolves to the interview
-file's current location, restoring the Intent's traceability to its clarifying record. All
-other reviewed dimensions (Original Request framing, Motivation, Known Constraints, Unknowns,
-boundary discipline, design/engineering reference coverage) remain sound, matching the
-2026-08-26 review's findings.
+**理由：** 套用路徑修正後，`refs.interview` 能解析到訪談檔案目前的位置，恢復了 Intent 與其
+澄清紀錄之間的追溯性。其餘所有已審查面向（Original Request 框架、Motivation、Known
+Constraints、Unknowns、boundary discipline、設計/engineering 引用涵蓋度）皆維持健全，與
+2026-08-26 審查的發現一致。
 
-**Next action:** Intent may proceed as the confirmed source for Objective generation/review
-(already completed for `o00`). No further action needed for this artifact.
+**下一步：** Intent 可繼續作為 Objective 產生／審查（`o00` 已完成）的已確認來源。此
+artifact 不需要進一步動作。
 
-## 7. Limitations
+## 7. 限制
 
-This review re-verified traceability and path resolution given the interview-directory move,
-and re-confirmed structural/scope validity against the prior review's findings. It did not
-re-derive the 23 Known Constraints from Goal/Interview content word-by-word beyond the prior
-review's verification, and does not cover detailed design compliance (per-screen) or
-engineering deep-dive, which remain deferred to SDS/CAS/STS review.
+本次審查考量訪談目錄的搬移，重新驗證了追溯性與路徑解析，並依據先前審查的發現重新確認結構/
+範圍有效性。除先前審查的驗證之外，本次未逐字重新推導 Goal/Interview 內容中的 23 項 Known
+Constraints，也不涵蓋逐畫面的詳細設計合規性或 engineering 深度探討——這些仍留待 SDS/CAS/
+STS 審查處理。

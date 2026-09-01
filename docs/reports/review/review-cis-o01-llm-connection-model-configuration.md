@@ -32,84 +32,78 @@ relations:
   superseded_by: null
 ---
 
-# Review Report: Conceptual Implementation Specification (CIS) — o01 Revision
+# 審查報告：Conceptual Implementation Specification（CIS）— o01 修訂
 
-## 1. Summary
+## 1. 摘要
 
-**Review target:** cis
-**Target artifact:** docs/specs/cis.md (v0.2.0)
-**Review date:** 2026-08-31
-**Reviewer role:** implementation-analyst
-**Overall result:** `approved`
-**Highest severity:** `none` (one `warning` raised and corrected in this same pass)
+**審查目標：** cis
+**目標產出：** docs/specs/cis.md（v0.2.0）
+**審查日期：** 2026-08-31
+**審查角色：** implementation-analyst
+**最高嚴重度：** `none`（同一輪內提出並修正了一項 `warning`）
 
-This review covers the v0.2.0 revision of the consolidated `docs/specs/cis.md`, made under
-`cis-b01-llm-connection-model-configuration` to add LLM Provider and Model Configuration
-conceptual implementation guidance for Objective `o01`, sourced from the confirmed
-`sds-b01`/`cas-b01`. Front-matter/template conformance holds, the 16 front-matter Trace IDs
-match the 16 body headings exactly with no duplicates, all 13 pre-existing `cis-b00` Trace IDs
-are unchanged, and the content stays conceptual (no executable algorithms, file structure, or
-downstream-stage content). The initial pass found one traceability gap (`REVIEW-CIS-001`,
-`CAS-CON-006` missing from `DC-LLM-001`'s TRACE block); the user approved the proposed fix, it
-was applied, and this report was updated to reflect the corrected, approved state — see §5
-Decision for the fix confirmation.
+本次審查涵蓋 consolidated `docs/specs/cis.md` 的 v0.2.0 修訂，該修訂由
+`cis-b01-llm-connection-model-configuration` 治理，為 Objective `o01` 新增 LLM Provider and
+Model Configuration 概念實作指引，來源為已確認的 `sds-b01`/`cas-b01`。Front-matter/template
+一致性通過；16 個 front matter Trace ID 與內文 16 個標題完全相符、無重複；13 個既有的
+`cis-b00` Trace ID 未變動；內容維持概念性（未含可執行 algorithm、file structure 或下游階段
+內容）。第一輪審查發現一個追溯性缺口（`REVIEW-CIS-001`：`DC-LLM-001` 的 TRACE 區塊漏掉
+`CAS-CON-006`）；使用者核准了建議的修正，修正已套用，本報告已更新以反映修正後、已核准的
+狀態——詳見第 5 節決定中的修正確認。
 
-## 2. Scope And Inputs
+## 2. 範圍與輸入
 
-| Input Type                    | Path                                                                          | Status    | Notes                                                                          |
+| 輸入類型                    | 路徑                                                                          | 狀態      | 備註                                                                          |
 | -------------------------------- | ---------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------- |
-| Target artifact                 | docs/specs/cis.md                                                                   | resolved  | v0.2.0, draft                                                                   |
-| Template                        | .adc/templates/specification/cis.md                                                | resolved  | Section structure (§1–3, single flat guidance section) and placeholders match  |
-| Role                             | .adc/roles/implementation-analyst.md                                              | resolved  | Consolidated CIS ownership confirmed                                           |
-| Objective (this revision)       | docs/formulation/objectives/o01-llm-connection-model-configuration.md              | resolved  | confirmed 2026-08-31                                                           |
-| SDS (`sds-b01` scope)           | docs/specs/sds.md v0.2.0                                                            | resolved  | confirmed; all 5 new + 2 extended Trace IDs referenced correctly               |
-| CAS (`cas-b01` scope)           | docs/specs/cas.md v0.2.0                                                            | resolved  | confirmed; 3 of 4 new Trace IDs referenced (`CAS-CON-006` missing — see finding) |
-| CIS Boundary (this revision)    | docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md             | resolved  | confirmed 2026-08-31; Expected Trace IDs match CIS's new items (3/3)           |
-| CIS Boundary (prior)            | docs/workflow/boundaries/cis-b00-software-issue-assistant-product-baseline.md      | resolved  | confirmed status recorded via prior generation; Expected Trace IDs match CIS exactly (13/13), fully preserved |
-| Interview                       | docs/workflow/interviews/cis-i01-llm-connection-model-configuration.md             | resolved  | status `clarified`, outcome `ready_for_boundary`, 2/2 questions answered        |
+| 目標產出                        | docs/specs/cis.md                                                                   | resolved  | v0.2.0，draft                                                                   |
+| Template                        | .adc/templates/specification/cis.md                                                | resolved  | 章節結構（§1–3，單一扁平 guidance 區塊）與 placeholder 相符  |
+| Role                             | .adc/roles/implementation-analyst.md                                              | resolved  | Consolidated CIS ownership 已確認                                           |
+| Objective（本次修訂）           | docs/formulation/objectives/o01-llm-connection-model-configuration.md              | resolved  | 2026-08-31 confirmed                                                           |
+| SDS（`sds-b01` 範圍）           | docs/specs/sds.md v0.2.0                                                            | resolved  | confirmed；5 個新增 + 2 個延伸 Trace ID 皆已正確引用               |
+| CAS（`cas-b01` 範圍）           | docs/specs/cas.md v0.2.0                                                            | resolved  | confirmed；4 個新增 Trace ID 中有 3 個被引用（`CAS-CON-006` 缺漏——詳見發現） |
+| CIS Boundary（本次修訂）        | docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md             | resolved  | 2026-08-31 confirmed；預期 Trace ID 與 CIS 的新項目相符（3/3）           |
+| CIS Boundary（先前）            | docs/workflow/boundaries/cis-b00-software-issue-assistant-product-baseline.md      | resolved  | 已透過先前的產生流程記錄為 confirmed；預期 Trace ID 與 CIS 完全相符（13/13），完整保留 |
+| 訪談                             | docs/workflow/interviews/cis-i01-llm-connection-model-configuration.md             | resolved  | 狀態 `clarified`，結果 `ready_for_boundary`，2/2 問題已回答        |
 
-## 3. Findings
+## 3. 發現
 
-| ID              | Severity  | File / Section                              | Violated Contract                                                                                          | Traceability Impact                                                                                                        | Corrective Action                                                                                          |
+| ID              | 嚴重度  | 檔案／章節                              | 違反的契約                                                                                          | 追溯性影響                                                                                                        | 修正動作                                                                                          |
 | ---------------- | --------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| REVIEW-CIS-001   | warning (fixed) | docs/specs/cis.md `DC-LLM-001` TRACE block | `.adc/skills/review/cis.md` §3: "all changed SDS and CAS Boundary Trace IDs have their related guidance represented in the CIS and CIS Boundary" | `cis-b01`'s own §4 Inputs table lists `CAS-CON-006` (multi-provider LLM adapter constraint) as an input CAS Trace ID for the LLM configuration scope, but no `DC-*` item cited it. `DC-LLM-001` already covers provider family selection and `.env` secret reading — the exact content `CAS-CON-006` constrains — so it is the correct home for this citation. | Fixed: added `CAS-CON-006` to `DC-LLM-001`'s `CAS:` trace line in `docs/specs/cis.md`, with user approval. |
+| REVIEW-CIS-001   | warning（已修正） | docs/specs/cis.md `DC-LLM-001` TRACE 區塊 | `.adc/skills/review/cis.md` §3：「所有變更的 SDS 與 CAS Boundary Trace ID，其相關 guidance 都必須在 CIS 與 CIS Boundary 中呈現」 | `cis-b01` 自己的 §4 輸入表列出 `CAS-CON-006`（multi-provider LLM adapter constraint）作為 LLM 設定範圍的輸入 CAS Trace ID，但沒有任何 `DC-*` 項目引用它。`DC-LLM-001` 已涵蓋 provider family 選擇與 `.env` secret 讀取——正是 `CAS-CON-006` 約束的內容——因此是這個引用的正確歸屬處。 | 已修正：在 `docs/specs/cis.md` 中，已將 `CAS-CON-006` 加入 `DC-LLM-001` 的 `CAS:` trace 這一行，並經使用者核准。 |
 
-## 4. Proposed Changes
+## 4. 建議變更
 
-Applied: added `CAS-CON-006` to the CAS trace list of `DC-LLM-001` in `docs/specs/cis.md`:
+已套用：在 `docs/specs/cis.md` 中，把 `CAS-CON-006` 加入 `DC-LLM-001` 的 CAS trace 列表：
 
 ```
 - CAS: `CAS-MOD-008`, `CAS-INT-005`, `CAS-CON-006`
 ```
 
-No other content change was needed. All other new and extended guidance items (`DC-LLM-002`,
-`DC-LLM-003`, `DC-FOUND-002`, `DC-AUTH-001`, `DC-OPS-001`) already correctly cited every
-changed SDS/CAS Trace ID relevant to their scope.
+不需要其他內容變更。所有其他新增與延伸的 guidance 項目（`DC-LLM-002`、`DC-LLM-003`、
+`DC-FOUND-002`、`DC-AUTH-001`、`DC-OPS-001`）原本就已正確引用其範圍相關的所有變更 SDS/CAS
+Trace ID。
 
-## 5. Decision
+## 5. 決定
 
-**Result:** `approved`
+**結果：** `approved`
 
-**Target artifact status after review:** `confirmed`
+**目標產出審查後狀態：** `confirmed`
 
-**Rationale:** With `CAS-CON-006` now cited by `DC-LLM-001`, all changed `sds-b01`/`cas-b01`
-Trace IDs have their related guidance fully represented in `docs/specs/cis.md`. All 16
-front-matter Trace IDs match the body exactly, all 13 `cis-b00` Trace IDs are preserved,
-guidance stays conceptual, and the `cis-i01` interview decisions (merged `DC-LLM-002`, skipped
-`DC-SEARCH-002`/`DC-FEEDBACK-001`) are correctly reflected. `.adc/skills/review/cis.md` §5
-Execution Rules item 4 directs this review to update the CIS status to `confirmed` upon
-approval — the same auto-confirm pattern as the SDS and CAS review stages, with no separate
-explicit-human-confirmation gate for the artifact itself. `docs/specs/cis.md` `meta.status` is
-updated to `confirmed`.
+**理由：** 在 `DC-LLM-001` 加上 `CAS-CON-006` 引用後，所有變更的 `sds-b01`/`cas-b01` Trace ID
+其相關 guidance 都已完整呈現在 `docs/specs/cis.md` 中。16 個 front matter Trace ID 與內文
+完全相符，13 個 `cis-b00` Trace ID 皆已保留，guidance 維持概念性，且 `cis-i01` 訪談決策
+（合併 `DC-LLM-002`、略過 `DC-SEARCH-002`/`DC-FEEDBACK-001`）已正確反映。
+`.adc/skills/review/cis.md` §5 執行規則第 4 項指示，approved 結果應將 CIS 狀態更新為
+`confirmed`——與 SDS、CAS 審查階段相同的自動確認模式，本產出本身不需要另外的明確人類確認
+關卡。`docs/specs/cis.md` 的 `meta.status` 已更新為 `confirmed`。
 
-**Next action:** With SRS, SDS, CAS, and CIS all confirmed for `o01`, CSS Boundary planning
-may proceed (CSS depends on CIS).
+**下一步：** 隨著 SRS、SDS、CAS、CIS 皆已為 `o01` 確認，可進行 CSS Boundary 規劃（CSS 依賴
+CIS）。
 
-## 6. Limitations
+## 6. 限制
 
-This review validated front-matter/template conformance, Trace ID set equality against both
-governing Boundaries (`cis-b00` and `cis-b01`), forward traceability from every `sds-b01`/
-`cas-b01` changed Trace ID to the new/extended guidance items, abstraction-level compliance
-(no executable/file-level content), and internal consistency with the `cis-i01` interview
-decisions. It did not re-verify the `cis-b00` portion's substantive guidance content beyond
-confirming no Trace ID was altered.
+本次審查驗證了 front-matter/template 一致性、與兩個治理 Boundary（`cis-b00` 與 `cis-b01`）的
+Trace ID 集合相等性、從每個 `sds-b01`/`cas-b01` 變更的 Trace ID 到新增/延伸 guidance 項目的
+正向追溯性、抽象層級的合規性（不含可執行/檔案層級內容），以及與 `cis-i01` 訪談決策的內部
+一致性。除確認沒有 Trace ID 被改動之外，本次審查未重新驗證 `cis-b00` 部分的實質 guidance
+內容。
