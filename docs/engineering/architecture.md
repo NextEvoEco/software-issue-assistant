@@ -48,7 +48,7 @@ flowchart LR
 - **Responsibility:** Route/screen composition, authenticated layout, navigation, theme and
   language (9 locales incl. Arabic RTL) application, conversation-context ownership, API client.
 - **Runtime / Technology:** React + TypeScript SPA (no SSR).
-- **Location:** `frontend/src/` (`app/`, `features/`, `shared/`) — planned, established by `t03`.
+- **Location:** `src/frontend/src/` (`app/`, `features/`, `shared/`) — planned, established by `t03`.
 - **Notes:** Role-derived UI availability is affordance only; it never substitutes for backend
   authorization (`CAS-MOD-001`).
 
@@ -57,7 +57,7 @@ flowchart LR
 - **Responsibility:** FastAPI route grouping, request/response binding, authentication binding,
   authorization dispatch, error-envelope shaping.
 - **Runtime / Technology:** Python 3.12 + FastAPI.
-- **Location:** `backend/app/api/` — planned, established by `t01` (`PK-BE-001`).
+- **Location:** `src/backend/app/api/` — planned, established by `t01` (`PK-BE-001`).
 - **Notes:** No domain workflow internals or direct external calls except through adapters.
 
 ### Backend application services
@@ -65,7 +65,7 @@ flowchart LR
 - **Responsibility:** Auth/account, settings, file lifecycle, consultation, answer assembly,
   feedback/enrichment, audit, retention, and admin-only LLM configuration workflows.
 - **Runtime / Technology:** Python service layer.
-- **Location:** `backend/app/services/` and `backend/app/domain/` (`PK-BE-002`, `PK-BE-003`).
+- **Location:** `src/backend/app/services/` and `src/backend/app/domain/` (`PK-BE-002`, `PK-BE-003`).
 - **Notes:** Services depend on domain records and adapter contracts, not on UI.
 
 ### Adapters & persistence
@@ -74,7 +74,7 @@ flowchart LR
   provider adapter, LLM admin-configuration adapter (distinct boundary), SMTP adapter, secret-aware
   `.env` access.
 - **Runtime / Technology:** Python adapters.
-- **Location:** `backend/app/adapters/`, `backend/app/persistence/` (`PK-BE-004`).
+- **Location:** `src/backend/app/adapters/`, `src/backend/app/persistence/` (`PK-BE-004`).
 - **Notes:** The runtime AI adapter (`CAS-INT-002`) and the LLM admin-config adapter
   (`CAS-INT-005`) are isolated boundaries that share one underlying provider client.
 
@@ -91,7 +91,7 @@ persistence/retrieval → external adapter.
 - **Owns:** user records, password verification boundary, JWT session behavior, role checks,
   account status transitions, audit capture, SMTP-triggered notifications.
 - **Depends on:** SQLite persistence, SMTP adapter.
-- **Location:** `backend/app/services/` + `backend/app/domain/` — planned.
+- **Location:** `src/backend/app/services/` + `src/backend/app/domain/` — planned.
 - **Boundary notes:** Password/secret handling stays inside this boundary or secret-aware adapters.
 
 ### File ingestion & evidence (`CAS-MOD-005`)
@@ -176,7 +176,7 @@ upload and search workflows are blocked as a whole with a clear reason.
 ### Structured data (SQLite)
 
 - **Stored in:** SQLite via a repository abstraction (`CAS-CON-002`, `CAS-INT-004`).
-- **Defined in:** `backend/app/persistence/` + `backend/app/domain/` — planned, schema
+- **Defined in:** `src/backend/app/persistence/` + `src/backend/app/domain/` — planned, schema
   `Pending implementation` (t02 and feature tasks).
 - **Notes:** users, roles, account state, SMTP settings, file metadata, file lifecycle state,
   Problem Trace fragment references, RAG field coverage, answer evidence references, feedback

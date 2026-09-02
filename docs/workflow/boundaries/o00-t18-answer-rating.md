@@ -76,8 +76,8 @@ Controls source, tests, and evidence for answer rating, tags, and comments.
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Feedback input | backend/feedback/rating/, frontend feedback panel | `FR-FEEDBACK-001` | Rating/tags/comment tests pass. |
-| Test code | backend/tests/test_feedback_rating.py | `FR-FEEDBACK-002` | Tests pass. |
+| Feedback input | src/backend/feedback/rating/, frontend feedback panel | `FR-FEEDBACK-001` | Rating/tags/comment tests pass. |
+| Test code | src/backend/tests/test_feedback_rating.py | `FR-FEEDBACK-002` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t18-answer-rating.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

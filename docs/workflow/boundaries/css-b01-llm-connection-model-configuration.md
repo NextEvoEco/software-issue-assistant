@@ -68,11 +68,8 @@ trace_ids:
 兩者共同治理同一份 `docs/specs/css.md`。CSS 的 change-impact 來源是 `cas-b01`/`cis-b01` 兩個
 上游 Boundary 各自變更的 Trace ID。
 
-> **注意**：既有 `docs/specs/css.md`（v0.1.1）目前仍使用 `frontend/`/`backend/` 平行 source
-> root 慣例（未套用先前 session 曾規劃、但因外部 git reset 而遺失的 `src/frontend/`/
-> `src/backend/` 統一 root 決策）。本邊界比照 `css-b00` 既有的 `frontend/`/`backend/` 慣例，
-> 不在本次修訂中重新引入 `src/` 重構；如需恢復該決策，應另外處理，不與本次 LLM 功能修訂
-> 混合。
+> **注意**：source root 已統一為 `src/frontend/` 與 `src/backend/`。本邊界仍只治理 LLM
+> 連線與模型設定的 CSS 增量內容；root 結構調整由後續 source/task artifact 同步承接。
 
 ## 2. 範圍
 
@@ -104,8 +101,8 @@ trace_ids:
 * 不產生 STS、source code、tests、task decomposition 或 evidence。
 * 不定義 function body、algorithm、control flow 或 concrete database/vector schema 細節。
 * 不重寫 SRS、SDS、CAS、CIS 的既有內容；只把 `cas-b01`/`cis-b01` 轉換成 structure blueprint。
-* 不在本次修訂中處理 `frontend/`/`backend/` 到 `src/frontend/`/`src/backend/` 的 source
-  root 重構（見上方注意事項）。
+* 不在本次修訂中新增其他 source root 或獨立 package；LLM 設定仍納入既有 backend/frontend
+  package 邊界。
 * 依照 `cas-i01`/`cis-i01` 已確認的分離決策，LLM admin configuration 的 class/function
   （`CL-LLM-001` 等）與既有 runtime AI adapter 相關 structural items（`CL-SEARCH-001`、
   `FN-SEARCH-001`、`CL-FEEDBACK-001`、`FN-FEEDBACK-001`，其引用的 `CAS-INT-002` 僅為
@@ -120,7 +117,7 @@ trace_ids:
 | Dependency   | CSS 依賴 `CAS + CIS`（含 `cas-b01`/`cis-b01`），不依賴 STS、source code 或 test code。             |
 | Behavior     | 新 structural items 不得定義 algorithm、control flow 或 concrete schema 細節。                     |
 | Traceability | 每個新 structural item 必須 trace 到 `cas-b01`/`cis-b01` 列出的 CAS/CIS Trace ID。                 |
-| Structure    | 沿用既有 `frontend/`/`backend/` source root 慣例，不在本次修訂中變更 root 結構。                    |
+| Structure    | 沿用 `src/frontend/`/`src/backend/` source root；不新增其他 source root。                    |
 | Interface 分離 | LLM admin configuration 相關 class/function 與既有引用 `CAS-INT-002`/`DC-SEARCH-002`/`DC-FEEDBACK-001` 的 structural items 保持分開，比照 `cas-i01`/`cis-i01` 已確認的介面分離決策。 |
 | Extension discipline | 對 `css-b00` 既有 item 的延伸僅限新增描述文字，不得刪除既有句子或既有 Trace 對應。            |
 

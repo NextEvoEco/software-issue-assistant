@@ -91,9 +91,9 @@ into ChromaDB, and show RAG field coverage by the three categories (SDS-CMP-006,
 
 | Artifact | Path |
 | -------- | ---- |
-| Processing pipeline backend | backend/files/pipeline/, backend/files/extraction/ |
-| Coverage UI hooks | frontend/src/features/files/ (ready/coverage) |
-| Test code | backend/tests/test_processing_pipeline.py |
+| Processing pipeline backend | src/backend/files/pipeline/, src/backend/files/extraction/ |
+| Coverage UI hooks | src/frontend/src/features/files/ (ready/coverage) |
+| Test code | src/backend/tests/test_processing_pipeline.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t13-upload-processing-pipeline.md |
 | Evidence | docs/workflow/evidence/o00-t13-upload-processing-pipeline.md |
 
@@ -107,7 +107,7 @@ into ChromaDB, and show RAG field coverage by the three categories (SDS-CMP-006,
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_processing_pipeline.py
+cd src/backend && pytest tests/test_processing_pipeline.py
 ```
 
 ## 8. Notes

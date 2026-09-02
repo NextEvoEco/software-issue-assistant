@@ -82,8 +82,8 @@ Controls source, tests, and evidence for login, JWT session, logout, and account
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Login/session | backend/auth/, frontend/src/features/auth/ | `FR-AUTH-001` | Login/logout/session/status tests pass. |
-| Test code | backend/tests/test_login_session.py | `FR-AUTH-003` | Tests pass. |
+| Login/session | src/backend/auth/, src/frontend/src/features/auth/ | `FR-AUTH-001` | Login/logout/session/status tests pass. |
+| Test code | src/backend/tests/test_login_session.py | `FR-AUTH-003` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t04-user-login-session.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

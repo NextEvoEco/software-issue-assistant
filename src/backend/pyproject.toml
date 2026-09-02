@@ -1,0 +1,27 @@
+[project]
+name = "software-issue-assistant-backend"
+version = "0.1.0"
+description = "FastAPI backend skeleton for Software Issue Assistant."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "fastapi>=0.115,<1.0",
+  "pydantic-settings>=2.7,<3.0",
+  "email-validator>=2.2,<3.0",
+  "uvicorn>=0.34,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28,<1.0",
+  "pytest>=8.3,<9.0",
+]
+vector = [
+  "chromadb>=0.5,<2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+include = ["app*", "accounts*", "auth*", "audit*", "files*", "llm*", "mail*", "search*", "settings*"]

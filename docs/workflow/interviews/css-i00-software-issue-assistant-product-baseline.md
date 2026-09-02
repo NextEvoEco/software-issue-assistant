@@ -89,7 +89,7 @@ of existing structural items so downstream impact isn't lost when CAS changes?
 **Reason:** These 4 IDs differ from the earlier accepted exceptions (`BA-SCOPE-001` in SDS,
 engineering-scaffold status in CAS) in that they describe real architectural facts (confirmed
 tech stack, layering direction, verification criteria) that CSS's structure already implicitly
-embodies — the hierarchy in §2.3 mirrors the layering, and the frontend/backend roots mirror
+embodies — the hierarchy in §2.3 mirrors the layering, and the src/frontend/backend roots mirror
 the tech-stack boundary — but without an explicit citation, a future CAS change to these items
 would not surface any CSS item to review.
 
@@ -136,7 +136,7 @@ yet, so this item will remain `open` by design until implementation begins.
   - `PK-BE-001` (Backend API package): add `CAS-ARCH-001` (FastAPI boundary), `CAS-ARCH-003`
     (layered dependency direction — this package's stated "must not contain domain workflow
     internals" rule is the structural enforcement point for that layering), and `CAS-CON-001`.
-  - `FL-BE-002` (`backend/app/domain/`, planned backend domain root): add `CAS-ASSURE-001`
+  - `FL-BE-002` (`src/backend/app/domain/`, planned backend domain root): add `CAS-ASSURE-001`
     (architecture verification criteria) — this item already traces `DC-OPS-001`
     (observability/verification-adjacent CIS guidance), making it the most fitting existing
     home for the assurance-criteria reference.

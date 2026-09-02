@@ -77,8 +77,8 @@ Controls source, tests, and evidence for backend authorization, protected routes
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Authorization layer | backend/auth/authz/, frontend guards | `FR-AUTH-004` | Authz + 403 + ownership tests pass. |
-| Test code | backend/tests/test_authorization.py | `NFR-SEC-001` | Tests pass. |
+| Authorization layer | src/backend/auth/authz/, frontend guards | `FR-AUTH-004` | Authz + 403 + ownership tests pass. |
+| Test code | src/backend/tests/test_authorization.py | `NFR-SEC-001` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t05-authorization-protected-routes.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

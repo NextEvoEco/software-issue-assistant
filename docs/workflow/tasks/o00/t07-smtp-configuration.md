@@ -4,7 +4,7 @@ meta:
   id: "o00-t07-smtp-configuration"
   title: "SMTP configuration & mail adapter"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2 days"
   source: "o00 task plan"
@@ -89,23 +89,23 @@ SMTP adapter that masks secrets and logs failures without blocking unrelated ope
 
 | Artifact | Path |
 | -------- | ---- |
-| SMTP config + adapter | backend/mail/ |
-| SMTP settings UI | frontend/src/features/admin/smtp/ |
-| Test code | backend/tests/test_smtp.py |
+| SMTP config + adapter | src/backend/mail/ |
+| SMTP settings UI | src/frontend/src/features/admin/smtp/ |
+| Test code | src/backend/tests/test_smtp.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t07-smtp-configuration.md |
 | Evidence | docs/workflow/evidence/o00-t07-smtp-configuration.md |
 
 ## 6. Acceptance Criteria
 
-* [ ] Admins configure SMTP settings and run a connectivity test.
-* [ ] Reset/notification flows use configured SMTP; plaintext and TLS/SSL supported.
-* [ ] Mail errors are logged and do not block unrelated operations.
-* [ ] Credential reads are masked; SMTP screen matches `smtp_settings.html`.
+* [x] Admins configure SMTP settings and run a connectivity test.
+* [x] Reset/notification flows use configured SMTP; plaintext and TLS/SSL supported.
+* [x] Mail errors are logged and do not block unrelated operations.
+* [x] Credential reads are masked; SMTP screen matches `smtp_settings.html`.
 
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_smtp.py
+cd src/backend && pytest tests/test_smtp.py
 ```
 
 ## 8. Notes

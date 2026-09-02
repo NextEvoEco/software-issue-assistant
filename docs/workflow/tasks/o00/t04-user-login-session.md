@@ -4,7 +4,7 @@ meta:
   id: "o00-t04-user-login-session"
   title: "User login & JWT session"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "3 days"
   source: "o00 task plan"
@@ -93,9 +93,9 @@ account statuses — the identity foundation for all protected features (SDS-CMP
 
 | Artifact | Path |
 | -------- | ---- |
-| Login/session backend | backend/auth/ (login, jwt, session) |
-| Login/logout/locked UI | frontend/src/features/auth/ |
-| Test code | backend/tests/test_login_session.py, frontend/src/features/auth/__tests__/ |
+| Login/session backend | src/backend/auth/ (login, jwt, session) |
+| Login/logout/locked UI | src/frontend/src/features/auth/ |
+| Test code | src/backend/tests/test_login_session.py, src/frontend/src/features/auth/__tests__/ |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t04-user-login-session.md |
 | Evidence | docs/workflow/evidence/o00-t04-user-login-session.md |
 
@@ -110,8 +110,8 @@ account statuses — the identity foundation for all protected features (SDS-CMP
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_login_session.py
-cd frontend && npm test -- features/auth
+cd src/backend && pytest tests/test_login_session.py
+cd src/frontend && npm test -- features/auth
 ```
 
 ## 8. Notes

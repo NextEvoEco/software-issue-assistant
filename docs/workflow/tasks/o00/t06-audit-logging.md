@@ -4,7 +4,7 @@ meta:
   id: "o00-t06-audit-logging"
   title: "Audit & security logging"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "S"
   estimated_duration: "1-2 days"
   source: "o00 task plan"
@@ -88,23 +88,23 @@ operations as audit records (timestamp, user, operation, result, IP), readable a
 
 | Artifact | Path |
 | -------- | ---- |
-| Audit backend | backend/audit/ |
-| Audit log UI | frontend/src/features/admin/audit/ |
-| Test code | backend/tests/test_audit.py |
+| Audit backend | src/backend/audit/ |
+| Audit log UI | src/frontend/src/features/admin/audit/ |
+| Test code | src/backend/tests/test_audit.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t06-audit-logging.md |
 | Evidence | docs/workflow/evidence/o00-t06-audit-logging.md |
 
 ## 6. Acceptance Criteria
 
-* [ ] Successful and failed logins are recorded; account/role changes recorded.
-* [ ] Audit records include timestamp, user, operation, result, IP.
-* [ ] Only admins can read audit logs; user role is denied.
-* [ ] Audit log screen matches `audit_log.html`; records carry 90-day retention marker.
+* [x] Successful and failed logins are recorded; account/role changes recorded.
+* [x] Audit records include timestamp, user, operation, result, IP.
+* [x] Only admins can read audit logs; user role is denied.
+* [x] Audit log screen matches `audit_log.html`; records carry 90-day retention marker.
 
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_audit.py
+cd src/backend && pytest tests/test_audit.py
 ```
 
 ## 8. Notes

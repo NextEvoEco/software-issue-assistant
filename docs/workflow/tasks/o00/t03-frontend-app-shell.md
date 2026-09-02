@@ -4,7 +4,7 @@ meta:
   id: "o00-t03-frontend-app-shell"
   title: "Frontend application shell"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2-3 days"
   source: "o00 task plan"
@@ -90,8 +90,8 @@ and design-system alignment — the frame every feature screen mounts into.
 
 | Artifact | Path |
 | -------- | ---- |
-| Frontend shell | frontend/src/app/ (router, shell, theme, i18n) |
-| Test code | frontend/src/app/__tests__/shell.test.tsx |
+| Frontend shell | src/frontend/src/app/ (router, shell, theme, i18n) |
+| Test code | src/frontend/src/app/__tests__/shell.test.tsx |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t03-frontend-app-shell.md |
 | Evidence | docs/workflow/evidence/o00-t03-frontend-app-shell.md |
 
@@ -105,7 +105,7 @@ and design-system alignment — the frame every feature screen mounts into.
 ## 7. Test Plan
 
 ```
-cd frontend && npm test -- shell.test.tsx
+cd src/frontend && npm test -- shell.test.tsx
 ```
 
 ## 8. Notes

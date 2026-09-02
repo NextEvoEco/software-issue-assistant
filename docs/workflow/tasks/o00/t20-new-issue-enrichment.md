@@ -94,9 +94,9 @@ CAS-MOD-007, FR-FEEDBACK-006/007/008, BA-FEEDBACK-001).
 
 | Artifact | Path |
 | -------- | ---- |
-| New Issue + history backend | backend/feedback/issues/ |
-| New Issue + Feedback History UI | frontend/src/features/feedback/issues/ |
-| Test code | backend/tests/test_new_issue.py |
+| New Issue + history backend | src/backend/feedback/issues/ |
+| New Issue + Feedback History UI | src/frontend/src/features/feedback/issues/ |
+| Test code | src/backend/tests/test_new_issue.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t20-new-issue-enrichment.md |
 | Evidence | docs/workflow/evidence/o00-t20-new-issue-enrichment.md |
 
@@ -110,8 +110,8 @@ CAS-MOD-007, FR-FEEDBACK-006/007/008, BA-FEEDBACK-001).
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_new_issue.py
-cd frontend && npm test -- features/feedback/issues
+cd src/backend && pytest tests/test_new_issue.py
+cd src/frontend && npm test -- features/feedback/issues
 ```
 
 ## 8. Notes

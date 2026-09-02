@@ -76,8 +76,8 @@ Controls source, tests, and evidence for the React + TypeScript SPA application 
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Frontend shell | frontend/src/app/ | `FR-UI-001` | Shell, routing, i18n, theme pass tests. |
-| Test code | frontend/src/app/__tests__/shell.test.tsx | `FR-SETTINGS-004` | Tests pass. |
+| Frontend shell | src/frontend/src/app/ | `FR-UI-001` | Shell, routing, i18n, theme pass tests. |
+| Test code | src/frontend/src/app/__tests__/shell.test.tsx | `FR-SETTINGS-004` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t03-frontend-app-shell.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

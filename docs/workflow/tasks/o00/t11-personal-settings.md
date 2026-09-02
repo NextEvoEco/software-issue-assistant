@@ -4,7 +4,7 @@ meta:
   id: "o00-t11-personal-settings"
   title: "Personal settings"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2-3 days"
   source: "o00 task plan"
@@ -90,25 +90,25 @@ current-user privacy (SDS-CMP-004), persisted and applied via the shell (t03).
 
 | Artifact | Path |
 | -------- | ---- |
-| Settings backend | backend/settings/ |
-| Settings UI | frontend/src/features/settings/ |
-| Test code | backend/tests/test_personal_settings.py |
+| Settings backend | src/backend/settings/ |
+| Settings UI | src/frontend/src/features/settings/ |
+| Test code | src/backend/tests/test_personal_settings.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t11-personal-settings.md |
 | Evidence | docs/workflow/evidence/o00-t11-personal-settings.md |
 
 ## 6. Acceptance Criteria
 
-* [ ] Users open settings showing only their own data.
-* [ ] Display name edits save with success/failure feedback; avatar validates format/size.
-* [ ] Language (9 locales, Arabic RTL) and theme persist across sessions.
-* [ ] Unsaved-change/saving/success/failure/cancel states behave per design.
-* [ ] Users cannot view/edit others' settings; screen matches `personal_settings.html`.
+* [x] Users open settings showing only their own data.
+* [x] Display name edits save with success/failure feedback; avatar validates format/size.
+* [x] Language (9 locales, Arabic RTL) and theme persist across sessions.
+* [x] Unsaved-change/saving/success/failure/cancel states behave per design.
+* [x] Users cannot view/edit others' settings; screen matches `personal_settings.html`.
 
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_personal_settings.py
-cd frontend && npm test -- features/settings
+cd src/backend && pytest tests/test_personal_settings.py
+cd src/frontend && npm test -- features/settings
 ```
 
 ## 8. Notes

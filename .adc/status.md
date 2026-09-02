@@ -14,12 +14,12 @@ Keep it lightweight and current.
 | Current Intent                             | i00-software-issue-assistant-product-baseline (confirmed; LLM i01 merged in)                                                                                              |
 | Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed; LLM o01 merged in)                                                                                             |
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
-| Current Task                               | Loop-safe stage `S01` (`t01`, `t03`) ready to execute; engineering context now filled                                                                                       |
+| Current Task                               | Loop-safe stage `S07` (`t12`, `t15`) complete                                                                                                                             |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Task Loop Orchestrator (`/adc-loop task s01`)                                                                                                                              |
-| Progress                                   | Engineering context completed for `t01`/`t03`: `docs/engineering/architecture.md`, `stack.md`, `api.md`, and `testing.md` filled from the confirmed CAS/SDS/CSS/CIS/SRS chain (target pre-implementation context — real source paths, confirmed stack, JWT auth + shared error envelope, and pytest/npm test commands; code-level pins marked `Pending implementation`). The prior blocker (template-scaffold engineering docs) is cleared. |
-| Resume Point                               | Engineering context ready. Loop-safe stage `S01` (`t01-backend-app-skeleton`, `t03-frontend-app-shell`) can now execute — these two tasks are independent and can run in either order/parallel. |
-| Next Action                                | Run `/adc-loop task s01` to execute `t01` and `t03` (generate source, test code, run tests, record evidence), then proceed to stage `S02` (`t02`).                        |
+| Current Role                               | Task Loop Orchestrator (`/adc-loop task s07`)                                                                                                                              |
+| Progress                                   | `/adc-loop task s07` complete: implemented `t12-file-upload-queue` (files module + upload screen, honors t10 blocking) and `t15-problem-input-clarification` (stateless consultation service + Issue Trace Chat screen). Added `app_error_to_response` status map (unsupported_file→422, llm_unconfigured_blocked→409). Backend `pytest` 46 passed; frontend 28 passed (10 files); `npm run build` passed. Both tasks marked `completed`; evidence at `docs/workflow/evidence/o00-t12-*.md` and `o00-t15-*.md`. |
+| Resume Point                               | S07 done. Completed tasks: `t01`–`t12`, `t15`. Ready for stage `S08` (`t13` upload processing & indexing pipeline). |
+| Next Action                                | Run `/adc-loop task s08` to execute `t13` (depends on `t12`, `t09`, `t02` — all complete).                                                                                |
 
 ---
 
@@ -32,7 +32,7 @@ Fill paths only when the corresponding artifact exists.
 | Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md           |
 | Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md        |
 | Task Plan           | docs/workflow/tasks/o00/plan.md (22 tasks, draft)                            |
-| Task                | docs/workflow/tasks/o00/t01..t22 (all pending)                               |
+| Task                | docs/workflow/tasks/o00/t01..t22 (`t01`–`t12`, `t15` completed; `t13`, `t14`, `t16`–`t22` pending) |
 | Technical Goal      |                                                                              |
 | Technical Intent    |                                                                              |
 | Technical Interview |                                                                              |

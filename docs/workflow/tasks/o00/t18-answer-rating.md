@@ -86,9 +86,9 @@ a rating is chosen (SDS-CMP-009 rating, FR-FEEDBACK-001/002/003).
 
 | Artifact | Path |
 | -------- | ---- |
-| Feedback input backend | backend/feedback/rating/ |
-| Feedback panel UI | frontend/src/features/feedback/panel/ |
-| Test code | backend/tests/test_feedback_rating.py |
+| Feedback input backend | src/backend/feedback/rating/ |
+| Feedback panel UI | src/frontend/src/features/feedback/panel/ |
+| Test code | src/backend/tests/test_feedback_rating.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t18-answer-rating.md |
 | Evidence | docs/workflow/evidence/o00-t18-answer-rating.md |
 
@@ -101,8 +101,8 @@ a rating is chosen (SDS-CMP-009 rating, FR-FEEDBACK-001/002/003).
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_feedback_rating.py
-cd frontend && npm test -- features/feedback/panel
+cd src/backend && pytest tests/test_feedback_rating.py
+cd src/frontend && npm test -- features/feedback/panel
 ```
 
 ## 8. Notes

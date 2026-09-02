@@ -93,9 +93,9 @@ confidence (0-100 with high/medium/low bands), and renders inline expandable tra
 
 | Artifact | Path |
 | -------- | ---- |
-| Answer assembly backend | backend/search/answer/ |
-| Answer + trace UI | frontend/src/features/search/answer/ |
-| Test code | backend/tests/test_answer_assembly.py |
+| Answer assembly backend | src/backend/search/answer/ |
+| Answer + trace UI | src/frontend/src/features/search/answer/ |
+| Test code | src/backend/tests/test_answer_assembly.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t17-structured-answer-trace.md |
 | Evidence | docs/workflow/evidence/o00-t17-structured-answer-trace.md |
 
@@ -109,8 +109,8 @@ confidence (0-100 with high/medium/low bands), and renders inline expandable tra
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_answer_assembly.py
-cd frontend && npm test -- features/search/answer
+cd src/backend && pytest tests/test_answer_assembly.py
+cd src/frontend && npm test -- features/search/answer
 ```
 
 ## 8. Notes

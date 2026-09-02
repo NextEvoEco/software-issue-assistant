@@ -82,8 +82,8 @@ Controls source, tests, and evidence for account administration.
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Account admin | backend/accounts/, frontend admin users | `FR-AUTH-010` | List/create/manage tests pass. |
-| Test code | backend/tests/test_account_admin.py | `FR-AUTH-009` | Tests pass. |
+| Account admin | src/backend/accounts/, frontend admin users | `FR-AUTH-010` | List/create/manage tests pass. |
+| Test code | src/backend/tests/test_account_admin.py | `FR-AUTH-009` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t08-account-administration.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

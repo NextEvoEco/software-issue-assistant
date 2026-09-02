@@ -74,8 +74,8 @@ Controls source, tests, configuration, and evidence for the backend application 
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Backend skeleton | backend/ | `FR-API-001` | App starts, error model + `.env` loading pass tests. |
-| Test code | backend/tests/test_app_skeleton.py | `NFR-SEC-001` | Tests pass. |
+| Backend skeleton | src/backend/ | `FR-API-001` | App starts, error model + `.env` loading pass tests. |
+| Test code | src/backend/tests/test_app_skeleton.py | `NFR-SEC-001` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t01-backend-app-skeleton.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

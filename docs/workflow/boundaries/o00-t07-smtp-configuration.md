@@ -79,8 +79,8 @@ Controls source, tests, and evidence for SMTP configuration, test, and the mail 
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| SMTP config + adapter | backend/mail/, frontend admin smtp | `FR-AUTH-008` | Config/test/mask tests pass. |
-| Test code | backend/tests/test_smtp.py | `NFR-SEC-002` | Tests pass. |
+| SMTP config + adapter | src/backend/mail/, frontend admin smtp | `FR-AUTH-008` | Config/test/mask tests pass. |
+| Test code | src/backend/tests/test_smtp.py | `NFR-SEC-002` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t07-smtp-configuration.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

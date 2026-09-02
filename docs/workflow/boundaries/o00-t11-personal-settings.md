@@ -78,8 +78,8 @@ Controls source, tests, and evidence for personal settings.
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Personal settings | backend/settings/, frontend settings | `FR-SETTINGS-001` | Profile/prefs/privacy tests pass. |
-| Test code | backend/tests/test_personal_settings.py | `FR-SETTINGS-007` | Tests pass. |
+| Personal settings | src/backend/settings/, frontend settings | `FR-SETTINGS-001` | Profile/prefs/privacy tests pass. |
+| Test code | src/backend/tests/test_personal_settings.py | `FR-SETTINGS-007` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t11-personal-settings.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

@@ -14,17 +14,17 @@
 ### Backend unit / service tests
 
 - **Scope:** application services, domain logic, adapters (with fakes), API error envelope.
-- **Location:** `backend/tests/` — planned (`t01`+).
+- **Location:** `src/backend/tests/` — planned (`t01`+).
 - **Tooling:** `pytest` (target; exact plugins `Pending implementation`).
 - **Status:** pending.
-- **Notes:** each backend task ships `backend/tests/test_<feature>.py`; external providers
+- **Notes:** each backend task ships `src/backend/tests/test_<feature>.py`; external providers
   (AI/SMTP/ChromaDB) are faked behind their adapter boundaries.
 
 ### Backend integration tests
 
 - **Scope:** API-through-persistence flows (auth, upload pipeline, search, feedback) against a
   temporary SQLite DB and a local/ephemeral ChromaDB.
-- **Location:** `backend/tests/integration/` — planned.
+- **Location:** `src/backend/tests/integration/` — planned.
 - **Tooling:** `pytest` + FastAPI test client.
 - **Status:** pending.
 - **Notes:** LLM/SMTP calls stubbed; verifies the shared error envelope and blocked-workflow paths.
@@ -32,7 +32,7 @@
 ### Frontend unit / component tests
 
 - **Scope:** feature screens, shared components, state, RAG field presentation, accessibility hooks.
-- **Location:** `frontend/src/**/__tests__/` — planned (`t03`+).
+- **Location:** `src/frontend/src/**/__tests__/` — planned (`t03`+).
 - **Tooling:** `npm test` (Vitest + React Testing Library target; `Pending implementation`).
 - **Status:** pending.
 - **Notes:** design-contract behavior verified against `docs/design/*.html`.
@@ -41,7 +41,7 @@
 
 - **Scope:** WCAG 2.1 AA — keyboard access, focus, accessible names, status-not-by-color-alone,
   responsive non-overlap (`NFR-USE-002`).
-- **Location:** `frontend/src/shared/__tests__/` + a dedicated pass in `t22`.
+- **Location:** `src/frontend/src/shared/__tests__/` + a dedicated pass in `t22`.
 - **Tooling:** `npm run test:a11y` (target; `Pending implementation`).
 - **Status:** pending.
 
@@ -53,19 +53,19 @@
 
 ```bash
 # Backend (from repo root)
-cd backend && pytest
+cd src/backend && pytest
 
 # A single backend task's tests
-cd backend && pytest tests/test_login_session.py
+cd src/backend && pytest tests/test_login_session.py
 
 # Frontend
-cd frontend && npm test
+cd src/frontend && npm test
 
 # A single frontend feature
-cd frontend && npm test -- features/auth
+cd src/frontend && npm test -- features/auth
 
 # Accessibility pass (t22)
-cd frontend && npm run test:a11y
+cd src/frontend && npm run test:a11y
 ```
 
 ---
@@ -74,9 +74,9 @@ cd frontend && npm run test:a11y
 
 - Backend: fixtures create a temporary SQLite database and seed users/roles per test; uploaded
   files use small in-repo sample documents; ChromaDB uses an ephemeral local collection. Fixtures
-  live under `backend/tests/` and clean up on teardown. `Pending implementation`.
+  live under `src/backend/tests/` and clean up on teardown. `Pending implementation`.
 - Frontend: component tests use mocked API clients and fixture payloads under
-  `frontend/src/**/__tests__/`. `Pending implementation`.
+  `src/frontend/src/**/__tests__/`. `Pending implementation`.
 - No real provider secrets in tests: AI/SMTP are faked at the adapter boundary.
 
 ---

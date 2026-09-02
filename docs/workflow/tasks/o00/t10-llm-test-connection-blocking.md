@@ -4,7 +4,7 @@ meta:
   id: "o00-t10-llm-test-connection-blocking"
   title: "LLM test connection & workflow blocking"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2-3 days"
   source: "o00 task plan"
@@ -91,25 +91,25 @@ upload/search and other LLM-dependent workflows when there is no valid LLM confi
 
 | Artifact | Path |
 | -------- | ---- |
-| Test connection + blocking | backend/llm/connection/, backend/llm/blocking/ |
-| Test/runtime state UI | frontend/src/features/admin/llm/ |
-| Test code | backend/tests/test_llm_connection_blocking.py |
+| Test connection + blocking | src/backend/llm/connection/, src/backend/llm/blocking/ |
+| Test/runtime state UI | src/frontend/src/features/admin/llm/ |
+| Test code | src/backend/tests/test_llm_connection_blocking.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t10-llm-test-connection-blocking.md |
 | Evidence | docs/workflow/evidence/o00-t10-llm-test-connection-blocking.md |
 
 ## 6. Acceptance Criteria
 
-* [ ] Config saves without passing test connection; provider offline still saves.
-* [ ] Test connection runs on current or saved config; result shown as diagnostic only, not persisted.
-* [ ] Runtime connection failures are logged distinctly from test results; no secret plaintext.
-* [ ] With no valid LLM config, upload/search workflows report blocked with reason + admin path;
+* [x] Config saves without passing test connection; provider offline still saves.
+* [x] Test connection runs on current or saved config; result shown as diagnostic only, not persisted.
+* [x] Runtime connection failures are logged distinctly from test results; no secret plaintext.
+* [x] With no valid LLM config, upload/search workflows report blocked with reason + admin path;
   they unblock when valid config is restored.
-* [ ] Blocking determination is one shared source, not reimplemented per feature.
+* [x] Blocking determination is one shared source, not reimplemented per feature.
 
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_llm_connection_blocking.py
+cd src/backend && pytest tests/test_llm_connection_blocking.py
 ```
 
 ## 8. Notes

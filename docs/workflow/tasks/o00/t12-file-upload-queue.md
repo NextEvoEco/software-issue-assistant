@@ -4,7 +4,7 @@ meta:
   id: "o00-t12-file-upload-queue"
   title: "File upload & queue"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "3 days"
   source: "o00 task plan"
@@ -91,24 +91,24 @@ LLM-blocked state honored when no valid LLM config exists (SDS-CMP-005 intake, F
 
 | Artifact | Path |
 | -------- | ---- |
-| Upload intake backend | backend/files/intake/ |
-| Upload + queue UI | frontend/src/features/files/upload/ |
-| Test code | backend/tests/test_file_upload.py |
+| Upload intake backend | src/backend/files/intake/ |
+| Upload + queue UI | src/frontend/src/features/files/upload/ |
+| Test code | src/backend/tests/test_file_upload.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t12-file-upload-queue.md |
 | Evidence | docs/workflow/evidence/o00-t12-file-upload-queue.md |
 
 ## 6. Acceptance Criteria
 
-* [ ] Users upload single/multiple files and pick a document type; screen matches `file_upload.html`.
-* [ ] Queue shows stage and progress; in-progress items can cancel.
-* [ ] Markdown/TXT/PDF/DOCX ≤ 20MB accepted; oversize/unsupported rejected with clear messages.
-* [ ] When no valid LLM config, upload is blocked with reason before entering the pipeline.
+* [x] Users upload single/multiple files and pick a document type; screen matches `file_upload.html`.
+* [x] Queue shows stage and progress; in-progress items can cancel.
+* [x] Markdown/TXT/PDF/DOCX ≤ 20MB accepted; oversize/unsupported rejected with clear messages.
+* [x] When no valid LLM config, upload is blocked with reason before entering the pipeline.
 
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_file_upload.py
-cd frontend && npm test -- features/files/upload
+cd src/backend && pytest tests/test_file_upload.py
+cd src/frontend && npm test -- features/files/upload
 ```
 
 ## 8. Notes

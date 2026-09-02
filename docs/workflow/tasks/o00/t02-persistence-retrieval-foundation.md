@@ -4,7 +4,7 @@ meta:
   id: "o00-t02-persistence-retrieval-foundation"
   title: "Persistence & retrieval foundation"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2-3 days"
   source: "o00 task plan"
@@ -90,8 +90,8 @@ feature modules never couple directly to physical schemas.
 
 | Artifact | Path |
 | -------- | ---- |
-| Persistence + retrieval foundation | backend/persistence/, backend/retrieval/ |
-| Test code | backend/tests/test_persistence_retrieval.py |
+| Persistence + retrieval foundation | src/backend/persistence/, src/backend/retrieval/ |
+| Test code | src/backend/tests/test_persistence_retrieval.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t02-persistence-retrieval-foundation.md |
 | Evidence | docs/workflow/evidence/o00-t02-persistence-retrieval-foundation.md |
 
@@ -105,7 +105,7 @@ feature modules never couple directly to physical schemas.
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_persistence_retrieval.py
+cd src/backend && pytest tests/test_persistence_retrieval.py
 ```
 
 ## 8. Notes

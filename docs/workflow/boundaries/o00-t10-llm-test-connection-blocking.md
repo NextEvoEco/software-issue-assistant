@@ -79,8 +79,8 @@ Controls source, tests, and evidence for test connection, runtime state log, and
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Test/blocking subsystem | backend/llm/connection/, backend/llm/blocking/ | `FR-LLM-008` | Test/blocking/runtime-log tests pass. |
-| Test code | backend/tests/test_llm_connection_blocking.py | `BA-LLM-001` | Tests pass. |
+| Test/blocking subsystem | src/backend/llm/connection/, src/backend/llm/blocking/ | `FR-LLM-008` | Test/blocking/runtime-log tests pass. |
+| Test code | src/backend/tests/test_llm_connection_blocking.py | `BA-LLM-001` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t10-llm-test-connection-blocking.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

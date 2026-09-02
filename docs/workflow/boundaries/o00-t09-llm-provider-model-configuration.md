@@ -83,8 +83,8 @@ Controls source, tests, and evidence for admin LLM configuration and the shared 
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| LLM config + clients | backend/llm/, frontend admin llm | `FR-LLM-001` | Config/model-list/secret tests pass. |
-| Test code | backend/tests/test_llm_config.py | `FR-LLM-009` | Tests pass. |
+| LLM config + clients | src/backend/llm/, frontend admin llm | `FR-LLM-001` | Config/model-list/secret tests pass. |
+| Test code | src/backend/tests/test_llm_config.py | `FR-LLM-009` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t09-llm-provider-model-configuration.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

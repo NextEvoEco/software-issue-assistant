@@ -83,8 +83,8 @@ Controls source, tests, and evidence for the parsing/indexing pipeline and Probl
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Processing pipeline | backend/files/pipeline/, extraction | `FR-FILES-003` | Stage/chunk/coverage tests pass. |
-| Test code | backend/tests/test_processing_pipeline.py | `FR-FILES-006` | Tests pass. |
+| Processing pipeline | src/backend/files/pipeline/, extraction | `FR-FILES-003` | Stage/chunk/coverage tests pass. |
+| Test code | src/backend/tests/test_processing_pipeline.py | `FR-FILES-006` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t13-upload-processing-pipeline.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

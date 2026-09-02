@@ -132,12 +132,12 @@ Software Issue Assistant 的 planned structure 分為 frontend 與 backend 兩�
 ### 2.3 Structural Hierarchy
 
 ```text
-frontend/
+src/frontend/
   src/
     app/
     features/
     shared/
-backend/
+src/backend/
   app/
     api/
     core/
@@ -163,7 +163,7 @@ backend/
 Frontend application shell package
 
 **描述**
-`frontend/src/app/` owns SPA-level composition：routing、authenticated layout、navigation rail、theme/language application、global providers 與 screen mounting boundaries。
+`src/frontend/src/app/` owns SPA-level composition：routing、authenticated layout、navigation rail、theme/language application、global providers 與 screen mounting boundaries。
 
 **TRACE**
 - CAS: `CAS-ARCH-001`, `CAS-CON-001`, `CAS-MOD-001`, `CAS-MOD-002`, `CAS-INT-001`
@@ -177,7 +177,7 @@ Frontend application shell package
 Frontend feature packages
 
 **描述**
-`frontend/src/features/` owns feature-level UI structures for auth、settings、files、search、feedback、admin。每個 feature package owns screen-specific state、forms、view models 與 API client usage，但不得直接 access storage、SMTP、AI provider 或 vector index。既有 `admin/` substructure 涵蓋 LLM provider/model 設定畫面（LLM settings），不需另立 feature substructure。
+`src/frontend/src/features/` owns feature-level UI structures for auth、settings、files、search、feedback、admin。每個 feature package owns screen-specific state、forms、view models 與 API client usage，但不得直接 access storage、SMTP、AI provider 或 vector index。既有 `admin/` substructure 涵蓋 LLM provider/model 設定畫面（LLM settings），不需另立 feature substructure。
 
 **TRACE**
 - CAS: `CAS-MOD-001`, `CAS-MOD-002`
@@ -191,7 +191,7 @@ Frontend feature packages
 Backend API package
 
 **描述**
-`backend/app/api/` owns FastAPI route grouping、request/response model binding、authentication dependency binding、authorization dispatch 與 error envelope structure。它不得包含 domain workflow internals。
+`src/backend/app/api/` owns FastAPI route grouping、request/response model binding、authentication dependency binding、authorization dispatch 與 error envelope structure。它不得包含 domain workflow internals。
 
 **TRACE**
 - CAS: `CAS-ARCH-001`, `CAS-ARCH-003`, `CAS-CON-001`, `CAS-MOD-003`, `CAS-CON-003`, `CAS-INT-001`
@@ -205,7 +205,7 @@ Backend API package
 Backend domain package
 
 **描述**
-`backend/app/domain/` owns domain records and state names for identity、account、file lifecycle、Problem Trace fragments、consultation outcomes、feedback records、New Issue records、audit events 與 retention markers。
+`src/backend/app/domain/` owns domain records and state names for identity、account、file lifecycle、Problem Trace fragments、consultation outcomes、feedback records、New Issue records、audit events 與 retention markers。
 
 **TRACE**
 - CAS: `CAS-ARCH-002`, `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`
@@ -219,7 +219,7 @@ Backend domain package
 Backend service package
 
 **描述**
-`backend/app/services/` owns application service boundaries for auth/account、settings、file ingestion、search consultation、answer assembly、feedback/enrichment、audit、retention orchestration，以及 admin-only LLM provider/model configuration（`CL-LLM-001`）與 runtime connection observability（`CL-LLM-002`）。Services depend on domain records and adapters, not on UI implementation.
+`src/backend/app/services/` owns application service boundaries for auth/account、settings、file ingestion、search consultation、answer assembly、feedback/enrichment、audit、retention orchestration，以及 admin-only LLM provider/model configuration（`CL-LLM-001`）與 runtime connection observability（`CL-LLM-002`）。Services depend on domain records and adapters, not on UI implementation.
 
 **TRACE**
 - CAS: `CAS-MOD-004`, `CAS-MOD-005`, `CAS-MOD-006`, `CAS-MOD-007`, `CAS-CON-004`, `CAS-MOD-008`
@@ -233,7 +233,7 @@ Backend service package
 Backend adapter and persistence package
 
 **描述**
-`backend/app/adapters/` 與 `backend/app/persistence/` own infrastructure boundaries for SQLite、file storage、ChromaDB、可設定的 AI provider adapter（OpenAI、Claude、Ollama）、SMTP 與 secret-aware configuration access。此外，本 package 也 own LLM admin configuration adapter（`CAS-INT-005`）——與既有 runtime AI provider adapter 分開的獨立 adapter boundary，負責 `.env` secret 讀取（不回傳明文）與 save/test-connection 分離操作。Feature services interact through interfaces rather than provider-specific details。
+`src/backend/app/adapters/` 與 `src/backend/app/persistence/` own infrastructure boundaries for SQLite、file storage、ChromaDB、可設定的 AI provider adapter（OpenAI、Claude、Ollama）、SMTP 與 secret-aware configuration access。此外，本 package 也 own LLM admin configuration adapter（`CAS-INT-005`）——與既有 runtime AI provider adapter 分開的獨立 adapter boundary，負責 `.env` secret 讀取（不回傳明文）與 save/test-connection 分離操作。Feature services interact through interfaces rather than provider-specific details。
 
 **TRACE**
 - CAS: `CAS-CON-002`, `CAS-INT-002`, `CAS-INT-003`, `CAS-INT-004`, `CAS-INT-005`, `CAS-CON-006`
@@ -481,7 +481,7 @@ input or saved LLM provider configuration, without persisting a configure state.
 #### FL-FE-001
 
 **PATH**
-`frontend/src/app/`
+`src/frontend/src/app/`
 
 **描述**
 Planned frontend app root for SPA composition, providers, routing, authenticated layout, navigation, theme and language application. This path owns app-level structure, not feature business behavior.
@@ -495,7 +495,7 @@ Planned frontend app root for SPA composition, providers, routing, authenticated
 #### FL-FE-002
 
 **PATH**
-`frontend/src/features/`
+`src/frontend/src/features/`
 
 **描述**
 Planned frontend feature root with substructures for `auth/`, `settings/`, `files/`, `search/`, `feedback/`, and `admin/`. Each feature owns screen state and API client usage for its product capability. The existing `admin/` substructure covers LLM provider/model configuration (LLM settings screen); no new substructure is introduced.
@@ -509,7 +509,7 @@ Planned frontend feature root with substructures for `auth/`, `settings/`, `file
 #### FL-BE-001
 
 **PATH**
-`backend/app/api/`
+`src/backend/app/api/`
 
 **描述**
 Planned backend API root for FastAPI route grouping, request/response binding, auth dependencies, authorization checks and error response envelope structure.
@@ -523,7 +523,7 @@ Planned backend API root for FastAPI route grouping, request/response binding, a
 #### FL-BE-002
 
 **PATH**
-`backend/app/domain/`
+`src/backend/app/domain/`
 
 **描述**
 Planned backend domain root for domain records, trace references, lifecycle states, value objects and domain result envelopes. This root also owns LLM provider/model configuration domain records and runtime connection state records (read-only from `CL-LLM-002`'s perspective).
@@ -537,7 +537,7 @@ Planned backend domain root for domain records, trace references, lifecycle stat
 #### FL-BE-003
 
 **PATH**
-`backend/app/services/`
+`src/backend/app/services/`
 
 **描述**
 Planned backend service root for auth/account, settings, file lifecycle, consultation, answer assembly, feedback/enrichment, audit, retention, and LLM provider/model configuration (`CL-LLM-001`) and connection observability (`CL-LLM-002`) service boundaries.
@@ -551,7 +551,7 @@ Planned backend service root for auth/account, settings, file lifecycle, consult
 #### FL-BE-004
 
 **PATH**
-`backend/app/adapters/` and `backend/app/persistence/`
+`src/backend/app/adapters/` and `src/backend/app/persistence/`
 
 **描述**
 Planned backend infrastructure roots for SQLite persistence, local file storage, ChromaDB retrieval, a configurable AI provider adapter (OpenAI, Claude, Ollama), SMTP, and secret-aware configuration adapters — including the LLM admin configuration adapter (distinct from the runtime AI provider adapter) that backs `CL-LLM-001`.

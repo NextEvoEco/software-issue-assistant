@@ -94,8 +94,8 @@ CON-UI-001).
 
 | Artifact | Path |
 | -------- | ---- |
-| Shared RAG field presentation component + a11y fixes | frontend/src/shared/rag-fields/, cross-feature |
-| Test code | frontend/src/shared/__tests__/a11y-rag.test.tsx |
+| Shared RAG field presentation component + a11y fixes | src/frontend/src/shared/rag-fields/, cross-feature |
+| Test code | src/frontend/src/shared/__tests__/a11y-rag.test.tsx |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t22-accessibility-rag-presentation.md |
 | Evidence | docs/workflow/evidence/o00-t22-accessibility-rag-presentation.md |
 
@@ -109,8 +109,8 @@ CON-UI-001).
 ## 7. Test Plan
 
 ```
-cd frontend && npm test -- shared/a11y-rag
-cd frontend && npm run test:a11y
+cd src/frontend && npm test -- shared/a11y-rag
+cd src/frontend && npm run test:a11y
 ```
 
 ## 8. Notes

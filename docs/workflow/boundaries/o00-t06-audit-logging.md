@@ -79,8 +79,8 @@ Controls source, tests, and evidence for audit/security logging.
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Audit subsystem | backend/audit/, frontend admin audit | `FR-AUTH-007` | Capture + admin-only read tests pass. |
-| Test code | backend/tests/test_audit.py | `CON-DATA-001` | Tests pass. |
+| Audit subsystem | src/backend/audit/, frontend admin audit | `FR-AUTH-007` | Capture + admin-only read tests pass. |
+| Test code | src/backend/tests/test_audit.py | `CON-DATA-001` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t06-audit-logging.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

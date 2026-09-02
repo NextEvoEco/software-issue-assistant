@@ -76,8 +76,8 @@ Controls source, tests, configuration, and evidence for the persistence and retr
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Persistence/retrieval foundation | backend/persistence/, backend/retrieval/ | `FR-DATA-001` | CRUD + vector query pass with source refs retained. |
-| Test code | backend/tests/test_persistence_retrieval.py | `CON-DATA-001` | Tests pass. |
+| Persistence/retrieval foundation | src/backend/persistence/, src/backend/retrieval/ | `FR-DATA-001` | CRUD + vector query pass with source refs retained. |
+| Test code | src/backend/tests/test_persistence_retrieval.py | `CON-DATA-001` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t02-persistence-retrieval-foundation.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

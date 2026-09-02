@@ -81,8 +81,8 @@ Controls source, tests, and evidence for structured answer assembly, confidence,
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Answer + trace | backend/search/answer/, frontend search answer | `FR-SEARCH-004` | Answer/state/confidence/trace tests pass. |
-| Test code | backend/tests/test_answer_assembly.py | `FR-SEARCH-006` | Tests pass. |
+| Answer + trace | src/backend/search/answer/, frontend search answer | `FR-SEARCH-004` | Answer/state/confidence/trace tests pass. |
+| Test code | src/backend/tests/test_answer_assembly.py | `FR-SEARCH-006` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t17-structured-answer-trace.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

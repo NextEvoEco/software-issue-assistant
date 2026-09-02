@@ -443,13 +443,13 @@ Answer trace -> New Issue form -> enrichment record -> validation -> Issue evide
 UI state、design contract 與 accessibility 的概念實作
 
 **描述**
-UI implementation 應以 screen-specific design files 與 `docs/design/ui-components.md` 作為 interaction/state source of truth。UI states 必須對應 backend/domain outcomes，但不得成為 authorization、storage 或 external service source of truth。
+UI implementation 應以 screen-specific design files 與 `docs/design/ui-components.md` 作為 interaction/state source of truth。UI states 必須對應 `src/backend/app/domain/` outcomes，但不得成為 authorization、storage 或 external service source of truth。
 
 **IMPLEMENTATION APPROACH**
 每個 screen/feature 以 design contract 建立 UI state model；API/domain outcomes 對應到 loading、success、failure、warning、disabled、focus、confirmation、dirty-form、low-confidence 與 no-results states。
 
 **DESIGN-TO-ARCHITECTURE MAPPING**
-SDS UI accessibility/responsiveness concern 對應 CAS frontend shell/module boundaries 與 frontend/API contract。
+SDS UI accessibility/responsiveness concern 對應 CAS frontend shell/module boundaries 與 `src/frontend/` API client contract。
 
 **TECHNICAL CONSIDERATIONS**
 RTL、keyboard access、focus state、WCAG 2.1 AA 與 non-overlap requirements 是 implementation acceptance guardrails，不是可選樣式。

@@ -4,7 +4,7 @@ meta:
   id: "o00-t05-authorization-protected-routes"
   title: "Authorization & protected routes"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2 days"
   source: "o00 task plan"
@@ -89,25 +89,25 @@ with a forbidden screen — the shared authorization mechanism every later featu
 
 | Artifact | Path |
 | -------- | ---- |
-| Authorization layer | backend/auth/authz/ |
-| Route guards + forbidden UI | frontend/src/features/auth/ |
-| Test code | backend/tests/test_authorization.py |
+| Authorization layer | src/backend/auth/authz/ |
+| Route guards + forbidden UI | src/frontend/src/features/auth/ |
+| Test code | src/backend/tests/test_authorization.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t05-authorization-protected-routes.md |
 | Evidence | docs/workflow/evidence/o00-t05-authorization-protected-routes.md |
 
 ## 6. Acceptance Criteria
 
-* [ ] Protected backend APIs reject unauthorized requests; admin-only ops reject non-admins.
-* [ ] Unauthenticated users hitting protected pages redirect to `/login`.
-* [ ] Permission failures return 403; forbidden screen matches `forbidden.html`.
-* [ ] Personal-data ops enforce current-user ownership.
-* [ ] A user holds only one role at a time.
+* [x] Protected backend APIs reject unauthorized requests; admin-only ops reject non-admins.
+* [x] Unauthenticated users hitting protected pages redirect to `/login`.
+* [x] Permission failures return 403; forbidden screen matches `forbidden.html`.
+* [x] Personal-data ops enforce current-user ownership.
+* [x] A user holds only one role at a time.
 
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_authorization.py
-cd frontend && npm test -- features/auth/route-guards
+cd src/backend && pytest tests/test_authorization.py
+cd src/frontend && npm test -- features/auth/route-guards
 ```
 
 ## 8. Notes

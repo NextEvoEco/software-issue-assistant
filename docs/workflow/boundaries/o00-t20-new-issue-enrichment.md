@@ -84,8 +84,8 @@ enrichment-to-evidence handoff.
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| New Issue + history | backend/feedback/issues/, frontend feedback issues | `FR-FEEDBACK-006` | New Issue/confirm/history tests pass. |
-| Test code | backend/tests/test_new_issue.py | `FR-FEEDBACK-008` | Tests pass. |
+| New Issue + history | src/backend/feedback/issues/, frontend feedback issues | `FR-FEEDBACK-006` | New Issue/confirm/history tests pass. |
+| Test code | src/backend/tests/test_new_issue.py | `FR-FEEDBACK-008` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t20-new-issue-enrichment.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

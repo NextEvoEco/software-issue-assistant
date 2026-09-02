@@ -4,7 +4,7 @@ meta:
   id: "o00-t09-llm-provider-model-configuration"
   title: "LLM provider/model configuration & clients"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "L"
   estimated_duration: "4 days"
   source: "o00 task plan"
@@ -99,25 +99,25 @@ adapter) is available to files/search/feedback (SDS-CMP-010, CAS-MOD-008, CAS-IN
 
 | Artifact | Path |
 | -------- | ---- |
-| LLM config + provider clients | backend/llm/ (config, providers, adapters) |
-| LLM settings UI | frontend/src/features/admin/llm/ |
-| Test code | backend/tests/test_llm_config.py |
+| LLM config + provider clients | src/backend/llm/ (config, providers, adapters) |
+| LLM settings UI | src/frontend/src/features/admin/llm/ |
+| Test code | src/backend/tests/test_llm_config.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t09-llm-provider-model-configuration.md |
 | Evidence | docs/workflow/evidence/o00-t09-llm-provider-model-configuration.md |
 
 ## 6. Acceptance Criteria
 
-* [ ] Only admins can view/modify LLM provider/model config; users cannot via UI or API.
-* [ ] Generation and embedding models are configured separately.
-* [ ] Admins select among OpenAI, Claude, Ollama; existing OpenAI support retained.
-* [ ] Secrets read from `.env`; UI/API/logs never contain plaintext (masked state only).
-* [ ] Per-provider model lists integrate the four sources; screen matches `llm_settings.html`.
+* [x] Only admins can view/modify LLM provider/model config; users cannot via UI or API.
+* [x] Generation and embedding models are configured separately.
+* [x] Admins select among OpenAI, Claude, Ollama; existing OpenAI support retained.
+* [x] Secrets read from `.env`; UI/API/logs never contain plaintext (masked state only).
+* [x] Per-provider model lists integrate the four sources; screen matches `llm_settings.html`.
 
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_llm_config.py
-cd frontend && npm test -- features/admin/llm
+cd src/backend && pytest tests/test_llm_config.py
+cd src/frontend && npm test -- features/admin/llm
 ```
 
 ## 8. Notes

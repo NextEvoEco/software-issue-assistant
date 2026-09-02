@@ -91,9 +91,9 @@ FR-FILES-004/007/008).
 
 | Artifact | Path |
 | -------- | ---- |
-| File list/detail/delete backend | backend/files/management/ |
-| File list UI | frontend/src/features/files/list/ |
-| Test code | backend/tests/test_file_management.py |
+| File list/detail/delete backend | src/backend/files/management/ |
+| File list UI | src/frontend/src/features/files/list/ |
+| Test code | src/backend/tests/test_file_management.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t14-file-list-detail-deletion.md |
 | Evidence | docs/workflow/evidence/o00-t14-file-list-detail-deletion.md |
 
@@ -108,8 +108,8 @@ FR-FILES-004/007/008).
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_file_management.py
-cd frontend && npm test -- features/files/list
+cd src/backend && pytest tests/test_file_management.py
+cd src/frontend && npm test -- features/files/list
 ```
 
 ## 8. Notes

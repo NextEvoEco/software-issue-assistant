@@ -90,9 +90,9 @@ History shows 10-point averages, rated counts, low scores, New Issues created, a
 
 | Artifact | Path |
 | -------- | ---- |
-| Self-eval + history backend | backend/feedback/evaluation/, backend/feedback/history/ |
-| Chat History UI | frontend/src/features/feedback/history/ |
-| Test code | backend/tests/test_self_eval_history.py |
+| Self-eval + history backend | src/backend/feedback/evaluation/, src/backend/feedback/history/ |
+| Chat History UI | src/frontend/src/features/feedback/history/ |
+| Test code | src/backend/tests/test_self_eval_history.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t19-ai-self-evaluation-history.md |
 | Evidence | docs/workflow/evidence/o00-t19-ai-self-evaluation-history.md |
 
@@ -106,8 +106,8 @@ History shows 10-point averages, rated counts, low scores, New Issues created, a
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_self_eval_history.py
-cd frontend && npm test -- features/feedback/history
+cd src/backend && pytest tests/test_self_eval_history.py
+cd src/frontend && npm test -- features/feedback/history
 ```
 
 ## 8. Notes

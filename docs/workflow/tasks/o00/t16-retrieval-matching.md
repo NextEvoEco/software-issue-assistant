@@ -86,8 +86,8 @@ information for the answer assembly step (FR-SEARCH-003, CAS-INT-004).
 
 | Artifact | Path |
 | -------- | ---- |
-| Retrieval service backend | backend/search/retrieval/ |
-| Test code | backend/tests/test_retrieval.py |
+| Retrieval service backend | src/backend/search/retrieval/ |
+| Test code | src/backend/tests/test_retrieval.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t16-retrieval-matching.md |
 | Evidence | docs/workflow/evidence/o00-t16-retrieval-matching.md |
 
@@ -100,7 +100,7 @@ information for the answer assembly step (FR-SEARCH-003, CAS-INT-004).
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_retrieval.py
+cd src/backend && pytest tests/test_retrieval.py
 ```
 
 ## 8. Notes

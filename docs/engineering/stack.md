@@ -15,14 +15,14 @@
 
 - **Version:** `3.12` (confirmed baseline; exact patch `Pending implementation`)
 - **Used for:** backend REST API, application services, domain workflows, adapters.
-- **Source:** `backend/pyproject.toml` (planned, `t01`).
+- **Source:** `src/backend/pyproject.toml` (planned, `t01`).
 - **Support notes:** minimum 3.12; no lower runtime approved.
 
 ### TypeScript / Node.js
 
 - **Version:** TypeScript `5.x`, Node.js LTS — exact pins `Pending implementation` (`t03`).
 - **Used for:** React SPA frontend.
-- **Source:** `frontend/package.json`, `frontend/tsconfig.json` (planned, `t03`).
+- **Source:** `src/frontend/package.json`, `src/frontend/tsconfig.json` (planned, `t03`).
 - **Support notes:** SPA only; no server-side rendering (`CAS-CON-001`).
 
 ---
@@ -34,7 +34,7 @@
 - **Version:** `Pending implementation` (target: current stable).
 - **Type:** runtime.
 - **Used for:** backend REST API, routing, request/response models, dependency injection.
-- **Source:** `backend/pyproject.toml` (planned).
+- **Source:** `src/backend/pyproject.toml` (planned).
 - **Notes:** established in `t01`; hosts the shared error-envelope boundary.
 
 ### React
@@ -42,7 +42,7 @@
 - **Version:** `18.x` target — `Pending implementation`.
 - **Type:** runtime.
 - **Used for:** SPA UI, feature screens.
-- **Source:** `frontend/package.json` (planned).
+- **Source:** `src/frontend/package.json` (planned).
 - **Notes:** established in `t03`; consumes design tokens from `docs/design/ui-components.md`.
 
 ### Pydantic
@@ -50,28 +50,28 @@
 - **Version:** `Pending implementation` (ships with FastAPI stack).
 - **Type:** runtime.
 - **Used for:** request/response validation and typed settings loading from `.env`.
-- **Source:** `backend/pyproject.toml` (planned).
+- **Source:** `src/backend/pyproject.toml` (planned).
 
 ### passlib / bcrypt
 
 - **Version:** `Pending implementation`.
 - **Type:** runtime.
 - **Used for:** password hashing/verification (`FR-AUTH-005`, `NFR-SEC-002`).
-- **Source:** `backend/pyproject.toml` (planned, `t04`).
+- **Source:** `src/backend/pyproject.toml` (planned, `t04`).
 
 ### PyJWT (or equivalent)
 
 - **Version:** `Pending implementation`.
 - **Type:** runtime.
 - **Used for:** JWT issuance/validation (`FR-AUTH-003`); no Redis session store.
-- **Source:** `backend/pyproject.toml` (planned, `t04`).
+- **Source:** `src/backend/pyproject.toml` (planned, `t04`).
 
 ### AI provider SDKs (OpenAI / Anthropic Claude / Ollama)
 
 - **Version:** `Pending implementation`.
 - **Type:** runtime.
 - **Used for:** generation and embedding via the AI provider adapter (`CAS-INT-002`, `CAS-INT-005`).
-- **Source:** `backend/pyproject.toml` (planned, `t09`).
+- **Source:** `src/backend/pyproject.toml` (planned, `t09`).
 - **Notes:** admin-configurable; the domain layer never hardcodes a provider (`DC-FOUND-002`).
 
 ---
@@ -82,14 +82,14 @@
 
 - **Version:** `Pending implementation` (pip + `pyproject.toml`, or uv/poetry — chosen in `t01`).
 - **Used for:** backend dependency management and packaging.
-- **Source:** `backend/pyproject.toml`.
+- **Source:** `src/backend/pyproject.toml`.
 - **Notes:** exact tool is a `t01` decision; must produce a lockfile.
 
 ### Frontend build tool
 
 - **Version:** `Pending implementation` (Vite target, chosen in `t03`).
 - **Used for:** frontend dev server, bundling, TypeScript build.
-- **Source:** `frontend/package.json`.
+- **Source:** `src/frontend/package.json`.
 - **Notes:** exact tool is a `t03` decision.
 
 ---
@@ -102,21 +102,21 @@
 - **Data stored:** users, roles, account state, SMTP settings, file metadata + lifecycle, Problem
   Trace fragment refs, RAG coverage, feedback records, New Issue records, audit events, LLM
   provider/model selection + model lists, runtime connection state log.
-- **Source:** `backend/app/persistence/` (planned, schema `Pending implementation`).
+- **Source:** `src/backend/app/persistence/` (planned, schema `Pending implementation`).
 - **Notes:** structured store; no secret plaintext; retention markers drive `t21` purge.
 
 ### ChromaDB
 
 - **Version:** `Pending implementation`.
 - **Data stored:** evidence-chunk embeddings with source/chunk/field references.
-- **Source:** `backend/app/adapters/` (planned).
+- **Source:** `src/backend/app/adapters/` (planned).
 - **Notes:** local vector store; collection schema decided in `t02`/`t13`.
 
 ### Local file storage
 
 - **Version:** filesystem.
 - **Data stored:** uploaded document content (Markdown/TXT/PDF/DOCX ≤ 20 MB).
-- **Source:** `backend/app/adapters/` (planned).
+- **Source:** `src/backend/app/adapters/` (planned).
 - **Notes:** soft delete + 30-day recovery; 90-day purge.
 
 ---

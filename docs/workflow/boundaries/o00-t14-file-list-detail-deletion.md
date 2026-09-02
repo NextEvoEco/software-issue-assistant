@@ -82,8 +82,8 @@ Controls source, tests, and evidence for file persistence, list/detail, and soft
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| File management | backend/files/management/, frontend files list | `FR-FILES-007` | List/detail/delete tests pass. |
-| Test code | backend/tests/test_file_management.py | `FR-FILES-008` | Tests pass. |
+| File management | src/backend/files/management/, frontend files list | `FR-FILES-007` | List/detail/delete tests pass. |
+| Test code | src/backend/tests/test_file_management.py | `FR-FILES-008` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t14-file-list-detail-deletion.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

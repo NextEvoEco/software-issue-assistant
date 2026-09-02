@@ -82,8 +82,8 @@ Controls source, tests, and evidence for problem input, clarification, and state
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Consultation | backend/search/consultation/, frontend search chat | `FR-SEARCH-001` | Input/clarification/stateless tests pass. |
-| Test code | backend/tests/test_consultation.py | `FR-SEARCH-002` | Tests pass. |
+| Consultation | src/backend/search/consultation/, frontend search chat | `FR-SEARCH-001` | Input/clarification/stateless tests pass. |
+| Test code | src/backend/tests/test_consultation.py | `FR-SEARCH-002` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t15-problem-input-clarification.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

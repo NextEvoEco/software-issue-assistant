@@ -78,8 +78,8 @@ Controls source, tests, and evidence for vector retrieval and matching.
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Retrieval service | backend/search/retrieval/ | `FR-SEARCH-003` | Retrieval/ranking/attribution tests pass. |
-| Test code | backend/tests/test_retrieval.py | `BA-TRACE-001` | Tests pass. |
+| Retrieval service | src/backend/search/retrieval/ | `FR-SEARCH-003` | Retrieval/ranking/attribution tests pass. |
+| Test code | src/backend/tests/test_retrieval.py | `BA-TRACE-001` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t16-retrieval-matching.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

@@ -79,8 +79,8 @@ Controls source, tests, and evidence for AI self-evaluation, feedback records, a
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Self-eval + history | backend/feedback/evaluation/, history | `FR-FEEDBACK-004` | Self-eval/record/history tests pass. |
-| Test code | backend/tests/test_self_eval_history.py | `FR-FEEDBACK-005` | Tests pass. |
+| Self-eval + history | src/backend/feedback/evaluation/, history | `FR-FEEDBACK-004` | Self-eval/record/history tests pass. |
+| Test code | src/backend/tests/test_self_eval_history.py | `FR-FEEDBACK-005` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t19-ai-self-evaluation-history.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

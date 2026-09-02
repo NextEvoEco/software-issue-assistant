@@ -83,8 +83,8 @@ Controls source, tests, and evidence for file upload intake and the upload queue
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Upload + queue | backend/files/intake/, frontend files upload | `FR-FILES-001` | Upload/queue/validation/blocking tests pass. |
-| Test code | backend/tests/test_file_upload.py | `FR-FILES-002` | Tests pass. |
+| Upload + queue | src/backend/files/intake/, frontend files upload | `FR-FILES-001` | Upload/queue/validation/blocking tests pass. |
+| Test code | src/backend/tests/test_file_upload.py | `FR-FILES-002` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t12-file-upload-queue.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

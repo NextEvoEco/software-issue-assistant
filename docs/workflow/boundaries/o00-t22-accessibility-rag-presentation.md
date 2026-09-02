@@ -84,8 +84,8 @@ accessibility pass.
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Shared RAG presentation + a11y | frontend/src/shared/rag-fields/ | `NFR-USE-001` | Consistency + a11y tests pass. |
-| Test code | frontend/src/shared/__tests__/a11y-rag.test.tsx | `NFR-USE-002` | Tests pass. |
+| Shared RAG presentation + a11y | src/frontend/src/shared/rag-fields/ | `NFR-USE-001` | Consistency + a11y tests pass. |
+| Test code | src/frontend/src/shared/__tests__/a11y-rag.test.tsx | `NFR-USE-002` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t22-accessibility-rag-presentation.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

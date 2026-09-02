@@ -78,8 +78,8 @@ Controls source, tests, and evidence for the retention and purge lifecycle job.
 
 | Output | Path | Trace IDs | Acceptance condition |
 | ------ | ---- | --------- | -------------------- |
-| Retention/purge job | backend/retention/ | `CON-DATA-001` | Retention/recovery/purge tests pass. |
-| Test code | backend/tests/test_retention_purge.py | `FR-FILES-008` | Tests pass. |
+| Retention/purge job | src/backend/retention/ | `CON-DATA-001` | Retention/recovery/purge tests pass. |
+| Test code | src/backend/tests/test_retention_purge.py | `FR-FILES-008` | Tests pass. |
 | Evidence | docs/workflow/evidence/o00-t21-retention-purge-lifecycle.md | — | Test run recorded. |
 
 ## 6. Traceability Rules

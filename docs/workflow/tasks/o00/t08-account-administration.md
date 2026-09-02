@@ -4,7 +4,7 @@ meta:
   id: "o00-t08-account-administration"
   title: "Account administration"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "L"
   estimated_duration: "3-4 days"
   source: "o00 task plan"
@@ -90,24 +90,24 @@ audit logging, and SMTP notifications, per `user_management.html` (SDS-CMP-003).
 
 | Artifact | Path |
 | -------- | ---- |
-| Account admin backend | backend/accounts/ |
-| User management UI | frontend/src/features/admin/users/ |
-| Test code | backend/tests/test_account_admin.py |
+| Account admin backend | src/backend/accounts/ |
+| User management UI | src/frontend/src/features/admin/users/ |
+| Test code | src/backend/tests/test_account_admin.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t08-account-administration.md |
 | Evidence | docs/workflow/evidence/o00-t08-account-administration.md |
 
 ## 6. Acceptance Criteria
 
-* [ ] Admins list/search/filter accounts; stats cards show total/active/inactive.
-* [ ] Admins create accounts (email/password/role), change role, activate/deactivate, unlock, reset.
-* [ ] Account changes require confirmation and are audit-logged.
-* [ ] Notifications send via configured SMTP; screen matches `user_management.html`.
+* [x] Admins list/search/filter accounts; stats cards show total/active/inactive.
+* [x] Admins create accounts (email/password/role), change role, activate/deactivate, unlock, reset.
+* [x] Account changes require confirmation and are audit-logged.
+* [x] Notifications send via configured SMTP; screen matches `user_management.html`.
 
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_account_admin.py
-cd frontend && npm test -- features/admin/users
+cd src/backend && pytest tests/test_account_admin.py
+cd src/frontend && npm test -- features/admin/users
 ```
 
 ## 8. Notes

@@ -4,7 +4,7 @@ meta:
   id: "o00-t01-backend-app-skeleton"
   title: "Backend application skeleton"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2-3 days"
   source: "o00 task plan"
@@ -94,8 +94,8 @@ scaffolding, and a health endpoint — the foundation every backend feature modu
 
 | Artifact | Path |
 | -------- | ---- |
-| Backend app skeleton source | backend/ (app bootstrap, config, error model) |
-| Test code | backend/tests/test_app_skeleton.py |
+| Backend app skeleton source | src/backend/ (app bootstrap, config, error model) |
+| Test code | src/backend/tests/test_app_skeleton.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t01-backend-app-skeleton.md |
 | Evidence | docs/workflow/evidence/o00-t01-backend-app-skeleton.md |
 
@@ -111,7 +111,7 @@ scaffolding, and a health endpoint — the foundation every backend feature modu
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_app_skeleton.py
+cd src/backend && pytest tests/test_app_skeleton.py
 ```
 
 ## 8. Notes

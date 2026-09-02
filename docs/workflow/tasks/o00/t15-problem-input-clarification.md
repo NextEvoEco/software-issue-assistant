@@ -4,7 +4,7 @@ meta:
   id: "o00-t15-problem-input-clarification"
   title: "Problem input & clarification"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "3 days"
   source: "o00 task plan"
@@ -91,25 +91,25 @@ context and the backend handling each request statelessly (SDS-CMP-007, FR-SEARC
 
 | Artifact | Path |
 | -------- | ---- |
-| Consultation orchestration backend | backend/search/consultation/ |
-| Chat UI | frontend/src/features/search/chat/ |
-| Test code | backend/tests/test_consultation.py |
+| Consultation orchestration backend | src/backend/search/consultation/ |
+| Chat UI | src/frontend/src/features/search/chat/ |
+| Test code | src/backend/tests/test_consultation.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t15-problem-input-clarification.md |
 | Evidence | docs/workflow/evidence/o00-t15-problem-input-clarification.md |
 
 ## 6. Acceptance Criteria
 
-* [ ] Users submit questions; frontend keeps visible conversation history.
-* [ ] System raises clarification questions when context is insufficient; users can skip.
-* [ ] Clarification answers append to query context; screen matches `issue_trace_chat.html`.
-* [ ] Backend processes each request from supplied context without persisting transcripts.
-* [ ] With no valid LLM config, search is blocked with reason.
+* [x] Users submit questions; frontend keeps visible conversation history.
+* [x] System raises clarification questions when context is insufficient; users can skip.
+* [x] Clarification answers append to query context; screen matches `issue_trace_chat.html`.
+* [x] Backend processes each request from supplied context without persisting transcripts.
+* [x] With no valid LLM config, search is blocked with reason.
 
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_consultation.py
-cd frontend && npm test -- features/search/chat
+cd src/backend && pytest tests/test_consultation.py
+cd src/frontend && npm test -- features/search/chat
 ```
 
 ## 8. Notes

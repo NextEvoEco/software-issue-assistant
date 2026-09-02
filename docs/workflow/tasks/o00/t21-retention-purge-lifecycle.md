@@ -89,8 +89,8 @@ SDS-FLOW-005, SDS-OPS-002, CON-DATA-001).
 
 | Artifact | Path |
 | -------- | ---- |
-| Retention/purge job backend | backend/retention/ |
-| Test code | backend/tests/test_retention_purge.py |
+| Retention/purge job backend | src/backend/retention/ |
+| Test code | src/backend/tests/test_retention_purge.py |
 | Execution Task Boundary | docs/workflow/boundaries/o00-t21-retention-purge-lifecycle.md |
 | Evidence | docs/workflow/evidence/o00-t21-retention-purge-lifecycle.md |
 
@@ -104,7 +104,7 @@ SDS-FLOW-005, SDS-OPS-002, CON-DATA-001).
 ## 7. Test Plan
 
 ```
-cd backend && pytest tests/test_retention_purge.py
+cd src/backend && pytest tests/test_retention_purge.py
 ```
 
 ## 8. Notes
