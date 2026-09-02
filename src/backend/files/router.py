@@ -8,6 +8,7 @@ from app.core.responses import success_response
 from auth.authz.router import _session_user
 from auth.service import AuthenticationService
 from files.models import DocumentType
+from files.pipeline import ProcessingService, UnsupportedContentError
 from files.service import FileUploadService, UnsupportedFileError, WorkflowBlockedError
 
 
@@ -17,7 +18,15 @@ class UploadPayload(BaseModel):
     document_type: DocumentType
 
 
-def create_files_router(auth_service: AuthenticationService, file_service: FileUploadService) -> APIRouter:
+class ProcessPayload(BaseModel):
+    content: str
+
+
+def create_files_router(
+    auth_service: AuthenticationService,
+    file_service: FileUploadService,
+    processing_service: ProcessingService | None = None,
+) -> APIRouter:
     router = APIRouter(prefix="/api/files", tags=["files"])
 
     @router.post("/upload")
@@ -53,5 +62,34 @@ def create_files_router(auth_service: AuthenticationService, file_service: FileU
         except ValueError as exc:
             raise AppError("validation_failed", str(exc)) from exc
         return success_response({"item": item.__dict__})
+
+    if processing_service is not None:
+
+        @router.post("/{item_id}/process")
+        async def process(item_id: str, payload: ProcessPayload, authorization: str = Header(default="")):
+            requester = _session_user(auth_service, authorization)
+            try:
+                coverage = processing_service.process(requester, item_id, payload.content)
+            except WorkflowBlockedError as exc:
+                raise AppError(
+                    "llm_unconfigured_blocked",
+                    "Processing is blocked because there is no valid LLM configuration.",
+                    details={"reasons": exc.reasons},
+                ) from exc
+            except UnsupportedContentError as exc:
+                raise AppError("unsupported_file", str(exc)) from exc
+            except ValueError as exc:
+                raise AppError("validation_failed", str(exc)) from exc
+            return success_response(
+                {"total": coverage.total, "covered": coverage.covered, "categories": coverage.categories}
+            )
+
+        @router.get("/{item_id}/coverage")
+        async def coverage(item_id: str, authorization: str = Header(default="")):
+            _session_user(auth_service, authorization)
+            result = processing_service.coverage_for(item_id)
+            return success_response(
+                {"total": result.total, "covered": result.covered, "categories": result.categories}
+            )
 
     return router

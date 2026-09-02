@@ -22,6 +22,7 @@ from auth.service import AuthenticationService
 from audit.router import create_audit_router
 from audit.service import AuditService
 from files.router import create_files_router
+from files.pipeline import ProcessingService
 from files.service import FileUploadService
 from search.router import create_search_router
 from search.service import ConsultationService
@@ -44,6 +45,7 @@ def create_app(
     personal_settings_service: PersonalSettingsService | None = None,
     account_service: AccountAdminService | None = None,
     file_service: FileUploadService | None = None,
+    processing_service: ProcessingService | None = None,
     consultation_service: ConsultationService | None = None,
 ) -> FastAPI:
     resolved_settings = settings or get_settings()
@@ -71,6 +73,10 @@ def create_app(
         repository,
         connection_service=resolved_llm_connection_service,
     )
+    resolved_processing_service = processing_service or ProcessingService(
+        repository,
+        connection_service=resolved_llm_connection_service,
+    )
     resolved_consultation_service = consultation_service or ConsultationService(
         connection_service=resolved_llm_connection_service,
     )
@@ -82,6 +88,7 @@ def create_app(
     app.state.personal_settings_service = resolved_personal_settings_service
     app.state.account_service = resolved_account_service
     app.state.file_service = resolved_file_service
+    app.state.processing_service = resolved_processing_service
     app.state.consultation_service = resolved_consultation_service
 
     app.include_router(health_router)
@@ -102,7 +109,9 @@ def create_app(
         )
     )
     app.include_router(create_account_router(resolved_auth_service, resolved_account_service))
-    app.include_router(create_files_router(resolved_auth_service, resolved_file_service))
+    app.include_router(
+        create_files_router(resolved_auth_service, resolved_file_service, resolved_processing_service)
+    )
     app.include_router(create_search_router(resolved_auth_service, resolved_consultation_service))
 
     @app.exception_handler(RequestValidationError)

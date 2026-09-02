@@ -4,7 +4,7 @@ meta:
   id: "o00-t13-upload-processing-pipeline"
   title: "Upload processing & indexing pipeline"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "L"
   estimated_duration: "4-5 days"
   source: "o00 task plan"
@@ -99,10 +99,10 @@ into ChromaDB, and show RAG field coverage by the three categories (SDS-CMP-006,
 
 ## 6. Acceptance Criteria
 
-* [ ] Each file transitions through Upload/Parsing/Indexing/Ready with visible progress.
-* [ ] Documents decompose into evidence chunks mapped to 1+ of the 15 fields; refs stable.
-* [ ] Ready files show RAG coverage by the three categories with covered/missing semantics.
-* [ ] Unsupported/image-only content yields an explicit unsupported state, no fabricated coverage.
+* [x] Each file transitions through Upload/Parsing/Indexing/Ready with visible progress.
+* [x] Documents decompose into evidence chunks mapped to 1+ of the 15 fields; refs stable.
+* [x] Ready files show RAG coverage by the three categories with covered/missing semantics.
+* [x] Unsupported/image-only content yields an explicit unsupported state, no fabricated coverage.
 
 ## 7. Test Plan
 
