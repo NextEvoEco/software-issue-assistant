@@ -1,78 +1,132 @@
 # Testing Strategy
 
 > **Language:** en
-> **Status:** template scaffold, not completed documentation.
-
----
-
-## Writing Method
-
-- Describe tests that exist and can be run.
-- Source commands from package scripts, task runners, CI files, or documented tooling.
-- Do not describe aspirational test levels as implemented.
-- Keep coverage thresholds aligned with enforced configuration.
-- Mark unavailable test layers as `Not applicable: {reason}` or `Pending implementation`.
+> **Status:** Target testing strategy (pre-implementation). No test suite exists yet. This document
+> defines the test levels, commands, and expectations that tasks establish — the backend suite is
+> created with `t01` and the frontend suite with `t03`; every subsequent task adds tests and records
+> evidence at `docs/workflow/evidence/o00-t{NN}-{slug}.md`. Grounded in the STS (`docs/specs/sts.md`)
+> and `NFR-MAINT-001`. Concrete tooling pins are `Pending implementation`.
 
 ---
 
 ## Test Levels
 
-### {test-level}
+### Backend unit / service tests
 
-- **Scope:** {what this test level covers}
-- **Location:** `{path}`
-- **Tooling:** {tooling}
-- **Status:** {implemented | pending | not applicable}
-- **Notes:** {fixtures, boundaries, reliability concerns, or when to add new coverage}
+- **Scope:** application services, domain logic, adapters (with fakes), API error envelope.
+- **Location:** `backend/tests/` — planned (`t01`+).
+- **Tooling:** `pytest` (target; exact plugins `Pending implementation`).
+- **Status:** pending.
+- **Notes:** each backend task ships `backend/tests/test_<feature>.py`; external providers
+  (AI/SMTP/ChromaDB) are faked behind their adapter boundaries.
+
+### Backend integration tests
+
+- **Scope:** API-through-persistence flows (auth, upload pipeline, search, feedback) against a
+  temporary SQLite DB and a local/ephemeral ChromaDB.
+- **Location:** `backend/tests/integration/` — planned.
+- **Tooling:** `pytest` + FastAPI test client.
+- **Status:** pending.
+- **Notes:** LLM/SMTP calls stubbed; verifies the shared error envelope and blocked-workflow paths.
+
+### Frontend unit / component tests
+
+- **Scope:** feature screens, shared components, state, RAG field presentation, accessibility hooks.
+- **Location:** `frontend/src/**/__tests__/` — planned (`t03`+).
+- **Tooling:** `npm test` (Vitest + React Testing Library target; `Pending implementation`).
+- **Status:** pending.
+- **Notes:** design-contract behavior verified against `docs/design/*.html`.
+
+### Accessibility checks
+
+- **Scope:** WCAG 2.1 AA — keyboard access, focus, accessible names, status-not-by-color-alone,
+  responsive non-overlap (`NFR-USE-002`).
+- **Location:** `frontend/src/shared/__tests__/` + a dedicated pass in `t22`.
+- **Tooling:** `npm run test:a11y` (target; `Pending implementation`).
+- **Status:** pending.
 
 ---
 
 ## Running Tests Locally
 
+> Commands match those referenced by the task files. Exact runner flags are finalized in `t01`/`t03`.
+
 ```bash
-{real command}
+# Backend (from repo root)
+cd backend && pytest
+
+# A single backend task's tests
+cd backend && pytest tests/test_login_session.py
+
+# Frontend
+cd frontend && npm test
+
+# A single frontend feature
+cd frontend && npm test -- features/auth
+
+# Accessibility pass (t22)
+cd frontend && npm run test:a11y
 ```
 
 ---
 
 ## Test Data And Fixtures
 
-{Where fixtures live, how test data is created, and cleanup rules.}
+- Backend: fixtures create a temporary SQLite database and seed users/roles per test; uploaded
+  files use small in-repo sample documents; ChromaDB uses an ephemeral local collection. Fixtures
+  live under `backend/tests/` and clean up on teardown. `Pending implementation`.
+- Frontend: component tests use mocked API clients and fixture payloads under
+  `frontend/src/**/__tests__/`. `Pending implementation`.
+- No real provider secrets in tests: AI/SMTP are faked at the adapter boundary.
 
 ---
 
 ## Coverage Expectations
 
-### {metric-name}
+### Baseline coverage
 
-- **Threshold:** `{threshold}`
-- **Enforced by:** {tool or CI gate}
-- **Source:** `{config path}`
-- **Notes:** {scope, exclusions, or reason for the threshold}
+- **Threshold:** `Pending implementation` (target: meaningful per-task coverage of acceptance
+  criteria, not a blanket percentage).
+- **Enforced by:** CI once configured.
+- **Source:** `Pending implementation` (`t01`/`t03` test config).
+- **Notes:** each task's Acceptance Criteria in its task file are the concrete coverage contract;
+  evidence is recorded per task.
 
 ---
 
 ## CI Gates
 
-### {check-name}
+### Test + lint gate
 
-- **Command / Workflow:** `{command or workflow}`
-- **Blocks merge:** {yes | no}
-- **Source:** `{path}`
-- **Notes:** {trigger, required environment, artifact output, or failure handling}
+- **Command / Workflow:** `Pending implementation` (backend `pytest`, frontend `npm test` + lint).
+- **Blocks merge:** intended yes, once CI exists.
+- **Source:** `Pending implementation`.
+- **Notes:** no CI workflow is committed yet; add it alongside `t01`/`t03`.
 
 ---
 
 ## Manual Verification
 
-### {area}
+### UI design-contract review
 
-- **Procedure:** {steps or checklist reference}
-- **Required when:** {condition}
-- **Evidence:** {screenshot, log, report, or reviewer note}
+- **Procedure:** compare each implemented screen against its `docs/design/*.html` reference
+  (states, interactions, responsive, accessibility) per `CON-UI-001`.
+- **Required when:** any UI task (`t03`, `t08`, `t09`, `t11`–`t20`, `t22`).
+- **Evidence:** reviewer note / screenshot in the task's evidence file.
+
+### LLM blocked-workflow check
+
+- **Procedure:** with no valid LLM configuration, confirm upload and search are blocked with a clear
+  reason and unblock when a valid configuration is restored (`FR-LLM-008`).
+- **Required when:** `t10`, `t12`, `t15`.
+- **Evidence:** note in the task's evidence file.
 
 ---
 
 ## Known Gaps
 
-- {Current, verified test gap and expected follow-up.}
+- No test suite, runner config, or CI workflow exists yet — all `Pending implementation` until
+  `t01`/`t03` establish them.
+- Coverage thresholds are intentionally unset until the suites exist; per-task acceptance criteria
+  are the interim contract.
+- End-to-end (browser) tests are out of scope for the baseline unless added later.
