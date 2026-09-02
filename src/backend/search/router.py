@@ -6,6 +6,7 @@ from pydantic import BaseModel
 from app.core.responses import success_response
 from auth.authz.router import _session_user
 from auth.service import AuthenticationService
+from search.answer import AnswerAssemblyService
 from search.retrieval import RetrievalService
 from search.service import ConsultationService
 
@@ -23,10 +24,16 @@ class RetrievePayload(BaseModel):
     min_similarity: float | None = None
 
 
+class AnswerPayload(BaseModel):
+    query: str
+    limit: int = 5
+
+
 def create_search_router(
     auth_service: AuthenticationService,
     consultation_service: ConsultationService,
     retrieval_service: RetrievalService | None = None,
+    answer_service: AnswerAssemblyService | None = None,
 ) -> APIRouter:
     router = APIRouter(prefix="/api/search", tags=["search"])
 
@@ -54,5 +61,26 @@ def create_search_router(
                 min_similarity=payload.min_similarity,
             )
             return success_response({"results": [chunk.__dict__ for chunk in chunks]})
+
+    if retrieval_service is not None and answer_service is not None:
+
+        @router.post("/answer")
+        async def answer(payload: AnswerPayload, authorization: str = Header(default="")):
+            requester = _session_user(auth_service, authorization)
+            chunks = retrieval_service.retrieve(requester, query=payload.query, limit=payload.limit)
+            structured = answer_service.assemble(chunks)
+            return success_response(
+                {
+                    "state": structured.state,
+                    "confidence": structured.confidence,
+                    "confidence_band": structured.confidence_band,
+                    "summary": structured.summary,
+                    "categories": {
+                        category: [field.__dict__ for field in fields]
+                        for category, fields in structured.categories.items()
+                    },
+                    "trace": [block.__dict__ for block in structured.trace],
+                }
+            )
 
     return router

@@ -24,4 +24,4 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.setuptools.packages.find]
-include = ["app*", "accounts*", "auth*", "audit*", "files*", "llm*", "mail*", "search*", "settings*"]
+include = ["app*", "accounts*", "auth*", "audit*", "files*", "llm*", "mail*", "retention*", "search*", "settings*"]

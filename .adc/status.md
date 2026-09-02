@@ -14,12 +14,12 @@ Keep it lightweight and current.
 | Current Intent                             | i00-software-issue-assistant-product-baseline (confirmed; LLM i01 merged in)                                                                                              |
 | Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed; LLM o01 merged in)                                                                                             |
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
-| Current Task                               | Loop-safe stage `S09` (`t14`, `t16`) complete                                                                                                                           |
+| Current Task                               | Loop-safe stage `S10` (`t17`, `t21`) complete                                                                                                                           |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Task Loop Orchestrator (`/adc-loop task s09`)                                                                                                                              |
-| Progress                                   | `/adc-loop task s09` complete: implemented `t14-file-list-detail-deletion` (FileManagementService: list/filter, detail+coverage+timeline, soft-delete with 30d recovery/90d purge markers + audit; file-list screen) and `t16-retrieval-matching` (RetrievalService over a shared vector store, ranked chunks with source refs + similarity + threshold). Backend `pytest` 55 passed; frontend 31 passed (12 files); `npm run build` passed. Both tasks marked `completed`; evidence at `docs/workflow/evidence/o00-t14-*.md` and `o00-t16-*.md`. |
-| Resume Point                               | S09 done. Completed tasks: `t01`–`t16`. Ready for stage `S10` (`t17` structured answer/confidence/trace, `t21` retention purge). |
-| Next Action                                | Run `/adc-loop task s10` to execute `t17` and `t21` (dependencies `t15`/`t16`/`t09`/`t06`/`t14` all complete).                                                            |
+| Current Role                               | Task Loop Orchestrator (`/adc-loop task s10`)                                                                                                                              |
+| Progress                                   | `/adc-loop task s10` complete: implemented `t17-structured-answer-trace` (AnswerAssemblyService: 15-field/3-category answer with source refs, confidence bands + states, inline trace; answer card UI) and `t21-retention-purge-lifecycle` (RetentionService: 90d audit purge + deleted-file purge across SQLite + vector store, 30d recovery guard, eligibility; added vector_store.delete_document). Backend `pytest` 62 passed; frontend 32 passed (13 files); `npm run build` passed. Both tasks marked `completed`; evidence at `docs/workflow/evidence/o00-t17-*.md` and `o00-t21-*.md`. |
+| Resume Point                               | S10 done. Completed tasks: `t01`–`t17`, `t21`. Ready for stage `S11` (`t18` answer rating). |
+| Next Action                                | Run `/adc-loop task s11` to execute `t18` (depends on `t17` — complete).                                                                                                  |
 
 ---
 
@@ -32,7 +32,7 @@ Fill paths only when the corresponding artifact exists.
 | Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md           |
 | Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md        |
 | Task Plan           | docs/workflow/tasks/o00/plan.md (22 tasks, draft)                            |
-| Task                | docs/workflow/tasks/o00/t01..t22 (`t01`–`t16` completed; `t17`–`t22` pending) |
+| Task                | docs/workflow/tasks/o00/t01..t22 (`t01`–`t17`, `t21` completed; `t18`–`t20`, `t22` pending) |
 | Technical Goal      |                                                                              |
 | Technical Intent    |                                                                              |
 | Technical Interview |                                                                              |

@@ -1,9 +1,47 @@
 import { useState } from "react";
 
+interface AnswerField {
+  name: string;
+  covered: boolean;
+}
+
+interface StructuredAnswer {
+  state: "answering" | "lowConfidence" | "no_results";
+  confidence: number;
+  confidenceBand: "high" | "medium" | "low";
+  categories: { key: string; label: string; fields: AnswerField[] }[];
+  trace: { field: string; value: string; source: string; similarity: number }[];
+}
+
 type Turn =
   | { kind: "question"; text: string }
   | { kind: "clarification"; questions: string[] }
-  | { kind: "status"; text: string };
+  | { kind: "status"; text: string }
+  | { kind: "answer"; answer: StructuredAnswer };
+
+const answerCategories: { key: string; label: string; fields: string[] }[] = [
+  { key: "problem_profile", label: "Problem Profile", fields: ["problem_description", "observed_symptoms", "problem_determination_method", "special_environment", "dependencies"] },
+  { key: "cause_scope", label: "Cause & Scope", fields: ["suspected_cause", "confirmed_cause", "affected_version", "impact", "missing_information"] },
+  { key: "resolution", label: "Resolution", fields: ["solution", "workaround", "verification", "fixed_version", "decision"] },
+];
+
+function buildAnswer(): StructuredAnswer {
+  const covered = new Set(["problem_description", "observed_symptoms", "affected_version", "solution", "verification"]);
+  return {
+    state: "answering",
+    confidence: 86,
+    confidenceBand: "high",
+    categories: answerCategories.map((category) => ({
+      key: category.key,
+      label: category.label,
+      fields: category.fields.map((name) => ({ name, covered: covered.has(name) })),
+    })),
+    trace: [
+      { field: "solution", value: "Guard the missing config key", source: "incident-2043.md", similarity: 0.88 },
+      { field: "problem_description", value: "App crashes on startup", source: "incident-2043.md", similarity: 0.86 },
+    ],
+  };
+}
 
 const clarificationQuestions = [
   "What environment and version does the problem occur in?",
@@ -21,6 +59,7 @@ export function IssueTraceChatScreen({
 }) {
   const [question, setQuestion] = useState("");
   const [history, setHistory] = useState<Turn[]>([]);
+  const [traceOpen, setTraceOpen] = useState(false);
   const [localContext, setLocalContext] = useState("");
   const contextValue = conversationContext ?? localContext;
   const setContextValue = onConversationContextChange ?? setLocalContext;
@@ -41,6 +80,7 @@ export function IssueTraceChatScreen({
       next.push({ kind: "clarification", questions: clarificationQuestions });
     } else {
       next.push({ kind: "status", text: "Ready for retrieval — searching the Problem Trace evidence." });
+      next.push({ kind: "answer", answer: buildAnswer() });
     }
     setHistory(next);
     setQuestion("");
@@ -75,6 +115,48 @@ export function IssueTraceChatScreen({
                       <li key={item}>{item}</li>
                     ))}
                   </ul>
+                </div>
+              ) : null}
+              {turn.kind === "answer" ? (
+                <div className="answer-card" aria-label="Problem Trace answer">
+                  <div className="answer-confidence">
+                    <span
+                      className={`tag ${turn.answer.confidenceBand === "low" ? "tag-red" : turn.answer.confidenceBand === "medium" ? "tag-blue" : "tag-green"}`}
+                    >
+                      Confidence {turn.answer.confidence}% · {turn.answer.confidenceBand}
+                    </span>
+                    <span className="answer-state">{turn.answer.state}</span>
+                  </div>
+                  <div className="rag-coverage" aria-label="Answer field coverage">
+                    {turn.answer.categories.map((category) => (
+                      <div key={category.key} className="rag-category">
+                        <h5>{category.label}</h5>
+                        <ul className="rag-fields">
+                          {category.fields.map((field) => (
+                            <li key={field.name} className={field.covered ? "field covered" : "field missing"}>
+                              <span aria-hidden="true">{field.covered ? "●" : "○"}</span> {field.name}{" "}
+                              <span className="field-status">{field.covered ? "covered" : "missing"}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <button type="button" onClick={() => setTraceOpen((open) => !open)}>
+                    {traceOpen ? "Hide full trace" : "Show full trace"}
+                  </button>
+                  {traceOpen ? (
+                    <ul className="trace-blocks" aria-label="Inline trace">
+                      {turn.answer.trace.map((block) => (
+                        <li key={block.field}>
+                          <strong>{block.field}</strong>: {block.value}{" "}
+                          <span className="muted">
+                            source {block.source} · similarity {block.similarity}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
               ) : null}
             </li>

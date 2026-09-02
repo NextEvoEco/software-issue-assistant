@@ -4,7 +4,7 @@ meta:
   id: "o00-t21-retention-purge-lifecycle"
   title: "Retention & purge lifecycle"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2 days"
   source: "o00 task plan"
@@ -96,10 +96,10 @@ SDS-FLOW-005, SDS-OPS-002, CON-DATA-001).
 
 ## 6. Acceptance Criteria
 
-* [ ] Audit logs older than 90 days are removed.
-* [ ] Soft-deleted files recover within 30 days; not purged before then.
-* [ ] After 90 days, deleted file content and indexed content (SQLite + ChromaDB) purge.
-* [ ] Retention runs as a centralized lifecycle job with observable eligibility.
+* [x] Audit logs older than 90 days are removed.
+* [x] Soft-deleted files recover within 30 days; not purged before then.
+* [x] After 90 days, deleted file content and indexed content (SQLite + ChromaDB) purge.
+* [x] Retention runs as a centralized lifecycle job with observable eligibility.
 
 ## 7. Test Plan
 

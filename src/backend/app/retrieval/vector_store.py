@@ -43,6 +43,9 @@ class VectorBackend(Protocol):
     def query(self, embedding: list[float], limit: int) -> list[VectorSearchResult]:
         ...
 
+    def delete(self, document_id: str) -> None:
+        ...
+
 
 class InMemoryVectorBackend:
     def __init__(self) -> None:
@@ -50,6 +53,9 @@ class InMemoryVectorBackend:
 
     def add(self, document: VectorDocument) -> None:
         self._documents[document.document_id] = document
+
+    def delete(self, document_id: str) -> None:
+        self._documents.pop(document_id, None)
 
     def query(self, embedding: list[float], limit: int) -> list[VectorSearchResult]:
         ranked = [
@@ -79,6 +85,9 @@ class ChromaVectorStore:
     def add_document(self, document: VectorDocument) -> None:
         self._backend.add(document)
 
+    def delete_document(self, document_id: str) -> None:
+        self._backend.delete(document_id)
+
     def query(self, embedding: list[float], limit: int = 5) -> list[VectorSearchResult]:
         return self._backend.query(embedding, limit)
 
@@ -107,6 +116,9 @@ class _ChromaBackend:
             embeddings=[document.embedding],
             metadatas=[document.source.as_metadata()],
         )
+
+    def delete(self, document_id: str) -> None:
+        self._collection.delete(ids=[document_id])
 
     def query(self, embedding: list[float], limit: int) -> list[VectorSearchResult]:
         result = self._collection.query(query_embeddings=[embedding], n_results=limit)

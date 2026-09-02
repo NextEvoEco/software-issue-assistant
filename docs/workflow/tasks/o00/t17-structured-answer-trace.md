@@ -4,7 +4,7 @@ meta:
   id: "o00-t17-structured-answer-trace"
   title: "Structured answer, confidence & trace"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "L"
   estimated_duration: "4 days"
   source: "o00 task plan"
@@ -101,10 +101,10 @@ confidence (0-100 with high/medium/low bands), and renders inline expandable tra
 
 ## 6. Acceptance Criteria
 
-* [ ] Answer includes all 15 fields in 3 categories; populated fields carry source refs; missing marked.
-* [ ] Four answer states render with clear feedback.
-* [ ] Confidence shows percentage + bands; <0.6 warns; chunks show similarity; non-color indicators.
-* [ ] Inline trace expands/collapses and toggles full visibility; matches `issue_trace_chat.html`.
+* [x] Answer includes all 15 fields in 3 categories; populated fields carry source refs; missing marked.
+* [x] Four answer states render with clear feedback.
+* [x] Confidence shows percentage + bands; <0.6 warns; chunks show similarity; non-color indicators.
+* [x] Inline trace expands/collapses and toggles full visibility; matches `issue_trace_chat.html`.
 
 ## 7. Test Plan
 

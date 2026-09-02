@@ -26,6 +26,9 @@ from files.management import FileManagementService
 from files.router import create_files_router
 from files.pipeline import ProcessingService
 from files.service import FileUploadService
+from retention.router import create_retention_router
+from retention.service import RetentionService
+from search.answer import AnswerAssemblyService
 from search.retrieval import RetrievalService
 from search.router import create_search_router
 from search.service import ConsultationService
@@ -52,6 +55,8 @@ def create_app(
     management_service: FileManagementService | None = None,
     consultation_service: ConsultationService | None = None,
     retrieval_service: RetrievalService | None = None,
+    answer_service: AnswerAssemblyService | None = None,
+    retention_service: RetentionService | None = None,
     vector_store: ChromaVectorStore | None = None,
 ) -> FastAPI:
     resolved_settings = settings or get_settings()
@@ -94,6 +99,8 @@ def create_app(
         connection_service=resolved_llm_connection_service,
     )
     resolved_retrieval_service = retrieval_service or RetrievalService(vector_store=resolved_vector_store)
+    resolved_answer_service = answer_service or AnswerAssemblyService()
+    resolved_retention_service = retention_service or RetentionService(repository, vector_store=resolved_vector_store)
     app.state.auth_service = resolved_auth_service
     app.state.audit_service = resolved_audit_service
     app.state.mail_service = resolved_mail_service
@@ -106,6 +113,8 @@ def create_app(
     app.state.management_service = resolved_management_service
     app.state.consultation_service = resolved_consultation_service
     app.state.retrieval_service = resolved_retrieval_service
+    app.state.answer_service = resolved_answer_service
+    app.state.retention_service = resolved_retention_service
     app.state.vector_store = resolved_vector_store
 
     app.include_router(health_router)
@@ -126,6 +135,7 @@ def create_app(
         )
     )
     app.include_router(create_account_router(resolved_auth_service, resolved_account_service))
+    app.include_router(create_retention_router(resolved_auth_service, resolved_retention_service))
     app.include_router(
         create_files_router(
             resolved_auth_service,
@@ -139,6 +149,7 @@ def create_app(
             resolved_auth_service,
             resolved_consultation_service,
             resolved_retrieval_service,
+            resolved_answer_service,
         )
     )
 
