@@ -19,7 +19,7 @@ refs:
   boundary: "docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md"
   primary: "docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md"
   related:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
     - "docs/specs/srs.md"
     - "docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md"
     - "docs/specs/sds.md"

@@ -7,20 +7,20 @@ meta:
   generate: AI Model
   owner_role: "product-manager"
   target: "objective"
-  target_artifact: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  target_artifact: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   created: "2026-08-31"
   updated: "2026-08-31"
   confirmation_update: "2026-08-31 套用 — 使用者明確放棄「其他模型審查」條件並指示確認；詳見第 5 節決定的附記"
 refs:
-  goal: "docs/formulation/goals/g01-llm-connection-model-configuration.md"
-  intent: "docs/formulation/intents/i01-llm-connection-model-configuration.md"
-  target: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
+  intent: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
+  target: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   template: ".adc/templates/formulation/objective.md"
   role: ".adc/roles/product-manager.md"
   interview: "docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md"
   upstream:
-    - "docs/formulation/goals/g01-llm-connection-model-configuration.md"
-    - "docs/formulation/intents/i01-llm-connection-model-configuration.md"
+    - "docs/formulation/goals/g00-product-goals-roadmap.md"
+    - "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
     - "docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md"
     - "docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md"
   related:
@@ -31,8 +31,8 @@ refs:
     - "docs/reports/review/review-intent-i01-llm-connection-model-configuration.md"
 relations:
   depends_on:
-    - "docs/formulation/goals/g01-llm-connection-model-configuration.md"
-    - "docs/formulation/intents/i01-llm-connection-model-configuration.md"
+    - "docs/formulation/goals/g00-product-goals-roadmap.md"
+    - "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
   supersedes: []
   superseded_by: null
 ---
@@ -42,7 +42,7 @@ relations:
 ## 1. 摘要
 
 **審查目標：** objective
-**目標產出：** docs/formulation/objectives/o01-llm-connection-model-configuration.md
+**目標產出：** docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
 **審查日期：** 2026-08-31
 **審查角色：** product-manager
 **最高嚴重度：** `none`
@@ -67,11 +67,11 @@ workflow blocking），未偏離到 task splitting、API/DB schema 或 provider-
 
 | 輸入類型                  | 路徑                                                                          | 狀態      | 備註                                                                    |
 | --------------------------- | ---------------------------------------------------------------------------------| --------- | ---------------------------------------------------------------------------- |
-| 目標產出                    | docs/formulation/objectives/o01-llm-connection-model-configuration.md            | resolved  | draft（刻意如此，依訪談 Q5——詳見 §5）                             |
+| 目標產出                    | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md            | resolved  | draft（刻意如此，依訪談 Q5——詳見 §5）                             |
 | Template                    | .adc/templates/formulation/objective.md                                         | resolved  | 章節結構與必要欄位相符                                                 |
 | Role                        | .adc/roles/product-manager.md                                                    | resolved  | requirement-track Objective ownership 已確認                             |
-| Goal                        | docs/formulation/goals/g01-llm-connection-model-configuration.md                 | resolved  | confirmed（approved，2026-08-31 審查）；`refs.intent`/`refs.objective` 已指向真實檔案，解決了先前審查中類似 REVIEW-GOAL-002 的 note |
-| Intent                      | docs/formulation/intents/i01-llm-connection-model-configuration.md               | resolved  | confirmed（approved，2026-08-31 審查，經設計參考修正後）      |
+| Goal                        | docs/formulation/goals/g00-product-goals-roadmap.md                 | resolved  | confirmed（approved，2026-08-31 審查）；`refs.intent`/`refs.objective` 已指向真實檔案，解決了先前審查中類似 REVIEW-GOAL-002 的 note |
+| Intent                      | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md               | resolved  | confirmed（approved，2026-08-31 審查，經設計參考修正後）      |
 | 訪談                        | docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md           | resolved  | 狀態 `clarified`，結果 `ready_for_objective`，5/5 問題已回答   |
 | 上游訪談                    | docs/workflow/interviews/i02-g01-...md、docs/workflow/interviews/i03-i01-...md   | resolved  | 皆為 `clarified`；Q1 provider-擴充核准已正確帶入  |
 | 設計參考（3 份）              | docs/design/llm_settings.html、docs/design/zh-tw/llm_settings.html、docs/design/zh-tw/smtp_settings.html | resolved  | 皆存在；正確劃分為主要（LLM 專屬）與次要（SMTP 模式類比） |
@@ -133,14 +133,14 @@ warning 層級的發現。這份 Objective 具體到足以作為 SRS/SDS/CAS/CIS
 
 **下一步：** 詢問使用者本次審查是否滿足 `i04-o01-...` Q5 所指的「其他模型審查」條件，以及
 是否現在要將 `o01` 標記為 `confirmed`。若是，直接更新
-`docs/formulation/objectives/o01-llm-connection-model-configuration.md` 的 §7 Confirmation
+`docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md` 的 §7 Confirmation
 與 `meta.status`（或以明確指示要求確認重新執行本審查）。確認後，`o01` 即可進入 specification
 Boundary 規劃階段（SRS，並可並行選擇 CAS/CIS/CSS route）。
 
 **附記（2026-08-31，同一 session）：** 使用者直接回覆——「更新為 confirmed，其他模型 暫不
 考量」——這是一項明確的人類指示，同時滿足了 `.adc/skills/review/objective.md` 的「明確人類
 確認」要求，也放棄了 §4/§6/`i04` Q5 中記錄的自我設限條件。已直接套用於
-`docs/formulation/objectives/o01-llm-connection-model-configuration.md`：`meta.status` →
+`docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`：`meta.status` →
 `confirmed`；§7 Confirmation 以使用者的指示作為簽署填入；§2 Background 句子已更新，改為
 描述實際的確認事件，而非已被取代的「等待其他模型審查」框架；§4 Constraints 的 `Status` 列與
 §6 未決問題 #1–#2 已更新為 `resolved`；§5 Success Criterion 12 已勾選。`o01` 現已

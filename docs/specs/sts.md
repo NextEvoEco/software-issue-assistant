@@ -19,7 +19,7 @@ refs:
     - docs/specs/cas.md
     - docs/specs/cis.md
     - docs/specs/css.md
-    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
     - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md
@@ -120,7 +120,7 @@ updated: 2026-08-31
 * `docs/specs/cas.md`
 * `docs/specs/cis.md`
 * `docs/specs/css.md`
-* `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+* `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/boundaries/sts-b01-llm-connection-model-configuration.md`
 * `docs/design/llm_settings.html`
 

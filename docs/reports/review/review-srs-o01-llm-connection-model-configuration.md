@@ -12,15 +12,15 @@ meta:
   updated: "2026-08-31"
   confirmation_update: "2026-08-31 套用 — 使用者直接將 docs/specs/srs.md 的 meta.status 設為 confirmed；詳見第 5 節決定的附記"
 refs:
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   target: "docs/specs/srs.md"
   template: ".adc/templates/specification/srs.md"
   role: ".adc/roles/system-analyst.md"
   boundary: "docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md"
   interview: "docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md"
   upstream:
-    - "docs/formulation/goals/g01-llm-connection-model-configuration.md"
-    - "docs/formulation/intents/i01-llm-connection-model-configuration.md"
+    - "docs/formulation/goals/g00-product-goals-roadmap.md"
+    - "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
     - "docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md"
     - "docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md"
   related:
@@ -30,7 +30,7 @@ refs:
     - "docs/design/zh-tw/llm_settings.html"
 relations:
   depends_on:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
     - "docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md"
   supersedes: []
   superseded_by: null
@@ -66,7 +66,7 @@ Success Criterion 都至少被一項新需求涵蓋。以下記錄兩項非阻�
 | 目標產出                     | docs/specs/srs.md                                                                     | resolved  | v0.2.0，draft                                                                 |
 | Template                    | .adc/templates/specification/srs.md                                                  | resolved  | 章節結構與 placeholder 相符                                                     |
 | Role                        | .adc/roles/system-analyst.md                                                         | resolved  | Consolidated SRS ownership 已確認                                         |
-| Objective（本次修訂）        | docs/formulation/objectives/o01-llm-connection-model-configuration.md                | resolved  | 2026-08-31 confirmed                                                         |
+| Objective（本次修訂）        | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md                | resolved  | 2026-08-31 confirmed                                                         |
 | Objective（先前修訂）        | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md         | resolved  | confirmed；仍是 `refs.objective` 主值，不受本次修訂影響        |
 | SRS Boundary（本次修訂）     | docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md               | resolved  | confirmed；預期 Trace ID 與 SRS 完全相符（12/12）                      |
 | SRS Boundary（先前）         | docs/workflow/boundaries/srs-b00-software-issue-assistant-product-baseline.md        | resolved  | confirmed；預期 Trace ID 與 SRS 完全相符（59/59），完整保留      |

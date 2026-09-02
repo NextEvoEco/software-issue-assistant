@@ -7,12 +7,12 @@ meta:
   generate: AI Model
   owner_role: "project-manager"
   target: "goal"
-  target_artifact: "docs/formulation/goals/g01-llm-connection-model-configuration.md"
+  target_artifact: "docs/formulation/goals/g00-product-goals-roadmap.md"
   created: "2026-08-31"
   updated: "2026-08-31"
 refs:
   objective: null
-  target: "docs/formulation/goals/g01-llm-connection-model-configuration.md"
+  target: "docs/formulation/goals/g00-product-goals-roadmap.md"
   template: ".adc/templates/formulation/goal.md"
   role: ".adc/roles/project-manager.md"
   boundary: null
@@ -35,7 +35,7 @@ relations:
 ## 1. 摘要
 
 **審查目標：** goal
-**目標產出：** docs/formulation/goals/g01-llm-connection-model-configuration.md
+**目標產出：** docs/formulation/goals/g00-product-goals-roadmap.md
 **審查日期：** 2026-08-31
 **審查角色：** project-manager
 **最高嚴重度：** `note`
@@ -51,7 +51,7 @@ relations:
 
 | 輸入類型          | 路徑                                                                         | 狀態      | 備註                                                                                   |
 | ----------------- | ---------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------- |
-| 目標產出           | docs/formulation/goals/g01-llm-connection-model-configuration.md             | draft     | 單一 goal artifact，front matter 與章節結構格式良好                    |
+| 目標產出           | docs/formulation/goals/g00-product-goals-roadmap.md             | draft     | 單一 goal artifact，front matter 與章節結構格式良好                    |
 | Template          | .adc/templates/formulation/goal.md                                           | available | 章節順序與必要欄位相符                                                 |
 | Role              | .adc/roles/project-manager.md                                                | available | 已依 Must/Must Not 審查                                                          |
 | Objective         | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md | confirmed | Related，尚非 g01 的正式依賴（g01 目前尚無 objective）                  |

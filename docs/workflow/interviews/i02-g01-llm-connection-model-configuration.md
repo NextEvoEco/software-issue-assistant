@@ -15,7 +15,7 @@ meta:
   updated: "2026-08-31"
   owner_role: "requirements-facilitator"
 refs:
-  target: "docs/formulation/goals/g01-llm-connection-model-configuration.md"
+  target: "docs/formulation/goals/g00-product-goals-roadmap.md"
   boundary: ""
   primary: "User prompt: currently the system has no setting for how to connect to an LLM, which models can be connected, or how to connect them."
   related:
@@ -199,7 +199,7 @@ base URL、選定的 generation model 與選定的 embedding model。
 **Result:** ready_for_intent
 
 此 goal interview 已釐清到足以產生
-`docs/formulation/goals/g01-llm-connection-model-configuration.md`。尚未確定事項應在下游
+`docs/formulation/goals/g00-product-goals-roadmap.md`。尚未確定事項應在下游
 intent/objective/specification chain 中處理，不阻擋 goal creation。
 
 ---
@@ -208,7 +208,7 @@ intent/objective/specification chain 中處理，不阻擋 goal creation。
 
 此 interview 釐清後，建議下一個 artifact：
 
-- `docs/formulation/goals/g01-llm-connection-model-configuration.md`
+- `docs/formulation/goals/g00-product-goals-roadmap.md`
 
 建議下游 chain：
 

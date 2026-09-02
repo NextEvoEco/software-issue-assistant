@@ -11,7 +11,7 @@ meta:
   created: "2026-08-31"
   updated: "2026-08-31"
 refs:
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   target: "docs/specs/sds.md"
   template: ".adc/templates/specification/sds.md"
   role: ".adc/roles/system-designer.md"
@@ -26,7 +26,7 @@ refs:
     - "docs/design/zh-tw/llm_settings.html"
 relations:
   depends_on:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
     - "docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md"
   supersedes: []
   superseded_by: null
@@ -64,7 +64,7 @@ CAS/CIS/CSS/STS/source/test 內容）；訪談中確認的「讓 `SDS-INT-005` �
 | 目標產出                    | docs/specs/sds.md                                                                     | resolved  | v0.2.0，draft                                                                   |
 | Template                     | .adc/templates/specification/sds.md                                                  | resolved  | 章節結構（§1–8 + Appendix A–C）與 placeholder 相符                 |
 | Role                         | .adc/roles/system-designer.md                                                        | resolved  | Consolidated SDS ownership 已確認                                           |
-| Objective（本次修訂）        | docs/formulation/objectives/o01-llm-connection-model-configuration.md                | resolved  | 2026-08-31 confirmed                                                           |
+| Objective（本次修訂）        | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md                | resolved  | 2026-08-31 confirmed                                                           |
 | Objective（主要，保留）      | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md         | resolved  | confirmed；`refs.objective` 未變，依 `sds-i01` Q3 決策               |
 | 需求基線                     | docs/specs/srs.md v0.2.0                                                            | resolved  | `confirmed`；唯一 baseline route（consolidated `srs`，非 role-split）          |
 | SDS Boundary（本次修訂）     | docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md               | resolved  | 2026-08-31 confirmed；預期 Trace ID 與 SDS 完全相符（5 新 + 2 延伸） |

@@ -16,17 +16,17 @@ meta:
   created: "2026-08-31"
   updated: "2026-08-31"
 refs:
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   artifact: "docs/specs/srs.md"
   interview: "docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md"
   impact_report: null
   upstream:
-    - "docs/formulation/goals/g01-llm-connection-model-configuration.md"
-    - "docs/formulation/intents/i01-llm-connection-model-configuration.md"
+    - "docs/formulation/goals/g00-product-goals-roadmap.md"
+    - "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
     - "docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md"
     - "docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md"
   source_artifacts: []
-  primary: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  primary: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   related:
     - "docs/specs/srs.md"
     - "docs/workflow/boundaries/srs-b00-software-issue-assistant-product-baseline.md"
@@ -34,7 +34,7 @@ refs:
     - "docs/design/zh-tw/llm_settings.html"
 relations:
   depends_on:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   supersedes: []
   superseded_by: null
   derived_from: []

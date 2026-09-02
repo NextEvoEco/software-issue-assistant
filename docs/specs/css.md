@@ -15,7 +15,7 @@ refs:
   upstream:
     - docs/specs/cas.md
     - docs/specs/cis.md
-    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
     - docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md
@@ -104,7 +104,7 @@ updated: 2026-08-31
 * `docs/specs/cis.md`
 * `docs/specs/sds.md`
 * `docs/specs/srs.md`
-* `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+* `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md`
 
 ### 1.5 文件概覽

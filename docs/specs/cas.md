@@ -21,7 +21,7 @@ refs:
     - docs/engineering/stack.md
     - docs/engineering/api.md
     - docs/engineering/testing.md
-    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
     - docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md
     - docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
@@ -118,7 +118,7 @@ updated: 2026-08-31
 * `docs/engineering/stack.md`
 * `docs/engineering/api.md`
 * `docs/engineering/testing.md`
-* `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+* `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md`
 
 ### 1.5 文件概覽
@@ -139,7 +139,7 @@ updated: 2026-08-31
 系統 coding architecture 以 self-hosted local-first web application 為邊界。Frontend 是 React + TypeScript SPA；backend 是 Python 3.12 + FastAPI REST API；structured data 使用 SQLite；vector retrieval 使用 ChromaDB；AI/embedding 使用可設定的 AI provider adapter（OpenAI、Claude、Ollama 三個初始 provider families，由 admin 設定 active provider/model）；mail delivery 使用 user-configured SMTP adapter。
 
 **TRACE**
-- Objective: `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`, `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+- Objective: `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`, `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
 - Related SRS: `CON-STACK-001`, `NFR-PORT-001`, `CON-LLM-001`
 - Related SDS: `SDS-DES-002`, `SDS-OPS-001`
 

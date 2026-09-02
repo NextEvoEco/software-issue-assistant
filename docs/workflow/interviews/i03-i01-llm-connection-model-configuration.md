@@ -15,9 +15,9 @@ meta:
   updated: "2026-08-31"
   owner_role: "requirements-facilitator"
 refs:
-  target: "docs/formulation/intents/i01-llm-connection-model-configuration.md"
+  target: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
   boundary: ""
-  primary: "docs/formulation/goals/g01-llm-connection-model-configuration.md"
+  primary: "docs/formulation/goals/g00-product-goals-roadmap.md"
   related:
     - "docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md"
     - "docs/design/zh-tw/smtp_settings.html"
@@ -45,7 +45,7 @@ relations:
 
 - 建議 intent title：LLM 連線與模型設定
 - 建議 intent ID：`i01-llm-connection-model-configuration`
-- 所屬 goal：`docs/formulation/goals/g01-llm-connection-model-configuration.md`
+- 所屬 goal：`docs/formulation/goals/g00-product-goals-roadmap.md`
 - 預期 objective：尚未建立，應在 intent 產生後再建立單一 objective
 - track：`requirement`
 - 期望 outcome：admin 可以設定與保存全域 LLM provider、generation model、embedding model，並可隨時執行 test connection；沒有有效 LLM configuration 時，LLM-dependent workflows 會整體 blocked。
@@ -158,7 +158,7 @@ relations:
 **Result:** ready_for_intent
 
 此 intent interview 已釐清完成，可以產生
-`docs/formulation/intents/i01-llm-connection-model-configuration.md`。後續 objective/spec 應明確定義 model list 來源、更新策略，以及沒有 configure state 時的 blocked/unblocked 判定語意。
+`docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`。後續 objective/spec 應明確定義 model list 來源、更新策略，以及沒有 configure state 時的 blocked/unblocked 判定語意。
 
 ---
 

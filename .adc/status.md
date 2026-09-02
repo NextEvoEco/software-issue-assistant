@@ -11,15 +11,15 @@ Keep it lightweight and current.
 
 | Field                                      | Value                                                                                                                                                                      |
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Current Intent                             | i01-llm-connection-model-configuration (confirmed)                                                                                                                         |
-| Current Objective                          | o01-llm-connection-model-configuration (confirmed 2026-08-31)                                                                                                              |
+| Current Intent                             | i00-software-issue-assistant-product-baseline (confirmed; LLM i01 merged in)                                                                                              |
+| Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed; LLM o01 merged in)                                                                                             |
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
-| Current Task                               | None for i01                                                                                                                                                               |
+| Current Task                               | Task plan confirmed: `docs/workflow/tasks/o00/plan.md` (22 tasks, all `pending`); all 22 Execution Task Boundaries `confirmed`                                            |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Test Analyst (`docs/specs/sts.md` v0.2.0 confirmed for o01)                                                                                                                |
-| Progress                                   | `/adc-review sts` `approved`, no findings (all 43 changed upstream Trace IDs across all 5 `*-b01` Boundaries individually checked for representation). `docs/specs/sts.md` v0.2.0 `meta.status` updated to `confirmed`. All 6 specification stages (SRS/SDS/CAS/CIS/CSS/STS) are now `confirmed` for `o01`. |
-| Resume Point                               | Specification phase complete for `o01`. Ready for implementation task decomposition.                                                                                      |
-| Next Action                                | Run `/adc-plan task` for `o01` to create the Objective-level task plan and Execution Task Boundaries.                                                                     |
+| Current Role                               | Delivery Planner (`/adc-plan task` for o00)                                                                                                                                |
+| Progress                                   | `/adc-plan task` for `o00`: created `docs/workflow/tasks/o00/plan.md` plus 22 task files (`t01`–`t22`) and 22 Execution Task Boundaries (`o00-t01`–`o00-t22`). Split by user-acceptable functionality across foundation → Auth → LLM → Settings → Files → Search → Feedback → cross-cutting, mapped to all 70 SRS Trace IDs. Plan and all 22 Execution Task Boundaries confirmed by user on 2026-09-02. |
+| Resume Point                               | Task plan and all 22 Execution Task Boundaries confirmed for `o00`. Ready to execute tasks.                                                                              |
+| Next Action                                | Execute tasks in wave order starting with t01–t03 (foundation): generate source, test code, run tests, and record evidence per task.                                     |
 
 ---
 
@@ -29,9 +29,10 @@ Fill paths only when the corresponding artifact exists.
 
 | Artifact            | Path                                                                         |
 | ------------------- | ---------------------------------------------------------------------------- |
-| Intent              | docs/formulation/intents/i01-llm-connection-model-configuration.md           |
-| Objective           | docs/formulation/objectives/o01-llm-connection-model-configuration.md        |
-| Task                |                                                                              |
+| Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md           |
+| Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md        |
+| Task Plan           | docs/workflow/tasks/o00/plan.md (22 tasks, draft)                            |
+| Task                | docs/workflow/tasks/o00/t01..t22 (all pending)                               |
 | Technical Goal      |                                                                              |
 | Technical Intent    |                                                                              |
 | Technical Interview |                                                                              |
@@ -39,8 +40,8 @@ Fill paths only when the corresponding artifact exists.
 | UI Design           | docs/design/ui-components.md; docs/design/llm_settings.html (new draft screen for `i01-llm-connection-model-configuration`, not yet spec-referenced); also localized into docs/design/{ar,es,fr,ja,ko,ru,zh-cn,zh-tw}/llm_settings.html with the nav icon added to all existing pages in every locale |
 | Related Evidence    | docs/specs/sts.md                                                            |
 | Goal Interview      | docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md       |
-| Goal                | docs/formulation/goals/g01-llm-connection-model-configuration.md             |
-| Goal Review         | docs/reports/review/review-goal-g01-llm-connection-model-configuration.md    |
+| Goal                | docs/formulation/goals/g00-product-goals-roadmap.md                          |
+| Goal Review         | docs/reports/review/review-goal-g01-llm-connection-model-configuration.md (g01 已合併進 g00) |
 | Intent Interview    | docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md       |
 | Objective Interview | docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md       |
 

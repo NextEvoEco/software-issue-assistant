@@ -11,7 +11,7 @@ meta:
   created: "2026-08-31"
   updated: "2026-08-31"
 refs:
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   target: "docs/specs/cis.md"
   template: ".adc/templates/specification/cis.md"
   role: ".adc/roles/implementation-analyst.md"
@@ -26,7 +26,7 @@ refs:
     - "docs/workflow/boundaries/cis-b00-software-issue-assistant-product-baseline.md"
 relations:
   depends_on:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
     - "docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md"
   supersedes: []
   superseded_by: null
@@ -58,7 +58,7 @@ Model Configuration 概念實作指引，來源為已確認的 `sds-b01`/`cas-b0
 | 目標產出                        | docs/specs/cis.md                                                                   | resolved  | v0.2.0，draft                                                                   |
 | Template                        | .adc/templates/specification/cis.md                                                | resolved  | 章節結構（§1–3，單一扁平 guidance 區塊）與 placeholder 相符  |
 | Role                             | .adc/roles/implementation-analyst.md                                              | resolved  | Consolidated CIS ownership 已確認                                           |
-| Objective（本次修訂）           | docs/formulation/objectives/o01-llm-connection-model-configuration.md              | resolved  | 2026-08-31 confirmed                                                           |
+| Objective（本次修訂）           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md              | resolved  | 2026-08-31 confirmed                                                           |
 | SDS（`sds-b01` 範圍）           | docs/specs/sds.md v0.2.0                                                            | resolved  | confirmed；5 個新增 + 2 個延伸 Trace ID 皆已正確引用               |
 | CAS（`cas-b01` 範圍）           | docs/specs/cas.md v0.2.0                                                            | resolved  | confirmed；4 個新增 Trace ID 中有 3 個被引用（`CAS-CON-006` 缺漏——詳見發現） |
 | CIS Boundary（本次修訂）        | docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md             | resolved  | 2026-08-31 confirmed；預期 Trace ID 與 CIS 的新項目相符（3/3）           |

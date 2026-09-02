@@ -10,13 +10,16 @@ meta:
   owner_role: "project-manager"
   source: "goal file + clarified interviews"
   created: "2026-08-14"
-  updated: "2026-08-27"
+  updated: "2026-09-02"
 refs:
   intent: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
   objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   primary: "docs/workflow/interviews/i00-g00-product-goals-roadmap.md"
   related:
     - "docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md"
+    - "docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md"
+    - "docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md"
+    - "docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md"
     - "docs/design/login.html"
     - "docs/design/logout_confirmation.html"
     - "docs/design/account_locked.html"
@@ -36,7 +39,8 @@ refs:
     - "docs/engineering/api.md"
     - "docs/engineering/testing.md"
 relations:
-  supersedes: []
+  supersedes:
+    - "docs/formulation/goals/g01-llm-connection-model-configuration.md"
   superseded_by: null
 ---
 
@@ -59,13 +63,15 @@ relations:
 * RAG 15 欄位分類、欄位覆蓋度呈現規則與跨流程一致性。
 * OSS 自主託管、React + TypeScript SPA、FastAPI、SQLite、ChromaDB、OpenAI API、JWT、使用者自配 SMTP 等已確認基線。
 * UI 設計契約與目前 `docs/design/` 參考頁面。
-* 一條 formulation artifact chain：one goal -> one intent -> one objective。
+* LLM 連線與模型設定：初始 provider families（OpenAI、Claude、Ollama）、admin-only global configuration、generation/embedding model 分開設定、test connection、無有效 LLM configuration 時的阻擋行為。
+* Formulation artifact chains：g00 涵蓋產品基線與 LLM 設定兩條 intent/objective chain。
 
 ### Does Not Cover
 
 * 不直接定義 objective 的驗收邊界。
 * 不拆分 implementation phases；階段拆分保留到 task decomposition。
 * 不制定 API schema、資料庫 schema、元件實作或測試案例細節。
+* 不在 goal 階段決定 LLM provider 的精確 model allowlists、provider credentials/base URLs 的最終儲存機制、saved-but-untested configuration 是否可標記為 active。
 * 不取代 `docs/engineering/`、`docs/design/` 或 `docs/specs/` 中更細的工程與規格文件。
 
 ---
@@ -87,6 +93,12 @@ relations:
 * 信心度方向：以檢索片段平均相似度與結果數量加權計算；平均相似度低於 `0.6` 顯示低信心警告。
 * 回饋方向：使用者評分以 5 星半星輸入，內部換算為 10 分制；AI 自評各維度採 0-10 分。
 * 目標範圍：下一個 requirement objective 採完整產品版本，階段拆分延後到 task decomposition。
+* LLM Provider 方向：初始 provider families 為 OpenAI、Claude、Ollama。
+* LLM 設定方向：由 admin 以全域設定管理；一般 user 不可選擇模型。
+* LLM 模型分離方向：Generation model configuration 與 embedding model configuration 必須分開設定。
+* LLM 連線測試方向：系統提供 test connection 功能；save configuration 與 test connection 是分離操作。
+* LLM 設定保存方向：Configuration 可以在 provider 目前無法連線時保存。
+* LLM 阻擋方向：沒有有效 LLM configuration 時，upload/search workflows 與其他 LLM-dependent workflows 應整體 blocked。
 
 ---
 
@@ -95,8 +107,10 @@ relations:
 | Stage         | Artifact                             | Path or Status                                                                   |
 | ------------- | ------------------------------------ | -------------------------------------------------------------------------------- |
 | Formulation   | Goal                                 | `docs/formulation/goals/g00-product-goals-roadmap.md`                            |
-| Formulation   | Intent                               | `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`      |
-| Formulation   | Objective                            | `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`   |
+| Formulation   | Intent (Product Baseline)            | `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`      |
+| Formulation   | Objective (Product Baseline)         | `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`   |
+| Formulation   | Intent (LLM Configuration)           | `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md` (i01 已合併) |
+| Formulation   | Objective (LLM Configuration)        | `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md` (o01 已合併) |
 | Specification | Functional Requirements              | `docs/specs/sfr.md`                                                              |
 | Specification | Functional Requirements Boundary     | `docs/workflow/boundaries/sfr-b00-software-issue-assistant-product-baseline.md`  |
 | Specification | Non-Functional Requirements          | `docs/specs/snfr.md`                                                             |
@@ -115,6 +129,7 @@ relations:
 | Specification | CSS Boundary                         | `docs/workflow/boundaries/css-b00-software-issue-assistant-product-baseline.md`  |
 | Specification | STS                                  | `docs/specs/sts.md`                                                              |
 | Specification | STS Boundary                         | `docs/workflow/boundaries/sts-b00-software-issue-assistant-product-baseline.md`  |
+| Specification | SRS Boundary (LLM)                   | `docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md`        |
 | Execution     | Tasks                                | `docs/workflow/tasks/`                                                           |
 | Execution     | Source Code                          | To be generated from confirmed tasks                                             |
 | Execution     | Test Code                            | To be generated from confirmed tasks                                             |
@@ -533,6 +548,25 @@ relations:
 
 ---
 
+#### 5.3.6 LLM 連線與模型設定 (LLM Configuration)
+
+**LLM-001: LLM Provider 與模型設定**
+- 系統支援 3 個初始 LLM provider families：OpenAI、Claude、Ollama
+- 由 admin 以全域設定管理 LLM provider 與模型；一般 user 不可自行選擇模型
+- Generation model 與 embedding model 必須分開設定
+- Admin 可在設定頁面選擇 provider、設定 credentials 與 base URL
+
+**LLM-002: 連線測試**
+- 系統提供 test connection 功能，讓 admin 可測試目前輸入或已保存的 provider 設定
+- Save configuration 與 test connection 是兩個分離操作
+- Configuration 可以在 provider 目前無法連線時保存
+
+**LLM-003: LLM-Dependent Workflow 阻擋**
+- 沒有有效 LLM configuration 時，upload/search workflows 與其他 LLM-dependent workflows 應整體 blocked
+- 系統需提供明確的提示，引導 admin 完成 LLM 設定
+
+---
+
 ### 5.4 功能依賴關係圖
 
 ```
@@ -545,9 +579,14 @@ relations:
                     ┌────────────┼────────────┐
                     │            │            │
           ┌─────────▼──┐  ┌──────▼──────┐  ┌─▼───────────┐
-          │ SETTINGS   │  │ FILES       │  │ SEARCH      │
-          │(個人化設定)│  │ (檔案管理)   │  │ (搜尋問答)   │
-          └────────────┘  └──────┬──────┘  └─┬───────────┘
+          │ SETTINGS   │  │ LLM CONFIG  │  │             │
+          │(個人化設定)│  │(LLM 連線)   │  │             │
+          └────────────┘  └──────┬──────┘  │             │
+                                 │         │             │
+                          ┌──────▼──────┐  │             │
+                          │ FILES       │  │ SEARCH      │
+                          │ (檔案管理)   │  │ (搜尋問答)   │
+                          └──────┬──────┘  └─┬───────────┘
                                  │           │
                                  └─────┬─────┘
                                        │
@@ -563,6 +602,7 @@ relations:
 - **FILES** 和 **SEARCH** 相互依賴：
   - FILES 提供已索引的文件給 SEARCH 使用
   - SEARCH 需要 FILES 中的文件才能進行檢索
+- **LLM CONFIG** 依賴 AUTH（admin 權限）；FILES 和 SEARCH 依賴 LLM CONFIG（無有效 LLM 設定時 blocked）
 - **FEEDBACK** 依賴 SEARCH（需要答案才能評分）
 - **FILES** 完成後，SEARCH 才能完整運作
 
@@ -611,8 +651,9 @@ relations:
 - [ ] 產品願景、目標使用者與核心使用情境已可由本文件追溯。
 - [ ] Auth、Settings、Files、Search、Feedback 的產品範圍已完整列出，且不再以版本分期切割 goal。
 - [ ] RAG 15 欄位與三分類覆蓋規則已與檔案、搜尋、回饋流程一致。
+- [ ] LLM 連線與模型設定的產品範圍（provider families、admin-only config、test connection、blocked workflows）已完整列出。
 - [ ] 已確認決策已納入最新 interview 結果，沒有仍被標示為 open 的已解答問題。
-- [ ] Artifact Chain 指向唯一 intent 與唯一預期 objective。
+- [ ] Artifact Chain 指向產品基線與 LLM 設定兩條 intent/objective chain。
 - [ ] UI 設計契約可追溯至 `docs/design/` 與 `docs/design/ui-components.md`。
 - [ ] 技術基線只作為產品 goal 的確認約束，細節交由 `docs/engineering/` 與後續 specification 展開。
 
@@ -650,10 +691,15 @@ relations:
 - 依序補齊 SFR、SNFR、SBA、SRS、SDS、CAS、CIS、CSS、STS 與對應 boundary。
 - 需要 UI 實作時，以 `docs/design/` 與 `docs/design/zh-tw/` 的設計頁面作為契約來源。
 
-### 7.3 來源與維護
+### 7.3 合併記錄
+
+- 2026-09-02：將 `g01-llm-connection-model-configuration` 合併進本 goal，原 g01 檔案已刪除。g01 的 downstream intent（i01）、objective（o01）與相關 interview、review、boundary 檔案保留，其 goal 引用更新為指向本文件。
+
+### 7.4 來源與維護
 
 - 初始 goal 來源：`docs/workflow/interviews/i00-g00-product-goals-roadmap.md`。
 - 最新澄清來源：`docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`。
+- LLM 設定來源：`docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md`。
 - 文件建立日期：2026-08-14。
-- 上次更新：2026-08-27。
+- 上次更新：2026-09-02。
 - 維護者：Software Issue Assistant Team。

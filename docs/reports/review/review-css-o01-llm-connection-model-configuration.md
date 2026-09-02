@@ -11,7 +11,7 @@ meta:
   created: "2026-08-31"
   updated: "2026-08-31"
 refs:
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   target: "docs/specs/css.md"
   template: ".adc/templates/specification/css.md"
   role: ".adc/roles/structure-designer.md"
@@ -26,7 +26,7 @@ refs:
     - "docs/workflow/boundaries/css-b00-software-issue-assistant-product-baseline.md"
 relations:
   depends_on:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
     - "docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md"
   supersedes: []
   superseded_by: null
@@ -66,7 +66,7 @@ Model Configuration 結構藍圖，來源為已確認的 `cas-b01`/`cis-b01`。
 | 目標產出                        | docs/specs/css.md                                                                   | resolved  | v0.2.0，draft                                                                   |
 | Template                        | .adc/templates/specification/css.md                                               | resolved  | 章節結構（§1–3，packages/classes/functions/files）與 placeholder 相符 |
 | Role                             | .adc/roles/structure-designer.md                                                  | resolved  | Consolidated CSS ownership 已確認                                           |
-| Objective（本次修訂）           | docs/formulation/objectives/o01-llm-connection-model-configuration.md              | resolved  | 2026-08-31 confirmed                                                           |
+| Objective（本次修訂）           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md              | resolved  | 2026-08-31 confirmed                                                           |
 | CAS（`cas-b01` 範圍）           | docs/specs/cas.md v0.2.0                                                            | resolved  | confirmed；4 個新增 + 3 個延伸 Trace ID 皆有呈現                        |
 | CIS（`cis-b01` 範圍）           | docs/specs/cis.md v0.2.0                                                            | resolved  | confirmed；3 個新增 + 3 個延伸 Trace ID 皆有呈現                        |
 | CSS Boundary（本次修訂）        | docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md             | resolved  | 2026-08-31 confirmed；預期 Trace ID 與 CSS 完全相符（4 新 + 7 延伸） |

@@ -16,14 +16,14 @@ meta:
   created: "2026-08-31"
   updated: "2026-08-31"
 refs:
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   artifact: "docs/specs/cas.md"
   interview: "docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md"
   impact_report: null
   upstream:
     - "docs/specs/cas.md"
   source_artifacts: []
-  primary: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  primary: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   related:
     - "docs/workflow/boundaries/cas-b00-software-issue-assistant-product-baseline.md"
     - "docs/specs/srs.md"
@@ -32,7 +32,7 @@ refs:
     - "docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md"
 relations:
   depends_on:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
     - "docs/specs/cas.md"
   supersedes: []
   superseded_by: null

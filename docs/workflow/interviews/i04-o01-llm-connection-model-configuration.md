@@ -15,11 +15,11 @@ meta:
   updated: "2026-08-31"
   owner_role: "product-manager"
 refs:
-  target: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  target: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   boundary: ""
-  primary: "docs/formulation/intents/i01-llm-connection-model-configuration.md"
+  primary: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
   related:
-    - "docs/formulation/goals/g01-llm-connection-model-configuration.md"
+    - "docs/formulation/goals/g00-product-goals-roadmap.md"
     - "docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md"
     - "docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md"
     - "docs/design/llm_settings.html"
@@ -182,7 +182,7 @@ relations:
 **Result:** ready_for_objective
 
 此 objective interview 已釐清完成，可以產生
-`docs/formulation/objectives/o01-llm-connection-model-configuration.md`。後續產生的 objective 應維持
+`docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`。後續產生的 objective 應維持
 `draft`，等待其他模型 review 後再決定是否 confirmed。
 
 ---

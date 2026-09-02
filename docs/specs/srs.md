@@ -21,9 +21,9 @@ refs:
     - docs/formulation/intents/i00-software-issue-assistant-product-baseline.md
     - docs/workflow/interviews/i00-g00-product-goals-roadmap.md
     - docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md
-    - docs/formulation/goals/g01-llm-connection-model-configuration.md
-    - docs/formulation/intents/i01-llm-connection-model-configuration.md
-    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/formulation/goals/g00-product-goals-roadmap.md  # g01 已合併進 g00
+    - docs/formulation/intents/i00-software-issue-assistant-product-baseline.md
+    - docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
     - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
     - docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md
     - docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md
@@ -192,10 +192,10 @@ Software Issue Assistant 涵蓋六個功能區：
 * `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/interviews/i00-g00-product-goals-roadmap.md`
 * `docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`
-* `docs/formulation/objectives/o01-llm-connection-model-configuration.md`
+* `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md`
-* `docs/formulation/goals/g01-llm-connection-model-configuration.md`
-* `docs/formulation/intents/i01-llm-connection-model-configuration.md`
+* `docs/formulation/goals/g00-product-goals-roadmap.md` (g01 已合併)
+* `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md`
 * `docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md`
 * `docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md`

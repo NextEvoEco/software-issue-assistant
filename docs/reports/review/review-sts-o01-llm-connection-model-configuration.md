@@ -11,7 +11,7 @@ meta:
   created: "2026-08-31"
   updated: "2026-08-31"
 refs:
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   target: "docs/specs/sts.md"
   template: ".adc/templates/specification/sts.md"
   role: ".adc/roles/test-analyst.md"
@@ -32,7 +32,7 @@ refs:
     - "docs/workflow/boundaries/sts-b00-software-issue-assistant-product-baseline.md"
 relations:
   depends_on:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
     - "docs/workflow/boundaries/sts-b01-llm-connection-model-configuration.md"
   supersedes: []
   superseded_by: null
@@ -71,7 +71,7 @@ CAS 7 個、CIS 6 個、CSS 11 個），每一個都在 `docs/specs/sts.md` 中�
 | 目標產出                         | docs/specs/sts.md                                                                | resolved  | v0.2.0，draft                                                                   |
 | Template                         | .adc/templates/specification/sts.md                                             | resolved  | 章節結構（§1–3 + Appendix A–D）與 placeholder 相符                 |
 | Role                              | .adc/roles/test-analyst.md                                                      | resolved  | Consolidated STS ownership 已確認                                           |
-| Objective（本次修訂）            | docs/formulation/objectives/o01-llm-connection-model-configuration.md           | resolved  | 2026-08-31 confirmed                                                           |
+| Objective（本次修訂）            | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md           | resolved  | 2026-08-31 confirmed                                                           |
 | 需求基線                          | docs/specs/srs.md v0.2.0                                                        | resolved  | `confirmed`；唯一 baseline route（consolidated `srs`）                          |
 | SDS / CAS / CIS / CSS            | 各為 v0.2.0                                                                      | resolved  | 皆為 `confirmed`                                                                |
 | STS Boundary（本次修訂）         | docs/workflow/boundaries/sts-b01-llm-connection-model-configuration.md          | resolved  | 2026-08-31 confirmed；預期 Trace ID 與 STS 完全相符（8 新 + 1 延伸） |

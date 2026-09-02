@@ -11,7 +11,7 @@ meta:
   created: "2026-08-31"
   updated: "2026-08-31"
 refs:
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   target: "docs/specs/cas.md"
   template: ".adc/templates/specification/cas.md"
   role: ".adc/roles/coding-architect.md"
@@ -26,7 +26,7 @@ refs:
     - "docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md"
 relations:
   depends_on:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
     - "docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md"
   supersedes: []
   superseded_by: null
@@ -65,7 +65,7 @@ module-boundary、constraint 與 interface-contract 的抽象層級。
 | 目標產出                        | docs/specs/cas.md                                                                   | resolved  | v0.2.0，draft                                                                   |
 | Template                        | .adc/templates/specification/cas.md                                                | resolved  | 章節結構（§1–6）與 placeholder 相符                                |
 | Role                             | .adc/roles/coding-architect.md                                                     | resolved  | Consolidated CAS ownership 已確認                                           |
-| Objective（本次修訂）           | docs/formulation/objectives/o01-llm-connection-model-configuration.md              | resolved  | 2026-08-31 confirmed                                                           |
+| Objective（本次修訂）           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md              | resolved  | 2026-08-31 confirmed                                                           |
 | Objective（主要，保留）         | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md       | resolved  | confirmed；`refs.objective` 未變，與 `sds.md` 的處理方式一致       |
 | CAS Boundary（本次修訂）        | docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md             | resolved  | 2026-08-31 confirmed；預期 Trace ID 與 CAS 完全相符（4 新 + 3 延伸） |
 | CAS Boundary（先前）            | docs/workflow/boundaries/cas-b00-software-issue-assistant-product-baseline.md      | resolved  | 已透過先前的產生流程記錄為 confirmed；預期 Trace ID 與 CAS 完全相符（20/20），完整保留 |

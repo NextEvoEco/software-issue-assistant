@@ -16,7 +16,7 @@ meta:
   created: "2026-08-31"
   updated: "2026-08-31"
 refs:
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
   artifact: "docs/specs/cis.md"
   interview: "docs/workflow/interviews/cis-i01-llm-connection-model-configuration.md"
   impact_report: null
@@ -34,7 +34,7 @@ refs:
     - "docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md"
 relations:
   depends_on:
-    - "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
+    - "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
     - "docs/specs/sds.md"
     - "docs/specs/cas.md"
     - "docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md"

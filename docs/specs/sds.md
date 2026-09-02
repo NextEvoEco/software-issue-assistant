@@ -16,7 +16,7 @@ refs:
   upstream:
     - docs/specs/srs.md
     - docs/workflow/boundaries/srs-b00-software-issue-assistant-product-baseline.md
-    - docs/formulation/objectives/o01-llm-connection-model-configuration.md
+    - docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
     - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md
     - docs/workflow/interviews/sds-i01-llm-connection-model-configuration.md

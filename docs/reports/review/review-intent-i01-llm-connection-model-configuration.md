@@ -7,20 +7,20 @@ meta:
   generate: AI Model
   owner_role: "product-manager"
   target: "intent"
-  target_artifact: "docs/formulation/intents/i01-llm-connection-model-configuration.md"
+  target_artifact: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
   created: "2026-08-31"
   updated: "2026-08-31"
   confirmation_update: "i01-llm-connection-model-configuration.md meta.status 依 Rule 7 設為 confirmed"
 refs:
-  goal: "docs/formulation/goals/g01-llm-connection-model-configuration.md"
-  objective: "docs/formulation/objectives/o01-llm-connection-model-configuration.md"
-  target: "docs/formulation/intents/i01-llm-connection-model-configuration.md"
+  goal: "docs/formulation/goals/g00-product-goals-roadmap.md"
+  objective: "docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md"
+  target: "docs/formulation/intents/i00-software-issue-assistant-product-baseline.md"
   template: ".adc/templates/formulation/intent.md"
   role: ".adc/roles/product-manager.md"
   boundary: null
   interview: "docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md"
   upstream:
-    - "docs/formulation/goals/g01-llm-connection-model-configuration.md"
+    - "docs/formulation/goals/g00-product-goals-roadmap.md"
     - "docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md"
   related:
     - "docs/design/zh-tw/smtp_settings.html"
@@ -29,7 +29,7 @@ refs:
     - "docs/reports/review/review-goal-g01-llm-connection-model-configuration.md"
 relations:
   depends_on:
-    - "docs/formulation/goals/g01-llm-connection-model-configuration.md"
+    - "docs/formulation/goals/g00-product-goals-roadmap.md"
     - "docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md"
   supersedes: []
   superseded_by: null
@@ -40,7 +40,7 @@ relations:
 ## 1. 摘要
 
 **審查目標：** intent
-**目標產出：** docs/formulation/intents/i01-llm-connection-model-configuration.md
+**目標產出：** docs/formulation/intents/i00-software-issue-assistant-product-baseline.md
 **審查日期：** 2026-08-31
 **審查角色：** product-manager
 **最高嚴重度：** `blocker`（已發現並修正）
@@ -67,14 +67,14 @@ repository 中已存在的狀態而言是陳舊的。一份專屬的 `docs/desig
 
 | 輸入類型            | 路徑                                                                          | 狀態      | 備註                                                                    |
 | ------------------- | -------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------- |
-| 目標產出             | docs/formulation/intents/i01-llm-connection-model-configuration.md               | resolved  | draft；15 項 Known Constraints；4 項 Unknowns                              |
+| 目標產出             | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md               | resolved  | draft；15 項 Known Constraints；4 項 Unknowns                              |
 | Template            | .adc/templates/formulation/intent.md                                             | resolved  | 章節結構與必要 front matter 欄位相符                    |
 | Role                | .adc/roles/product-manager.md                                                    | resolved  | requirement-track Intent ownership 已確認；適用設計引用相關的 Must 規則 |
-| Goal                | docs/formulation/goals/g01-llm-connection-model-configuration.md                 | resolved  | approved（2026-08-31 審查）；單一上游 Goal                          |
+| Goal                | docs/formulation/goals/g00-product-goals-roadmap.md                 | resolved  | approved（2026-08-31 審查）；單一上游 Goal                          |
 | Goal 審查報告        | docs/reports/review/review-goal-g01-llm-connection-model-configuration.md        | resolved  | `REVIEW-GOAL-001` note 已在此 Intent 的 §3 正確處理               |
 | 訪談（goal）         | docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md           | resolved  | 狀態 `clarified`，結果 `ready_for_intent`，5/5 問題已回答      |
 | 訪談（intent）       | docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md           | resolved  | 狀態 `clarified`，結果 `ready_for_intent`，4/4 問題已回答      |
-| Objective           | docs/formulation/objectives/o01-llm-connection-model-configuration.md            | not_yet_created | 前向引用；對全新 Intent 而言正常                          |
+| Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md            | not_yet_created | 前向引用；對全新 Intent 而言正常                          |
 | 設計參考（已引用）    | docs/design/zh-tw/smtp_settings.html                                             | resolved  | 存在，但依 Intent 自身描述僅是一個近似的類比參考     |
 | 設計參考（未引用但存在） | docs/design/llm_settings.html、docs/design/zh-tw/llm_settings.html         | resolved（未追蹤，磁碟上存在） | 專屬 LLM Settings mockup，在此 Intent 檔案前約 13 分鐘建立；其自身的 draft-status callout 明確點名 `i01-llm-connection-model-configuration` |
 
@@ -87,7 +87,7 @@ repository 中已存在的狀態而言是陳舊的。一份專屬的 `docs/desig
 ## 4. 建議變更
 
 已應使用者要求直接套用於
-`docs/formulation/intents/i01-llm-connection-model-configuration.md`：
+`docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`：
 
 1. `refs.design`：在既有的 `"docs/design/zh-tw/smtp_settings.html"` 項目之前，新增
    `"docs/design/llm_settings.html"` 與 `"docs/design/zh-tw/llm_settings.html"`。
@@ -111,7 +111,7 @@ Intent——已就地修正。`refs.design` 與對應內文現已正確反映既
 草稿，作為下游 Objective 的主要 UI 參考。
 
 **下一步：** 依本審查指令的確認規則（Rule 7），此次核准將
-`docs/formulation/intents/i01-llm-connection-model-configuration.md` 的 `meta.status` 從
+`docs/formulation/intents/i00-software-issue-assistant-product-baseline.md` 的 `meta.status` 從
 `draft` 更新為 `confirmed`。Intent 現可進入 `o01-llm-connection-model-configuration` 的
 Objective 建立階段。
 
