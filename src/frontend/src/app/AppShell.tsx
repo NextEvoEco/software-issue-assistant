@@ -12,6 +12,7 @@ import { LLMSettingsScreen } from "../features/admin/llm/LLMSettingsScreen";
 import { SmtpSettingsScreen } from "../features/admin/smtp/SmtpSettingsScreen";
 import { UserManagementScreen } from "../features/admin/users/UserManagementScreen";
 import { FileUploadScreen } from "../features/files/upload/FileUploadScreen";
+import { FileListScreen } from "../features/files/list/FileListScreen";
 import { IssueTraceChatScreen } from "../features/search/chat/IssueTraceChatScreen";
 import { PersonalSettingsScreen } from "../features/settings/PersonalSettingsScreen";
 import { useAppSettings, type Locale, type ThemeMode } from "./providers";
@@ -22,6 +23,7 @@ type Route =
   | "logout"
   | "search"
   | "files"
+  | "upload"
   | "users"
   | "audit"
   | "smtp"
@@ -74,6 +76,7 @@ export function AppShell() {
     () => [
       { route: "search" as const, label: "Search" },
       { route: "files" as const, label: "Files" },
+      { route: "upload" as const, label: "Upload" },
       { route: "users" as const, label: "Users", adminOnly: true },
       { route: "audit" as const, label: "Audit", adminOnly: true },
       { route: "smtp" as const, label: "SMTP", adminOnly: true },
@@ -192,7 +195,9 @@ export function AppShell() {
           />
         ) : null}
 
-        {activeRoute === "files" && !routeForbidden ? <FileUploadScreen /> : null}
+        {activeRoute === "files" && !routeForbidden ? <FileListScreen /> : null}
+
+        {activeRoute === "upload" && !routeForbidden ? <FileUploadScreen /> : null}
 
         {activeRoute === "users" && !routeForbidden ? <UserManagementScreen user={user} /> : null}
 

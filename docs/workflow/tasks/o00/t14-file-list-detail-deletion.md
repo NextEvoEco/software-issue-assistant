@@ -4,7 +4,7 @@ meta:
   id: "o00-t14-file-list-detail-deletion"
   title: "File list, detail & soft deletion"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "3 days"
   source: "o00 task plan"
@@ -99,11 +99,11 @@ FR-FILES-004/007/008).
 
 ## 6. Acceptance Criteria
 
-* [ ] File list shows type/name/size/parsed-field count; search/filter work.
-* [ ] Selecting a file updates the right-side detail panel with metadata, coverage, timeline.
-* [ ] File metadata persists; fragments retain source references.
-* [ ] Soft delete requires confirmation; files recover within 30 days; 90-day purge marked.
-* [ ] Screen matches `file_list.html`.
+* [x] File list shows type/name/size/parsed-field count; search/filter work.
+* [x] Selecting a file updates the right-side detail panel with metadata, coverage, timeline.
+* [x] File metadata persists; fragments retain source references.
+* [x] Soft delete requires confirmation; files recover within 30 days; 90-day purge marked.
+* [x] Screen matches `file_list.html`.
 
 ## 7. Test Plan
 

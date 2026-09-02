@@ -4,7 +4,7 @@ meta:
   id: "o00-t16-retrieval-matching"
   title: "Retrieval & matching"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2-3 days"
   source: "o00 task plan"
@@ -93,9 +93,9 @@ information for the answer assembly step (FR-SEARCH-003, CAS-INT-004).
 
 ## 6. Acceptance Criteria
 
-* [ ] Retrieval uses the current question plus provided clarification context.
-* [ ] Retrieved chunks include source attribution and similarity information.
-* [ ] Results are relevance-ranked; optional thresholds apply.
+* [x] Retrieval uses the current question plus provided clarification context.
+* [x] Retrieved chunks include source attribution and similarity information.
+* [x] Results are relevance-ranked; optional thresholds apply.
 
 ## 7. Test Plan
 

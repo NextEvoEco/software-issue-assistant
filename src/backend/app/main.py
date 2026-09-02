@@ -14,6 +14,7 @@ from app.core.errors import (
 from accounts.router import create_account_router
 from accounts.service import AccountAdminService
 from app.persistence import SQLiteDatabase, SQLiteRepository
+from app.retrieval import ChromaVectorStore
 from app.core.responses import success_response
 from auth.jwt import JWTService
 from auth.authz.router import create_authorization_router
@@ -21,9 +22,11 @@ from auth.router import create_auth_router
 from auth.service import AuthenticationService
 from audit.router import create_audit_router
 from audit.service import AuditService
+from files.management import FileManagementService
 from files.router import create_files_router
 from files.pipeline import ProcessingService
 from files.service import FileUploadService
+from search.retrieval import RetrievalService
 from search.router import create_search_router
 from search.service import ConsultationService
 from llm.connection import LLMConnectionService
@@ -46,7 +49,10 @@ def create_app(
     account_service: AccountAdminService | None = None,
     file_service: FileUploadService | None = None,
     processing_service: ProcessingService | None = None,
+    management_service: FileManagementService | None = None,
     consultation_service: ConsultationService | None = None,
+    retrieval_service: RetrievalService | None = None,
+    vector_store: ChromaVectorStore | None = None,
 ) -> FastAPI:
     resolved_settings = settings or get_settings()
     app = FastAPI(title=resolved_settings.app_name)
@@ -73,13 +79,21 @@ def create_app(
         repository,
         connection_service=resolved_llm_connection_service,
     )
+    resolved_vector_store = vector_store or ChromaVectorStore()
     resolved_processing_service = processing_service or ProcessingService(
         repository,
+        vector_store=resolved_vector_store,
         connection_service=resolved_llm_connection_service,
+    )
+    resolved_management_service = management_service or FileManagementService(
+        repository,
+        resolved_processing_service,
+        audit_service=resolved_audit_service,
     )
     resolved_consultation_service = consultation_service or ConsultationService(
         connection_service=resolved_llm_connection_service,
     )
+    resolved_retrieval_service = retrieval_service or RetrievalService(vector_store=resolved_vector_store)
     app.state.auth_service = resolved_auth_service
     app.state.audit_service = resolved_audit_service
     app.state.mail_service = resolved_mail_service
@@ -89,7 +103,10 @@ def create_app(
     app.state.account_service = resolved_account_service
     app.state.file_service = resolved_file_service
     app.state.processing_service = resolved_processing_service
+    app.state.management_service = resolved_management_service
     app.state.consultation_service = resolved_consultation_service
+    app.state.retrieval_service = resolved_retrieval_service
+    app.state.vector_store = resolved_vector_store
 
     app.include_router(health_router)
     app.include_router(create_auth_router(resolved_auth_service, resolved_audit_service))
@@ -110,9 +127,20 @@ def create_app(
     )
     app.include_router(create_account_router(resolved_auth_service, resolved_account_service))
     app.include_router(
-        create_files_router(resolved_auth_service, resolved_file_service, resolved_processing_service)
+        create_files_router(
+            resolved_auth_service,
+            resolved_file_service,
+            resolved_processing_service,
+            resolved_management_service,
+        )
     )
-    app.include_router(create_search_router(resolved_auth_service, resolved_consultation_service))
+    app.include_router(
+        create_search_router(
+            resolved_auth_service,
+            resolved_consultation_service,
+            resolved_retrieval_service,
+        )
+    )
 
     @app.exception_handler(RequestValidationError)
     async def handle_request_validation_error(_request, exc: RequestValidationError):

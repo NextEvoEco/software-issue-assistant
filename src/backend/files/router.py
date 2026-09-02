@@ -7,6 +7,7 @@ from app.core.errors import AppError
 from app.core.responses import success_response
 from auth.authz.router import _session_user
 from auth.service import AuthenticationService
+from files.management import FileManagementService, FileNotFoundError
 from files.models import DocumentType
 from files.pipeline import ProcessingService, UnsupportedContentError
 from files.service import FileUploadService, UnsupportedFileError, WorkflowBlockedError
@@ -26,6 +27,7 @@ def create_files_router(
     auth_service: AuthenticationService,
     file_service: FileUploadService,
     processing_service: ProcessingService | None = None,
+    management_service: FileManagementService | None = None,
 ) -> APIRouter:
     router = APIRouter(prefix="/api/files", tags=["files"])
 
@@ -91,5 +93,44 @@ def create_files_router(
             return success_response(
                 {"total": result.total, "covered": result.covered, "categories": result.categories}
             )
+
+    if management_service is not None:
+
+        @router.get("/list")
+        async def list_files(
+            status: str | None = None,
+            document_type: str | None = None,
+            min_fields: int | None = None,
+            authorization: str = Header(default=""),
+        ):
+            requester = _session_user(auth_service, authorization)
+            files = management_service.list_files(
+                requester, status=status, document_type=document_type, min_fields=min_fields
+            )
+            return success_response({"files": [item.__dict__ for item in files]})
+
+        @router.get("/{item_id}/detail")
+        async def detail(item_id: str, authorization: str = Header(default="")):
+            requester = _session_user(auth_service, authorization)
+            try:
+                return success_response(management_service.file_detail(requester, item_id))
+            except FileNotFoundError as exc:
+                raise AppError("validation_failed", str(exc)) from exc
+
+        @router.post("/{item_id}/delete")
+        async def delete(item_id: str, authorization: str = Header(default="")):
+            requester = _session_user(auth_service, authorization)
+            try:
+                return success_response(management_service.soft_delete(requester, item_id))
+            except FileNotFoundError as exc:
+                raise AppError("validation_failed", str(exc)) from exc
+
+        @router.post("/{item_id}/recover")
+        async def recover(item_id: str, authorization: str = Header(default="")):
+            requester = _session_user(auth_service, authorization)
+            try:
+                return success_response(management_service.recover(requester, item_id))
+            except FileNotFoundError as exc:
+                raise AppError("validation_failed", str(exc)) from exc
 
     return router
