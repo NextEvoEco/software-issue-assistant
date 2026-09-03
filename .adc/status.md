@@ -16,10 +16,10 @@ Keep it lightweight and current.
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
 | Current Task                               | Loop-safe stage `S14` (`t22`) complete — ALL 22 tasks done                                                                                                              |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Task Loop Orchestrator (`/adc-loop task s14`)                                                                                                                              |
-| Progress                                   | `/adc-loop task s14` complete: implemented `t22-accessibility-rag-presentation` (canonical shared RagFieldCoverage component; Upload Ready / File Detail / Search Answer refactored onto it for identical 15-field 3-category order + covered/missing semantics; status by icon+text not colour; labelled regions; `test:a11y` script). Backend `pytest` 73 passed; frontend 40 passed (17 files); `npm run test:a11y` 3 passed; `npm run build` passed. Task marked `completed`; evidence at `docs/workflow/evidence/o00-t22-*.md`. **All o00 tasks t01–t22 are now completed.** |
-| Resume Point                               | Objective `o00` implementation task set complete (t01–t22, all evidence recorded). Ready for the Objective-level system test. |
-| Next Action                                | Run `/adc-loop test` to execute the o00 system test and write `docs/reports/tests/o00-system-test.md`. |
+| Current Role                               | Quality Engineer (`/adc-loop test` for o00)                                                                                                                                |
+| Progress                                   | `/adc-loop test` complete: o00 Objective system test run. Backend `pytest` 73 passed; frontend `vitest` 40 passed (17 files); `npm run test:a11y` 3 passed; `npm run build` OK — 113 tests, 100% pass, all 22 task evidences aggregated. Report `completed` at `docs/reports/tests/o00-system-test.md`. **All o00 tasks t01–t22 completed; system test passed.** |
+| Resume Point                               | Objective `o00` fully implemented and system-tested (report at `docs/reports/tests/o00-system-test.md`). No further o00 execution work pending. |
+| Next Action                                | Optional: open a PR from `gencode` toward `main`; add CI + coverage; integrate a live LLM provider. |
 
 ---
 
