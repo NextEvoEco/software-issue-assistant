@@ -4,7 +4,7 @@ meta:
   id: "o00-t20-new-issue-enrichment"
   title: "New Issue creation & enrichment"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "3 days"
   source: "o00 task plan"
@@ -102,10 +102,10 @@ CAS-MOD-007, FR-FEEDBACK-006/007/008, BA-FEEDBACK-001).
 
 ## 6. Acceptance Criteria
 
-* [ ] Users open New Issue from chat; modal limited to 15 fields + source query/answer/evidence.
-* [ ] New Issue uses document type `Issue`; no type/severity/status/source required.
-* [ ] Creation confirms with an ID; record appears in Feedback History with filters/summary/detail.
-* [ ] Validated New Issue becomes retrievable Issue evidence; screen matches `feedback_history.html`.
+* [x] Users open New Issue from chat; modal limited to 15 fields + source query/answer/evidence.
+* [x] New Issue uses document type `Issue`; no type/severity/status/source required.
+* [x] Creation confirms with an ID; record appears in Feedback History with filters/summary/detail.
+* [x] Validated New Issue becomes retrievable Issue evidence; screen matches `feedback_history.html`.
 
 ## 7. Test Plan
 

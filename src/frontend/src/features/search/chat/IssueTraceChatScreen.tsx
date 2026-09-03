@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { FeedbackPanel } from "../../feedback/panel/FeedbackPanel";
+import { NewIssueModal } from "../../feedback/issues/NewIssueModal";
 
 interface AnswerField {
   name: string;
@@ -62,6 +63,7 @@ export function IssueTraceChatScreen({
   const [question, setQuestion] = useState("");
   const [history, setHistory] = useState<Turn[]>([]);
   const [traceOpen, setTraceOpen] = useState(false);
+  const [newIssueOpen, setNewIssueOpen] = useState(false);
   const [localContext, setLocalContext] = useState("");
   const contextValue = conversationContext ?? localContext;
   const setContextValue = onConversationContextChange ?? setLocalContext;
@@ -160,6 +162,12 @@ export function IssueTraceChatScreen({
                     </ul>
                   ) : null}
                   <FeedbackPanel />
+                  <div className="auth-actions end">
+                    <button type="button" onClick={() => setNewIssueOpen(true)}>
+                      Create New Issue
+                    </button>
+                  </div>
+                  {newIssueOpen ? <NewIssueModal onClose={() => setNewIssueOpen(false)} /> : null}
                 </div>
               ) : null}
             </li>

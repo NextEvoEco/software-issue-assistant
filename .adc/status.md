@@ -14,12 +14,12 @@ Keep it lightweight and current.
 | Current Intent                             | i00-software-issue-assistant-product-baseline (confirmed; LLM i01 merged in)                                                                                              |
 | Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed; LLM o01 merged in)                                                                                             |
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
-| Current Task                               | Loop-safe stage `S12` (`t19`) complete                                                                                                                                   |
+| Current Task                               | Loop-safe stage `S13` (`t20`) complete                                                                                                                                   |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Task Loop Orchestrator (`/adc-loop task s12`)                                                                                                                              |
-| Progress                                   | `/adc-loop task s12` complete: implemented `t19-ai-self-evaluation-history` (self-evaluation triggered on feedback submit across 5 dimensions 0-10; ChatHistoryService summary — 10-pt average, rated/low counts, New Issues created, dimension trends; Chat History screen). Backend `pytest` 69 passed; frontend 35 passed (15 files); `npm run build` passed. Task marked `completed`; evidence at `docs/workflow/evidence/o00-t19-*.md`. |
-| Resume Point                               | S12 done. Completed tasks: `t01`–`t19`, `t21`. Ready for stage `S13` (`t20` New Issue creation & enrichment). |
-| Next Action                                | Run `/adc-loop task s13` to execute `t20` (depends on `t17`, `t19`, `t13` — complete).                                                                                    |
+| Current Role                               | Task Loop Orchestrator (`/adc-loop task s13`)                                                                                                                              |
+| Progress                                   | `/adc-loop task s13` complete: implemented `t20-new-issue-enrichment` (NewIssueService: 15-field Issue creation with no type/severity/status/source, Feedback History list/summary/detail/filters, enrich→retrievable via shared vector store; New Issue modal + Feedback History screen). Backend `pytest` 73 passed; frontend 37 passed (16 files); `npm run build` passed. Task marked `completed`; evidence at `docs/workflow/evidence/o00-t20-*.md`. |
+| Resume Point                               | S13 done. Completed tasks: `t01`–`t21` except `t22`. Ready for stage `S14` (`t22` accessibility & consistent RAG presentation) — the final task. |
+| Next Action                                | Run `/adc-loop task s14` to execute `t22` (depends on `t11`, `t14`, `t17`, `t20` — complete). After `t22`, all 22 tasks are done; `/adc-loop test` can run the system test. |
 
 ---
 
@@ -32,7 +32,7 @@ Fill paths only when the corresponding artifact exists.
 | Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md           |
 | Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md        |
 | Task Plan           | docs/workflow/tasks/o00/plan.md (22 tasks, draft)                            |
-| Task                | docs/workflow/tasks/o00/t01..t22 (`t01`–`t19`, `t21` completed; `t20`, `t22` pending) |
+| Task                | docs/workflow/tasks/o00/t01..t22 (`t01`–`t21` completed; `t22` pending) |
 | Technical Goal      |                                                                              |
 | Technical Intent    |                                                                              |
 | Technical Interview |                                                                              |
