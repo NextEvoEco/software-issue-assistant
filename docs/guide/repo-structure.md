@@ -1,74 +1,137 @@
 # Repository Structure
 
 > **Language:** en
-> **Status:** template scaffold, not completed documentation.
-
----
-
-## Writing Method
-
-- Describe the current repository layout as it exists.
-- Source entries from actual directories and files.
-- Do not include local-only workflow internals unless they are part of the public repository contract.
-- Prefer one section per directory or area when notes may become long.
-- Mark unknown or not-yet-created areas as `Pending implementation`.
+> **Status:** Describes the repository as it exists after objective `o00` (tasks t01–t22). Paths are
+> taken from the working tree.
 
 ---
 
 ## Top-Level Layout
 
-### `{path}`
+### `src/`
 
-- **Purpose:** {what belongs here}
-- **Primary audience:** {users | contributors | operators | maintainers}
-- **Safe to edit:** {yes | no | with caution}
-- **Notes:** {ownership, generated content, lifecycle, or caveats}
+- **Purpose:** the implemented application — `src/backend` (FastAPI) and `src/frontend` (React SPA).
+- **Primary audience:** contributors and operators.
+- **Safe to edit:** yes (this is the product source).
+
+### `docs/`
+
+- **Purpose:** all documentation — specs, formulation artifacts, design, engineering context,
+  workflow (tasks/boundaries/evidence/interviews), reports, and these guides.
+- **Primary audience:** contributors, maintainers, users, operators.
+- **Safe to edit:** yes, with attention to the workflow/spec conventions.
+
+### `.adc/`
+
+- **Purpose:** local ADC workflow files (status, memory, skills, roles, templates).
+- **Primary audience:** maintainers using the ADC workflow.
+- **Safe to edit:** with caution — drives resumable workflow state.
+
+### `README.md`, `AGENTS.md`, `CLAUDE.md`
+
+- **Purpose:** project entry point and local AI-workflow guidance.
 
 ---
 
 ## Application Areas
 
-### `{path}`
+### `src/backend/`
 
-- **Owns:** {feature, component, service, or layer}
-- **Entry points:** `{path or command}`
-- **Tests:** `{path}`
-- **Notes:** {boundaries, dependencies, or conventions}
+- **Owns:** the Python 3.12 + FastAPI REST API and services.
+- **Entry points:** `app/main.py` (`create_app()` and module-level `app`); run with
+  `python -m uvicorn app.main:app`.
+- **Tests:** `src/backend/tests/` (pytest; 73 tests).
+- **Packaging:** `src/backend/pyproject.toml`.
+- **Module layout:**
+  - `app/` — framework core: `api/health.py`, `core/` (config, errors, responses),
+    `persistence/` (SQLite repository + database), `retrieval/` (ChromaDB vector store + in-memory
+    fallback), `main.py` (composition root wiring every service and router).
+  - `auth/` — login, JWT, password hashing, account status; `auth/authz/` — role/authorization + guards.
+  - `accounts/` — admin account administration.
+  - `audit/` — audit event capture + admin read.
+  - `mail/` — SMTP settings, adapter, non-blocking notifications.
+  - `llm/` — provider/model configuration, `.env` secret reader, provider clients, connection test +
+    blocking determination.
+  - `settings/` — personal settings.
+  - `files/` — upload intake + queue (`service.py`), processing/indexing pipeline (`pipeline.py`),
+    file list/detail/soft-delete (`management.py`).
+  - `search/` — consultation (`service.py`), retrieval (`retrieval.py`), answer assembly (`answer.py`).
+  - `feedback/` — rating (`service.py`), AI self-evaluation (`evaluation.py`), Chat History
+    (`history.py`), New Issue + Feedback History (`issues.py`, `issues_router.py`).
+  - `retention/` — 90-day audit purge + deleted-file purge lifecycle.
+
+### `src/frontend/`
+
+- **Owns:** the React + TypeScript SPA (Vite).
+- **Entry points:** `src/main.tsx` → `src/app/App.tsx` → `src/app/AppShell.tsx`; dev via `npm run dev`.
+- **Tests:** `src/frontend/src/**/__tests__/` (Vitest; 40 tests) + a11y suite in `src/shared/__tests__/`.
+- **Layout:**
+  - `src/app/` — SPA shell, routing/navigation, providers (i18n/theme), styles.
+  - `src/features/` — feature screens grouped by capability: `auth/`, `settings/`, `admin/`
+    (`users`, `audit`, `smtp`, `llm`), `files/` (`upload`, `list`), `search/chat`,
+    `feedback/` (`panel`, `history`, `issues`).
+  - `src/shared/` — cross-feature components, notably `rag-fields/RagFieldCoverage.tsx` (the canonical
+    15-field / 3-category coverage component).
+  - `src/test/` — test setup.
 
 ---
 
 ## Documentation Areas
 
-### `{path}`
+### `docs/guide/`
 
-- **Purpose:** {what the documentation covers}
-- **Audience:** {audience}
-- **Update when:** {trigger for updates}
-- **Notes:** {style, ownership, or source-of-truth guidance}
+- **Purpose:** public install/configure/deploy/use documentation (these files).
+- **Audience:** users and operators.
+- **Update when:** shipped behavior changes.
+
+### `docs/engineering/`
+
+- **Purpose:** architecture, stack, API, and testing target context.
+
+### `docs/specs/`, `docs/formulation/`, `docs/workflow/`, `docs/design/`, `docs/reports/`
+
+- **Purpose:** SRS/SDS/CAS/CIS/CSS/STS specs; goals/intents/objectives; tasks/boundaries/evidence;
+  UI design references; review and system-test reports.
+- **Source of truth:** the system-test report is `docs/reports/tests/o00-system-test.md`; per-task
+  evidence is under `docs/workflow/evidence/`.
 
 ---
 
 ## Generated Or Derived Files
 
-### `{path-or-pattern}`
+### `src/frontend/dist/`
 
-- **Generated by:** {tool or command}
-- **Can be deleted:** {yes | no | condition}
-- **Committed:** {yes | no}
-- **Notes:** {cleanup, rebuild, or cache behavior}
+- **Generated by:** `npm run build`.
+- **Committed:** no (build output).
+- **Can be deleted:** yes; rebuild with `npm run build`.
+
+### `src/frontend/node_modules/`, `src/backend/*.egg-info/`, `**/__pycache__/`, `.pytest_cache/`
+
+- **Generated by:** package install / test runs.
+- **Committed:** no.
+- **Can be deleted:** yes.
+
+### `src/backend/software_issue_assistant.db`
+
+- **Generated by:** the running backend (SQLite).
+- **Committed:** no.
+- **Notes:** this is live data — back it up, do not delete casually.
 
 ---
 
 ## Sensitive Or Caution Areas
 
-### `{path-or-pattern}`
+### `src/backend/.env`
 
-- **Why it needs caution:** {reason}
-- **Before editing:** {checks or approvals}
-- **After editing:** {verification steps}
+- **Why it needs caution:** holds `JWT_SECRET` and provider secrets.
+- **Before editing:** ensure it is git-ignored and not shared.
+- **After editing:** restart the backend to reload settings.
 
 ---
 
 ## Navigation Tips
 
-- {Tip for finding source, tests, docs, configs, or generated files.}
+- Backend endpoints: search for `APIRouter(prefix=` in `src/backend/**/router*.py`.
+- The composition root wiring every service is `src/backend/app/main.py`.
+- Frontend routes and nav: `src/frontend/src/app/AppShell.tsx`.
+- What each task delivered and verified: `docs/workflow/evidence/o00-t*.md`.
