@@ -4,7 +4,7 @@ meta:
   id: "o00-t18-answer-rating"
   title: "Answer rating, tags & comments"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "S"
   estimated_duration: "1-2 days"
   source: "o00 task plan"
@@ -94,9 +94,9 @@ a rating is chosen (SDS-CMP-009 rating, FR-FEEDBACK-001/002/003).
 
 ## 6. Acceptance Criteria
 
-* [ ] Users select a 5-star half-star rating converted to a 10-point scale.
-* [ ] Submit is disabled until a rating is chosen.
-* [ ] Users select multiple quick tags and an optional comment, saved with the feedback.
+* [x] Users select a 5-star half-star rating converted to a 10-point scale.
+* [x] Submit is disabled until a rating is chosen.
+* [x] Users select multiple quick tags and an optional comment, saved with the feedback.
 
 ## 7. Test Plan
 

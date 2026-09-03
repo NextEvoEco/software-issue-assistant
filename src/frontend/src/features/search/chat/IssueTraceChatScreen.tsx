@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { FeedbackPanel } from "../../feedback/panel/FeedbackPanel";
+
 interface AnswerField {
   name: string;
   covered: boolean;
@@ -157,6 +159,7 @@ export function IssueTraceChatScreen({
                       ))}
                     </ul>
                   ) : null}
+                  <FeedbackPanel />
                 </div>
               ) : null}
             </li>
