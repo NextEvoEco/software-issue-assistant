@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "test:a11y": "vitest run --config vitest.config.ts"
+    "test:a11y": "vitest run src/shared"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",

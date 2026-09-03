@@ -1,9 +1,6 @@
 import { useMemo, useState } from "react";
 
-interface RagField {
-  name: string;
-  covered: boolean;
-}
+import { RagFieldCoverage } from "../../../shared/rag-fields/RagFieldCoverage";
 
 interface FileRecord {
   id: string;
@@ -12,20 +9,7 @@ interface FileRecord {
   sizeLabel: string;
   stage: string;
   parsedFields: number;
-  coverage: { category: string; label: string; fields: RagField[] }[];
-}
-
-function coverage(seed: Record<string, boolean>): FileRecord["coverage"] {
-  const categories: { key: string; label: string; fields: string[] }[] = [
-    { key: "problem_profile", label: "Problem Profile", fields: ["problem_description", "observed_symptoms", "problem_determination_method", "special_environment", "dependencies"] },
-    { key: "cause_scope", label: "Cause & Scope", fields: ["suspected_cause", "confirmed_cause", "affected_version", "impact", "missing_information"] },
-    { key: "resolution", label: "Resolution", fields: ["solution", "workaround", "verification", "fixed_version", "decision"] },
-  ];
-  return categories.map((category) => ({
-    category: category.key,
-    label: category.label,
-    fields: category.fields.map((name) => ({ name, covered: Boolean(seed[name]) })),
-  }));
+  covered: string[];
 }
 
 const seedFiles: FileRecord[] = [
@@ -36,7 +20,7 @@ const seedFiles: FileRecord[] = [
     sizeLabel: "8 KB",
     stage: "ready",
     parsedFields: 3,
-    coverage: coverage({ problem_description: true, solution: true, affected_version: true }),
+    covered: ["problem_description", "solution", "affected_version"],
   },
   {
     id: "file-2",
@@ -45,7 +29,7 @@ const seedFiles: FileRecord[] = [
     sizeLabel: "12 KB",
     stage: "ready",
     parsedFields: 2,
-    coverage: coverage({ fixed_version: true, decision: true }),
+    covered: ["fixed_version", "decision"],
   },
 ];
 
@@ -129,21 +113,7 @@ export function FileListScreen() {
               </p>
 
               <h4>RAG field coverage</h4>
-              <div className="rag-coverage" aria-label="RAG field coverage">
-                {selected.coverage.map((category) => (
-                  <div key={category.category} className="rag-category">
-                    <h5>{category.label}</h5>
-                    <ul className="rag-fields">
-                      {category.fields.map((field) => (
-                        <li key={field.name} className={field.covered ? "field covered" : "field missing"}>
-                          <span aria-hidden="true">{field.covered ? "●" : "○"}</span> {field.name}{" "}
-                          <span className="field-status">{field.covered ? "covered" : "missing"}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
+              <RagFieldCoverage covered={selected.covered} />
 
               <div className="auth-actions end">
                 <button type="button" className="danger" onClick={() => setPendingDelete(selected.id)}>

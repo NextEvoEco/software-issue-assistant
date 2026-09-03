@@ -2,17 +2,13 @@ import { useState } from "react";
 
 import { FeedbackPanel } from "../../feedback/panel/FeedbackPanel";
 import { NewIssueModal } from "../../feedback/issues/NewIssueModal";
-
-interface AnswerField {
-  name: string;
-  covered: boolean;
-}
+import { RagFieldCoverage } from "../../../shared/rag-fields/RagFieldCoverage";
 
 interface StructuredAnswer {
   state: "answering" | "lowConfidence" | "no_results";
   confidence: number;
   confidenceBand: "high" | "medium" | "low";
-  categories: { key: string; label: string; fields: AnswerField[] }[];
+  covered: string[];
   trace: { field: string; value: string; source: string; similarity: number }[];
 }
 
@@ -22,23 +18,12 @@ type Turn =
   | { kind: "status"; text: string }
   | { kind: "answer"; answer: StructuredAnswer };
 
-const answerCategories: { key: string; label: string; fields: string[] }[] = [
-  { key: "problem_profile", label: "Problem Profile", fields: ["problem_description", "observed_symptoms", "problem_determination_method", "special_environment", "dependencies"] },
-  { key: "cause_scope", label: "Cause & Scope", fields: ["suspected_cause", "confirmed_cause", "affected_version", "impact", "missing_information"] },
-  { key: "resolution", label: "Resolution", fields: ["solution", "workaround", "verification", "fixed_version", "decision"] },
-];
-
 function buildAnswer(): StructuredAnswer {
-  const covered = new Set(["problem_description", "observed_symptoms", "affected_version", "solution", "verification"]);
   return {
     state: "answering",
     confidence: 86,
     confidenceBand: "high",
-    categories: answerCategories.map((category) => ({
-      key: category.key,
-      label: category.label,
-      fields: category.fields.map((name) => ({ name, covered: covered.has(name) })),
-    })),
+    covered: ["problem_description", "observed_symptoms", "affected_version", "solution", "verification"],
     trace: [
       { field: "solution", value: "Guard the missing config key", source: "incident-2043.md", similarity: 0.88 },
       { field: "problem_description", value: "App crashes on startup", source: "incident-2043.md", similarity: 0.86 },
@@ -131,21 +116,7 @@ export function IssueTraceChatScreen({
                     </span>
                     <span className="answer-state">{turn.answer.state}</span>
                   </div>
-                  <div className="rag-coverage" aria-label="Answer field coverage">
-                    {turn.answer.categories.map((category) => (
-                      <div key={category.key} className="rag-category">
-                        <h5>{category.label}</h5>
-                        <ul className="rag-fields">
-                          {category.fields.map((field) => (
-                            <li key={field.name} className={field.covered ? "field covered" : "field missing"}>
-                              <span aria-hidden="true">{field.covered ? "●" : "○"}</span> {field.name}{" "}
-                              <span className="field-status">{field.covered ? "covered" : "missing"}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
+                  <RagFieldCoverage ariaLabel="Answer field coverage" covered={turn.answer.covered} />
                   <button type="button" onClick={() => setTraceOpen((open) => !open)}>
                     {traceOpen ? "Hide full trace" : "Show full trace"}
                   </button>

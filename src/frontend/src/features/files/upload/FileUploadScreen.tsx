@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { RagFieldCoverage } from "../../../shared/rag-fields/RagFieldCoverage";
+
 type DocumentType =
   | "ticket"
   | "log"
@@ -37,41 +39,8 @@ const documentTypes: { value: DocumentType; label: string }[] = [
 const supportedExtensions = [".md", ".txt", ".pdf", ".docx"];
 const maxBytes = 20 * 1024 * 1024;
 
-const ragCategories: { key: string; label: string; fields: { name: string; covered: boolean }[] }[] = [
-  {
-    key: "problem_profile",
-    label: "Problem Profile",
-    fields: [
-      { name: "problem_description", covered: true },
-      { name: "observed_symptoms", covered: true },
-      { name: "problem_determination_method", covered: false },
-      { name: "special_environment", covered: false },
-      { name: "dependencies", covered: false },
-    ],
-  },
-  {
-    key: "cause_scope",
-    label: "Cause & Scope",
-    fields: [
-      { name: "suspected_cause", covered: false },
-      { name: "confirmed_cause", covered: false },
-      { name: "affected_version", covered: true },
-      { name: "impact", covered: false },
-      { name: "missing_information", covered: false },
-    ],
-  },
-  {
-    key: "resolution",
-    label: "Resolution",
-    fields: [
-      { name: "solution", covered: true },
-      { name: "workaround", covered: false },
-      { name: "verification", covered: true },
-      { name: "fixed_version", covered: false },
-      { name: "decision", covered: false },
-    ],
-  },
-];
+// Fields parsed for the seeded Ready file (demo state).
+const readyCoverage = ["problem_description", "observed_symptoms", "affected_version", "solution", "verification"];
 
 export function FileUploadScreen({ blocked = false }: { blocked?: boolean }) {
   const [documentType, setDocumentType] = useState<DocumentType>("ticket");
@@ -223,21 +192,9 @@ export function FileUploadScreen({ blocked = false }: { blocked?: boolean }) {
         </table>
 
         {expanded ? (
-          <div className="rag-coverage" aria-label="RAG field coverage">
-            <h4>RAG field coverage</h4>
-            {ragCategories.map((category) => (
-              <div key={category.key} className="rag-category">
-                <h5>{category.label}</h5>
-                <ul className="rag-fields">
-                  {category.fields.map((field) => (
-                    <li key={field.name} className={field.covered ? "field covered" : "field missing"}>
-                      <span aria-hidden="true">{field.covered ? "●" : "○"}</span> {field.name}{" "}
-                      <span className="field-status">{field.covered ? "covered" : "missing"}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="rag-coverage-wrap">
+            <h4>Ready file field coverage</h4>
+            <RagFieldCoverage covered={readyCoverage} />
           </div>
         ) : null}
       </section>

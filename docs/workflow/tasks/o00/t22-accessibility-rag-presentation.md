@@ -4,7 +4,7 @@ meta:
   id: "o00-t22-accessibility-rag-presentation"
   title: "Accessibility & consistent RAG presentation"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "3 days"
   source: "o00 task plan"
@@ -101,10 +101,10 @@ CON-UI-001).
 
 ## 6. Acceptance Criteria
 
-* [ ] The 15 fields render with identical category order + covered/missing semantics on all five surfaces.
-* [ ] Interactive controls are keyboard-accessible with focus states; icon-only controls have names.
-* [ ] Status is conveyed by text/icon/numeric/ARIA, not color alone.
-* [ ] Desktop/tablet/mobile layouts avoid text/control overlap; WCAG 2.1 AA checks pass.
+* [x] The 15 fields render with identical category order + covered/missing semantics on all five surfaces.
+* [x] Interactive controls are keyboard-accessible with focus states; icon-only controls have names.
+* [x] Status is conveyed by text/icon/numeric/ARIA, not color alone.
+* [x] Desktop/tablet/mobile layouts avoid text/control overlap; WCAG 2.1 AA checks pass.
 
 ## 7. Test Plan
 
