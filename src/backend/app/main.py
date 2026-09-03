@@ -22,6 +22,8 @@ from auth.router import create_auth_router
 from auth.service import AuthenticationService
 from audit.router import create_audit_router
 from audit.service import AuditService
+from feedback.evaluation import HeuristicSelfEvaluator
+from feedback.history import ChatHistoryService
 from feedback.router import create_feedback_router
 from feedback.service import FeedbackService
 from files.management import FileManagementService
@@ -60,6 +62,7 @@ def create_app(
     answer_service: AnswerAssemblyService | None = None,
     retention_service: RetentionService | None = None,
     feedback_service: FeedbackService | None = None,
+    history_service: ChatHistoryService | None = None,
     vector_store: ChromaVectorStore | None = None,
 ) -> FastAPI:
     resolved_settings = settings or get_settings()
@@ -104,7 +107,11 @@ def create_app(
     resolved_retrieval_service = retrieval_service or RetrievalService(vector_store=resolved_vector_store)
     resolved_answer_service = answer_service or AnswerAssemblyService()
     resolved_retention_service = retention_service or RetentionService(repository, vector_store=resolved_vector_store)
-    resolved_feedback_service = feedback_service or FeedbackService(repository)
+    resolved_feedback_service = feedback_service or FeedbackService(
+        repository,
+        self_evaluator=HeuristicSelfEvaluator(),
+    )
+    resolved_history_service = history_service or ChatHistoryService(repository)
     app.state.auth_service = resolved_auth_service
     app.state.audit_service = resolved_audit_service
     app.state.mail_service = resolved_mail_service
@@ -141,7 +148,9 @@ def create_app(
     )
     app.include_router(create_account_router(resolved_auth_service, resolved_account_service))
     app.include_router(create_retention_router(resolved_auth_service, resolved_retention_service))
-    app.include_router(create_feedback_router(resolved_auth_service, resolved_feedback_service))
+    app.include_router(
+        create_feedback_router(resolved_auth_service, resolved_feedback_service, resolved_history_service)
+    )
     app.include_router(
         create_files_router(
             resolved_auth_service,

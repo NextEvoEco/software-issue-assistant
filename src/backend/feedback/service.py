@@ -5,20 +5,22 @@ from datetime import UTC, datetime
 
 from app.persistence import SQLiteRepository
 from auth.models import AuthenticatedUser
+from feedback.evaluation import SelfEvaluator
 from feedback.models import FEEDBACK_COLLECTION, QUICK_TAGS, FeedbackRecord
 
 
 class FeedbackService:
-    """Answer rating, tags & comments (t18).
+    """Answer rating, tags, comments (t18) and AI self-evaluation trigger (t19).
 
     Captures the base feedback input for a Problem Trace answer: a 5-star (half-star) rating
     converted to a 10-point internal scale, optional quick tags, and an optional free-text comment.
-    Submission requires a rating. AI self-evaluation, full history, and New Issue creation build on
-    this record in t19/t20.
+    Submission requires a rating. When a self-evaluator is provided (t19), submission also triggers
+    an AI self-evaluation whose 0-10 dimension scores are stored on the feedback record.
     """
 
-    def __init__(self, repository: SQLiteRepository) -> None:
+    def __init__(self, repository: SQLiteRepository, self_evaluator: SelfEvaluator | None = None) -> None:
         self.repository = repository
+        self.self_evaluator = self_evaluator
 
     def submit(
         self,
@@ -31,14 +33,19 @@ class FeedbackService:
     ) -> FeedbackRecord:
         rating = self._validate_rating(rating_stars)
         selected_tags = self._validate_tags(tags or [])
+        rating_ten = rating * 2
+
+        # Feedback submission triggers AI self-evaluation when an evaluator is configured (t19).
+        self_eval = self.self_evaluator.evaluate(answer_ref, rating_ten) if self.self_evaluator else None
 
         record = FeedbackRecord(
             feedback_id=str(uuid.uuid4()),
             answer_ref=answer_ref,
             rating_stars=rating,
-            rating_ten=rating * 2,
+            rating_ten=rating_ten,
             tags=selected_tags,
             comment=(comment or "").strip() or None,
+            self_eval=self_eval,
             created_at=datetime.now(UTC).isoformat(),
         )
         self.repository.upsert(
@@ -50,6 +57,7 @@ class FeedbackService:
                 "rating_ten": record.rating_ten,
                 "tags": record.tags,
                 "comment": record.comment,
+                "self_eval": record.self_eval,
                 "user_id": requester.user_id,
                 "created_at": record.created_at,
             },

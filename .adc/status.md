@@ -14,12 +14,12 @@ Keep it lightweight and current.
 | Current Intent                             | i00-software-issue-assistant-product-baseline (confirmed; LLM i01 merged in)                                                                                              |
 | Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed; LLM o01 merged in)                                                                                             |
 | Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
-| Current Task                               | Loop-safe stage `S11` (`t18`) complete                                                                                                                                   |
+| Current Task                               | Loop-safe stage `S12` (`t19`) complete                                                                                                                                   |
 | Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Task Loop Orchestrator (`/adc-loop task s11`)                                                                                                                              |
-| Progress                                   | `/adc-loop task s11` complete: implemented `t18-answer-rating` (FeedbackService: 5-star half-star → 10-point conversion, predefined quick tags, optional comment, rating-gated submission; feedback panel in the answer card). Backend `pytest` 66 passed; frontend 34 passed (14 files); `npm run build` passed. Task marked `completed`; evidence at `docs/workflow/evidence/o00-t18-*.md`. |
-| Resume Point                               | S11 done. Completed tasks: `t01`–`t18`, `t21`. Ready for stage `S12` (`t19` AI self-evaluation & chat history). |
-| Next Action                                | Run `/adc-loop task s12` to execute `t19` (depends on `t18`, `t09` — complete).                                                                                           |
+| Current Role                               | Task Loop Orchestrator (`/adc-loop task s12`)                                                                                                                              |
+| Progress                                   | `/adc-loop task s12` complete: implemented `t19-ai-self-evaluation-history` (self-evaluation triggered on feedback submit across 5 dimensions 0-10; ChatHistoryService summary — 10-pt average, rated/low counts, New Issues created, dimension trends; Chat History screen). Backend `pytest` 69 passed; frontend 35 passed (15 files); `npm run build` passed. Task marked `completed`; evidence at `docs/workflow/evidence/o00-t19-*.md`. |
+| Resume Point                               | S12 done. Completed tasks: `t01`–`t19`, `t21`. Ready for stage `S13` (`t20` New Issue creation & enrichment). |
+| Next Action                                | Run `/adc-loop task s13` to execute `t20` (depends on `t17`, `t19`, `t13` — complete).                                                                                    |
 
 ---
 
@@ -32,7 +32,7 @@ Fill paths only when the corresponding artifact exists.
 | Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md           |
 | Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md        |
 | Task Plan           | docs/workflow/tasks/o00/plan.md (22 tasks, draft)                            |
-| Task                | docs/workflow/tasks/o00/t01..t22 (`t01`–`t18`, `t21` completed; `t19`, `t20`, `t22` pending) |
+| Task                | docs/workflow/tasks/o00/t01..t22 (`t01`–`t19`, `t21` completed; `t20`, `t22` pending) |
 | Technical Goal      |                                                                              |
 | Technical Intent    |                                                                              |
 | Technical Interview |                                                                              |

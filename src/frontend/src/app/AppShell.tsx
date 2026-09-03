@@ -14,6 +14,7 @@ import { UserManagementScreen } from "../features/admin/users/UserManagementScre
 import { FileUploadScreen } from "../features/files/upload/FileUploadScreen";
 import { FileListScreen } from "../features/files/list/FileListScreen";
 import { IssueTraceChatScreen } from "../features/search/chat/IssueTraceChatScreen";
+import { ChatHistoryScreen } from "../features/feedback/history/ChatHistoryScreen";
 import { PersonalSettingsScreen } from "../features/settings/PersonalSettingsScreen";
 import { useAppSettings, type Locale, type ThemeMode } from "./providers";
 
@@ -24,6 +25,7 @@ type Route =
   | "search"
   | "files"
   | "upload"
+  | "history"
   | "users"
   | "audit"
   | "smtp"
@@ -77,6 +79,7 @@ export function AppShell() {
       { route: "search" as const, label: "Search" },
       { route: "files" as const, label: "Files" },
       { route: "upload" as const, label: "Upload" },
+      { route: "history" as const, label: "History" },
       { route: "users" as const, label: "Users", adminOnly: true },
       { route: "audit" as const, label: "Audit", adminOnly: true },
       { route: "smtp" as const, label: "SMTP", adminOnly: true },
@@ -198,6 +201,8 @@ export function AppShell() {
         {activeRoute === "files" && !routeForbidden ? <FileListScreen /> : null}
 
         {activeRoute === "upload" && !routeForbidden ? <FileUploadScreen /> : null}
+
+        {activeRoute === "history" && !routeForbidden ? <ChatHistoryScreen /> : null}
 
         {activeRoute === "users" && !routeForbidden ? <UserManagementScreen user={user} /> : null}
 

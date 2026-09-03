@@ -4,7 +4,7 @@ meta:
   id: "o00-t19-ai-self-evaluation-history"
   title: "AI self-evaluation & chat history"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "3 days"
   source: "o00 task plan"
@@ -98,10 +98,10 @@ History shows 10-point averages, rated counts, low scores, New Issues created, a
 
 ## 6. Acceptance Criteria
 
-* [ ] Feedback submission triggers AI self-evaluation across the 5 dimensions (0-10 each).
-* [ ] Feedback records persist with rating/tags/comment/self-eval/timestamp/context.
-* [ ] Chat History shows 10-point average, rated count, low scores, New Issues created, trends.
-* [ ] Screen matches `chat_history.html`.
+* [x] Feedback submission triggers AI self-evaluation across the 5 dimensions (0-10 each).
+* [x] Feedback records persist with rating/tags/comment/self-eval/timestamp/context.
+* [x] Chat History shows 10-point average, rated count, low scores, New Issues created, trends.
+* [x] Screen matches `chat_history.html`.
 
 ## 7. Test Plan
 

@@ -7,6 +7,7 @@ from app.core.errors import AppError
 from app.core.responses import success_response
 from auth.authz.router import _session_user
 from auth.service import AuthenticationService
+from feedback.history import ChatHistoryService
 from feedback.service import FeedbackService
 
 
@@ -17,7 +18,11 @@ class FeedbackPayload(BaseModel):
     comment: str | None = None
 
 
-def create_feedback_router(auth_service: AuthenticationService, feedback_service: FeedbackService) -> APIRouter:
+def create_feedback_router(
+    auth_service: AuthenticationService,
+    feedback_service: FeedbackService,
+    history_service: ChatHistoryService | None = None,
+) -> APIRouter:
     router = APIRouter(prefix="/api/feedback", tags=["feedback"])
 
     @router.post("")
@@ -34,5 +39,12 @@ def create_feedback_router(auth_service: AuthenticationService, feedback_service
         except ValueError as exc:
             raise AppError("validation_failed", str(exc)) from exc
         return success_response({"feedback": record.__dict__})
+
+    if history_service is not None:
+
+        @router.get("/chat-history")
+        async def chat_history(authorization: str = Header(default="")):
+            requester = _session_user(auth_service, authorization)
+            return success_response(history_service.summary(requester))
 
     return router
