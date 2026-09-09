@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In - Software Issue Assistant</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a6fa5'/%3E%3Cpath d='M17 20h30M17 32h22M17 44h30' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='7' fill='%23ecfdf3' stroke='%2315803d' stroke-width='3'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="_dark.css">
+</head>
+<body>
+<main class="auth-page">
+  <section class="auth-shell" aria-labelledby="login-title">
+    <aside class="auth-intro" aria-label="Software Issue Assistant">
+      <div class="brand"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 64 64" focusable="false"><rect width="64" height="64" rx="14" fill="#4a6fa5"></rect><path d="M17 20h30M17 32h22M17 44h30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"></path><circle cx="46" cy="32" r="7" fill="#ecfdf3" stroke="#15803d" stroke-width="3"></circle></svg><span>Software Issue Assistant</span></div>
+      <div class="intro-copy"><h1>Software Issue Assistant</h1><p>Sign in with your work account to continue issue diagnosis, evidence retrieval, and support workflows.</p></div>
+    </aside>
+    <section class="auth-card">
+      <h2 id="login-title">Sign in</h2>
+      <p class="subtitle">Use your assigned account credentials.</p>
+      <form class="form" aria-label="Sign in" action="issue_trace_chat.html">
+        <label class="field">Email address<input type="email" autocomplete="email" value="wei.chen@example.com"></label>
+        <label class="field"><span>Password<a href="#forgot-password">Forgot password?</a></span><input type="password" autocomplete="current-password" value="password"></label>
+        <div class="form-row"><label class="checkbox"><input type="checkbox">Keep me signed in</label></div>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+      <p class="auth-footer">Need access? Contact your workspace administrator.</p>
+    </section>
+  </section>
+</main>
+</body>
+</html>

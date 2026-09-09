@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 - Software Issue Assistant</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a6fa5'/%3E%3Cpath d='M17 20h30M17 32h22M17 44h30' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='32' r='7' fill='%23ecfdf3' stroke='%2315803d' stroke-width='3'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../_dark.css">
+</head>
+<body>
+<main class="auth-page">
+  <section class="auth-shell" aria-labelledby="login-title">
+    <aside class="auth-intro" aria-label="Software Issue Assistant">
+      <div class="brand"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 64 64" focusable="false"><rect width="64" height="64" rx="14" fill="#4a6fa5"></rect><path d="M17 20h30M17 32h22M17 44h30" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"></path><circle cx="46" cy="32" r="7" fill="#ecfdf3" stroke="#15803d" stroke-width="3"></circle></svg><span>Software Issue Assistant</span></div>
+      <div class="intro-copy"><h1>Software Issue Assistant</h1><p>使用工作账号登录，继续问题诊断、证据检索与支持工作流。</p></div>
+    </aside>
+    <section class="auth-card">
+      <h2 id="login-title">登录</h2>
+      <p class="subtitle">请使用分配给你的账号凭据。</p>
+      <form class="form" aria-label="登录" action="issue_trace_chat.html">
+        <label class="field">电子邮件地址<input type="email" autocomplete="email" value="wei.chen@example.com"></label>
+        <label class="field"><span>密码<a href="#forgot-password">忘记密码？</a></span><input type="password" autocomplete="current-password" value="password"></label>
+        <div class="form-row"><label class="checkbox"><input type="checkbox">保持登录</label></div>
+        <button class="btn" type="submit">登录</button>
+      </form>
+      <p class="auth-footer">需要访问权限？请联系工作区管理员。</p>
+    </section>
+  </section>
+</main>
+</body>
+</html>
