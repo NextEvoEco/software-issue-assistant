@@ -1,0 +1,129 @@
+/* Token Repository (FL-FE-STYLE-001, CAS-FE-MOD-001, DC-STYLE-001/002/003)
+   Light values: docs/design/components.html :root
+   Dark values: docs/design/dark/_dark.css :root (Nocturne DS)
+   Hex / rgba appear only as custom-property definitions (STS-TC-INT-014 合法例外). */
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("../../assets/fonts/DM-Sans-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("../../assets/fonts/DM-Sans-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("../../assets/fonts/DM-Sans-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 1000;
+  src: url("../../assets/fonts/DM-Sans-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --color-bg: #f4f1ec;
+  --color-nav: #eeebe3;
+  --color-surface: #fffefa;
+  --color-card: #fff;
+  --color-border: #e2dbd1;
+  --color-border-strong: #dbd4c8;
+  --color-text: #111827;
+  --color-heading: #0f172a;
+  --color-muted: #5f5b55;
+  --color-muted-2: #a09a91;
+  --color-primary: #4a6fa5;
+  --color-primary-strong: #315f9f;
+  --color-primary-soft: #eaf2ff;
+  --color-success: #15803d;
+  --color-success-soft: #ecfdf3;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fff1f1;
+  --color-warning: #92400e;
+  --color-warning-soft: #fdf9ee;
+  --color-on-primary: #fff;
+  --font-sans: "DM Sans", "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --focus-ring: 0 0 0 3px rgba(74, 111, 165, .28);
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #161826;
+  --color-nav: #1d2035;
+  --color-surface: #232532;
+  --color-card: #232532;
+  --color-border: #3f424d;
+  --color-border-strong: #3a3d48;
+  --color-text: #e9e9ed;
+  --color-heading: #f3f5fe;
+  --color-muted: #9397ab;
+  --color-muted-2: #75798c;
+  --color-primary: #9184d9;
+  --color-primary-strong: #b5abfc;
+  --color-primary-soft: #2b2741;
+  --color-success: #4ade80;
+  --color-success-soft: #0f2018;
+  --color-danger: #f87171;
+  --color-danger-soft: #2d1010;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #2d2010;
+  --color-on-primary: #fff;
+  --focus-ring: 0 0 0 3px rgba(145, 132, 217, .30);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #161826;
+    --color-nav: #1d2035;
+    --color-surface: #232532;
+    --color-card: #232532;
+    --color-border: #3f424d;
+    --color-border-strong: #3a3d48;
+    --color-text: #e9e9ed;
+    --color-heading: #f3f5fe;
+    --color-muted: #9397ab;
+    --color-muted-2: #75798c;
+    --color-primary: #9184d9;
+    --color-primary-strong: #b5abfc;
+    --color-primary-soft: #2b2741;
+    --color-success: #4ade80;
+    --color-success-soft: #0f2018;
+    --color-danger: #f87171;
+    --color-danger-soft: #2d1010;
+    --color-warning: #fbbf24;
+    --color-warning-soft: #2d2010;
+    --color-on-primary: #fff;
+    --focus-ring: 0 0 0 3px rgba(145, 132, 217, .30);
+  }
+}
+
+html {
+  font-size: 14px;
+}

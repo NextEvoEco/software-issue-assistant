@@ -17,7 +17,8 @@ import { IssueTraceChatScreen } from "../features/search/chat/IssueTraceChatScre
 import { ChatHistoryScreen } from "../features/feedback/history/ChatHistoryScreen";
 import { FeedbackHistoryScreen } from "../features/feedback/issues/FeedbackHistoryScreen";
 import { PersonalSettingsScreen } from "../features/settings/PersonalSettingsScreen";
-import { useAppSettings, type Locale, type ThemeMode } from "./providers";
+import { useAppSettings, type Locale } from "./providers";
+import { useTheme } from "../shared/theme/useTheme";
 
 type Route =
   | "login"
@@ -55,8 +56,8 @@ const localeLabels: Record<Locale, string> = {
 };
 
 export function AppShell() {
-  const { locale, setLocale, theme, setTheme, conversationContext, setConversationContext } =
-    useAppSettings();
+  const { locale, setLocale, conversationContext, setConversationContext } = useAppSettings();
+  const { theme, setTheme } = useTheme();
   const [route, setRoute] = useState<Route>("search");
   const [user, setUser] = useState<AuthUser | null>(null);
   const [lockedDetails, setLockedDetails] = useState<{
@@ -94,7 +95,7 @@ export function AppShell() {
   const visibleNavItems = navItems.filter((item) => !item.adminOnly || user?.role === "admin");
 
   return (
-    <div className="app-shell" data-theme={theme}>
+    <div className="app-shell">
       <aside className="side-nav" aria-label="Main navigation">
         <div className="brand" aria-label="Software Issue Assistant">
           SIA
@@ -132,7 +133,7 @@ export function AppShell() {
             <select
               aria-label="Theme"
               value={theme}
-              onChange={(event) => setTheme(event.target.value as ThemeMode)}
+              onChange={(event) => setTheme(event.target.value as "light" | "dark" | "system")}
             >
               <option value="light">Light</option>
               <option value="dark">Dark</option>

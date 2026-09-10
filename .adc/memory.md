@@ -41,6 +41,69 @@ Add new entries at the top using this structure:
 
 ## Entries
 
+## 2026-09-10 - o01 t09 Focus Outline And Arabic Fallback
+
+- Type: decision
+- Scope: `src/frontend/src/app/styles.css`, fonts, component states
+- Detail: `:focus-visible` is `outline: 2px solid var(--color-primary); outline-offset: 2px` (light `#4a6fa5`, dark `#9184d9`). Do **not** restore `outline: 0` + `box-shadow: var(--focus-ring)` even though `docs/design/components.html` uses the glow. `--focus-ring` stays in `tokens.css` only. Hover uses `--color-primary-strong` (there is no `--color-primary-hover`). Disabled is `opacity: 0.48` / `cursor: not-allowed`. `--font-sans` stays equal to the design token list; Arabic fallback is `body { font-family: var(--font-sans), "Noto Sans Arabic", system-ui, sans-serif }` with **no** Arabic CDN. Field-error helpers sit **below** the `<label>`, not inside it (keeps `getByLabelText`). o01 implementation tasks t01–t09 are complete; next is the acceptance report, not t10.
+- Source: `/adc-execution task o01/t09`
+
+## 2026-09-10 - o01 t08 RTL Is dir Plus Logical CSS
+
+- Type: decision
+- Scope: `src/frontend/src/app/styles.css`, `lint:rtl`, Arabic layout
+- Detail: RTL comes only from `LocaleManager` `dir="rtl"` plus logical properties. Do **not** add `[dir="rtl"]` overrides or icon `scaleX(-1)`. `.app-shell` is `flex-direction: row` so `dir=rtl` puts the 72px nav on the physical right; do not copy design ar `position:fixed; left:0` / `margin-left:52px` (those design HTML files still use physical left). `.auth-actions.end` uses `justify-content: end`. `lint:rtl` also flags `text-align/float left|right`, `left:`/`right:`, and `[dir=`. All 16 `docs/design/ar/` and `docs/design/dark/ar/` HTML pages exist. English copy in RTL may move punctuation; Arabic fonts are t09.
+- Source: `/adc-execution task o01/t08`
+
+## 2026-09-10 - o01 t07 Dark Theme Is Token-Driven Nocturne
+
+- Type: decision
+- Scope: `src/frontend/src/app/styles.css`, dark visual conformance
+- Detail: Dark screens use the same tokenized component CSS as light; `:root[data-theme="dark"]` (t02) supplies Nocturne (`--color-bg #161826`, `--color-primary #9184d9`). Theme switch is `data-theme` only — do not write per-element styles in JS. `.auth-card button` / `.dialog button` must stay `:not(.primary-button)` so Sign in / Save / Send keep `--color-primary`. System dark also sets `color-scheme: dark`. All 16 English dark HTML pages exist under `docs/design/dark/`; Design Index and Components remain non-routes. Do not put hex back into `app/styles.css`. FOIT was checked by computed-style toggle (text stays opaque, font unchanged), not a Performance-panel recording. jsdom does not resolve `background: var(--color-*)` to RGB.
+- Source: `/adc-execution task o01/t07`
+
+## 2026-09-10 - o01 t06 Light Component CSS Tokenization
+
+- Type: decision
+- Scope: `src/frontend/src/app/styles.css`, `lint:colors` / `lint:rtl`
+- Detail: Component CSS is fully tokenized (`var(--color-*)`, `var(--font-sans)`, `var(--space-*)`, `var(--radius-*)`, `var(--focus-ring)`). `--color-on-primary` (`#fff`) was added in `tokens.css` for text on primary buttons/brand. Physical `padding/margin/border-left|right` are gone (`border-inline-end`, `padding-inline-start`). `lint:colors` / `lint:rtl` no longer exempt `app/styles.css`. Flex shell (72px labeled nav) is kept; do not copy design `position:fixed; left:0` / `margin-left:52px`. Login remains in-shell `.auth-grid`, not design `.auth-page`. Design Index and Components HTML are not SPA routes. Hover/disabled/skeleton stay t09.
+- Source: `/adc-execution task o01/t06`
+
+## 2026-09-10 - o01 t05 Bootstrap Order And CSP font-src
+
+- Type: decision
+- Scope: SPA bootstrap (`src/frontend/index.html`, `src/frontend/src/main.tsx`, Vite, FastAPI)
+- Detail: Token CSS is a `<head>` stylesheet before the React module script (source HTML + production `dist/index.html`). Vite default emitted script-before-CSS; a post `transformIndexHtml` plugin (`stylesheets-before-module-scripts`) plus `build.cssCodeSplit: false` keeps one CSS file in head first. `initTheme()` stays the first statement after imports in `main.tsx`. LocaleManager is **not** called from `main.tsx`; `providers.tsx` uses `useLayoutEffect`. CSP value is exactly `font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com` (no wildcard, no extra directives) in HTML meta, Vite `server`/`preview` headers (`FONT_SRC_CSP` in `src/frontend/src/shared/csp.ts`), and FastAPI `FontSrcCspMiddleware`. `tsconfig.json` excludes test files so `tsc --noEmit` can build.
+- Source: `/adc-execution task o01/t05`
+
+## 2026-09-10 - o01 t04 LocaleManager And FontLoader Contract
+
+- Type: decision
+- Scope: LocaleManager (`src/frontend/src/shared/locale/`), FontLoader (`src/frontend/src/shared/fonts/`)
+- Detail: LocaleManager is a module singleton (`LocaleManager.init`), not a class. Style locales are `en` / `zh-TW` / `zh-CN` / `ja` / `ko` / `ar` / `es` / `fr` / `ru` (CIS `de` is not used). `ar` → `dir="rtl"`; others → `dir="ltr"`. CJK locales call `loadCJKFont` with the style id; non-CJK do not. CDN URLs live in `LOCALE_CDN_URLS` (`Noto+Sans+{TC|SC|JP|KR}:wght@400;500;700&display=swap`). Idempotency is same-href `<link rel="stylesheet">` in `<head>`. App storage still uses `sia.locale` with BCP-47 ids (`en-US`, `ja-JP`, …); aliases map those onto style locales. `providers.tsx` still owns `lang` / `sia.locale` and calls `LocaleManager.init` after mount. Do not call LocaleManager from `main.tsx` until t05. Do not add Arabic font-family rules here (t09).
+- Source: `/adc-execution task o01/t04`
+
+## 2026-09-10 - o01 t03 Theme Storage And Attribute Contract
+
+- Type: decision
+- Scope: ThemeManager (`src/frontend/src/shared/theme/`)
+- Detail: `localStorage` key is `"theme"` (not `sia.theme`). Values `"light" \| "dark" \| "system"`; missing/invalid/throw → `"system"`. `"system"` **removes** `data-theme` on `<html>` (never writes `"system"`). Attribute is only on `document.documentElement`. `initTheme()` is the first statement in `main.tsx`. Hook file is `useTheme.tsx`. Personal Settings applies theme immediately; Save is for profile/locale only.
+- Source: `/adc-execution task o01/t03`
+
+## 2026-09-10 - o01 t02 Token Lint Exceptions And DM Sans Subsets
+
+- Type: decision
+- Scope: o01 Token Repository (`src/frontend/src/shared/styles/`), `lint:colors` / `lint:rtl`, DM Sans bundle
+- Detail: `npm run lint:colors` and `lint:rtl` scan `src/frontend/src/**/*.css`. Authorized exceptions: (1) hex/rgba/hsl only as CSS custom-property **definitions** in `shared/styles/`; (2) entire `app/styles.css` until t06/t08 migrate component colors and logical properties. Stray literals elsewhere must fail the script. DM Sans is vendored as latin + latin-ext variable woff2 (normal + italic) under `src/frontend/src/assets/fonts/`; the family has no cyrillic subset, so `ru` uses system fallback. Token file path remains `src/frontend/src/shared/styles/tokens.css`, imported first from `main.tsx`.
+- Source: `/adc-execution task o01/t02`
+
+## 2026-09-10 - o01 t01 CSS Architecture And initTheme Decisions
+
+- Type: decision
+- Scope: o01 Frontend Style Conformance (t02 Token Repository and t03 ThemeManager)
+- Detail: Live frontend is `src/frontend/src/` (not `frontend/src/`) with one global stylesheet `app/styles.css`, no CSS Modules, no Tailwind, no CSS custom properties, no woff2. t02 must add global `src/frontend/src/shared/styles/tokens.css` and import it from `main.tsx` before `app/styles.css`; do not adopt CSS Modules or Tailwind for o01. PR-blocking hex/rgba grep must treat token **definitions** in `shared/styles/` as the STS “合法例外”; component CSS stays zero-hex. t03 `initTheme` belongs at Vite entry top-level (`shared/theme/`, first statement of `main.tsx`), not as the primary `index.html` inline script. Full write-up: `docs/reports/gap/o01-gap-analysis.md`.
+- Source: `/adc-execution task o01/t01` gap analysis
+
 ## 2026-08-31 - Objective And Full Spec Chain Confirmed Without Formal Review
 
 - Type: decision

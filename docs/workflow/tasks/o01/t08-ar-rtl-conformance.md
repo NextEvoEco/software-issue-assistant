@@ -4,7 +4,7 @@ meta:
   id: "o01-t08-ar-rtl-conformance"
   title: "ar RTL 16 畫面視覺合規 — light + dark"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2–3 days"
   source: "o01-task-plan"
@@ -114,13 +114,13 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] ar 語系：`document.documentElement.getAttribute("dir") === "rtl"` 可觀察（STS-TC-E2E-012）
-* [ ] ar 語系 16 個畫面 light theme：側邊欄、topline、workspace 等水平位置與 `docs/design/ar/` 一致（鏡像）（STS-TC-E2E-012）
-* [ ] ar 語系 16 個畫面 dark theme：與 `docs/design/dark/ar/` 一致（STS-TC-E2E-012）
-* [ ] 表格欄位順序、返回箭頭方向等 RTL 視覺細節正確（STS-TC-E2E-012）
-* [ ] 切換回 en 後 `dir === "ltr"` 可觀察（STS-TC-E2E-012）
-* [ ] `npm run lint:rtl` 零 match（STS-TC-INT-015）
-* [ ] `npm run lint:colors` 零 match（STS-TC-INT-014）
+* [x] ar 語系：`document.documentElement.getAttribute("dir") === "rtl"` 可觀察（STS-TC-E2E-012）
+* [x] ar 語系 16 個畫面 light theme：側邊欄、topline、workspace 等水平位置與 `docs/design/ar/` 一致（鏡像）（STS-TC-E2E-012）
+* [x] ar 語系 16 個畫面 dark theme：與 `docs/design/dark/ar/` 一致（STS-TC-E2E-012）
+* [x] 表格欄位順序、返回箭頭方向等 RTL 視覺細節正確（STS-TC-E2E-012）
+* [x] 切換回 en 後 `dir === "ltr"` 可觀察（STS-TC-E2E-012）
+* [x] `npm run lint:rtl` 零 match（STS-TC-INT-015）
+* [x] `npm run lint:colors` 零 match（STS-TC-INT-014）
 
 ---
 

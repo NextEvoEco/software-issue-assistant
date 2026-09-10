@@ -4,7 +4,7 @@ meta:
   id: "o01-t02-token-repository"
   title: "Token Repository Foundation — CSS Custom Property token 系統"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "1–2 days"
   source: "o01-task-plan"
@@ -121,14 +121,14 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] `src/frontend/src/shared/styles/` 存在且包含 token CSS 檔案
-* [ ] `:root` 包含全部 19 個 `--color-*` token，值與 `docs/design/components.html` 一致（STS-TC-UNIT-011）
-* [ ] `:root[data-theme="dark"]` 包含全部 19 個 `--color-*` dark 覆寫，`--color-bg: #161826`、`--color-primary: #9184d9`（STS-TC-UNIT-011）
-* [ ] 無 `data-theme` + `prefers-color-scheme: dark` → dark token 生效；`data-theme="light"` 時 light token 優先（STS-TC-UNIT-012）
-* [ ] DM Sans `@font-face` 定義存在，`src:` 為 same-origin URL（非 Google Fonts CDN）
-* [ ] `npm run lint:colors`（或等效）在當前 `frontend/src/` 零 match（STS-TC-INT-014）
-* [ ] `npm run lint:rtl`（或等效）在當前 `frontend/src/` 零 match（STS-TC-INT-015）
-* [ ] token CSS 正確 import，在 SPA 啟動後可透過瀏覽器 DevTools 驗證 `getComputedStyle` 取得 token 值
+* [x] `src/frontend/src/shared/styles/` 存在且包含 token CSS 檔案
+* [x] `:root` 包含全部 19 個 `--color-*` token，值與 `docs/design/components.html` 一致（STS-TC-UNIT-011）
+* [x] `:root[data-theme="dark"]` 包含全部 19 個 `--color-*` dark 覆寫，`--color-bg: #161826`、`--color-primary: #9184d9`（STS-TC-UNIT-011）
+* [x] 無 `data-theme` + `prefers-color-scheme: dark` → dark token 生效；`data-theme="light"` 時 light token 優先（STS-TC-UNIT-012）
+* [x] DM Sans `@font-face` 定義存在，`src:` 為 same-origin URL（非 Google Fonts CDN）
+* [x] `npm run lint:colors`（或等效）在當前 `frontend/src/` 零 match（STS-TC-INT-014）
+* [x] `npm run lint:rtl`（或等效）在當前 `frontend/src/` 零 match（STS-TC-INT-015）
+* [x] token CSS 正確 import，在 SPA 啟動後可透過瀏覽器 DevTools 驗證 `getComputedStyle` 取得 token 值
 
 ---
 

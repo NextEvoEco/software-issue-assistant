@@ -4,7 +4,7 @@ meta:
   id: "o01-t01-gap-analysis"
   title: "Frontend Gap Analysis — frontend/src/ ↔ docs/design/ 差異調查"
   track: "technical"
-  status: "pending"
+  status: "completed"
   complexity: "S"
   estimated_duration: "0.5 day"
   source: "o01-task-plan"
@@ -108,7 +108,7 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] `docs/reports/gap/o01-gap-analysis.md` 存在，包含：
+* [x] `docs/reports/gap/o01-gap-analysis.md` 存在，包含：
   * 現有 CSS 架構說明（CSS Modules / global / Tailwind / 混用）
   * 現有 token 使用情況（有/無 CSS Custom Properties，若有列出現有 token）
   * 硬編碼色彩數量估計（hex/rgb 出現次數）

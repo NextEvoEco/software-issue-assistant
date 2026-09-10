@@ -161,6 +161,7 @@ export function UserManagementScreen({ user }: { user: AuthUser | null }) {
           </label>
         </div>
 
+        <div className="table-wrap">
         <table className="data-table">
           <thead>
             <tr>
@@ -191,6 +192,7 @@ export function UserManagementScreen({ user }: { user: AuthUser | null }) {
             ))}
           </tbody>
         </table>
+        </div>
       </section>
     </section>
   );

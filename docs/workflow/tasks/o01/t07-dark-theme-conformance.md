@@ -4,7 +4,7 @@ meta:
   id: "o01-t07-dark-theme-conformance"
   title: "Dark Theme 16 畫面視覺合規 — Nocturne DS"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2–3 days"
   source: "o01-task-plan"
@@ -107,11 +107,11 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] 16 個畫面在 `data-theme="dark"` 下，背景色、文字色、邊框色、surface、card 均使用 Nocturne DS token 值（STS-TC-E2E-011）
-* [ ] 與 `docs/design/dark/` 對應設計頁面目視一致（STS-TC-E2E-011）
-* [ ] light ↔ dark 切換後色彩即時更新，文字始終可見（無 FOIT）（STS-TC-E2E-011）
-* [ ] 間距、字型、元件結構與 light theme 版本相同（STS-TC-E2E-011）
-* [ ] `npm run lint:colors` 零 match，`npm run lint:rtl` 零 match（繼承 t06）
+* [x] 16 個畫面在 `data-theme="dark"` 下，背景色、文字色、邊框色、surface、card 均使用 Nocturne DS token 值（STS-TC-E2E-011）
+* [x] 與 `docs/design/dark/` 對應設計頁面目視一致（STS-TC-E2E-011）
+* [x] light ↔ dark 切換後色彩即時更新，文字始終可見（無 FOIT）（STS-TC-E2E-011）
+* [x] 間距、字型、元件結構與 light theme 版本相同（STS-TC-E2E-011）
+* [x] `npm run lint:colors` 零 match，`npm run lint:rtl` 零 match（繼承 t06）
 
 ---
 

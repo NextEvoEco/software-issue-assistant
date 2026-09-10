@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "test:a11y": "vitest run src/shared"
+    "test:unit": "vitest run",
+    "test:a11y": "vitest run src/shared",
+    "lint:colors": "node ./scripts/lint-colors.mjs",
+    "lint:rtl": "node ./scripts/lint-rtl.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",

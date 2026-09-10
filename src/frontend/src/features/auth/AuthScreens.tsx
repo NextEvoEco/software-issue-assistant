@@ -28,9 +28,19 @@ export function LoginScreen({ onLogin, onLocked }: LoginScreenProps) {
   const [email, setEmail] = useState("wei.chen@example.com");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const nextEmailError = email.trim() ? "" : "Email is required.";
+    const nextPasswordError = password ? "" : "Password is required.";
+    setEmailError(nextEmailError);
+    setPasswordError(nextPasswordError);
+    if (nextEmailError || nextPasswordError) {
+      setError("");
+      return;
+    }
     const result = authenticateForShell(email, password);
 
     if (result.state === "authenticated") {
@@ -55,19 +65,45 @@ export function LoginScreen({ onLogin, onLocked }: LoginScreenProps) {
           <input
             autoComplete="email"
             type="email"
+            className={emailError ? "field-error" : undefined}
+            aria-invalid={Boolean(emailError)}
+            aria-describedby={emailError ? "login-email-error" : undefined}
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              if (emailError) {
+                setEmailError("");
+              }
+            }}
           />
         </label>
+        {emailError ? (
+          <span className="helper err" id="login-email-error">
+            {emailError}
+          </span>
+        ) : null}
         <label>
           Password
           <input
             autoComplete="current-password"
             type="password"
+            className={passwordError ? "field-error" : undefined}
+            aria-invalid={Boolean(passwordError)}
+            aria-describedby={passwordError ? "login-password-error" : undefined}
             value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={(event) => {
+              setPassword(event.target.value);
+              if (passwordError) {
+                setPasswordError("");
+              }
+            }}
           />
         </label>
+        {passwordError ? (
+          <span className="helper err" id="login-password-error">
+            {passwordError}
+          </span>
+        ) : null}
         {error ? (
           <div className="callout error" role="alert">
             {error}
@@ -88,8 +124,13 @@ export function LoginScreen({ onLogin, onLocked }: LoginScreenProps) {
         <div className="stack">
           <div className="callout">Password reset email can be sent through SMTP.</div>
           <div className="callout error">Account locks after repeated failed attempts.</div>
+          <div className="callout warn">Unused sessions expire after a period of inactivity.</div>
           <div className="callout success">
             Active users can access the authenticated application after sign-in.
+          </div>
+          <div className="stack" aria-label="Loading preview">
+            <span className="skeleton" />
+            <span className="skeleton" />
           </div>
         </div>
       </section>

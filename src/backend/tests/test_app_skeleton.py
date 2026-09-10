@@ -67,3 +67,14 @@ def test_validation_error_uses_shared_error_shape():
     assert payload["ok"] is False
     assert payload["data"] is None
     assert payload["error"]["code"] == "validation_failed"
+
+
+def test_csp_font_src_header_matches_cas_contract():
+    response = make_client().get("/api/health")
+
+    policy = response.headers["content-security-policy"]
+    assert policy == "font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com"
+    assert "*" not in policy
+    assert "'self'" in policy
+    assert "https://fonts.googleapis.com" in policy
+    assert "https://fonts.gstatic.com" in policy

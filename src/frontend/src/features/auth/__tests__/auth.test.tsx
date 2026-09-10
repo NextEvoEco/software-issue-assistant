@@ -43,6 +43,22 @@ describe("auth feature", () => {
     expect(form.getByRole("alert")).toHaveTextContent("This account is inactive.");
   });
 
+  it("shows field errors under empty login fields", async () => {
+    render(<App />);
+    const form = within(screen.getByRole("form", { name: "Sign in form" }));
+
+    await userEvent.click(form.getByRole("button", { name: "Sign in" }));
+    expect(form.getByText("Password is required.")).toBeInTheDocument();
+    expect(form.getByLabelText("Password")).toHaveClass("field-error");
+    expect(form.getByLabelText("Password")).toHaveAttribute("aria-invalid", "true");
+    expect(form.queryByRole("alert")).not.toBeInTheDocument();
+
+    await userEvent.clear(form.getByLabelText("Email"));
+    await userEvent.click(form.getByRole("button", { name: "Sign in" }));
+    expect(form.getByText("Email is required.")).toBeInTheDocument();
+    expect(form.getByLabelText("Email")).toHaveClass("field-error");
+  });
+
   it("routes locked users to the locked account screen", async () => {
     render(<App />);
     const form = within(screen.getByRole("form", { name: "Sign in form" }));

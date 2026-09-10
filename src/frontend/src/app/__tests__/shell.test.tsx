@@ -1,11 +1,22 @@
 import "@testing-library/jest-dom/vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
 import { App } from "../App";
 
 describe("application shell", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    document.documentElement.removeAttribute("data-theme");
+    document.documentElement.removeAttribute("dir");
+    for (const node of Array.from(document.head.querySelectorAll('link[rel="stylesheet"]'))) {
+      const href = node.getAttribute("href") ?? "";
+      if (href.includes("fonts.googleapis.com")) {
+        node.remove();
+      }
+    }
+  });
   it("renders the SPA shell and blocks protected routes until signed in", async () => {
     render(<App />);
 
@@ -30,19 +41,25 @@ describe("application shell", () => {
       expect(document.documentElement).toHaveAttribute("dir", "ltr");
     }
 
+    expect(document.head.querySelectorAll('link[href*="Noto+Sans+TC"]')).toHaveLength(1);
+    expect(document.head.querySelectorAll('link[href*="Noto+Sans+JP"]')).toHaveLength(1);
+
     await userEvent.selectOptions(language, "ar");
     expect(document.documentElement).toHaveAttribute("lang", "ar");
     expect(document.documentElement).toHaveAttribute("dir", "rtl");
+    expect(document.head.querySelectorAll('link[href*="Noto+Sans+TC"]')).toHaveLength(1);
   });
 
   it("applies light, dark, and system theme modes", async () => {
     render(<App />);
 
     const theme = screen.getByLabelText("Theme");
-    for (const mode of ["light", "dark", "system"]) {
-      await userEvent.selectOptions(theme, mode);
-      expect(document.documentElement).toHaveAttribute("data-theme", mode);
-    }
+    await userEvent.selectOptions(theme, "light");
+    expect(document.documentElement).toHaveAttribute("data-theme", "light");
+    await userEvent.selectOptions(theme, "dark");
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    await userEvent.selectOptions(theme, "system");
+    expect(document.documentElement).not.toHaveAttribute("data-theme");
   });
 
   it("owns conversation context in the frontend shell", async () => {

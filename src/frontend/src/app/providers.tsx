@@ -1,4 +1,6 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+
+import { LocaleManager } from "../shared/locale/LocaleManager";
 
 export type Locale =
   | "en-US"
@@ -11,13 +13,9 @@ export type Locale =
   | "ru"
   | "ar";
 
-export type ThemeMode = "light" | "dark" | "system";
-
 type AppSettings = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  theme: ThemeMode;
-  setTheme: (theme: ThemeMode) => void;
   conversationContext: string;
   setConversationContext: (value: string) => void;
 };
@@ -26,7 +24,6 @@ const AppSettingsContext = createContext<AppSettings | null>(null);
 
 export function AppProviders({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(() => readStoredLocale());
-  const [theme, setThemeState] = useState<ThemeMode>(() => readStoredTheme());
   const [conversationContext, setConversationContext] = useState("");
 
   function setLocale(nextLocale: Locale) {
@@ -34,23 +31,14 @@ export function AppProviders({ children }: { children: ReactNode }) {
     setLocaleState(nextLocale);
   }
 
-  function setTheme(nextTheme: ThemeMode) {
-    window.localStorage.setItem("sia.theme", nextTheme);
-    setThemeState(nextTheme);
-  }
-
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = locale;
-    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+    LocaleManager.init(locale);
   }, [locale]);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
-
   const value = useMemo(
-    () => ({ locale, setLocale, theme, setTheme, conversationContext, setConversationContext }),
-    [conversationContext, locale, theme],
+    () => ({ locale, setLocale, conversationContext, setConversationContext }),
+    [conversationContext, locale],
   );
 
   return <AppSettingsContext.Provider value={value}>{children}</AppSettingsContext.Provider>;
@@ -80,12 +68,4 @@ function readStoredLocale(): Locale {
     return stored;
   }
   return "en-US";
-}
-
-function readStoredTheme(): ThemeMode {
-  const stored = window.localStorage.getItem("sia.theme");
-  if (stored === "light" || stored === "dark" || stored === "system") {
-    return stored;
-  }
-  return "light";
 }

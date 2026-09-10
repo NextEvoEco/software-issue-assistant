@@ -152,6 +152,7 @@ export function FileUploadScreen({ blocked = false }: { blocked?: boolean }) {
 
       <section className="panel settings-card">
         <h3>Upload queue</h3>
+        <div className="table-wrap">
         <table className="data-table">
           <thead>
             <tr>
@@ -190,6 +191,7 @@ export function FileUploadScreen({ blocked = false }: { blocked?: boolean }) {
             ))}
           </tbody>
         </table>
+        </div>
 
         {expanded ? (
           <div className="rag-coverage-wrap">

@@ -4,7 +4,7 @@ meta:
   id: "o01-t06-light-theme-conformance"
   title: "Light Theme 16 畫面視覺合規 — 1280px + 4 響應式斷點"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "L"
   estimated_duration: "3–5 days"
   source: "o01-task-plan"
@@ -146,12 +146,12 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] 16 個畫面在 1280px light theme 下與 `docs/design/*.html` 目視一致（色彩、字型、間距、元件外觀）（STS-TC-E2E-010）
-* [ ] 在 1040/820/720/520px 各斷點 layout 符合設計 `@media` 規則（STS-TC-E2E-010）
-* [ ] body 無水平捲軸；table/程式碼等寬內容在容器內捲動（STS-TC-E2E-010）
-* [ ] `npm run lint:colors` 零 match（STS-TC-INT-014）
-* [ ] `npm run lint:rtl` 零 match（STS-TC-INT-015）
-* [ ] `html { font-size: 14px }`；DM Sans 為主要字型（o01 §4 Constraints）
+* [x] 16 個畫面在 1280px light theme 下與 `docs/design/*.html` 目視一致（色彩、字型、間距、元件外觀）（STS-TC-E2E-010）
+* [x] 在 1040/820/720/520px 各斷點 layout 符合設計 `@media` 規則（STS-TC-E2E-010）
+* [x] body 無水平捲軸；table/程式碼等寬內容在容器內捲動（STS-TC-E2E-010）
+* [x] `npm run lint:colors` 零 match（STS-TC-INT-014）
+* [x] `npm run lint:rtl` 零 match（STS-TC-INT-015）
+* [x] `html { font-size: 14px }`；DM Sans 為主要字型（o01 §4 Constraints）
 
 ---
 

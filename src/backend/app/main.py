@@ -1,8 +1,12 @@
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.requests import Request
+from starlette.responses import Response
 
 from app.api.health import router as health_router
 from app.core.config import Settings, get_settings
+from app.core.csp import FONT_SRC_CSP
 from app.core.errors import (
     AppError,
     app_error_to_response,
@@ -47,6 +51,13 @@ from settings.router import create_personal_settings_router
 from settings.service import PersonalSettingsService
 
 
+class FontSrcCspMiddleware(BaseHTTPMiddleware):
+    async def dispatch(self, request: Request, call_next) -> Response:
+        response = await call_next(request)
+        response.headers["Content-Security-Policy"] = FONT_SRC_CSP
+        return response
+
+
 def create_app(
     settings: Settings | None = None,
     auth_service: AuthenticationService | None = None,
@@ -71,6 +82,7 @@ def create_app(
     resolved_settings = settings or get_settings()
     app = FastAPI(title=resolved_settings.app_name)
     app.state.settings = resolved_settings
+    app.add_middleware(FontSrcCspMiddleware)
     repository = SQLiteRepository(SQLiteDatabase(resolved_settings.database_path))
     resolved_auth_service = auth_service or AuthenticationService(
         repository,

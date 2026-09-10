@@ -4,7 +4,7 @@ meta:
   id: "o01-t05-bootstrap-csp"
   title: "Bootstrap 統合 + CSP — 四模組初始化順序 + font-src header"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "S"
   estimated_duration: "0.5–1 day"
   source: "o01-task-plan"
@@ -119,13 +119,13 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] React 首次渲染前：`data-theme="dark"` 存在於 `<html>`（若 localStorage["theme"] === "dark"）（STS-TC-INT-012）
-* [ ] React 首次渲染前：`getComputedStyle(document.documentElement).getPropertyValue("--color-bg")` 有值（STS-TC-INT-012）
-* [ ] React 掛載後：`<html dir="ltr">` 或 `dir="rtl"` 已設定（STS-TC-INT-012）
-* [ ] FontLoader CJK link inject 發生在 LocaleManager init 之後（STS-TC-INT-012）
-* [ ] 整個序列無例外拋出（STS-TC-INT-012）
-* [ ] CSP `font-src` 包含 `'self' https://fonts.googleapis.com https://fonts.gstatic.com`，DevTools console 無字型 CSP 阻擋錯誤（NFR-CSP-001、STS-TC-E2E-013）
-* [ ] Token CSS bundle 在 `<head>` 中早於 React root `<script>` 出現（無 FOCT）
+* [x] React 首次渲染前：`data-theme="dark"` 存在於 `<html>`（若 localStorage["theme"] === "dark"）（STS-TC-INT-012）
+* [x] React 首次渲染前：`getComputedStyle(document.documentElement).getPropertyValue("--color-bg")` 有值（STS-TC-INT-012）
+* [x] React 掛載後：`<html dir="ltr">` 或 `dir="rtl"` 已設定（STS-TC-INT-012）
+* [x] FontLoader CJK link inject 發生在 LocaleManager init 之後（STS-TC-INT-012）
+* [x] 整個序列無例外拋出（STS-TC-INT-012）
+* [x] CSP `font-src` 包含 `'self' https://fonts.googleapis.com https://fonts.gstatic.com`，DevTools console 無字型 CSP 阻擋錯誤（NFR-CSP-001、STS-TC-E2E-013）
+* [x] Token CSS bundle 在 `<head>` 中早於 React root `<script>` 出現（無 FOCT）
 
 ---
 

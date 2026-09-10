@@ -4,7 +4,7 @@ meta:
   id: "o01-t03-theme-manager"
   title: "ThemeManager — initTheme + useTheme + theme toggle E2E"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "1–2 days"
   source: "o01-task-plan"
@@ -118,18 +118,18 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] `localStorage["theme"] === "light"` → `data-theme="light"` 設定（STS-TC-UNIT-010）
-* [ ] `localStorage["theme"] === "dark"` → `data-theme="dark"` 設定（STS-TC-UNIT-010）
-* [ ] `localStorage["theme"] === "system"` 或 null 或例外 → 無 `data-theme` attribute（STS-TC-UNIT-010）
-* [ ] useTheme `"light"` → `data-theme="light"` + `localStorage["theme"] === "light"`（STS-TC-INT-013）
-* [ ] useTheme `"dark"` → `data-theme="dark"` + `localStorage["theme"] === "dark"`（STS-TC-INT-013）
-* [ ] useTheme `"system"` → 無 `data-theme` + `localStorage["theme"] === "system"`（STS-TC-INT-013）
-* [ ] localStorage 例外 → 無例外拋出、hook 靜默降級（STS-TC-INT-013）
-* [ ] Personal Settings Theme control 切換（Light→Dark→System）全頁面即時反映（STS-TC-E2E-009）
-* [ ] 重整頁面後主題持續（重整後 dark → 仍 dark）（STS-TC-E2E-009）
-* [ ] System 模式 + OS 深色偏好 → dark token 套用（STS-TC-E2E-009）
-* [ ] 整個切換過程無 FOIT / FOCT（STS-TC-E2E-009）
-* [ ] grep 掃描零 match（CAS-FE-ASSURE-001，由 t02 npm script 驗證）
+* [x] `localStorage["theme"] === "light"` → `data-theme="light"` 設定（STS-TC-UNIT-010）
+* [x] `localStorage["theme"] === "dark"` → `data-theme="dark"` 設定（STS-TC-UNIT-010）
+* [x] `localStorage["theme"] === "system"` 或 null 或例外 → 無 `data-theme` attribute（STS-TC-UNIT-010）
+* [x] useTheme `"light"` → `data-theme="light"` + `localStorage["theme"] === "light"`（STS-TC-INT-013）
+* [x] useTheme `"dark"` → `data-theme="dark"` + `localStorage["theme"] === "dark"`（STS-TC-INT-013）
+* [x] useTheme `"system"` → 無 `data-theme` + `localStorage["theme"] === "system"`（STS-TC-INT-013）
+* [x] localStorage 例外 → 無例外拋出、hook 靜默降級（STS-TC-INT-013）
+* [x] Personal Settings Theme control 切換（Light→Dark→System）全頁面即時反映（STS-TC-E2E-009）
+* [x] 重整頁面後主題持續（重整後 dark → 仍 dark）（STS-TC-E2E-009）
+* [x] System 模式 + OS 深色偏好 → dark token 套用（STS-TC-E2E-009）
+* [x] 整個切換過程無 FOIT / FOCT（STS-TC-E2E-009）
+* [x] grep 掃描零 match（CAS-FE-ASSURE-001，由 t02 npm script 驗證）
 
 ---
 

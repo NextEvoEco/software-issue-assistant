@@ -4,7 +4,7 @@ meta:
   id: "o01-t04-locale-font-loader"
   title: "LocaleManager + FontLoader — dir 控制 + CJK CDN inject"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "S"
   estimated_duration: "1 day"
   source: "o01-task-plan"
@@ -116,14 +116,14 @@ relations:
 
 ## 6. Acceptance Criteria
 
-* [ ] `ar` 語系 → `document.documentElement.getAttribute("dir") === "rtl"`（STS-TC-UNIT-013）
-* [ ] zh-TW/zh-CN/ja/ko → `dir="ltr"` + FontLoader 收到對應 locale 通知（STS-TC-UNIT-013）
-* [ ] en/es/fr/ru → `dir="ltr"` + FontLoader 不收到 CJK 通知（STS-TC-UNIT-013）
-* [ ] `loadCJKFont("zh-TW")` 兩次 → `<head>` 中僅一個 Noto Sans TC CDN `<link>`（STS-TC-UNIT-014）
-* [ ] `loadCJKFont("ja")` → 存在 Noto Sans JP CDN `<link>`（STS-TC-UNIT-014）
-* [ ] 非 CJK 呼叫不注入任何 `<link>`（STS-TC-UNIT-014）
-* [ ] 所有注入 `<link>` 的 href 包含 `fonts.googleapis.com`（STS-TC-UNIT-014、NFR-CSP-001）
-* [ ] grep 掃描零 match（CAS-FE-ASSURE-001）
+* [x] `ar` 語系 → `document.documentElement.getAttribute("dir") === "rtl"`（STS-TC-UNIT-013）
+* [x] zh-TW/zh-CN/ja/ko → `dir="ltr"` + FontLoader 收到對應 locale 通知（STS-TC-UNIT-013）
+* [x] en/es/fr/ru → `dir="ltr"` + FontLoader 不收到 CJK 通知（STS-TC-UNIT-013）
+* [x] `loadCJKFont("zh-TW")` 兩次 → `<head>` 中僅一個 Noto Sans TC CDN `<link>`（STS-TC-UNIT-014）
+* [x] `loadCJKFont("ja")` → 存在 Noto Sans JP CDN `<link>`（STS-TC-UNIT-014）
+* [x] 非 CJK 呼叫不注入任何 `<link>`（STS-TC-UNIT-014）
+* [x] 所有注入 `<link>` 的 href 包含 `fonts.googleapis.com`（STS-TC-UNIT-014、NFR-CSP-001）
+* [x] grep 掃描零 match（CAS-FE-ASSURE-001）
 
 ---
 

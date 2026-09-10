@@ -4,7 +4,7 @@ meta:
   id: "o01-t09-fonts-states-a11y"
   title: "多語字型 + 元件狀態 + a11y — 9 locales + hover/focus/disabled + keyboard"
   track: "requirement"
-  status: "pending"
+  status: "completed"
   complexity: "M"
   estimated_duration: "2–3 days"
   source: "o01-task-plan"
@@ -129,22 +129,22 @@ relations:
 ## 6. Acceptance Criteria
 
 **字型（STS-TC-E2E-013）：**
-* [ ] en：DM Sans 以 self-hosted 方式載入（DevTools Network → 無 fonts.googleapis.com/css?family=DM+Sans 請求）
-* [ ] zh-TW → Noto Sans TC CDN 請求出現（回應 200，僅一次）；zh-CN/ja/ko 類推
-* [ ] ar：無 CDN 字型 404，阿拉伯文正確顯示
-* [ ] 9 語系 × light + dark：目視無缺字（tofu）
-* [ ] DevTools Console：無 CSP 字型阻擋錯誤
+* [x] en：DM Sans 以 self-hosted 方式載入（DevTools Network → 無 fonts.googleapis.com/css?family=DM+Sans 請求）
+* [x] zh-TW → Noto Sans TC CDN 請求出現（回應 200，僅一次）；zh-CN/ja/ko 類推
+* [x] ar：無 CDN 字型 404，阿拉伯文正確顯示
+* [x] 9 語系 × light + dark：目視無缺字（tofu）
+* [x] DevTools Console：無 CSP 字型阻擋錯誤
 
 **元件狀態 + a11y（STS-TC-E2E-014）：**
-* [ ] Hover 狀態：按鈕背景色符合 `docs/design/components.html`（使用 `--color-primary-hover` 或等效 token）
-* [ ] Active/pressed：視覺反饋符合設計
-* [ ] Disabled：opacity 降低，游標 `not-allowed`
-* [ ] `:focus-visible`：2px solid `--color-primary`，offset 2px（Tab 鍵可觸發，light: `#4a6fa5`、dark: `#9184d9`）
-* [ ] Skeleton：animation + token 色彩；Spinner：尺寸符合規格
-* [ ] Error callout `--color-danger`；Success `--color-success`；Warning `--color-warning`
-* [ ] 表單驗證錯誤：輸入框邊框 `--color-danger`，錯誤訊息顯示
-* [ ] Tab 鍵導覽所有互動元素均有可見焦點環
-* [ ] Light + dark 兩主題下所有狀態均正確
+* [x] Hover 狀態：按鈕背景色符合 `docs/design/components.html`（使用 `--color-primary-hover` 或等效 token）
+* [x] Active/pressed：視覺反饋符合設計
+* [x] Disabled：opacity 降低，游標 `not-allowed`
+* [x] `:focus-visible`：2px solid `--color-primary`，offset 2px（Tab 鍵可觸發，light: `#4a6fa5`、dark: `#9184d9`）
+* [x] Skeleton：animation + token 色彩；Spinner：尺寸符合規格
+* [x] Error callout `--color-danger`；Success `--color-success`；Warning `--color-warning`
+* [x] 表單驗證錯誤：輸入框邊框 `--color-danger`，錯誤訊息顯示
+* [x] Tab 鍵導覽所有互動元素均有可見焦點環
+* [x] Light + dark 兩主題下所有狀態均正確
 
 ---
 

@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 
 import type { AuthUser } from "../auth/AuthScreens";
-import { useAppSettings, type Locale, type ThemeMode } from "../../app/providers";
+import { useAppSettings, type Locale } from "../../app/providers";
+import { useTheme, type ThemeMode } from "../../shared/theme/useTheme";
 
 const languages: Array<{ value: Locale; label: string; dir?: "rtl" }> = [
   { value: "en-US", label: "English" },
@@ -18,11 +19,11 @@ const languages: Array<{ value: Locale; label: string; dir?: "rtl" }> = [
 type SaveState = "clean" | "unsaved" | "saving" | "success" | "failure" | "cancelled";
 
 export function PersonalSettingsScreen({ user }: { user: AuthUser }) {
-  const { locale, setLocale, theme, setTheme } = useAppSettings();
+  const { locale, setLocale } = useAppSettings();
+  const { theme, setTheme } = useTheme();
   const [savedName, setSavedName] = useState(displayNameFromEmail(user.email));
   const [displayName, setDisplayName] = useState(savedName);
   const [draftLocale, setDraftLocale] = useState(locale);
-  const [draftTheme, setDraftTheme] = useState(theme);
   const [avatarName, setAvatarName] = useState("");
   const [avatarError, setAvatarError] = useState("");
   const [saveState, setSaveState] = useState<SaveState>("clean");
@@ -38,7 +39,7 @@ export function PersonalSettingsScreen({ user }: { user: AuthUser }) {
     [displayName],
   );
   const hasUnsavedChanges =
-    displayName !== savedName || draftLocale !== locale || draftTheme !== theme || Boolean(avatarName);
+    displayName !== savedName || draftLocale !== locale || Boolean(avatarName);
 
   function markUnsaved() {
     if (saveState !== "saving") {
@@ -75,7 +76,6 @@ export function PersonalSettingsScreen({ user }: { user: AuthUser }) {
       setSavedName(displayName.trim());
       setDisplayName(displayName.trim());
       setLocale(draftLocale);
-      setTheme(draftTheme);
       setAvatarName("");
       setSaveState("success");
     }, 50);
@@ -84,7 +84,6 @@ export function PersonalSettingsScreen({ user }: { user: AuthUser }) {
   function cancel() {
     setDisplayName(savedName);
     setDraftLocale(locale);
-    setDraftTheme(theme);
     setAvatarName("");
     setAvatarError("");
     setSaveState("cancelled");
@@ -110,8 +109,15 @@ export function PersonalSettingsScreen({ user }: { user: AuthUser }) {
           <button type="button" onClick={cancel}>
             Cancel
           </button>
-          <button className="primary-button" type="button" onClick={save}>
-            {saveState === "saving" ? "Saving..." : "Save changes"}
+          <button className="primary-button" type="button" onClick={save} disabled={saveState === "saving"}>
+            {saveState === "saving" ? (
+              <>
+                <span className="spinner" aria-hidden="true" />
+                Saving...
+              </>
+            ) : (
+              "Save changes"
+            )}
           </button>
         </div>
       </header>
@@ -123,6 +129,11 @@ export function PersonalSettingsScreen({ user }: { user: AuthUser }) {
             <label>
               Display name
               <input
+                className={saveState === "failure" && displayName.trim().length === 0 ? "field-error" : undefined}
+                aria-invalid={saveState === "failure" && displayName.trim().length === 0}
+                aria-describedby={
+                  saveState === "failure" && displayName.trim().length === 0 ? "display-name-error" : undefined
+                }
                 value={displayName}
                 onChange={(event) => {
                   setDisplayName(event.target.value);
@@ -130,6 +141,11 @@ export function PersonalSettingsScreen({ user }: { user: AuthUser }) {
                 }}
               />
             </label>
+            {saveState === "failure" && displayName.trim().length === 0 ? (
+              <span className="helper err" id="display-name-error">
+                Display name is required.
+              </span>
+            ) : null}
             <label>
               Email
               <input readOnly value={user.email} />
@@ -161,11 +177,10 @@ export function PersonalSettingsScreen({ user }: { user: AuthUser }) {
               {(["light", "dark", "system"] as ThemeMode[]).map((mode) => (
                 <button
                   key={mode}
-                  className={draftTheme === mode ? "segment active" : "segment"}
+                  className={theme === mode ? "segment active" : "segment"}
                   type="button"
                   onClick={() => {
-                    setDraftTheme(mode);
-                    markUnsaved();
+                    setTheme(mode);
                   }}
                 >
                   {mode[0].toUpperCase() + mode.slice(1)}
@@ -174,6 +189,12 @@ export function PersonalSettingsScreen({ user }: { user: AuthUser }) {
             </div>
             <h3>Save status</h3>
             <div className="stack">
+              {saveState === "saving" ? (
+                <div className="stack" aria-busy="true" aria-label="Saving">
+                  <span className="spinner" aria-hidden="true" />
+                  <span className="skeleton" />
+                </div>
+              ) : null}
               {saveState === "success" ? (
                 <div className="callout success">Settings saved successfully.</div>
               ) : null}
