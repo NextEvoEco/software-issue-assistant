@@ -9,17 +9,17 @@ Keep it lightweight and current.
 
 ## Current State
 
-| Field                                      | Value                                                                                                                                                                      |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Current Intent                             | i00-software-issue-assistant-product-baseline (confirmed; LLM i01 merged in)                                                                                              |
-| Current Objective                          | o00-software-issue-assistant-product-baseline (confirmed; LLM o01 merged in)                                                                                             |
-| Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                               |
-| Current Task                               | Loop-safe stage `S14` (`t22`) complete — ALL 22 tasks done                                                                                                              |
-| Current Technical Objective (`o{NN}`)      | None (requirement track only)                                                                                                                                              |
-| Current Role                               | Quality Engineer (`/adc-loop test` for o00)                                                                                                                                |
-| Progress                                   | `/adc-loop test` complete: o00 Objective system test run. Backend `pytest` 73 passed; frontend `vitest` 40 passed (17 files); `npm run test:a11y` 3 passed; `npm run build` OK — 113 tests, 100% pass, all 22 task evidences aggregated. Report `completed` at `docs/reports/tests/o00-system-test.md`. **All o00 tasks t01–t22 completed; system test passed.** |
-| Resume Point                               | Objective `o00` fully implemented and system-tested (report at `docs/reports/tests/o00-system-test.md`). No further o00 execution work pending. |
-| Next Action                                | Optional: open a PR from `gencode` toward `main`; add CI + coverage; integrate a live LLM provider. |
+| Field                                      | Value                                                                                                                                                                                                                                                   |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Current Intent                             | i01-frontend-style-conformance (confirmed)                                                                                                                                                                                                              |
+| Current Objective                          | o01-frontend-style-conformance (confirmed)                                                                                                                                                                                                              |
+| Requirements Baseline (`srs`/`role-split`) | srs (consolidated SRS route)                                                                                                                                                                                                                            |
+| Current Task                               | Task planning complete — 9 tasks (t01–t09), 9 Execution Task Boundaries, plan at `docs/workflow/tasks/o01/plan.md`                                                                                                                                      |
+| Current Technical Objective (`o{NN}`)      | o01-frontend-style-conformance                                                                                                                                                                                                                          |
+| Current Role                               | Software Engineer (implementation of o01 tasks)                                                                                                                                                                                                         |
+| Progress                                   | `/adc-plan task o01` complete. Task plan + t01~t09 definitions + 9 Execution Task Boundaries all created (draft, awaiting human confirmation). Previous o00: all 22 tasks completed + system test passed (see `docs/reports/tests/o00-system-test.md`). |
+| Resume Point                               | Task planning for o01 done. Next: human confirms task boundaries, then begin t01 Gap Analysis (`docs/workflow/tasks/o01/t01-gap-analysis.md`).                                                                                                          |
+| Next Action                                | 1. Human reviews `docs/workflow/tasks/o01/plan.md` and t01~t09 boundaries. 2. Confirm t01, then execute gap analysis. 3. Execute t02~t09 per dependency graph.                                                                                          |
 
 ---
 
@@ -27,23 +27,20 @@ Keep it lightweight and current.
 
 Fill paths only when the corresponding artifact exists.
 
-| Artifact            | Path                                                                         |
-| ------------------- | ---------------------------------------------------------------------------- |
-| Intent              | docs/formulation/intents/i00-software-issue-assistant-product-baseline.md           |
-| Objective           | docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md        |
-| Task Plan           | docs/workflow/tasks/o00/plan.md (22 tasks, draft)                            |
-| Task                | docs/workflow/tasks/o00/t01..t22 (ALL completed: `t01`–`t22`) |
-| Technical Goal      |                                                                              |
-| Technical Intent    |                                                                              |
-| Technical Interview |                                                                              |
-| Technical Objective |                                                                              |
-| UI Design           | docs/design/ui-components.md; docs/design/llm_settings.html (new draft screen for `i01-llm-connection-model-configuration`, not yet spec-referenced); also localized into docs/design/{ar,es,fr,ja,ko,ru,zh-cn,zh-tw}/llm_settings.html with the nav icon added to all existing pages in every locale |
-| Related Evidence    | docs/specs/sts.md                                                            |
-| Goal Interview      | docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md       |
-| Goal                | docs/formulation/goals/g00-product-goals-roadmap.md                          |
-| Goal Review         | docs/reports/review/review-goal-g01-llm-connection-model-configuration.md (g01 已合併進 g00) |
-| Intent Interview    | docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md       |
-| Objective Interview | docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md       |
+| Artifact             | Path                                                                                                                                            |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Intent               | docs/formulation/intents/i01-frontend-style-conformance.md                                                                                      |
+| Objective            | docs/formulation/objectives/o01-frontend-style-conformance.md                                                                                   |
+| Task Plan            | docs/workflow/tasks/o01/plan.md (9 tasks, draft)                                                                                                |
+| Task                 | docs/workflow/tasks/o01/t01-gap-analysis.md (next to execute)                                                                                   |
+| Technical Goal       | docs/formulation/goals/g01-frontend-style-conformance.md                                                                                        |
+| Technical Intent     | docs/formulation/intents/i01-frontend-style-conformance.md                                                                                      |
+| Technical Interview  | docs/workflow/interviews/i06-o01-frontend-style-conformance.md                                                                                  |
+| Technical Objective  | docs/formulation/objectives/o01-frontend-style-conformance.md                                                                                   |
+| UI Design            | docs/design/ (16 畫面 light); docs/design/dark/ (dark); docs/design/ar/ + docs/design/dark/ar/ (ar RTL); docs/design/components.html (元件狀態) |
+| Related Evidence     | docs/specs/sts.md; docs/reports/review/review-sts-o01-frontend-style-conformance.md                                                             |
+| Goal                 | docs/formulation/goals/g01-frontend-style-conformance.md                                                                                        |
+| Execution Boundaries | docs/workflow/boundaries/o01-t01-gap-analysis.md … o01-t09-fonts-states-a11y.md                                                                 |
 
 ---
 
