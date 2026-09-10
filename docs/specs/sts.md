@@ -1,7 +1,7 @@
 ---
 id: sts-software-issue-assistant-product-baseline
 document: Software Test Specification
-version: 0.2.0
+version: 0.3.0
 status: confirmed
 requirements_baseline: docs/specs/srs.md
 author: human user
@@ -26,6 +26,12 @@ refs:
     - docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/sts-b01-llm-connection-model-configuration.md
+    - docs/formulation/objectives/o01-frontend-style-conformance.md
+    - docs/workflow/boundaries/srs-b02-frontend-style-conformance.md
+    - docs/workflow/boundaries/cas-b02-frontend-style-conformance.md
+    - docs/workflow/boundaries/cis-b02-frontend-style-conformance.md
+    - docs/workflow/boundaries/css-b02-frontend-style-conformance.md
+    - docs/workflow/boundaries/sts-b02-frontend-style-conformance.md
   primary: docs/specs/srs.md
   related:
     - docs/workflow/interviews/sds-i00-software-issue-assistant-product-baseline.md
@@ -39,6 +45,12 @@ refs:
     - docs/workflow/interviews/sts-i01-llm-connection-model-configuration.md
     - docs/design/llm_settings.html
     - docs/design/zh-tw/llm_settings.html
+    - docs/workflow/interviews/i05-i01-frontend-style-conformance.md
+    - docs/workflow/interviews/i06-o01-frontend-style-conformance.md
+    - docs/design/components.html
+    - docs/design/dark/_dark.css
+    - docs/design/personal_settings.html
+    - docs/design/ar/login.html
 trace_ids:
   - STS-TC-UNIT-001
   - STS-TC-UNIT-002
@@ -49,6 +61,11 @@ trace_ids:
   - STS-TC-UNIT-007
   - STS-TC-UNIT-008
   - STS-TC-UNIT-009
+  - STS-TC-UNIT-010
+  - STS-TC-UNIT-011
+  - STS-TC-UNIT-012
+  - STS-TC-UNIT-013
+  - STS-TC-UNIT-014
   - STS-TC-INT-001
   - STS-TC-INT-002
   - STS-TC-INT-003
@@ -60,6 +77,10 @@ trace_ids:
   - STS-TC-INT-009
   - STS-TC-INT-010
   - STS-TC-INT-011
+  - STS-TC-INT-012
+  - STS-TC-INT-013
+  - STS-TC-INT-014
+  - STS-TC-INT-015
   - STS-TC-E2E-001
   - STS-TC-E2E-002
   - STS-TC-E2E-003
@@ -68,8 +89,14 @@ trace_ids:
   - STS-TC-E2E-006
   - STS-TC-E2E-007
   - STS-TC-E2E-008
+  - STS-TC-E2E-009
+  - STS-TC-E2E-010
+  - STS-TC-E2E-011
+  - STS-TC-E2E-012
+  - STS-TC-E2E-013
+  - STS-TC-E2E-014
 created: 2026-08-27
-updated: 2026-08-31
+updated: 2026-09-09
 ---
 
 # Software Test Specification（STS）
@@ -88,6 +115,7 @@ updated: 2026-08-31
 | 0.1.0 | 2026-08-27 | AI Model | 依據 SRS、SDS、CAS、CIS、CSS 產生初版 STS。                                                                                                                                                                                                                                                  |
 | 0.1.1 | 2026-08-27 | AI Model | 依據 `sts-i00-software-issue-assistant-product-baseline` interview 的確認結果：為 `CON-UI-001`、`NFR-PERF-001`、`CAS-CON-004` 補上既有 test case 的 trace；新增 `STS-TC-INT-007`、`STS-TC-INT-008` 涵蓋自主託管邊界與分層架構/API-data 基礎；在 Appendix A.3 補上 `NFR-MAINT-001` 例外說明。 |
 | 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/sts-b01-llm-connection-model-configuration.md` 與已 confirmed 的 `srs-b01`/`sds-b01`/`cas-b01`/`cis-b01`/`css-b01`，新增 LLM Provider and Model Configuration 測試規格：`STS-TC-UNIT-007`–`009`、`STS-TC-INT-009`–`011`、`STS-TC-E2E-007`–`008`；並延伸既有 `STS-TC-INT-007` 涵蓋多 provider family。既有 `sts-b00` 範圍內容與 Trace ID 保持不變。 |
+| 0.3.0 | 2026-09-09 | AI Model | 依據 `docs/workflow/boundaries/sts-b02-frontend-style-conformance.md` 與已 confirmed 的 SRS v1.0.0（o01）、`cas-b02`/`cis-b02`/`css-b02`，新增 Frontend Style Conformance 測試規格：`STS-TC-UNIT-010`–`014`、`STS-TC-INT-012`–`015`、`STS-TC-E2E-009`–`014`。涵蓋 Token 系統、ThemeManager、LocaleManager、FontLoader、Bootstrap 序列、grep 掃描、16 畫面視覺符合、RTL layout、多語字型與元件狀態。既有 `sts-b00`/`sts-b01` 範圍內容與 Trace ID 保持不變。 |
 
 ---
 
@@ -99,7 +127,7 @@ updated: 2026-08-31
 
 ### 1.2 範圍
 
-本 STS 覆蓋 Auth、Settings、Files、Search、Feedback、LLM Provider/Model Configuration、UI state、traceability、retention、adapter boundary 與 planned structure。它不產生 executable tests，不指定 test framework，不執行測試，也不檢查尚不存在的 source code。
+本 STS 覆蓋 Auth、Settings、Files、Search、Feedback、LLM Provider/Model Configuration、UI state、traceability、retention、adapter boundary 與 planned structure（§3 b00/b01 範圍），以及 Frontend Style Conformance（§3 b02 amendment）：CSS Token 系統、ThemeManager、LocaleManager、FontLoader、Bootstrap 初始化序列、16 個設計畫面的視覺符合、RTL layout（ar 語系）、多語字型（9 語系）、元件狀態、焦點可及性與 grep 合規掃描。它不產生 executable tests，不指定 test framework，不執行測試，也不檢查尚不存在的 source code。
 
 ### 1.3 定義、縮寫與術語
 
@@ -123,10 +151,18 @@ updated: 2026-08-31
 * `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/boundaries/sts-b01-llm-connection-model-configuration.md`
 * `docs/design/llm_settings.html`
+* `docs/formulation/objectives/o01-frontend-style-conformance.md`
+* `docs/workflow/boundaries/sts-b02-frontend-style-conformance.md`
+* `docs/workflow/interviews/i05-i01-frontend-style-conformance.md`
+* `docs/workflow/interviews/i06-o01-frontend-style-conformance.md`
+* `docs/design/components.html`
+* `docs/design/dark/_dark.css`
+* `docs/design/personal_settings.html`
+* `docs/design/ar/login.html`
 
 ### 1.5 文件概覽
 
-第 2 節說明整體測試觀點、範圍、角色、環境假設、約束與依賴。第 3 節定義 unit、integration 與 E2E test cases。Appendix A 說明 traceability policy。Appendix B 說明 authoring constraints。
+第 2 節說明整體測試觀點、範圍、角色、環境假設、約束與依賴。第 3 節定義 unit、integration 與 E2E test cases（b00/b01 範圍：UNIT-001～009、INT-001～011、E2E-001～008；b02 o01 amendment：UNIT-010～014、INT-012～015、E2E-009～014）。Appendix A 說明 traceability policy。Appendix B 說明 authoring constraints。
 
 ---
 
@@ -149,6 +185,7 @@ updated: 2026-08-31
 * Feedback：rating conversion、tags/comments、AI self-evaluation、Chat History、New Issue enrichment、Feedback History。
 * LLM Provider/Model Configuration：admin-only provider/model 設定、generation/embedding model 分離、model list 管理、save/test-connection 分離、secret 保護、LLM-dependent workflow blocking、runtime connection state 可觀察性。
 * Cross-cutting：backend authorization、secret handling、traceability、RAG field consistency、accessibility、observability、adapter isolation。
+* Frontend Style Conformance（o01 amendment）：CSS Custom Property token 完整性（light/dark）、pre-React sync theme init、`useTheme` hook 持久化與同步、`LocaleManager` dir 映射與 CJK 通知、`loadCJKFont()` 冪等注入、Bootstrap 初始化序列、hex 色彩 grep 掃描（PR-blocking）、邏輯屬性 grep 掃描（PR-blocking）、16 個畫面 light/dark 視覺符合、ar 語系 RTL layout、9 語系多語字型、元件狀態（hover/active/disabled/loading/callout/form validation）、focus-visible 可及性。
 
 ### 2.3 Test Roles and Responsibilities
 
@@ -461,6 +498,167 @@ state，與 test connection 的診斷結果分開，且不包含 secret 明文�
 - CAS: `CAS-ASSURE-001`
 - CIS: `DC-LLM-003`
 - CSS: `CL-LLM-002`
+
+---
+
+#### STS-TC-UNIT-010
+
+**標題**
+`initTheme()` pre-React sync theme init 規格
+
+**LAYER**
+UNIT - 驗證 isolated pre-React theme initialization function behavior。
+
+**描述**
+驗證 `initTheme()` 函式在 React root mount 之前能正確同步初始化主題狀態：從 `localStorage["theme"]` 讀取持久化偏好，將結果反映至 `document.documentElement` 的 `data-theme` attribute；在讀取失敗（`localStorage` 不可用或拋出例外）時靜默降級至 `"system"` 模式（不設定 `data-theme`）；在 `"system"` 模式下不設定 `data-theme`，由 CSS `@media (prefers-color-scheme)` 接管。
+
+**GIVEN / 前置條件**
+存在 mock `localStorage`（可返回 `"light"` / `"dark"` / `"system"` / 拋出例外 / 返回 `null` 等五種狀態），以及可觀察的 `document.documentElement` attribute 狀態。
+
+**WHEN / 測試動作**
+對 `initTheme()` 提供各種 localStorage 狀態，觀察執行後 `document.documentElement.getAttribute("data-theme")` 的值。
+
+**THEN / 預期結果**
+`localStorage["theme"] === "light"` → `data-theme="light"` 被設定；
+`localStorage["theme"] === "dark"` → `data-theme="dark"` 被設定；
+`localStorage["theme"] === "system"` 或 `null` 或例外 → `data-theme` 不被設定；
+所有路徑中無未捕獲例外拋出。
+
+**TRACE**
+- SRS: `FR-STORE-001`, `FR-STORE-002`
+- SDS: `SDS-FLOW-001`, `SDS-FLOW-003`
+- CAS: `CAS-FE-CON-003`, `CAS-FE-CON-004`
+- CIS: `DC-STYLE-002`, `DC-STYLE-005`
+- CSS: `FN-STYLE-001`, `FL-FE-STYLE-002`
+
+---
+
+#### STS-TC-UNIT-011
+
+**標題**
+CSS Custom Property token 完整性規格（light + dark）
+
+**LAYER**
+UNIT - 驗證 isolated token repository CSS 結構。
+
+**描述**
+驗證 `:root` 定義所有 light theme CSS 自定義屬性（包含所有 `--color-*`、`--space-*`、`--radius-*`、`--font-sans`），且 `:root[data-theme="dark"]` 定義所有 `--color-*` token 的 dark 覆寫值（與 `docs/design/dark/_dark.css` 一致），非色彩 token（間距、圓角、字型）在 dark 選擇器中不重複宣告。
+
+**GIVEN / 前置條件**
+存在 Token Repository CSS 樣式表（`shared/styles/` 下），可解析 CSS AST 或以 `getComputedStyle` 讀取；存在 `docs/design/components.html` 的 light token 參考值與 `docs/design/dark/_dark.css` 的 dark token 參考值。
+
+**WHEN / 測試動作**
+解析 Token Repository CSS，列舉 `:root` 與 `:root[data-theme="dark"]` 的自定義屬性名稱與值，與設計規格比對。
+
+**THEN / 預期結果**
+`:root` 包含所有指定 `--color-*`（19 個）、`--space-1`～`--space-8`（8 個）、`--radius-sm/md/lg`（3 個）、`--font-sans`（1 個），值與 `docs/design/components.html` `:root` 一致；
+`:root[data-theme="dark"]` 包含所有 19 個 `--color-*` 的 dark 值，與 `docs/design/dark/_dark.css` 一致；
+`data-theme="dark"` 下 `--color-bg` 為 `#161826`、`--color-primary` 為 `#9184d9`（代表性驗證）。
+
+**TRACE**
+- SRS: `FR-TOKEN-001`, `FR-TOKEN-002`
+- SDS: `SDS-DES-001`
+- CAS: `CAS-FE-MOD-001`, `CAS-FE-CON-001`
+- CIS: `DC-STYLE-001`
+- CSS: `FL-FE-STYLE-001`, `PK-FE-STYLE-001`
+
+---
+
+#### STS-TC-UNIT-012
+
+**標題**
+System mode dark token via prefers-color-scheme 規格
+
+**LAYER**
+UNIT - 驗證 isolated CSS media query 驅動的 system mode behavior。
+
+**描述**
+驗證在 `<html>` 上無 `data-theme` attribute 且 `@media (prefers-color-scheme: dark)` 媒體查詢為 true 時，`:root:not([data-theme="light"])` + `@media (prefers-color-scheme: dark)` 的 dark token 覆寫自動生效；在 `data-theme="light"` 存在時，dark media query 不影響 token（light 優先）；在 `data-theme="dark"` 存在時，dark token 生效但不依賴 media query。
+
+**GIVEN / 前置條件**
+存在 Token Repository CSS 樣式表；可模擬 `prefers-color-scheme: dark` 媒體查詢（true/false）；可設定或移除 `document.documentElement.dataset.theme`。
+
+**WHEN / 測試動作**
+組合三種 `data-theme` 狀態（無 attribute、`"light"`、`"dark"`）× 兩種 `prefers-color-scheme` 值（`light`、`dark`），觀察計算後的 `--color-bg` token 值。
+
+**THEN / 預期結果**
+無 `data-theme` + `prefers-color-scheme: dark` → dark token 生效（`--color-bg: #161826`）；
+`data-theme="light"` + `prefers-color-scheme: dark` → light token 生效（`--color-bg: #f4f1ec`）；
+`data-theme="dark"` + 任意 `prefers-color-scheme` → dark token 生效；
+`data-theme` 切換後 token 即時變更，無需頁面重整。
+
+**TRACE**
+- SRS: `FR-TOKEN-003`, `FR-TOGGLE-003`
+- SDS: `SDS-FLOW-002`, `SDS-FLOW-003`
+- CAS: `CAS-FE-CON-003`, `CAS-FE-CON-004`
+- CIS: `DC-STYLE-002`
+- CSS: `FL-FE-STYLE-001`, `FL-FE-STYLE-002`
+
+---
+
+#### STS-TC-UNIT-013
+
+**標題**
+`LocaleManager` locale-to-dir mapping 與 CJK 通知規格
+
+**LAYER**
+UNIT - 驗證 isolated locale → dir + CJK font requirement 映射 behavior。
+
+**描述**
+驗證 `LocaleManager` 持有正確的 locale → dir / CJK 字型需求靜態 map：`ar` 映射至 `dir="rtl"` 且不需 CJK；`zh-TW`、`zh-CN`、`ja`、`ko` 映射至 `dir="ltr"` 且各需對應 Noto Sans 字型；`en`、`es`、`fr`、`ru` 映射至 `dir="ltr"` 且不需 CJK；語系切換時 `document.documentElement` 的 `dir` attribute 即時更新；CJK 語系觸發 FontLoader 通知介面，非 CJK 語系不觸發。
+
+**GIVEN / 前置條件**
+存在 9 個語系（en / zh-TW / zh-CN / ja / ko / ar / es / fr / ru）的 mock locale 輸入；存在可觀察的 `document.documentElement.dir` 狀態與 FontLoader 通知 stub。
+
+**WHEN / 測試動作**
+依序將 LocaleManager 設定為每個語系，觀察 `document.documentElement.getAttribute("dir")` 與 FontLoader stub 的呼叫情況。
+
+**THEN / 預期結果**
+`ar` → `dir="rtl"`、FontLoader 通知不含 CJK 參數；
+`zh-TW` → `dir="ltr"`、FontLoader 收到 `"zh-TW"` 通知；
+`zh-CN` → `dir="ltr"`、FontLoader 收到 `"zh-CN"` 通知；
+`ja` → `dir="ltr"`、FontLoader 收到 `"ja"` 通知；
+`ko` → `dir="ltr"`、FontLoader 收到 `"ko"` 通知；
+`en`/`es`/`fr`/`ru` → `dir="ltr"`、FontLoader 不收到 CJK 通知。
+
+**TRACE**
+- SRS: `FR-RTL-001`, `FR-FONT-002`, `FR-FONT-003`, `FR-LOCALE-001`
+- SDS: `SDS-DES-003`, `SDS-XCUT-003`
+- CAS: `CAS-FE-MOD-003`, `CAS-FE-CON-002`, `CAS-FE-INT-003`
+- CIS: `DC-STYLE-003`
+- CSS: `CL-STYLE-002`, `FL-FE-STYLE-003`
+
+---
+
+#### STS-TC-UNIT-014
+
+**標題**
+`loadCJKFont()` 冪等 CDN link injection 規格
+
+**LAYER**
+UNIT - 驗證 isolated CJK CDN link injection 冪等性 behavior。
+
+**描述**
+驗證 `loadCJKFont(locale)` 為各 CJK 語系（`"zh-TW"` / `"zh-CN"` / `"ja"` / `"ko"`）正確注入指向 Google Fonts CDN 的 `<link rel="stylesheet">` 元素至 `<head>`；連續兩次以相同語系呼叫不重複注入（冪等保護）；不同語系的 CDN URL 各自獨立（zh-TW 取 Noto Sans TC、zh-CN 取 Noto Sans SC 等）；注入後 DOM 中 `<link>` 的 `href` 包含正確的 Google Fonts 域名（`fonts.googleapis.com`）。
+
+**GIVEN / 前置條件**
+存在可觀察的 `document.head` DOM；FontLoader module 或等效 function 可被單獨呼叫；無預存的 CJK CDN `<link>` 元素。
+
+**WHEN / 測試動作**
+對 `loadCJKFont("zh-TW")` 呼叫兩次；對 `loadCJKFont("ja")` 呼叫一次；對 `loadCJKFont("en")` 呼叫（或等效非 CJK 路徑）。
+
+**THEN / 預期結果**
+`zh-TW` 兩次呼叫後 `<head>` 中僅存在一個 Noto Sans TC 的 CDN `<link>`；
+`ja` 呼叫後存在 Noto Sans JP 的 CDN `<link>`；
+非 CJK 呼叫不注入任何 `<link>`；
+所有注入的 `<link>` href 包含 `fonts.googleapis.com`（符合 NFR-CSP-001）。
+
+**TRACE**
+- SRS: `FR-FONT-002`, `NFR-CSP-001`
+- SDS: `SDS-OPS-001`, `SDS-OPS-002`
+- CAS: `CAS-FE-MOD-004`, `CAS-FE-CON-005`
+- CIS: `DC-STYLE-004`
+- CSS: `FN-STYLE-002`, `CL-STYLE-003`, `FL-FE-STYLE-004`
 
 ---
 
@@ -798,6 +996,129 @@ connection 結果分開呈現，且不包含 secret 明文。
 
 ---
 
+#### STS-TC-INT-012
+
+**標題**
+Frontend Style Bootstrap 初始化序列 integration 規格
+
+**LAYER**
+INTEGRATION - 驗證 Token Repository → ThemeManager → React mount → LocaleManager → FontLoader 的完整初始化序列互動。
+
+**描述**
+驗證前端樣式系統的四模組初始化序列能正確整合：Token Repository CSS 在 React 掛載前可用（`<head>` 中有效的 CSS token bundle）；`initTheme()` 在 React root mount 之前完成 `data-theme` 設定（或 system mode 下留空），使首次渲染無主題閃爍；React mount 後 `LocaleManager` 更新 `dir` attribute；FontLoader 在 CJK 語系下非同步注入 CDN `<link>`，且注入發生在 LocaleManager 通知之後。
+
+**GIVEN / 前置條件**
+存在 Token Repository CSS bundle（包含 `:root` light token + `:root[data-theme="dark"]` dark token）；存在可觀察的 `document.documentElement` attribute 狀態；存在 mock `localStorage`（預設語系為 `zh-TW`、主題為 `"dark"`）；React 應用可在受控環境掛載；FontLoader stub 可記錄呼叫時序。
+
+**WHEN / 測試動作**
+模擬完整頁面載入序列：載入 Token CSS → 執行 `initTheme()` → 掛載 React root → 初始化 LocaleManager（`zh-TW`） → FontLoader 被通知。
+
+**THEN / 預期結果**
+React 首次渲染前：`data-theme="dark"` 已在 `<html>` 上；`--color-bg` 計算值為 `#161826`（dark token）；
+React 掛載後：`<html dir="ltr">` 已設定（zh-TW）；
+FontLoader 注入發生在 LocaleManager 初始化之後，`<head>` 中存在 Noto Sans TC CDN link；
+整個序列中無例外拋出。
+
+**TRACE**
+- SRS: `FR-TOKEN-001`, `FR-TOKEN-002`, `FR-STORE-001`, `FR-RTL-001`
+- SDS: `SDS-FLOW-001`, `SDS-FLOW-003`, `SDS-FLOW-004`
+- CAS: `CAS-FE-MOD-001`, `CAS-FE-MOD-002`, `CAS-FE-MOD-003`, `CAS-FE-MOD-004`, `CAS-FE-CON-006`
+- CIS: `DC-STYLE-005`
+- CSS: `FL-FE-STYLE-001`, `FL-FE-STYLE-002`, `FL-FE-STYLE-003`, `FL-FE-STYLE-004`, `FN-STYLE-001`
+
+---
+
+#### STS-TC-INT-013
+
+**標題**
+`useTheme` hook localStorage 持久化與 data-theme 同步 integration 規格
+
+**LAYER**
+INTEGRATION - 驗證 useTheme hook、localStorage 邊界與 document.documentElement 的完整整合。
+
+**描述**
+驗證 `useTheme` hook 能讀取初始主題狀態（來自 localStorage）、正確切換三種模式（light / dark / system），並確保每次切換都同步更新 `document.documentElement.setAttribute("data-theme", ...)` 或移除 attribute（system mode），同時寫入 `localStorage["theme"]`；在 localStorage 拋出例外時靜默降級至 system mode；在 system mode 下訂閱 `prefers-color-scheme` 媒體查詢變化事件。
+
+**GIVEN / 前置條件**
+存在可觀察的 `document.documentElement` attribute 狀態與 `localStorage` mock（可切換成功/拋出例外）；React testing environment 可掛載 `useTheme` hook；mock `matchMedia`（可模擬 `prefers-color-scheme`）。
+
+**WHEN / 測試動作**
+呼叫 useTheme 的主題更新介面，依序設定 `"light"` → `"dark"` → `"system"`；模擬 localStorage 拋出例外後重試；模擬 system mode 下 `prefers-color-scheme` 由 light 切換至 dark。
+
+**THEN / 預期結果**
+`"light"` → `data-theme="light"` 設定 + `localStorage["theme"] === "light"`；
+`"dark"` → `data-theme="dark"` 設定 + `localStorage["theme"] === "dark"`；
+`"system"` → `data-theme` attribute 不存在（或動態跟隨 media query）+ `localStorage["theme"] === "system"`；
+localStorage 例外 → `data-theme` 不存在、hook 不拋出例外；
+system mode 下 `prefers-color-scheme` 切換 → `data-theme` 即時更新（或 CSS media query 接管，hook 不需手動設定）。
+
+**TRACE**
+- SRS: `FR-TOGGLE-001`, `FR-TOGGLE-002`, `FR-TOGGLE-003`, `FR-STORE-001`, `FR-STORE-002`
+- SDS: `SDS-INT-002`, `SDS-FLOW-002`
+- CAS: `CAS-FE-MOD-002`, `CAS-FE-CON-003`, `CAS-FE-CON-004`, `CAS-FE-CON-006`
+- CIS: `DC-STYLE-002`
+- CSS: `CL-STYLE-001`, `FL-FE-STYLE-002`
+
+---
+
+#### STS-TC-INT-014
+
+**標題**
+hex 色彩 grep 掃描 — PR-blocking 零命中驗收規格
+
+**LAYER**
+INTEGRATION - 驗證 frontend/src/ CSS 輸出符合 CON-CSS-001 / NFR-MAINT-001 的無硬編碼色彩約束。
+
+**描述**
+驗證在完整的 `frontend/src/` 目錄（含 CSS Modules、global stylesheets、inline styles）下，執行下列 grep 掃描後零命中：（1）hex 色彩值（`#[0-9a-fA-F]{3,8}` 正規表達式）；（2）`rgba?(` 函數呼叫（非透過 `var()` 包裝的具體色值）；（3）`hsla?(` 函數呼叫。例外允許：`transparent`、`currentColor`、`inherit`。此驗收條件屬於 PR-blocking：合規掃描不通過，相關 PR 不得合入。
+
+**GIVEN / 前置條件**
+`frontend/src/` 目錄包含實作完成的樣式檔案；Token Repository CSS 已定義所有 `--color-*` token；所有元件 CSS 改用 `var(--color-*)` 引用色彩。
+
+**WHEN / 測試動作**
+執行 `grep -rE "#[0-9a-fA-F]{3,8}" frontend/src/`；執行 `grep -rE "rgba?\(" frontend/src/`；執行 `grep -rE "hsla?\(" frontend/src/`，排除合法例外。
+
+**THEN / 預期結果**
+所有三條 grep 指令均零命中（不含合法例外）；PR review 過程中此掃描可自動執行並在有命中時阻斷合入。
+
+**TRACE**
+- SRS: `CON-CSS-001`, `NFR-MAINT-001`
+- SDS: `SDS-XCUT-001`
+- CAS: `CAS-FE-ASSURE-001`
+- CIS: `DC-STYLE-001`, `DC-STYLE-006`
+- CSS: `FL-FE-STYLE-001`, `PK-FE-STYLE-001`
+
+---
+
+#### STS-TC-INT-015
+
+**標題**
+邏輯屬性 grep 掃描 — PR-blocking 零命中驗收規格
+
+**LAYER**
+INTEGRATION - 驗證 frontend/src/ CSS 輸出符合 CON-LOGIC-001 / NFR-MAINT-002 的無方向性水平屬性約束。
+
+**描述**
+驗證在完整的 `frontend/src/` 目錄下，執行 grep 掃描後零命中：`padding-left`、`padding-right`、`margin-left`、`margin-right`、`border-left`、`border-right` 等方向性水平 CSS 屬性（不含 `border-left-radius` 等已被 `border-radius` 或 `border-start-start-radius` 等邏輯屬性替代的情況）。RTL 相關佈局中亦不使用定位用的 `left:` / `right:` 屬性。此驗收條件屬於 PR-blocking。
+
+**GIVEN / 前置條件**
+`frontend/src/` 目錄包含實作完成的樣式檔案；所有水平間距、邊框改用 CSS 邏輯屬性（`padding-inline-*`、`margin-inline-*`、`border-inline-*`）。
+
+**WHEN / 測試動作**
+執行 `grep -rE "\b(padding|margin|border)-(left|right)\s*:" frontend/src/`；執行 `grep -rE "\bleft\s*:|\bright\s*:" frontend/src/`（排除 `border-left-radius`、`border-right-radius` 等非方向性例外），或由 code review 人工核查定位用 `left:` / `right:` 屬性。
+
+**THEN / 預期結果**
+grep 指令零命中（方向性水平屬性）；ar 語系 RTL layout 由 `dir="rtl"` + 邏輯屬性自動產生，無需額外 RTL 覆寫規則；PR review 中此掃描自動執行並在有命中時阻斷合入。
+
+**TRACE**
+- SRS: `CON-LOGIC-001`, `NFR-MAINT-002`, `FR-RTL-001`, `FR-RTL-002`
+- SDS: `SDS-XCUT-003`
+- CAS: `CAS-FE-ASSURE-001`, `CAS-FE-CON-002`
+- CIS: `DC-STYLE-006`
+- CSS: `FL-FE-STYLE-001`, `CL-STYLE-002`
+
+---
+
 ### 3.3 End-to-End Test Suite
 
 > E2E tests 驗證 complete user workflows through UI 與 observable interfaces，不指定 browser automation framework。
@@ -1042,6 +1363,196 @@ upload 與 search 可正常使用。
 
 ---
 
+#### STS-TC-E2E-009
+
+**標題**
+Theme toggle 與跨頁面重整主題持久化 workflow
+
+**LAYER**
+E2E - 驗證 Personal Settings 主題切換與 localStorage 持久化完整使用者流程。
+
+**描述**
+驗證使用者可在 Personal Settings 的 Theme segmented control 選擇 Light / Dark / System，整個 SPA 即時反映新主題；重整頁面後主題持續保持；在 System 模式下主題跟隨 `prefers-color-scheme`；`localStorage["theme"]` 在切換後可觀察到對應值。
+
+**GIVEN / 前置條件**
+存在 authenticated user；Personal Settings 畫面（`docs/design/personal_settings.html`）可存取；SPA 主題系統（Token Repository CSS + ThemeManager）已初始化。
+
+**WHEN / 測試動作**
+進入 Personal Settings → 選擇 Dark → 觀察即時主題切換 → 重整頁面 → 觀察 Dark 主題保持 → 返回 Personal Settings → 選擇 System → 模擬 OS 深色偏好 → 觀察主題跟隨變化。
+
+**THEN / 預期結果**
+選擇 Dark 後：全頁面色彩立即切換為 Nocturne DS token；`<html data-theme="dark">` 可觀察；重整後 Dark 主題仍保持；`localStorage.getItem("theme")` 返回 `"dark"`；選擇 System + OS 深色偏好 → dark token 套用；選擇 System + OS 淺色偏好 → light token 套用；整個切換過程無 FOIT 或 FOUT。
+
+**TRACE**
+- SRS: `FR-TOGGLE-001`, `FR-TOGGLE-002`, `FR-TOGGLE-003`, `FR-STORE-001`, `FR-STORE-002`, `FR-DARK-002`
+- SDS: `SDS-COMP-002`, `SDS-FLOW-002`, `SDS-FLOW-003`
+- CAS: `CAS-FE-MOD-002`, `CAS-FE-CON-003`, `CAS-FE-CON-004`, `CAS-FE-CON-006`
+- CIS: `DC-STYLE-002`
+- CSS: `CL-STYLE-001`, `FL-FE-STYLE-002`
+
+---
+
+#### STS-TC-E2E-010
+
+**標題**
+Light theme 16 個畫面視覺符合 workflow（桌面 viewport + 4 響應式斷點）
+
+**LAYER**
+E2E - 驗證 light theme 視覺合規完整 workflow。
+
+**描述**
+驗證 16 個畫面（Auth 4、App 5、Admin 4、User 1、Reference 1、Index 1）在 light theme 下，於 1280px 桌面 viewport 及 1040px / 820px / 720px / 520px 四個響應式斷點的視覺呈現，與對應的 `docs/design/*.html` 設計規格一致（色彩、字型、間距、元件外觀）；body 無水平捲軸；寬度超出的內容在自身容器內捲動。設計契約（`docs/design/`）為唯一真實來源，與現有前端實作不一致時以設計為準。
+
+**GIVEN / 前置條件**
+SPA 在 light theme 下可存取所有 16 個畫面（需有效 authenticated session）；Token Repository CSS 的 light token 已載入；`docs/design/*.html` 各頁面可供對照。
+
+**WHEN / 測試動作**
+在 1280px viewport 下逐一瀏覽 16 個畫面，對照 `docs/design/` 設計頁面目視確認色彩、字型、間距、元件外觀；在 1040 / 820 / 720 / 520px 各斷點重複確認 layout 結構符合設計 `@media` 規則。
+
+**THEN / 預期結果**
+16 個畫面在 1280px 下，色彩（背景 `#f4f1ec`、主色 `#4a6fa5` 等）、字型（DM Sans，基準 14px）、間距（0.7× density）、元件外觀與 `docs/design/*.html` 目視一致；4 個響應式斷點下 layout 結構符合設計 `@media` 規則；body 無水平捲軸；table 等寬內容在容器內捲動；無任何硬編碼 hex 色值出現在計算樣式中。
+
+**TRACE**
+- SRS: `FR-LIGHT-001`, `FR-LIGHT-002`, `FR-TOKEN-001`, `CON-DESIGN-001`, `BA-CONTRACT-001`
+- SDS: `SDS-DES-001`, `SDS-DES-002`, `SDS-DES-004`
+- CAS: `CAS-FE-MOD-001`, `CAS-FE-INT-001`
+- CIS: `DC-STYLE-001`, `DC-STYLE-006`
+- CSS: `FL-FE-STYLE-001`, `PK-FE-STYLE-001`
+
+---
+
+#### STS-TC-E2E-011
+
+**標題**
+Dark theme 16 個畫面視覺符合 workflow（Nocturne DS）
+
+**LAYER**
+E2E - 驗證 dark theme 視覺合規完整 workflow。
+
+**描述**
+驗證同 16 個畫面在 dark theme 啟用下（`data-theme="dark"`），視覺呈現與 `docs/design/dark/` 下對應設計頁面一致，色彩使用 Nocturne DS token 值（背景 `#161826`、主色 `#9184d9` 等）；間距、字型、元件結構與 light theme 相同（僅色彩 token 替換）；主題切換（light ↔ dark）為即時生效，無 FOIT。
+
+**GIVEN / 前置條件**
+SPA 主題已切換至 Dark（`data-theme="dark"` 可觀察於 `<html>`）；Token Repository CSS 的 dark token 已覆寫生效；16 個畫面皆可存取；`docs/design/dark/*.html` 各頁面可供對照。
+
+**WHEN / 測試動作**
+在 `data-theme="dark"` 條件下逐一瀏覽 16 個畫面，對照 `docs/design/dark/` 設計頁面目視確認 Nocturne DS 色彩；在 light / dark 間切換，觀察即時更新與 FOIT 情況。
+
+**THEN / 預期結果**
+16 個畫面在 dark theme 下，背景色、文字色、邊框色、surface、card 均使用 Nocturne DS token 值；與 `docs/design/dark/` 目視一致；切換主題後色彩即時更新，文字始終可見（無 FOIT）；間距、字型、元件結構與 light theme 版本相同。
+
+**TRACE**
+- SRS: `FR-DARK-001`, `FR-DARK-002`, `FR-TOKEN-002`, `CON-DESIGN-001`, `BA-CONTRACT-001`
+- SDS: `SDS-DES-001`, `SDS-DES-002`
+- CAS: `CAS-FE-MOD-001`, `CAS-FE-INT-001`
+- CIS: `DC-STYLE-001`, `DC-STYLE-006`
+- CSS: `FL-FE-STYLE-001`, `PK-FE-STYLE-001`
+
+---
+
+#### STS-TC-E2E-012
+
+**標題**
+ar 語系 RTL layout 16 個畫面視覺符合 workflow（light + dark）
+
+**LAYER**
+E2E - 驗證 ar 語系 RTL 雙向 layout 完整 workflow。
+
+**描述**
+驗證切換至 `ar` 語系後，`<html dir="rtl">` 可觀察；16 個畫面在 light + dark 兩主題下，版面配置與 `docs/design/ar/` 及 `docs/design/dark/ar/` 對應設計頁面一致（側邊欄位置鏡像、表格欄位順序、icon 方向、導覽結構）；切換回非 ar 語系後 `dir` 恢復 `"ltr"`；RTL 行為由 `dir="rtl"` + CSS 邏輯屬性自動產生，無需額外覆寫規則。
+
+**GIVEN / 前置條件**
+SPA 語系切換功能可用；`ar` 語系資源（翻譯字串）已載入；`docs/design/ar/*.html` 及 `docs/design/dark/ar/*.html` 各頁面可供對照；全域 CSS 使用邏輯屬性（CON-LOGIC-001 已實作）。
+
+**WHEN / 測試動作**
+切換語系為 `ar` → 確認 `<html dir="rtl">` → 逐一瀏覽 16 個畫面（light theme），對照 `docs/design/ar/` → 切換至 dark theme，對照 `docs/design/dark/ar/` → 切換回 `en` 語系，確認 `dir` 恢復。
+
+**THEN / 預期結果**
+`ar` 語系：`document.documentElement.getAttribute("dir") === "rtl"` 可觀察；
+側邊欄、topline、workspace 等主要佈局元素的水平位置與 `docs/design/ar/` 一致（鏡像）；
+表格欄位順序、返回箭頭方向等 RTL 視覺細節正確；
+Light + dark 兩主題均符合對應設計頁面；
+切換回 `en` 後 `dir === "ltr"` 可觀察。
+
+**TRACE**
+- SRS: `FR-RTL-001`, `FR-RTL-002`, `FR-LOCALE-001`, `CON-LOGIC-001`, `CON-DESIGN-001`
+- SDS: `SDS-DES-003`, `SDS-XCUT-003`
+- CAS: `CAS-FE-MOD-003`, `CAS-FE-CON-002`
+- CIS: `DC-STYLE-003`, `DC-STYLE-006`
+- CSS: `CL-STYLE-002`, `FL-FE-STYLE-003`
+
+---
+
+#### STS-TC-E2E-013
+
+**標題**
+9 語系多語字型與 CJK CDN 載入 workflow
+
+**LAYER**
+E2E - 驗證所有 9 語系的字型正確呈現與 CDN 載入完整 workflow。
+
+**描述**
+驗證 en 語系使用 DM Sans（self-hosted，無外部 CDN 請求）；zh-TW / zh-CN / ja / ko 各語系觸發對應的 Noto Sans Google Fonts CDN 請求（僅在語系啟動時）且無重複請求；ar 語系阿拉伯文字元以系統字型呈現，無字型 404 請求；es / fr / ru 語系拉丁 / Cyrillic 字元正確顯示；9 語系在 light + dark 兩主題下均無缺字（tofu 方塊）。DM Sans 在正常網路條件下首次渲染前即可用（無 FOUT）；CSP 不阻擋 `fonts.googleapis.com` 與 `fonts.gstatic.com` 的請求。
+
+**GIVEN / 前置條件**
+SPA 語系切換功能可用；DM Sans 已納入 self-hosted bundle；Noto Sans 各語系 CDN 端點可達；CSP 已在 `font-src` 放行 Google Fonts 域名；各語系包含足夠的測試文字（含 CJK 字元、阿拉伯文字元、Cyrillic 字元）。
+
+**WHEN / 測試動作**
+依序切換至 9 個語系，監測網路請求；在 CJK 語系下觀察 Noto Sans CDN `<link>` 注入情況；重複切換至同一 CJK 語系，觀察是否重複請求；在 ar 語系觀察字型請求情況；在 light + dark 兩主題下觀察各語系文字呈現。
+
+**THEN / 預期結果**
+en：主要文字以 DM Sans 呈現，無 Google Fonts DM Sans 請求；
+zh-TW → Noto Sans TC CDN 請求出現（僅一次）；zh-CN → Noto Sans SC；ja → Noto Sans JP；ko → Noto Sans KR；
+ar：無字型 CDN 請求，阿拉伯文字元正確顯示（系統字型）；
+es / fr / ru：字元正確顯示，無缺字；
+CSP console 無字型阻擋錯誤；Noto Sans CDN 請求回應 200；
+9 語系在 light + dark 兩主題下均無 tofu 方塊。
+
+**TRACE**
+- SRS: `FR-FONT-001`, `FR-FONT-002`, `FR-FONT-003`, `FR-LOCALE-001`, `NFR-PERF-001`, `NFR-CSP-001`
+- SDS: `SDS-OPS-001`, `SDS-OPS-002`
+- CAS: `CAS-FE-MOD-004`, `CAS-FE-CON-005`, `CAS-FE-INT-004`
+- CIS: `DC-STYLE-004`
+- CSS: `CL-STYLE-003`, `FN-STYLE-002`, `FL-FE-STYLE-004`
+
+---
+
+#### STS-TC-E2E-014
+
+**標題**
+元件狀態與 focus-visible 鍵盤可及性 workflow
+
+**LAYER**
+E2E - 驗證互動元件狀態與焦點可及性完整 workflow。
+
+**描述**
+驗證所有互動元件（按鈕、連結、輸入框、選取控制項）的 `:hover`、`:active`（pressed）、`[disabled]`、`:focus-visible` 視覺狀態符合 `docs/design/components.html` 設計規格；skeleton 與 spinner loading 狀態、error / success / warning callout 狀態、表單驗證錯誤狀態在 light + dark 兩主題下均正確呈現；所有互動元素在鍵盤 Tab 導覽時顯示可見焦點環（`outline: 2px solid var(--color-primary); outline-offset: 2px`，light theme 主色 `#4a6fa5`、dark theme 主色 `#9184d9`）；無元件全域套用 `outline: none` 而未提供 `:focus-visible` 替代。
+
+**GIVEN / 前置條件**
+SPA 在 light + dark 兩主題下可存取元件展示頁或含豐富元件的功能畫面；`docs/design/components.html` 可供對照；鍵盤操作可用（Tab 鍵導覽測試）。
+
+**WHEN / 測試動作**
+在 light theme 下，對按鈕 hover / click / focus / disabled 等狀態逐一觸發並觀察；顯示 skeleton、spinner、error callout、success callout、warning callout 狀態；觸發表單驗證錯誤；使用 Tab 鍵逐一導覽互動元素；切換至 dark theme，重複上述觀察。
+
+**THEN / 預期結果**
+Hover：按鈕背景色符合 `docs/design/components.html` 設計；
+Active/pressed：視覺反饋符合設計規格；
+Disabled：opacity 降低或使用 muted 色彩，游標 `not-allowed`；
+`:focus-visible`：所有互動元素顯示 2px solid `--color-primary` 焦點環（light: `#4a6fa5`、dark: `#9184d9`）；
+Skeleton：動畫色彩使用 design token；Spinner：尺寸與動畫符合規格；
+Error callout：使用 `--color-danger` 與 `--color-danger-soft`；Success：`--color-success`；Warning：`--color-warning`；
+表單驗證錯誤：輸入框邊框 `--color-danger`，錯誤訊息顯示於下方；
+Light + dark 兩主題下上述狀態均正確呈現。
+
+**TRACE**
+- SRS: `FR-COMP-001`, `FR-COMP-002`, `FR-COMP-003`, `FR-COMP-004`, `NFR-A11Y-001`
+- SDS: `SDS-COMP-005`, `SDS-COMP-006`, `SDS-XCUT-002`, `SDS-XCUT-004`
+- CAS: `CAS-FE-CON-007`, `CAS-FE-ASSURE-001`
+- CIS: `DC-STYLE-006`
+- CSS: `PK-FE-STYLE-001`, `FL-FE-STYLE-001`
+
+---
+
 ## Appendix A. Traceability Policy (Informative)
 
 ### A.1 Trace Enablement
@@ -1050,7 +1561,7 @@ upload 與 search 可正常使用。
 
 ### A.2 Trace Scope
 
-STS 覆蓋 selected `srs` baseline 與目前完整 specification graph。若任一 upstream spec item retired、split、merged 或改寫，相關 test cases 必須 review。
+STS 覆蓋 selected `srs` baseline 與目前完整 specification graph（含 o00 b00/b01 範圍與 o01 b02 amendment）。若任一 upstream spec item retired、split、merged 或改寫，相關 test cases 必須 review。o01 amendment 的 STS-TC-UNIT-010～014、STS-TC-INT-012～015、STS-TC-E2E-009～014 追溯至 SRS v1.0.0（o01）、CAS v0.3.0 §7 與 CSS v0.3.0 §4。
 
 ### A.3 Partial Trace and Exceptions
 

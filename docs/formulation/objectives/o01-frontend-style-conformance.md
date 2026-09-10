@@ -22,6 +22,7 @@ refs:
     - "docs/design/personal_settings.html"
     - "docs/design/ar/login.html"
     - "docs/design/dark/personal_settings.html"
+    - "docs/workflow/interviews/i06-o01-frontend-style-conformance.md"
 relations:
   supersedes: []
   superseded_by: null
@@ -191,8 +192,8 @@ React SPA 前端（`frontend/src/`）的視覺呈現、元件樣式、互動狀�
 |---|---|---|---|---|
 | 1 | Gap 規模：現行前端與設計的樣式差異範圍（需 `frontend/src/` gap analysis） | AI | open | task 開始前 |
 | 2 | 現有 CSS 架構：CSS Modules / global stylesheet / Tailwind / 混用？影響 token 導入策略 | AI | open | t01 token foundation |
-| 3 | 字型載入：Google Fonts CDN 或本機 bundle？需確認 CSP 與離線需求 | human | open | t01 token foundation |
-| 4 | 主題切換機制：React context / localStorage / URL param？需確認持久化策略 | human | open | t01 token foundation |
+| 3 | 字型載入：DM Sans 本機 bundle；Noto Sans 系列 Google Fonts CDN；系統字型 fallback（阿拉伯、Cyrillic） | human | resolved（i06） | — |
+| 4 | 主題切換機制：localStorage（key: `theme`，值: `"light" \| "dark" \| "system"`）；讀取失敗預設 `"system"` | human | resolved（i06） | — |
 | 5 | Visual regression testing：是否引入 Playwright 截圖比對？ | human | open | STS 規格時確認 |
 
 ---

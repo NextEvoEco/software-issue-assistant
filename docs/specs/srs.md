@@ -1,1534 +1,945 @@
 ---
-id: srs-software-issue-assistant-product-baseline
-document: Software Requirements Specification
-version: 0.2.0
-status: confirmed
+id: "srs-o01-frontend-style-conformance"
+document: "Software Requirements Specification — Frontend Style Conformance"
+version: "1.0.0"
+status: "confirmed"
 requirements_baseline: srs
 author: human user
 generate: AI Model
 owner_role: system-analyst
 refs:
-  objective: docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
-  boundary: docs/workflow/boundaries/srs-b00-software-issue-assistant-product-baseline.md
-  interview: docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md
+  objective: "docs/formulation/objectives/o01-frontend-style-conformance.md"
+  boundary: "docs/workflow/boundaries/srs-b02-frontend-style-conformance.md"
+  interview:
+    - "docs/workflow/interviews/i05-i01-frontend-style-conformance.md"
+    - "docs/workflow/interviews/i06-o01-frontend-style-conformance.md"
   impact_report: null
   source_sba: null
   source_sfr: null
   source_snfr: null
   transform: null
   upstream:
-    - docs/formulation/goals/g00-product-goals-roadmap.md
-    - docs/formulation/intents/i00-software-issue-assistant-product-baseline.md
-    - docs/workflow/interviews/i00-g00-product-goals-roadmap.md
-    - docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md
-    - docs/formulation/goals/g00-product-goals-roadmap.md  # g01 已合併進 g00
-    - docs/formulation/intents/i00-software-issue-assistant-product-baseline.md
-    - docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
-    - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
-    - docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md
-    - docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md
-    - docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md
-  primary: docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
+    - "docs/formulation/goals/g01-frontend-style-conformance.md"
+    - "docs/formulation/intents/i01-frontend-style-conformance.md"
+    - "docs/formulation/objectives/o01-frontend-style-conformance.md"
+  primary: "docs/formulation/objectives/o01-frontend-style-conformance.md"
   related:
-    - docs/design/login.html
-    - docs/design/logout_confirmation.html
-    - docs/design/account_locked.html
-    - docs/design/forbidden.html
-    - docs/design/user_management.html
-    - docs/design/audit_log.html
-    - docs/design/smtp_settings.html
-    - docs/design/personal_settings.html
-    - docs/design/file_upload.html
-    - docs/design/file_list.html
-    - docs/design/issue_trace_chat.html
-    - docs/design/chat_history.html
-    - docs/design/feedback_history.html
-    - docs/design/components.html
-    - docs/design/ui-components.md
-    - docs/design/llm_settings.html
-    - docs/design/zh-tw/llm_settings.html
+    - "docs/design/components.html"
+    - "docs/design/dark/_dark.css"
+    - "docs/design/personal_settings.html"
+    - "docs/design/ar/login.html"
 trace_ids:
-  - FR-AUTH-001
-  - FR-AUTH-002
-  - FR-AUTH-003
-  - FR-AUTH-004
-  - FR-AUTH-005
-  - FR-AUTH-006
-  - FR-AUTH-007
-  - FR-AUTH-008
-  - FR-AUTH-009
-  - FR-AUTH-010
-  - FR-AUTH-011
-  - FR-SETTINGS-001
-  - FR-SETTINGS-002
-  - FR-SETTINGS-003
-  - FR-SETTINGS-004
-  - FR-SETTINGS-005
-  - FR-SETTINGS-006
-  - FR-SETTINGS-007
-  - FR-FILES-001
-  - FR-FILES-002
-  - FR-FILES-003
-  - FR-FILES-004
-  - FR-FILES-005
-  - FR-FILES-006
-  - FR-FILES-007
-  - FR-FILES-008
-  - FR-SEARCH-001
-  - FR-SEARCH-002
-  - FR-SEARCH-003
-  - FR-SEARCH-004
-  - FR-SEARCH-005
-  - FR-SEARCH-006
-  - FR-SEARCH-007
-  - FR-SEARCH-008
-  - FR-FEEDBACK-001
-  - FR-FEEDBACK-002
-  - FR-FEEDBACK-003
-  - FR-FEEDBACK-004
-  - FR-FEEDBACK-005
-  - FR-FEEDBACK-006
-  - FR-FEEDBACK-007
-  - FR-FEEDBACK-008
-  - FR-UI-001
-  - FR-API-001
-  - FR-DATA-001
-  - NFR-PERF-001
-  - NFR-SEC-001
-  - NFR-SEC-002
-  - NFR-REL-001
-  - NFR-USE-001
-  - NFR-USE-002
-  - NFR-MAINT-001
-  - NFR-PORT-001
-  - BA-SCOPE-001
-  - BA-TRACE-001
-  - BA-FEEDBACK-001
-  - CON-STACK-001
-  - CON-DATA-001
-  - CON-UI-001
-  - FR-LLM-001
-  - FR-LLM-002
-  - FR-LLM-003
-  - FR-LLM-004
-  - FR-LLM-005
-  - FR-LLM-006
-  - FR-LLM-007
-  - FR-LLM-008
-  - FR-LLM-009
-  - NFR-LLM-001
-  - BA-LLM-001
-  - CON-LLM-001
-created: 2026-08-27
-updated: 2026-08-31
+  - "FR-TOKEN-001"
+  - "FR-TOKEN-002"
+  - "FR-TOKEN-003"
+  - "FR-LIGHT-001"
+  - "FR-LIGHT-002"
+  - "FR-DARK-001"
+  - "FR-DARK-002"
+  - "FR-TOGGLE-001"
+  - "FR-TOGGLE-002"
+  - "FR-TOGGLE-003"
+  - "FR-STORE-001"
+  - "FR-STORE-002"
+  - "FR-RTL-001"
+  - "FR-RTL-002"
+  - "FR-FONT-001"
+  - "FR-FONT-002"
+  - "FR-FONT-003"
+  - "FR-COMP-001"
+  - "FR-COMP-002"
+  - "FR-COMP-003"
+  - "FR-COMP-004"
+  - "FR-LOCALE-001"
+  - "NFR-PERF-001"
+  - "NFR-CSP-001"
+  - "NFR-A11Y-001"
+  - "NFR-MAINT-001"
+  - "NFR-MAINT-002"
+  - "CON-DESIGN-001"
+  - "CON-CSS-001"
+  - "CON-LOGIC-001"
+  - "CON-FRAME-001"
+  - "BA-CONTRACT-001"
+created: "2026-09-09"
+updated: "2026-09-09"
 ---
 
-# 軟體需求規格書（SRS）
+# Software Requirements Specification (SRS)
 
-> 產生邊界：`docs/workflow/boundaries/srs-b00-software-issue-assistant-product-baseline.md`
-> 本文件必須維持在 target Boundary 內，並保留 Objective 與 upstream refs。
-> 本 SRS 是 consolidated `srs` requirements baseline；除非執行明確的 split 或 merge transformation，否則不得與 role-split SFR/SNFR/SBA output 混用。
+> Generation Boundary: `docs/workflow/boundaries/srs-b02-frontend-style-conformance.md`
+> This document must remain within its target Boundary and preserve Objective and upstream refs.
 
 ---
 
-## 變更紀錄
+## Change History
 
-| 版本  | 日期       | 作者     | 說明                                                                                                                                                                                                                                                                                                                                                                           |
-| ----- | ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 0.1.0 | 2026-08-27 | AI Model | 依據 objective `o00-software-issue-assistant-product-baseline` 產生初版 SRS，並轉為繁體中文內容。                                                                                                                                                                                                                                                                              |
-| 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md` 與已 confirmed 的 objective `o01-llm-connection-model-configuration`，新增 LLM Provider and Model Configuration 功能區（`FR-LLM-001`–`009`、`NFR-LLM-001`、`BA-LLM-001`、`CON-LLM-001`），並延伸 `FR-UI-001` 納入 `docs/design/llm_settings.html`。既有 `srs-b00` 範圍內容與 Trace ID 保持不變。 |
-
----
-
-## 1. 簡介
-
-### 1.1 目的
-
-本 SRS 定義 Software Issue Assistant 的 consolidated product requirements。它建立一組需求基線，支援一個 self-hosted 支援診斷助理，協助 FAE、CTS 與技術支援工程師把上傳的支援文件轉換成 evidence-backed Problem Trace answers。
-
-本 SRS 用於支援後續 system design、test strategy、implementation planning 與 traceability；除 Objective 已確認的技術與產品約束外，本文件保持 solution-neutral。
-
-### 1.2 範圍
-
-Software Issue Assistant 涵蓋六個功能區：
-
-* Auth：使用者認證、JWT session 行為、protected access、role management、audit logging、SMTP-backed mail flows 與 account management。
-* Settings：個人 profile、avatar、language、theme、unsaved-change handling 與 personal privacy。
-* Files：document upload、upload queue、parsing/indexing lifecycle、file persistence、supported formats、evidence chunking、file list、file detail 與 soft deletion。
-* Search：problem-centered chat、clarification、retrieval、structured Problem Trace answers、answer states、confidence scoring、inline trace display 與 stateless backend conversation handling。
-* Feedback：answer rating、tags、comments、AI self-evaluation、feedback history、New Issue creation 與 knowledge enrichment。
-* LLM Configuration：admin-only 全域 LLM provider 與 model 設定、per-provider model list / allowlist 管理、save/test connection 分離、runtime connection state log，以及 LLM-dependent workflows 的 blocked/unblocked 行為。
-
-本 SRS 不定義詳細 API endpoints、database schemas、vector collection schemas、UI component implementation、task decomposition、source code、test code、deployment automation，或精確 LLM provider model allowlist 內容。
-
-### 1.3 定義、縮寫與術語
-
-| 術語                        | 說明                                                                                                                               |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Software Issue Assistant    | 本 SRS 所描述的產品。                                                                                                              |
-| Problem Trace               | 一種方法論，將支援問題、診斷、證據、workaround、solution 與 verification 視為 first-class knowledge。                              |
-| RAG                         | Retrieval-augmented generation。                                                                                                   |
-| Problem Trace Fragment      | 從文件抽取並映射到一個或多個 Problem Trace fields 的結構化 evidence chunk。                                                        |
-| Problem Profile             | RAG 分類，包含 `problem_description`、`observed_symptoms`、`problem_determination_method`、`special_environment`、`dependencies`。 |
-| Cause & Scope（原因與範圍） | RAG 分類，包含 `suspected_cause`、`confirmed_cause`、`affected_version`、`impact`、`missing_information`。                         |
-| Resolution                  | RAG 分類，包含 `solution`、`workaround`、`verification`、`fixed_version`、`decision`。                                             |
-| FAE                         | Field Application Engineer。                                                                                                       |
-| CTS                         | Customer Technical Support。                                                                                                       |
-| JWT                         | JSON Web Token。                                                                                                                   |
-| SMTP                        | Simple Mail Transfer Protocol。                                                                                                    |
-| OSS                         | Open-source software。                                                                                                             |
-| Admin                       | 可管理帳號、角色、audit logs、SMTP settings、LLM provider/model settings、文件上傳與搜尋的使用者角色。                             |
-| User                        | 可管理個人設定、上傳文件、搜尋、檢視答案、提交回饋與建立 New Issue 的一般 authenticated role。                                     |
-| Provider family             | 一組 LLM provider 的分類，本 SRS 初始支援 OpenAI、Claude、Ollama 三個 provider families。                                          |
-| Generation model            | 用於 clarification、answer generation 與 AI self-evaluation 的 LLM model 設定。                                                    |
-| Embedding model             | 用於 document indexing 與 retrieval 的 embedding model 設定，與 generation model 分開設定。                                        |
-| Runtime connection state    | 系統對 active LLM provider/model 實際呼叫時觀察到的連線結果，與一次性的 test connection 結果分開記錄。                             |
-
-### 1.4 參考
-
-* `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
-* `docs/workflow/boundaries/srs-b00-software-issue-assistant-product-baseline.md`
-* `docs/formulation/goals/g00-product-goals-roadmap.md`
-* `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`
-* `docs/workflow/interviews/i00-g00-product-goals-roadmap.md`
-* `docs/workflow/interviews/i01-i00-software-issue-assistant-product-baseline.md`
-* `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
-* `docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md`
-* `docs/formulation/goals/g00-product-goals-roadmap.md` (g01 已合併)
-* `docs/formulation/intents/i00-software-issue-assistant-product-baseline.md`
-* `docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md`
-* `docs/workflow/interviews/i03-i01-llm-connection-model-configuration.md`
-* `docs/workflow/interviews/i04-o01-llm-connection-model-configuration.md`
-* `docs/design/ui-components.md`
-* front matter `refs.related` 所列的 `docs/design/*.html`
-
-### 1.5 文件概覽
-
-第 2 節描述產品脈絡、使用者類型、operating environment、constraints、assumptions 與 dependencies。第 3 節定義 functional requirements。第 4 節定義 non-functional requirements。第 5 節定義 business rules。第 6 節定義產品層級的 interface requirements。
+| Version | Date | Author | Description |
+| --- | --- | --- | --- |
+| 1.0.0 | 2026-09-09 | AI Model | Initial generation from o01 + i05 + i06 |
 
 ---
 
-## 2. 整體描述
+## 1. Introduction
 
-### 2.1 產品觀點
+### 1.1 Purpose
 
-Software Issue Assistant 是一個 self-hosted web application，服務需要從分散文件中診斷技術問題的支援工程師。產品會把上傳的 tickets、logs、wiki pages、meeting notes、bug reports、changelogs 與 issue records 組織成 Problem Trace evidence，並透過 clarification、retrieval、answer generation、trace display 與 feedback 支援 problem-centered consultation。
+本 SRS 定義 React SPA 前端（`frontend/src/`）對齊 `docs/design/` HTML 設計契約所需的全部功能需求、非功能需求、限制條件與業務規則。所有需求帶有穩定 Trace ID，可追溯至 Objective o01，並供下游 SDS、STS、task 規劃直接引用。
 
-本產品不是 generic chatbot，也不是只做 document summary 的 knowledge base。它必須把 problem determination、evidence、missing information 與 verification 明確保留為 answer workflow 的一部分。
+### 1.2 Scope
 
-### 2.2 產品功能
+**涵蓋：**
 
-產品必須提供：
+| 維度 | 範圍 |
+| --- | --- |
+| 設計畫面 | 16 個（Auth 4、App 5、Admin 4、User 1、Reference 1、Index 1） |
+| 主題 | Light（`docs/design/*.html`）+ Dark（`docs/design/dark/`，Nocturne DS） |
+| 語系 | en / zh-tw / zh-cn / ja / ko / ar / es / fr / ru（9 個） |
+| RTL | ar 語系完整雙向 layout（邏輯屬性） |
+| 技術層 | CSS token 系統、主題切換、字型載入、元件狀態、響應式版面 |
 
-* Authentication 與 role-based access control。
-* Personal settings 與 preferences。
-* File upload、parsing、indexing 與 file management。
-* Problem-centered search 與 structured answer generation。
-* Evidence citation、confidence scoring 與 inline trace display。
-* Answer rating、AI self-evaluation、feedback history 與 New Issue enrichment。
-* 在 files、answers、upload completion、New Issue 與 feedback history 中一致呈現 RAG field coverage。
-* Admin-only 全域 LLM provider/model 設定，包含 save/test connection 分離、per-provider model list 管理與 runtime connection state log。
+**不涵蓋：** 後端 API、業務邏輯、新功能、第三方 UI library 選型、Visual regression CI（STS 另定）。
 
-### 2.3 使用者類型與特性
+### 1.3 Definitions, Acronyms, Abbreviations
 
-| 使用者類型       | 特性                                                                                                                                          |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Admin            | 管理 user accounts、roles、audit logs、SMTP settings、document upload、search 與 operational review。                                         |
-| User             | 使用 personal settings、上傳 documents、執行 problem-centered search、檢視 answers、提交 feedback、建立 New Issue enrichment records。        |
-| Support engineer | 角色中立的目標 persona，包含 FAE、CTS、technical support engineer、solution engineer、product support engineer 與 customer success engineer。 |
+| Term | Description |
+| --- | --- |
+| CSS Custom Property | CSS 變數，格式 `--name: value`；透過 `var(--name)` 引用 |
+| Design Token | 以 CSS 自定義屬性實現的設計語意值（色彩、間距、圓角等） |
+| Light Theme | 以 `docs/design/components.html` inline `<style>` 定義的預設亮色方案 |
+| Dark Theme | 以 `docs/design/dark/_dark.css`（Nocturne DS）定義的深色方案 |
+| Nocturne DS | 本專案深色設計系統；token 主色 `--color-primary: #9184d9`（blurple） |
+| SPA | Single Page Application；本專案使用 React |
+| `data-theme` | `<html>` 元素上的 HTML attribute，值 `"light"` 或 `"dark"`，控制 token 套用 |
+| `prefers-color-scheme` | CSS media query，讀取 OS/瀏覽器深色偏好 |
+| localStorage | 瀏覽器本地持久化儲存；用於跨頁面保存主題偏好 |
+| FOUT | Flash of Unstyled Text；字型載入前以預設字型短暫呈現的視覺閃爍 |
+| RTL | Right-to-Left；阿拉伯語（ar）等語系的文字排列方向 |
+| Logical Properties | CSS 邏輯屬性（`*-inline-*`、`*-block-*`），自動適應 RTL/LTR 書寫方向 |
+| DM Sans | 主 UI 西文字型；self-hosted bundle |
+| Noto Sans | Google Fonts CJK 補足字型家族（TC / SC / JP / KR） |
+| FOIT | Flash of Invisible Text；字型載入期間文字不可見 |
+| FR | Functional Requirement |
+| NFR | Non-Functional Requirement |
+| CON | Constraint |
+| BA | Business Analysis / Business Rule |
 
-### 2.4 操作環境
+### 1.4 References
 
-產品預期採 OSS self-hosted deployment。已確認產品約束包含 React + TypeScript SPA frontend、Python 3.12 + FastAPI REST API backend、SQLite structured storage、ChromaDB vector storage、JWT sessions，以及 administrator-configured SMTP。LLM 與 embedding provider 已由 `CON-LLM-001`（延伸 `CON-STACK-001`）擴充為 admin 可設定的 OpenAI、Claude、Ollama 三個初始 provider families，不再限定單一 OpenAI API provider。
+| Artifact | Path |
+| --- | --- |
+| Objective | `docs/formulation/objectives/o01-frontend-style-conformance.md` |
+| Generation Boundary | `docs/workflow/boundaries/srs-b02-frontend-style-conformance.md` |
+| Interview（intent） | `docs/workflow/interviews/i05-i01-frontend-style-conformance.md` |
+| Interview（objective） | `docs/workflow/interviews/i06-o01-frontend-style-conformance.md` |
+| Goal | `docs/formulation/goals/g01-frontend-style-conformance.md` |
+| Intent | `docs/formulation/intents/i01-frontend-style-conformance.md` |
+| Light theme spec（token 基準） | `docs/design/components.html` |
+| Dark theme token spec | `docs/design/dark/_dark.css` |
+| Theme toggle screen | `docs/design/personal_settings.html` |
+| RTL screen sample | `docs/design/ar/login.html` |
+| Design file index | `docs/design/App.html` |
 
-### 2.5 設計與實作約束
+### 1.5 Document Overview
 
-本 SRS 保留以下已確認約束，但不定義 implementation internals：
+本 SRS 依以下結構組織：
 
-* Frontend baseline 是 React + TypeScript SPA。
-* Backend baseline 是 Python 3.12 + FastAPI REST API。
-* Structured application data、session-related records 與 audit logs 使用 SQLite。
-* Vector retrieval data 使用 ChromaDB。
-* LLM and embedding provider 支援 OpenAI、Claude、Ollama 三個初始 provider families，由 admin 全域設定；secret configuration 保存於 `.env`。
-* Session 使用 JWT。
-* Mail delivery 使用 user-configured SMTP。
-* UI behavior、state、responsive behavior、accessibility 與 design tokens 必須遵循 `docs/design/` 與 `docs/design/ui-components.md`。
-
-### 2.6 假設與依賴
-
-* 使用者可以提供含有部分或完整 issue evidence 的支援文件。
-* 上傳文件可能無法完整覆蓋 15 個 Problem Trace fields。
-* Clarification 可在 retrieval 前或 New Issue enrichment 期間補足缺失的 problem context。
-* Admin 可在依賴 mail 的流程完成前設定 SMTP。
-* 需要 AI extraction、answer generation、clarification、embedding 或 self-evaluation 時，admin 已設定且目前判定為有效的 LLM configuration 可用；若無有效設定，相關 LLM-dependent workflows 依 `FR-LLM-008` 整體 blocked。
-* 系統能區分 missing information 與 evidence-backed information。
-* Admin 可存取 `.env` 或部署環境，以設定 provider secret configuration。
-
----
-
-## 3. 功能需求
-
-> 每個 functional requirement 都必須可唯一識別、可追溯且可測試。
-
-### 3.1 Authentication 與 Access Control
-
-#### FR-AUTH-001
-
-**標題**
-使用者登入
-
-**描述**
-系統應允許使用者以 email address 與 password 登入。登入成功後，系統應建立 session 並導向 authenticated application area。登入失敗時，系統應顯示清楚的 failure state；在 product security policy 允許時，可區分帳號與密碼驗證失敗。
-
-**理由**
-Authenticated access 是所有 protected product functions 的入口。
-
-**驗收條件**
-* 使用 active account 的 valid credentials 時，login 成功並顯示 authenticated application。
-* 使用 invalid credentials 時，login 失敗並顯示 error state。
-* Login screen 遵循 `docs/design/login.html`。
+- §2 Overall Description — 產品背景、功能摘要、使用者類型、運行環境
+- §3 Functional Requirements — 按模組分組（TOKEN / LIGHT / DARK / TOGGLE / STORE / RTL / FONT / COMP / LOCALE）
+- §4 Non-Functional Requirements — PERF / CSP / A11Y / MAINT
+- §5 Business Analysis / Rules — 設計契約優先規則
+- §6 Interface Requirements — UI 介面基準、localStorage 介面
 
 ---
 
-#### FR-AUTH-002
+## 2. Overall Description
 
-**標題**
-使用者登出
+### 2.1 Product Perspective
 
-**描述**
-系統應允許 authenticated user 登出。Logout 應在確認後清除 active session，並將使用者重新導向 `/login`。
+React SPA（`frontend/src/`）是 Software Issue Assistant 的前端介面。前端實作先於設計契約完成，導致視覺落差。本 SRS 定義「前端向設計對齊」所需的全部技術規格，使 `docs/design/` 成為前端樣式的單一真實來源。
 
-**理由**
-使用者需要明確方式結束 authenticated access。
+設計契約架構：
 
-**驗收條件**
-* Logout 在結束 session 前顯示 confirmation dialog。
-* 確認 logout 後清除 session 並重新導向 `/login`。
-* 取消 logout 時保留目前 session。
-* Confirmation flow 遵循 `docs/design/logout_confirmation.html`。
+```
+docs/design/
+  *.html                  ← light theme，16 個畫面（各含 inline <style>）
+  dark/_dark.css          ← Nocturne DS token（覆蓋所有畫面）
+  dark/*.html             ← dark theme 畫面（引用 _dark.css）
+  {locale}/*.html         ← 8 個非英文語系（文字已本地化，CSS 與英文版相同）
+  dark/{locale}/*.html    ← dark + locale 組合
+```
 
----
+### 2.2 Product Functions
 
-#### FR-AUTH-003
+本 SRS 涵蓋以下功能群：
 
-**標題**
-JWT-based session management
+1. **Token 系統** — 以 CSS 自定義屬性實現 light/dark 雙主題
+2. **Light Theme** — 16 個畫面對齊設計規格（桌面 + 4 個響應式斷點）
+3. **Dark Theme** — 16 個畫面 Nocturne DS token 套用
+4. **主題切換** — Personal Settings segmented control，即時反映
+5. **主題持久化** — localStorage 跨頁面保存
+6. **RTL Layout** — ar 語系完整雙向版面
+7. **字型載入** — DM Sans bundle + Noto Sans CDN + 系統 fallback
+8. **元件狀態** — hover / active / disabled / loading / callout / form validation
+9. **多語字型** — 9 個語系正確字型呈現
 
-**描述**
-系統應使用 JWT 管理 session。Session 應有明確 expiration time；session 過期後，使用者應回到 login flow。
+### 2.3 User Classes and Characteristics
 
-**理由**
-JWT 支援已確認的 OSS self-hosted 與 local-first deployment direction，且不需要獨立 session service。
+| Class | Characteristics | Relevant scope |
+| --- | --- | --- |
+| End User | 使用 Issue Trace Chat、File List 等 App 畫面 | §3 所有 FR |
+| Admin | 使用 User Management、Audit Log、Settings 等管理畫面 | §3 所有 FR |
+| Developer（downstream） | 消費本 SRS 進行 SDS / task 規劃 | 全文 |
 
-**驗收條件**
-* Authenticated requests 可與 valid JWT session 關聯。
-* Expired sessions 會被拒絕。
-* Frontend 可由 token state 判斷 session status。
+### 2.4 Operating Environment
 
----
+| Dimension | Specification |
+| --- | --- |
+| Browser | 現代瀏覽器（支援 CSS Custom Properties、ES6+、CSS Logical Properties） |
+| Viewport | 520px 以下（mobile）至 1920px+（large desktop）；設計基準寬度 1280px |
+| Primary desktop viewport | 1280px（設計稿基準） |
+| Responsive breakpoints | 1040px / 820px / 720px / 520px |
+| Locales | en / zh-tw / zh-cn / ja / ko / ar / es / fr / ru |
+| Network | HTTP/HTTPS（Google Fonts CDN 需可達） |
+| Theme | Light（預設）/ Dark / System（跟隨 OS） |
 
-#### FR-AUTH-004
+### 2.5 Design and Implementation Constraints
 
-**標題**
-Protected routes 與 authorization
-
-**描述**
-系統應阻止 unauthenticated users 存取 protected pages，並對 protected backend APIs 強制執行 authorization。Unauthorized access 應回傳 403 response，並顯示包含 required role、current role、return action 與 contact administrator action 的 forbidden state。
-
-**理由**
-Security 必須由 backend APIs 強制執行，並在 UI 中清楚呈現。
-
-**驗收條件**
-* Unauthenticated users 存取 protected pages 時會重新導向 `/login`。
-* Protected backend APIs 會強制 permission checks。
-* Permission failures 回傳 403。
-* Forbidden screen 遵循 `docs/design/forbidden.html`。
-
----
-
-#### FR-AUTH-005
-
-**標題**
-Password security
-
-**描述**
-系統應使用 bcrypt 或等效 password hashing algorithm 儲存 password，並在 login 時驗證 password 且不回傳 plaintext passwords。當 mail settings 可支援 reset delivery 時，系統應支援 password reset。
-
-**理由**
-Password handling 必須保護 credential secrecy。
-
-**驗收條件**
-* Stored passwords 必須 hashed。
-* Login 驗證 password 時不得暴露 plaintext。
-* SMTP 已設定時可啟動 password reset。
+以下約束條件在整個 SRS 的需求中均有效，帶有穩定 Trace ID 供下游規格直接引用。
 
 ---
 
-#### FR-AUTH-006
+#### CON-DESIGN-001
 
-**標題**
-Single-role permission model
+**TITLE**
+docs/design/ Files Are Read-Only Design Contract
 
-**描述**
-系統應只支援兩種 user roles：`admin` 與 `user`。每個 user account 同一時間只能持有一種 role。Admin users 可管理 accounts、roles、audit logs、uploads 與 search。User role accounts 可管理自己的 profile、upload documents、search 與 submit feedback。
+**DESCRIPTION**
+`docs/design/` 目錄下的所有 HTML 與 CSS 設計規格檔案須視為唯讀。本 SRS 所有功能需求的驗收基準均以「符合對應設計規格」為準；不允許修改設計檔案以配合前端實作。設計與實作出現衝突時，前端實作須調整。
 
-**理由**
-已確認的產品模型使用簡單 single-role authorization，以符合 OSS self-hosting。
-
-**驗收條件**
-* 使用者不得同時持有 `admin` 與 `user` roles。
-* Admin-only navigation 只對 admin users 顯示。
-* Backend permission checks 強制執行 role restrictions。
-* User management role controls 使用 single-role selection model。
+**ACCEPTANCE_CRITERIA**
+- 實作過程中 `docs/design/` 目錄下的任何檔案未被修改
+- 視覺驗收以 `docs/design/` HTML 設計頁面的呈現為基準，而非現有前端實作
 
 ---
 
-#### FR-AUTH-007
+#### CON-CSS-001
 
-**標題**
-Audit 與 security logs
+**TITLE**
+All Color References via CSS Custom Properties
 
-**描述**
-系統應記錄 login attempts、account status changes、role changes 與重要 admin operations。Audit records 應包含 timestamp、user、operation type、result 與 IP address。Audit logs 應僅供 admin users read-only 存取，user role accounts 不得存取。
+**DESCRIPTION**
+前端 `frontend/src/` 目錄下所有 CSS 中的色彩值，必須透過 `var(--color-*)` CSS 自定義屬性引用；不得在元件 CSS 中直接寫入 hex 色值（`#rrggbb`、`#rgb`）或不透過 token 的 RGB / HSL 色值函數。例外情形：`transparent`、`currentColor`、`inherit`（非具體色值）。
 
-**理由**
-Admins 需要 security-sensitive activity 的 traceability。
-
-**驗收條件**
-* Successful 與 failed login attempts 都會被記錄。
-* Account 與 role changes 會被記錄。
-* Audit logs 只對 admin users 可見。
-* Audit log presentation 遵循 `docs/design/audit_log.html`。
+**ACCEPTANCE_CRITERIA**
+- `grep -rE '#[0-9a-fA-F]{3,8}\b' frontend/src/` 對 CSS 部分無命中（排除 hex in comments 和 `background: transparent`）
+- 所有色彩均來自 `:root` 或 `:root[data-theme="dark"]` 的 token 宣告，透過 `var(--color-*)` 取用
 
 ---
 
-#### FR-AUTH-008
+#### CON-LOGIC-001
 
-**標題**
-SMTP mail configuration
+**TITLE**
+Horizontal Spacing Uses CSS Logical Properties Only
 
-**描述**
-系統應透過 administrator-configured SMTP settings 提供 mail delivery，設定包含 host、port、username、password 與 encryption mode。Admin users 應能測試 SMTP connectivity。Mail failures 應被記錄，且不得阻斷 unrelated user operations。
+**DESCRIPTION**
+所有水平方向的 CSS 間距、邊框、定位屬性必須使用 CSS 邏輯屬性（`padding-inline-start`、`padding-inline-end`、`margin-inline-*`、`border-inline-*`、`inset-inline-*`），不得使用方向性屬性（`padding-left`、`padding-right`、`margin-left`、`margin-right`、`border-left`、`border-right`、定位用的 `left:`、`right:`）。此約束確保 RTL layout（FR-RTL-001、FR-RTL-002）由 `dir="rtl"` 自動鏡像，無需額外覆寫。
 
-**理由**
-產品包含 mail features，同時保留 OSS self-hosted deployment，避免依賴特定 external mail SaaS。
-
-**驗收條件**
-* Admin users 可設定 SMTP settings。
-* Admin users 可測試 SMTP connectivity。
-* Password reset 與 account notification flows 使用 configured SMTP。
-* Mail errors 會被記錄。
-* SMTP settings UI 遵循 `docs/design/smtp_settings.html`。
+**ACCEPTANCE_CRITERIA**
+- `grep -rE '\b(padding|margin|border)-(left|right)\s*:' frontend/src/` 無命中
+- 水平定位用的 `left:` / `right:` 在 RTL 相關佈局規則中不出現
+- RTL 鏡像行為由 `dir="rtl"` + 邏輯屬性自動產生，不需為 ar 語系單獨撰寫 RTL 覆寫規則
 
 ---
 
-#### FR-AUTH-009
+#### CON-FRAME-001
 
-**標題**
-Account list 與 search
+**TITLE**
+Implementation Target Is React SPA in frontend/src/
 
-**描述**
-系統應允許 admin users 檢視與搜尋 user accounts。Account list 應顯示 total users、active users、inactive users、email、role、account status、last login time 與 available operations。
+**DESCRIPTION**
+本 SRS 所有需求的實作目標為位於 `frontend/src/` 的 React SPA；後端（`backend/`）不在本 SRS 修改範圍內。CSS 的具體組織方式（CSS Modules、global stylesheet、混用等）不在本約束範圍內，由 SDS 確定。
 
-**理由**
-Admin users 需要 account visibility 與 management entry points。
+**ACCEPTANCE_CRITERIA**
+- 本 SRS 引發的所有樣式變更均在 `frontend/src/` 目錄範圍內
+- `backend/` 程式碼不因本 SRS 實作而修改
 
-**驗收條件**
-* Admin users 可列出 user accounts。
-* Admin users 可依 email、role 與 status 搜尋或篩選。
-* User account list 遵循 `docs/design/user_management.html`。
+### 2.6 Assumptions and Dependencies
 
----
-
-#### FR-AUTH-010
-
-**標題**
-Account creation 與 management
-
-**描述**
-系統應允許 admin users 建立 accounts、指派單一 role、管理 account activation state、手動 unlock locked accounts、reset passwords，並在適用時觸發 account-related notification emails。會改變 account 的 operations 應要求 confirmation，並記錄於 audit logs。
-
-**理由**
-Self-hosted instances 需要 local user administration。
-
-**驗收條件**
-* Admin users 可用 email、password 與 role 建立 accounts。
-* Admin users 可變更使用者的 single role。
-* Admin users 可 activate、deactivate、unlock 與 reset passwords。
-* Account changes 需要 confirmation。
-* Account changes 會被 audit logged。
+| Item | Assumption / Dependency |
+| --- | --- |
+| 設計檔完整性 | `docs/design/` 的 16 個畫面 × light + dark × 9 語系均已存在且穩定 |
+| DM Sans 字型檔 | 可取得並能納入前端 build 作為 self-hosted bundle |
+| Google Fonts 可達性 | 部署環境可連線 `fonts.googleapis.com` 和 `fonts.gstatic.com` |
+| localStorage 可用性 | 現代瀏覽器預設允許；私密瀏覽或限制環境按 FR-STORE-002 降級 |
+| React SPA | `frontend/src/` 採用 React，CSS 組織方式（Modules / global / 混用）待 gap analysis 確認（o01 Open Q2） |
 
 ---
 
-#### FR-AUTH-011
+## 3. Functional Requirements
 
-**標題**
-Account status management
+> Each functional requirement is uniquely identifiable, traceable, and testable.
 
-**描述**
-系統應支援 account statuses：`active`、`inactive`、`locked`。Inactive users 不得登入。Locked accounts 應由 failed-login protection 產生，並可由 admin unlock 或由 configured automatic unlock behavior 解鎖。
+### 3.1 Design Token System
 
-**理由**
-Account lifecycle states 是 access control 與 login safety 的必要條件。
+#### FR-TOKEN-001
 
-**驗收條件**
-* Active users 在 credentials valid 時可登入。
-* Inactive users 不得登入。
-* Locked users 會看到 account locked state，內容包含 account、locked time、failure count、expected unlock time、return-to-login action 與 contact administrator action。
-* Account locked UI 遵循 `docs/design/account_locked.html`。
+**TITLE**
+Light Theme CSS Custom Properties
 
----
+**DESCRIPTION**
+前端必須在 `:root` 選擇器定義 light theme token 集合，以 CSS 自定義屬性形式宣告，包含所有色彩 token（`--color-bg`、`--color-nav`、`--color-surface`、`--color-card`、`--color-border`、`--color-border-strong`、`--color-text`、`--color-heading`、`--color-muted`、`--color-muted-2`、`--color-primary`、`--color-primary-strong`、`--color-primary-soft`、`--color-success`、`--color-success-soft`、`--color-danger`、`--color-danger-soft`、`--color-warning`、`--color-warning-soft`）、間距 token（`--space-1` 至 `--space-8`）、圓角 token（`--radius-sm`、`--radius-md`、`--radius-lg`）及字型 token（`--font-sans`）。Token 值須與 `docs/design/components.html` inline `<style>` 中 `:root` 定義一致。
 
-### 3.2 Personal Settings
+**RATIONALE**
+CSS 自定義屬性提供單一來源 token 系統，使主題切換只需覆寫 `:root` 宣告，元件本身無需修改。
 
-#### FR-SETTINGS-001
-
-**標題**
-Personal settings page
-
-**描述**
-系統應提供 authenticated personal settings page，顯示目前使用者的 profile 與 preferences。
-
-**理由**
-使用者需要管理自己的 local account presentation 與 preferences。
-
-**驗收條件**
-* Authenticated users 可開啟 personal settings。
-* 頁面只顯示目前使用者的 settings。
-* 頁面遵循 `docs/design/personal_settings.html`。
+**ACCEPTANCE_CRITERIA**
+- `:root` 定義所有列出的 token
+- 色彩 token 值與 `docs/design/components.html` `:root` 一致（例：`--color-bg: #f4f1ec`、`--color-primary: #4a6fa5`）
+- 間距 token：`--space-1: 4px` 至 `--space-8: 32px`（0.7× density）
+- 圓角 token：`--radius-sm: 6px`、`--radius-md: 8px`、`--radius-lg: 12px`
+- `--font-sans` 以 DM Sans 為首，依序含 Noto Sans TC/SC/JP/KR 及 system-ui fallback
 
 ---
 
-#### FR-SETTINGS-002
+#### FR-TOKEN-002
 
-**標題**
-Display name management
+**TITLE**
+Dark Theme CSS Custom Properties Override
 
-**描述**
-系統應允許使用者編輯並儲存自己的 display name。
+**DESCRIPTION**
+前端必須在 `:root[data-theme="dark"]` 選擇器定義 dark theme token 覆寫集合，token 名稱與 FR-TOKEN-001 中的 `:root` 完全對應，值改為 Nocturne DS 深色值。覆寫集合須涵蓋所有 light theme 中定義的色彩 token，確保套用 dark theme 後無 token 遺漏。Token 值須與 `docs/design/dark/_dark.css` 中 `:root` 定義一致。
 
-**理由**
-Display name 支援 audit、feedback 與 account surfaces 中的使用者識別。
+**RATIONALE**
+僅需覆寫 `:root` 下的 token 值即可切換主題，所有元件的 `var(--color-*)` 引用自動生效，無需修改元件 CSS。
 
-**驗收條件**
-* 使用者可更新自己的 display name。
-* 顯示 save success 與 failure states。
-* 在 navigation 或 cancellation 前呈現 unsaved changes。
-
----
-
-#### FR-SETTINGS-003
-
-**標題**
-Avatar upload
-
-**描述**
-系統應允許使用者依 design specification 定義的 supported image formats 與 size limits 上傳自己的 avatar。
-
-**理由**
-Avatar support 是已確認 personal settings experience 的一部分。
-
-**驗收條件**
-* 使用者可選擇或拖放 avatar file。
-* Unsupported file types 或 oversized files 會顯示 error。
-* 顯示 upload progress 與 result states。
+**ACCEPTANCE_CRITERIA**
+- `:root[data-theme="dark"]` 定義所有色彩 token 的 dark 覆寫值
+- 值與 `docs/design/dark/_dark.css` `:root` 一致（例：`--color-bg: #161826`、`--color-primary: #9184d9`）
+- 非色彩 token（間距、圓角、字型）不需覆寫（主題無關）
+- 切換 `data-theme="dark"` 後，所有使用 `var(--color-*)` 的元素即時反映 dark token
 
 ---
 
-#### FR-SETTINGS-004
+#### FR-TOKEN-003
 
-**標題**
-Interface language selection
+**TITLE**
+System Theme Dark Token Application via prefers-color-scheme
 
-**描述**
-系統應允許使用者從 English、Traditional Chinese、Simplified Chinese、Japanese、Korean、French、Spanish、Russian 與 Arabic 中選擇 interface language。Arabic 必須支援 right-to-left presentation。
+**DESCRIPTION**
+當 `<html>` 上不存在 `data-theme` attribute，且 OS/瀏覽器的 `prefers-color-scheme` 為 `dark` 時，前端必須自動套用 dark theme token。實作方式須使 dark token 覆寫在 `@media (prefers-color-scheme: dark)` 下生效，並且僅在無明確 `data-theme` 設定時作用，不干擾使用者已明確選擇的 light 或 dark 主題。
 
-**理由**
-Design baseline 要求支援這些 locales 的 multilingual operation。
+**RATIONALE**
+「System」選項遵循 OS 主題偏好，無需使用者手動設定；同時允許覆蓋使用者明確選擇的主題。
 
-**驗收條件**
-* 使用者可選擇任一 supported language。
-* Language preference 跨 sessions 保留。
-* Arabic 使用符合 UI contract 的 RTL behavior。
-
----
-
-#### FR-SETTINGS-005
-
-**標題**
-Appearance theme selection
-
-**描述**
-系統應允許使用者選擇 `light`、`dark` 或 `system` appearance mode。System mode 應跟隨 operating system color preference。
-
-**理由**
-Theme preference 是已確認 personal settings baseline 的一部分。
-
-**驗收條件**
-* 使用者可選擇 light、dark 或 system theme。
-* Theme changes 會套用到 application。
-* Theme preference 跨 sessions 保留。
+**ACCEPTANCE_CRITERIA**
+- 在 `@media (prefers-color-scheme: dark)` + 無 `data-theme` attribute 的條件下，dark token 生效
+- `data-theme="light"` 存在時，`prefers-color-scheme: dark` 不影響 token（light 優先）
+- `data-theme="dark"` 存在時，無論 `prefers-color-scheme` 值為何，dark token 皆生效
 
 ---
 
-#### FR-SETTINGS-006
+### 3.2 Light Theme Visual Conformance
 
-**標題**
-Settings change states
+#### FR-LIGHT-001
 
-**描述**
-系統應呈現 unsaved changes、saving、success、failure、cancellation，以及帶有 unsaved changes 的 navigation 狀態。
+**TITLE**
+16 Screens Light Theme Visual Match at Desktop Viewport
 
-**理由**
-Settings 必須避免使用者遺失 pending edits。
+**DESCRIPTION**
+以下 16 個畫面的前端視覺呈現，在 1280px 桌面 viewport 下，須與對應的 `docs/design/*.html` 設計規格一致，涵蓋：色彩（背景、文字、邊框、強調色）、字型（家族、大小、粗細、行高）、間距（padding / margin / gap）、元件外觀（按鈕、表格、卡片、標籤等）。
 
-**驗收條件**
-* Dirty settings 顯示 unsaved-change state。
-* 離開 dirty page 時顯示 save、discard 與 stay options。
-* Save success 與 failure 以 accessible feedback 呈現。
+| 畫面 | 設計規格路徑 |
+| --- | --- |
+| Design Index | `docs/design/App.html`（設計規格導覽頁，不對應 SPA 產品路由） |
+| Login | `docs/design/login.html` |
+| Logout Confirmation | `docs/design/logout_confirmation.html` |
+| Account Locked | `docs/design/account_locked.html` |
+| Forbidden | `docs/design/forbidden.html` |
+| Issue Trace Chat | `docs/design/issue_trace_chat.html` |
+| File List | `docs/design/file_list.html` |
+| File Upload | `docs/design/file_upload.html` |
+| Chat History | `docs/design/chat_history.html` |
+| Feedback History | `docs/design/feedback_history.html` |
+| User Management | `docs/design/user_management.html` |
+| Audit Log | `docs/design/audit_log.html` |
+| SMTP Settings | `docs/design/smtp_settings.html` |
+| LLM Settings | `docs/design/llm_settings.html` |
+| Personal Settings | `docs/design/personal_settings.html` |
+| UI Components | `docs/design/components.html` |
 
----
+**RATIONALE**
+設計契約是前端樣式的單一真實來源；完整視覺符合確保產品畫面一致性，並使設計規格可被後續驗收。
 
-#### FR-SETTINGS-007
-
-**標題**
-Personal data privacy
-
-**描述**
-系統應限制 personal settings access，讓使用者只能檢視與修改自己的 personal profile 與 preferences。
-
-**理由**
-User privacy 必須獨立於 frontend navigation 受到保護。
-
-**驗收條件**
-* 使用者不得檢視或編輯其他使用者的 personal settings。
-* Backend APIs 對 personal settings 強制執行 current-user ownership。
-
----
-
-### 3.3 File Upload 與 Management
-
-#### FR-FILES-001
-
-**標題**
-File selection 與 upload
-
-**描述**
-系統應允許 authenticated users 透過 file picker 或 drag and drop 上傳一個或多個 documents。每次 upload 應要求從 `Ticket`、`Log`、`Wiki`、`Meeting Notes`、`Bug Report`、`Changelog`、`Issue`、`Other` 選擇 document type。
-
-**理由**
-Uploaded documents 是 Problem Trace retrieval 的 source evidence。
-
-**驗收條件**
-* 使用者可 upload single 與 multiple files。
-* 使用者可選擇 required document type。
-* Upload entry 遵循 `docs/design/file_upload.html`。
+**ACCEPTANCE_CRITERIA**
+- 各畫面在 1280px viewport 的色彩、字型、間距、元件外觀與對應設計 HTML 目視一致
+- 無明顯顏色偏差（非設計指定的 hex 值）
+- `font-size: 14px` 作為基準 body 字型大小（與設計頁面 `html { font-size: 14px }` 一致）
 
 ---
 
-#### FR-FILES-002
+#### FR-LIGHT-002
 
-**標題**
-Upload queue 與 progress
+**TITLE**
+Responsive Breakpoints Match Design @media Rules
 
-**描述**
-系統應顯示 upload queue entries，涵蓋 pending、uploading、parsing、indexing、ready 與 error states。每個 queue item 應顯示 file name、size、progress percentage、current stage 與 error message。
+**DESCRIPTION**
+前端在 1040px、820px、720px、520px 四個響應式斷點的 layout 行為，須與各設計頁面中對應的 `@media` 規則定義一致。body 不得出現水平捲軸；寬度超出容器的內容（表格、程式碼區塊等）必須在自身容器內水平捲動。
 
-**理由**
-使用者需要從檔案選擇到 search readiness 的可觀察進度。
+**RATIONALE**
+使用者在不同裝置寬度下均可正常使用介面，符合設計意圖的響應式行為。
 
-**驗收條件**
-* Queue entries 顯示 current stage 與 progress。
-* Uploading、parsing、indexing entries 在適用時提供 cancellation。
-* Ready entries 提供 remove 與 field visibility actions。
-* Ready entries 顯示 parsed-field count，例如 `7 / 15 fields parsed`。
-
----
-
-#### FR-FILES-003
-
-**標題**
-Upload processing pipeline
-
-**描述**
-系統應以 `Upload`、`Parsing`、`Indexing`、`Ready` 四個階段處理 uploaded files。Ready files 應依 `Problem Profile`、`Cause & Scope`、`Resolution` 顯示 RAG field coverage。
-
-**理由**
-四階段 pipeline 讓 document readiness 與 RAG coverage 更清楚。
-
-**驗收條件**
-* 每個 uploaded file 可被呈現為四個 processing stages 之一。
-* Ready state 表示 search readiness。
-* Field coverage 使用 15-field category order 與一致的 covered/missing semantics。
+**ACCEPTANCE_CRITERIA**
+- 在 1040px / 820px / 720px / 520px viewport 寬度下，layout 結構符合設計 `@media` 規則
+- 各斷點下無水平 body 捲軸
+- 表格等寬內容在容器 `overflow-x: auto` 內捲動，不撐開頁面
 
 ---
 
-#### FR-FILES-004
+### 3.3 Dark Theme Visual Conformance
 
-**標題**
-File persistence
+#### FR-DARK-001
 
-**描述**
-系統應將 uploaded file content 保存於 local file storage，並將 file metadata 保存於 SQLite。系統應保留 files 與 generated Problem Trace fragments 之間的關聯。
+**TITLE**
+16 Screens Dark Theme Visual Match
 
-**理由**
-Evidence traceability 依賴穩定的 file 與 fragment relationships。
+**DESCRIPTION**
+與 FR-LIGHT-001 對應的 16 個畫面，在 dark theme 下（`data-theme="dark"` 套用後），前端視覺呈現須與 `docs/design/dark/` 下的對應設計頁面一致，色彩使用 `docs/design/dark/_dark.css`（Nocturne DS）token 值。
 
-**驗收條件**
-* Uploaded file metadata 被持久化。
-* Stored file content 可與其 metadata 關聯。
-* Problem Trace fragments 保留 source file references。
+**RATIONALE**
+Dark theme 是與 light theme 並列的完整設計規格；視覺符合確保深色模式體驗的品質與一致性。
 
----
-
-#### FR-FILES-005
-
-**標題**
-Supported file formats
-
-**描述**
-系統應支援 Markdown、TXT、PDF 與 DOCX uploads，且 single-file size limit 為 20 MB。Unsupported formats、scanned PDFs 與 image-only documents 應顯示清楚的 unsupported-file messages。
-
-**理由**
-Supported document baseline 必須明確，以支援 upload validation 與 user expectations。
-
-**驗收條件**
-* Markdown、TXT、PDF 與 DOCX files 在 size limit 內時可接受。
-* 超過 20 MB 的 files 會被拒絕並顯示清楚訊息。
-* Unsupported 與 image-only documents 會被拒絕或標記為 unsupported，並顯示清楚訊息。
+**ACCEPTANCE_CRITERIA**
+- 16 個畫面在 `data-theme="dark"` 下，色彩與 Nocturne DS token 值一致（例：背景 `#161826`、主色 `#9184d9`）
+- 文字、邊框、surface、card 均使用對應 dark token
+- 與 light theme 相同的間距、字型、元件結構保持不變（僅色彩 token 替換）
 
 ---
 
-#### FR-FILES-006
+#### FR-DARK-002
 
-**標題**
-Document decomposition
+**TITLE**
+data-theme Attribute Controls Dark Token Activation
 
-**描述**
-系統應將 uploaded documents 分解為 retrievable evidence chunks，並將每個 chunk 映射到適用的 Problem Trace fields。每個 chunk 應保留穩定的 source file 與 location references。
+**DESCRIPTION**
+在 `<html>` 元素上設定 `data-theme="dark"` attribute，必須觸發 dark theme token 生效（FR-TOKEN-002）；移除 `data-theme="dark"` 或設為 `data-theme="light"` 則恢復 light theme token。
 
-**理由**
-Problem-centered retrieval 需要 structured evidence，而不是只有 whole-document similarity。
+**RATIONALE**
+以 HTML attribute 而非 CSS class 或 JavaScript 注入控制主題，使 CSS 選擇器（`:root[data-theme="dark"]`）可直接讀取，降低 JS/CSS 耦合。
 
-**驗收條件**
-* Documents 會被分解為 evidence chunks。
-* Evidence chunks 可與一個或多個 Problem Trace fields 關聯。
-* Chunk identifiers 穩定且可追溯到 source files。
-
----
-
-#### FR-FILES-007
-
-**標題**
-File list
-
-**描述**
-系統應提供 file list，讓 authenticated users 瀏覽 uploaded files，依 processing status、field coverage count 與 document type 搜尋或篩選，並選取 file 在 right-side detail panel 檢視詳細資訊。
-
-**理由**
-使用者需要檢查 corpus 與 uploaded evidence 的 readiness state。
-
-**驗收條件**
-* File list 顯示 document type、file name、size 與 parsed-field count。
-* List 支援 search 與 filtering。
-* 選取 file 時更新 detail panel。
-* File list 遵循 `docs/design/file_list.html`。
+**ACCEPTANCE_CRITERIA**
+- `<html data-theme="dark">` 使整個頁面呈現 dark token
+- `<html>` 無 `data-theme` attribute 或 `data-theme="light"` 時呈現 light token
+- `data-theme` 切換為即時生效，不需頁面重整
 
 ---
 
-#### FR-FILES-008
+### 3.4 Theme Toggle Mechanism
 
-**標題**
-File operations 與 soft deletion
+#### FR-TOGGLE-001
 
-**描述**
-系統應允許 authenticated users 檢視 file details，並使用 soft deletion 刪除 files。Deleted files 應有 30 天 recovery window。Deleted file content 與 indexed content 應於 90 天後 purge。Delete operations 應要求 confirmation 並保留 audit traceability。
+**TITLE**
+Personal Settings Theme Segmented Control
 
-**理由**
-File management 必須平衡 user control、recovery、auditability 與 data retention。
+**DESCRIPTION**
+Personal Settings 畫面須提供主題切換的 segmented control，含三個選項：Light、Dark、System。切換後即時套用對應主題，並觸發 FR-STORE-001 的持久化邏輯。設計規格見 `docs/design/personal_settings.html` 及 `docs/design/dark/personal_settings.html`。
 
-**驗收條件**
-* File detail 顯示 metadata、field coverage、processing timeline 與 delete action。
-* Delete 需要 confirmation。
-* Deleted files 可在 30 天內恢復。
-* Deleted file content 與 index content 於 90 天後移除。
-* File detail 保持在 file list right-side panel，不建立獨立頁面。
+**RATIONALE**
+Segmented control 是設計規格指定的主題切換入口；三個選項（Light / Dark / System）覆蓋所有使用情境。
 
----
-
-### 3.4 Search 與 Problem Trace Answers
-
-#### FR-SEARCH-001
-
-**標題**
-Problem input 與 conversation
-
-**描述**
-系統應提供 Problem Trace Search page，讓 authenticated users 輸入支援問題並參與 multi-turn consultation flow。
-
-**理由**
-核心工作流程是 problem-centered support consultation。
-
-**驗收條件**
-* 使用者可提交 support questions。
-* Frontend 保留 visible conversation history。
-* Search UI 遵循 `docs/design/issue_trace_chat.html`。
+**ACCEPTANCE_CRITERIA**
+- Personal Settings 畫面呈現 Light / Dark / System 三選項的 segmented control
+- 外觀與 `docs/design/personal_settings.html` 設計一致
+- 選取後對應主題立即套用於整個 SPA
 
 ---
 
-#### FR-SEARCH-002
+#### FR-TOGGLE-002
 
-**標題**
-Clarification questions
+**TITLE**
+Immediate Theme Reflection Across All 16 Screens Without FOIT
 
-**描述**
-當 user input 缺少足以可靠 retrieval 與 answer generation 的 context 時，系統應提出 clarification questions。Clarification 不設定固定輪數限制，直到 relevant Problem Trace fields 足夠清楚；除非使用者選擇 skip clarification。
+**DESCRIPTION**
+主題切換（Light ↔ Dark ↔ System）後，16 個設計畫面的所有元素須即時反映新主題 token，不出現 Flash of Invisible Text（FOIT）或短暫閃白現象。
 
-**理由**
-Problem Trace 重視 diagnostic completeness，而不是縮短 conversation。
+**RATIONALE**
+即時切換確保使用者體驗流暢；避免 FOIT 確保切換時文字始終可見。
 
-**驗收條件**
-* 系統可在 retrieval 前提出 clarification questions。
-* Clarification 可使用 free text、quick options 或其他 supported input forms。
-* User answers 會加入 query context。
-* 使用者可 skip clarification 並進入 retrieval。
-
----
-
-#### FR-SEARCH-003
-
-**標題**
-Retrieval 與 matching
-
-**描述**
-系統應依 user question 與 clarification context，從 uploaded and indexed documents 中 retrieval relevant evidence chunks。Retrieval results 應依 relevance 排序，並可使用 confidence thresholds。
-
-**理由**
-Problem-centered answer generation 依賴 relevant evidence retrieval。
-
-**驗收條件**
-* Retrieval 使用 current question 與 provided context。
-* Retrieved chunks 包含 source attribution 與 similarity information。
-* Results 可依 relevance 排序。
+**ACCEPTANCE_CRITERIA**
+- 切換主題後，頁面色彩即時更新，無延遲或閃爍
+- 無 FOIT（文字不因主題切換而短暫消失）
+- 切換後重新瀏覽各畫面，主題仍一致
 
 ---
 
-#### FR-SEARCH-004
+#### FR-TOGGLE-003
 
-**標題**
-Structured Problem Trace answer（結構化 Problem Trace 答案）
+**TITLE**
+System Option Follows prefers-color-scheme
 
-**描述**
-系統應基於 retrieved evidence 產生 structured Problem Trace answer。Answer 應包含固定 15 個 RAG fields，並依 `Problem Profile`、`Cause & Scope`、`Resolution` 分組。每個 populated field 應包含 source references；missing 或 unsupported fields 應明確標示。
+**DESCRIPTION**
+當使用者選擇「System」選項時，前端必須讀取 `prefers-color-scheme` media query，在 OS/瀏覽器為深色偏好時套用 dark theme，否則套用 light theme。OS 主題變更時，若 System 選項為作用中，前端主題應隨之更新。
 
-**理由**
-Answers 必須 evidence-backed、diagnostic，且誠實呈現 gaps。
+**RATIONALE**
+System 選項讓使用者無需手動設定，自動跟隨裝置主題偏好。
 
-**驗收條件**
-* Answer 包含所有 15 fields 並使用 required category grouping。
-* Populated fields 包含 source references。
-* Missing information 會被清楚標示。
-* Answer summary 在 evidence 支持時突出 solution、affected version、fixed version 等 actionable fields。
-
----
-
-#### FR-SEARCH-005
-
-**標題**
-Answer states
-
-**描述**
-系統應以清楚 UI feedback 呈現 `clarifying`、`answering`、`lowConfidence` 與 `no_results` answer states。
-
-**理由**
-使用者需要理解系統目前的 consultation state。
-
-**驗收條件**
-* 等待 user clarification 時顯示 clarification state。
-* Answer generation 期間顯示 answering state。
-* Confidence 低於 configured threshold 時顯示 low-confidence state。
-* 找不到 relevant evidence 時顯示 no-results state。
+**ACCEPTANCE_CRITERIA**
+- 選擇 System 時，`prefers-color-scheme: dark` → dark theme；`prefers-color-scheme: light` → light theme
+- OS 主題由淺色切換至深色（或反之），System 選項下的 SPA 主題即時更新
+- System 選項下，`data-theme` 不設定固定值（或以 JS 動態跟隨 media query）
 
 ---
 
-#### FR-SEARCH-006
+### 3.5 Theme Persistence
 
-**標題**
-Confidence 與 similarity display
+#### FR-STORE-001
 
-**描述**
-系統應以 0 到 100 的百分比顯示 answer confidence，計算基礎為 retrieved chunk average similarity 與 result-count weighting。Similarity 高於 0.8 為 high confidence，0.6 到 0.8 為 medium confidence，低於 0.6 為 low confidence 並顯示 warning。
+**TITLE**
+Theme Preference Persisted in localStorage
 
-**理由**
-Confidence transparency 可協助使用者校準對 generated answers 的信任。
+**DESCRIPTION**
+使用者在 Personal Settings 選擇主題後，偏好設定須以 key `"theme"` 寫入 `localStorage`，值域為 `"light" | "dark" | "system"`。頁面載入時，前端在首次渲染前讀取 `localStorage["theme"]`，套用對應的 `data-theme` attribute 或 System 邏輯，確保主題在頁面重整後保持不變。
 
-**驗收條件**
-* Answers 顯示 confidence percentage。
-* Referenced chunks 顯示 similarity scores。
-* Average similarity 低於 0.6 時觸發 low-confidence warning。
-* Confidence 以文字加 visual indicator 呈現，不只依賴顏色。
+**RATIONALE**
+純前端持久化，無後端依賴，符合 o01 Out of Scope 約束（不可依賴後端 API 保存主題偏好）。
 
----
-
-#### FR-SEARCH-007
-
-**標題**
-Inline trace display
-
-**描述**
-系統應在 Issue Trace Chat page 內 inline 顯示 Problem Trace source details。Trace content 應支援 expand、collapse 與 full trace show/hide behavior。Trace blocks 應顯示 field name、value、source document、confidence 與 similarity。
-
-**理由**
-使用者需要在 consultation view 內直接查看 evidence traceability。
-
-**驗收條件**
-* Trace details 會在 search page 內 inline 顯示。
-* Trace nodes 可 expand 與 collapse。
-* Full trace visibility 可 toggle。
-* Trace behavior 遵循 `docs/design/issue_trace_chat.html`。
+**ACCEPTANCE_CRITERIA**
+- 切換主題後，`localStorage.getItem("theme")` 返回 `"light"` / `"dark"` / `"system"` 之一
+- 頁面重整後，主題恢復為上次選擇的設定
+- 讀取發生在首次渲染前，避免主題閃爍
 
 ---
 
-#### FR-SEARCH-008
+#### FR-STORE-002
 
-**標題**
-Stateless backend conversation handling
+**TITLE**
+localStorage Read Failure Defaults to System
 
-**描述**
-Backend 不得持久化 user conversation history。Frontend 應維護 conversation context，並在每個 search、clarification、retrieval 與 answer request 中包含足夠 context。
+**DESCRIPTION**
+若 `localStorage` 不可用（私密瀏覽模式、瀏覽器安全限制、儲存被清除），或讀取 `localStorage["theme"]` 拋出例外或返回 `null`，前端必須默默降級至 `"system"` 主題，不拋出未捕獲的例外，不呈現錯誤訊息。
 
-**理由**
-這保留已確認的 stateless backend product constraint。
+**RATIONALE**
+Graceful degradation 確保使用者在任何瀏覽器設定下均可使用功能，不因主題持久化失敗而破壞使用體驗。
 
-**驗收條件**
-* Backend requests 可使用 supplied context 獨立處理。
-* Conversation history 由 frontend 維護。
-* Backend storage 不保存 persisted user conversation transcripts；透過 feedback 或 New Issue records 另行捕捉者除外。
-
----
-
-### 3.5 Feedback 與 Knowledge Improvement
-
-#### FR-FEEDBACK-001
-
-**標題**
-Answer rating
-
-**描述**
-系統應在 supported Problem Trace answers 上顯示 feedback panel。使用者應以 5-star input 且支援 half-star 評分。系統應將 user ratings 轉換為 10-point internal scale。Submit action 應在 required rating 被選擇前維持 disabled。
-
-**理由**
-Rating 捕捉 answer quality，同時保留已確認的 10-point analytics baseline。
-
-**驗收條件**
-* 使用者可選擇 5-star half-star rating。
-* Selected rating 會轉換為 10-point scale。
-* Submit Feedback 在 rating requirement 滿足前 disabled。
+**ACCEPTANCE_CRITERIA**
+- 在禁用 localStorage 的環境下（私密瀏覽），頁面正常載入並套用 system theme
+- 讀取 localStorage 的程式碼包含 try-catch，例外被靜默處理
+- 降級行為不顯示任何錯誤 UI
 
 ---
 
-#### FR-FEEDBACK-002
+### 3.6 RTL Layout
 
-**標題**
-Quick feedback tags
+#### FR-RTL-001
 
-**描述**
-系統應允許使用者為 answer 選擇一個或多個 predefined quick feedback tags。
+**TITLE**
+ar Locale Sets dir="rtl" on HTML Element
 
-**理由**
-Tags 讓 feedback analysis 不只依賴 numeric scores。
+**DESCRIPTION**
+當前端語系設定為 `ar`（阿拉伯語）時，必須在 `<html>` 元素上設定 `dir="rtl"` attribute。此 attribute 控制文字基本方向，並使 CSS 邏輯屬性自動反映為右至左方向。語系切換時，`dir` attribute 須同步更新。
 
-**驗收條件**
-* 使用者可選擇 multiple tags。
-* Selected tags 會與 feedback 一起保存。
+**RATIONALE**
+`dir="rtl"` 是啟用 CSS 邏輯屬性 RTL 鏡像效果的必要前提；設計規格（`docs/design/ar/`）以此為基礎。
 
----
-
-#### FR-FEEDBACK-003
-
-**標題**
-Feedback comment
-
-**描述**
-系統應允許使用者提交 optional free-text feedback comment。
-
-**理由**
-Free-text feedback 可捕捉 numeric ratings 與 tags 無法表達的 context。
-
-**驗收條件**
-* 使用者可輸入 optional comment。
-* Submit 時 comment 會隨 feedback record 保存。
+**ACCEPTANCE_CRITERIA**
+- 語系為 `ar` 時，`document.documentElement.getAttribute("dir")` 返回 `"rtl"`
+- 非 `ar` 語系時，`dir` 屬性為 `"ltr"` 或不存在
+- 語系切換即時更新 `dir` attribute，不需頁面重整
 
 ---
 
-#### FR-FEEDBACK-004
+#### FR-RTL-002
 
-**標題**
-AI self-evaluation
+**TITLE**
+ar Locale RTL Layout Matches docs/design/ar/ Across 16 Screens
 
-**描述**
-使用者提交 feedback 後，系統應觸發 AI self-evaluation，維度包含 relevance、accuracy、completeness、traceability 與 actionability。每個維度應使用 0-10 score，並與 feedback record 一起保存。
+**DESCRIPTION**
+`ar` 語系的 16 個畫面（light + dark），版面配置須符合 `docs/design/ar/` 及 `docs/design/dark/ar/` 對應設計頁面的 RTL 視覺呈現，包含：側邊欄位置鏡像、表格欄位順序、icon 方向、導覽結構等所有水平排列元素。
 
-**理由**
-Self-evaluation 支援 quality monitoring 與 improvement workflows。
+**RATIONALE**
+完整 RTL layout（i05 Q2=A）確保阿拉伯語使用者獲得符合閱讀習慣的介面。
 
-**驗收條件**
-* Feedback submission 會觸發 AI self-evaluation。
-* Self-evaluation 包含 relevance、accuracy、completeness、traceability、actionability。
-* 每個維度使用 0-10 score。
-* Self-evaluation results 會與 feedback 一起保存。
-
----
-
-#### FR-FEEDBACK-005
-
-**標題**
-Feedback records 與 chat history
-
-**描述**
-系統應持久化 feedback records，內容包含 rating、tags、comment、AI self-evaluation、timestamp、related answer 與 query context。Chat History 應顯示 10-point average answer rating、rated conversation count、low-scoring conversations、New Issues created 與 dimension trends。
-
-**理由**
-Support teams 需要 feedback history 與 completed consultations 的 quality analysis。
-
-**驗收條件**
-* Feedback records 被持久化。
-* Chat History 顯示 answer rating、rated conversation count、low scores、New Issues created 與 dimension trends。
-* Chat History 遵循 `docs/design/chat_history.html`。
+**ACCEPTANCE_CRITERIA**
+- `ar` 語系下，側邊欄、topline、workspace 等主要佈局元素的水平位置與 `docs/design/ar/` 一致
+- 表格欄位順序、icon 方向（返回箭頭等）正確鏡像
+- 所有水平排列元件的左右方向均符合 RTL 視覺
 
 ---
 
-#### FR-FEEDBACK-006
+### 3.7 Font Loading
 
-**標題**
-New Issue creation 與 knowledge improvement
+#### FR-FONT-001
 
-**描述**
-系統應允許使用者從 Problem Trace answer 建立 New Issue。New Issue 應捕捉 source query、related answer、linked evidence，以及依 `Problem Profile`、`Cause & Scope`、`Resolution` 分組的 15 個 Problem Trace fields。New Issue records 應使用 document type `Issue`，且不要求額外的 `type`、`severity`、`status` 或 `source` fields。
+**TITLE**
+DM Sans Self-Hosted as Primary UI Font Bundle
 
-**理由**
-New Issue records 會把 clarification 與 missing-field discoveries 轉換成可重用 knowledge。
+**DESCRIPTION**
+DM Sans 字型必須以 self-hosted bundle 形式納入前端 build，作為主要 UI 西文字型，無需外部 CDN 請求即可使用。Bundle 需包含至少 Regular（400）與 Medium（500）字重。
 
-**驗收條件**
-* 使用者可從 Issue Trace Chat 開啟 New Issue creation。
-* New Issue fields 限定為 15 個 Problem Trace fields，加上 source query、related answer 與 linked evidence。
-* New Issue 使用與 search answers、file coverage 相同的三個 RAG 分類。
-* Created New Issue records 可在 validation 後成為 retrievable Issue documents。
+**RATIONALE**
+Self-hosted bundle 避免外部 CDN 依賴，防止 FOUT（見 NFR-PERF-001），確保主字型在任何網路環境下均可用。（i06 Q1=C）
 
----
-
-#### FR-FEEDBACK-007
-
-**標題**
-Issue creation confirmation
-
-**描述**
-New Issue 建立後，系統應顯示包含 new issue identifier 的 confirmation message，並讓該 record 可於 Feedback History 中檢視。
-
-**理由**
-使用者需要確認 enrichment 已被捕捉。
-
-**驗收條件**
-* New Issue creation 成功時顯示 issue ID。
-* Created issues 會出現在 Feedback History。
+**ACCEPTANCE_CRITERIA**
+- 網路請求中不出現對 Google Fonts 或其他 CDN 的 DM Sans 請求
+- 頁面載入時，主要文字以 DM Sans 呈現，無明顯 font swap
+- Bundle 包含 Regular + Medium 字重（至少）
 
 ---
 
-#### FR-FEEDBACK-008
+#### FR-FONT-002
 
-**標題**
-Feedback history
+**TITLE**
+Noto Sans CJK Loaded via Google Fonts CDN
 
-**描述**
-系統應提供 Feedback History，讓使用者檢視 feedback records 與 New Issue records。Feedback History 應支援依 creator、fields、status 與 search 篩選。Details 應在適用時顯示 issue ID、document type、RAG field coverage 與 New Issue content。
+**DESCRIPTION**
+Noto Sans TC（繁體中文）、Noto Sans SC（簡體中文）、Noto Sans JP（日文）、Noto Sans KR（韓文）須透過 Google Fonts CDN 載入，作為各語系的 CJK 字元補足字型。CDN 請求需符合 NFR-CSP-001 的 CSP 設定。
 
-**理由**
-Feedback History 支援 answer quality 與 knowledge enrichment state 的 review。
+**RATIONALE**
+Noto Sans 各語系字型體積龐大（各數 MB），CDN 載入利用瀏覽器快取機制，避免過度增加 bundle 大小。（i06 Q1=C）
 
-**驗收條件**
-* 使用者可檢視 feedback 與 New Issue records。
-* Feedback History 支援 required filters。
-* Summary statistics 包含 open count 與 fields captured。
-* 選取 record 後，在 right-side detail panel 或 drawer 顯示 details。
-* Feedback History 遵循 `docs/design/feedback_history.html`。
-
----
-
-### 3.6 LLM Provider and Model Configuration
-
-#### FR-LLM-001
-
-**標題**
-Admin-only 全域 LLM 設定
-
-**描述**
-系統應提供 admin-only 的全域 LLM provider 與 model 設定能力。一般 user 不得檢視或修改 provider/model 選擇；所有 authenticated users 共用 admin 設定的 active provider/model。
-
-**理由**
-模型選擇會影響成本、品質、延遲與資料路由政策，屬於 operator-level 責任，不應由每位使用者各自決定。
-
-**驗收條件**
-* 只有 admin 角色可以檢視與修改 LLM provider/model 設定。
-* User 角色無法透過 UI 或直接 API 呼叫選擇或變更 provider/model。
-* LLM settings 畫面遵循 `docs/design/llm_settings.html`。
+**ACCEPTANCE_CRITERIA**
+- zh-tw 語系下，CJK 字元以 Noto Sans TC 渲染
+- zh-cn 語系下，CJK 字元以 Noto Sans SC 渲染
+- ja 語系下，日文字元以 Noto Sans JP 渲染
+- ko 語系下，韓文字元以 Noto Sans KR 渲染
+- 相應的 Google Fonts CDN 請求出現在網路記錄中
 
 ---
 
-#### FR-LLM-002
+#### FR-FONT-003
 
-**標題**
-Generation model 與 embedding model 分離設定
+**TITLE**
+Arabic and Cyrillic Text Use System Font Fallback
 
-**描述**
-系統應分別設定 generation model（用於 clarification、answer generation、AI self-evaluation）與 embedding model（用於 indexing 與 retrieval）。兩者不得共用單一設定欄位。
+**DESCRIPTION**
+阿拉伯文（ar 語系）與 Cyrillic 字元（如 ru 語系）不額外載入字型；`--font-sans` 的 fallback 鏈中須包含 `system-ui` 或等效的系統字型，使這些字元以使用者裝置的系統字型呈現。
 
-**理由**
-Generation 與 embedding models 具有不同 API、成本與相容性限制；產品現有功能同時依賴兩者。
+**RATIONALE**
+阿拉伯文與 Cyrillic 字型體積龐大且需求多樣，系統字型 fallback 無需額外載入即可提供可用的文字呈現。（i06 Q1=C）
 
-**驗收條件**
-* Admin 可分別設定 generation model 與 embedding model。
-* 系統不得把兩者視為同一個設定值。
-
----
-
-#### FR-LLM-003
-
-**標題**
-初始 provider families
-
-**描述**
-系統應支援 OpenAI、Claude、Ollama 三個初始 provider families 作為 LLM 與 embedding provider 選項。
-
-**理由**
-`g01` interview（Q1）已核准把 provider 範圍從單一 OpenAI 擴充為三個 provider families，延伸原先 `CON-STACK-001` 只列 OpenAI 的產品約束。
-
-**驗收條件**
-* Admin 可從 OpenAI、Claude、Ollama 三個 provider families 中選擇。
-* 系統不因新增 provider families 而移除既有 OpenAI 支援。
+**ACCEPTANCE_CRITERIA**
+- `ar` 語系下，阿拉伯文字元以系統字型呈現，無 404 字型請求
+- `ru` 語系下，Cyrillic 字元正確顯示
+- `--font-sans` 的 fallback 含 `system-ui` 或等效的系統通用字型
 
 ---
 
-#### FR-LLM-004
+### 3.8 Component States
 
-**標題**
-Secret configuration 讀取與保護
+#### FR-COMP-001
 
-**描述**
-系統應從 `.env` 讀取 provider secret configuration（例如 API key）。Admin UI 與 API 不得顯示或允許編輯 secret 原文；讀取操作應以遮蔽或省略方式呈現 secret 狀態。
+**TITLE**
+Hover, Active, Disabled States Match Component Spec
 
-**理由**
-`i01`/`i04` 已確認 secret 保存於 `.env`，且 admin UI 不應成為 secret 外洩管道。
+**DESCRIPTION**
+所有互動元件（按鈕、連結、輸入框、表格列、導覽項目等）的 `:hover`、`:active`（pressed）、`[disabled]` / `:disabled` 視覺狀態，須符合 `docs/design/components.html` 中對應的設計規格（色彩、透明度、游標等）。
 
-**驗收條件**
-* 系統可從 `.env` 讀取 provider secret。
-* Admin UI 與 API 回應都不包含 secret 明文。
-* Secret 狀態以「已設定/未設定」等遮蔽方式呈現。
+**RATIONALE**
+元件狀態是使用者互動回饋的基礎；符合設計規格確保整體 UI 一致性。
 
----
-
-#### FR-LLM-005
-
-**標題**
-Save configuration 與 test connection 分離
-
-**描述**
-系統應把「儲存設定」與「測試連線」視為兩個分離操作。即使目前無法連線到 provider，admin 仍可儲存 configuration；儲存後可隨時針對目前輸入或已儲存的設定執行 test connection。
-
-**理由**
-`i02`（Q4）與 `i03`（Q1）已確認 save 與 test 必須分離，允許 admin 在離線或 provider 暫不可用時先保存草稿設定。
-
-**驗收條件**
-* 儲存 configuration 不要求先通過 test connection。
-* Test connection 可在儲存前或儲存後，針對目前設定值執行。
-* Provider 目前無法連線時，configuration 仍可成功儲存。
+**ACCEPTANCE_CRITERIA**
+- Button hover：背景色、文字色符合 `docs/design/components.html` 定義
+- Button active/pressed：視覺反饋符合設計規格
+- Disabled 狀態：降低 opacity 或使用 muted 色彩，游標為 `not-allowed`
+- 各互動元件的狀態色彩透過 `var(--color-*)` 取得
 
 ---
 
-#### FR-LLM-006
+#### FR-COMP-002
 
-**標題**
-Test connection state 與 configure state 的區別
+**TITLE**
+Loading States (Skeleton, Spinner) Match Component Spec
 
-**描述**
-系統應把 test connection 結果視為診斷性的 test connection state，不得作為系統保存的 configure state。系統不保存「configuration 是否已驗證」這個狀態。
+**DESCRIPTION**
+Skeleton（骨架屏）與 Spinner（載入圈）的視覺呈現須符合 `docs/design/components.html` 中的設計規格，包含尺寸、色彩（使用 token）、動畫行為。
 
-**理由**
-`i03`（Q2）已確認：即使 test connection 曾經成功，實際 runtime connection 仍可能因故失敗；保存一個過期的「已驗證」狀態沒有意義，反而可能誤導 admin。
+**RATIONALE**
+Loading 狀態是使用者等待期間的關鍵體驗；規格一致確保視覺品質。
 
-**驗收條件**
-* Test connection 執行後，其結果只顯示為當次診斷結果，不寫入 configuration 的持久化欄位。
-* 系統不提供「已驗證」或「configure state」這類需要長期保存判定結果的欄位。
-
----
-
-#### FR-LLM-007
-
-**標題**
-Runtime connection state log
-
-**描述**
-系統應記錄實際 runtime 呼叫 active LLM provider（例如 upload extraction、search answer generation、embedding、AI self-evaluation）時的連線結果，作為可觀察的 runtime connection state log，與 test connection 的診斷結果分開。
-
-**理由**
-`i03`（Q2）已確認：test connection 成功後，實際 runtime connection 仍可能失敗，因此系統需要獨立於 test connection 的 runtime 觀察機制。
-
-**驗收條件**
-* 每次 runtime LLM 呼叫失敗時，系統記錄可觀察的 connection state。
-* Runtime connection state log 與 test connection 結果在資料與呈現上都可區分。
+**ACCEPTANCE_CRITERIA**
+- Skeleton 動畫色彩使用 design token（`var(--color-border)` 或等效）
+- Spinner 尺寸與動畫速度符合設計規格
+- Light / dark 兩主題下 loading 狀態均正確呈現
 
 ---
 
-#### FR-LLM-008
+#### FR-COMP-003
 
-**標題**
-無有效 LLM 設定時的 blocked workflow 行為
+**TITLE**
+Callout States (Error, Success, Warning) Match Component Spec
 
-**描述**
-當系統判定沒有有效 LLM configuration 時，upload、search 與其他 LLM-dependent workflows 應整體 blocked，並向使用者顯示清楚的原因與後續動作（例如聯繫 admin）。「有效」的判定基礎見 `FR-LLM-009` 與 `BA-LLM-001`。
+**DESCRIPTION**
+Error callout、Success callout、Warning callout 的視覺呈現（背景色、文字色、邊框色、icon）須符合 `docs/design/components.html` 中的設計規格，色彩透過對應 token（`--color-danger`、`--color-success`、`--color-warning` 等）取得。
 
-**理由**
-`i02`（Q5）已確認：無有效 LLM 設定時，相關 workflows 應整體 blocked，而非只停用部分 AI-dependent actions。
+**RATIONALE**
+Callout 是系統回饋的主要視覺語言；規格一致確保使用者能正確識別訊息類型。
 
-**驗收條件**
-* 沒有有效 LLM configuration 時，upload 與 search 等 LLM-dependent workflows 顯示 blocked 狀態，而非允許使用者進入功能後才失敗。
-* Blocked 狀態顯示清楚原因與（如適用）聯繫 admin 的操作路徑。
-* 有效 LLM configuration 恢復後，blocked workflows 應可重新使用。
-
----
-
-#### FR-LLM-009
-
-**標題**
-Per-provider model list / allowlist 管理
-
-**描述**
-系統應為每個 provider family 提供 model list / allowlist 管理能力，至少支援四種來源：內建 static defaults、admin-maintained custom entries、provider API discovery（可用時），以及 Ollama local model discovery。
-
-**理由**
-`i01`（Q3、Q4）已確認：admin 需要管理「可連接哪些模型」的能力，而非只能輸入單一 model ID；`i04`（Q3）進一步確認四種來源。
-
-**驗收條件**
-* Admin 可檢視並管理每個 provider 的 model list。
-* Model list 來源至少涵蓋 static defaults、admin-maintained entries、provider discovery（可用時）與 Ollama local discovery。
-* 系統不要求精確 model 名稱寫死於本 SRS——實際預設值與更新策略留待 SDS/CAS 定義。
+**ACCEPTANCE_CRITERIA**
+- Error callout 使用 `--color-danger` 和 `--color-danger-soft`
+- Success callout 使用 `--color-success` 和 `--color-success-soft`
+- Warning callout 使用 `--color-warning` 和 `--color-warning-soft`
+- Light / dark 兩主題下均正確呈現
 
 ---
 
-## 4. 非功能需求
+#### FR-COMP-004
+
+**TITLE**
+Form Validation States Match Design Spec
+
+**DESCRIPTION**
+表單輸入框的驗證錯誤狀態（error border、error message）視覺呈現須符合設計規格，包含 error border 色彩（`--color-danger`）、錯誤訊息文字色彩及位置。
+
+**RATIONALE**
+表單驗證回饋是使用者輸入流程的關鍵；一致的錯誤呈現降低認知負荷。
+
+**ACCEPTANCE_CRITERIA**
+- 驗證錯誤時，輸入框邊框以 `--color-danger` 標示
+- 錯誤訊息顯示於輸入框下方，文字色符合設計規格
+- Light / dark 兩主題下均正確呈現
+
+---
+
+### 3.9 Multi-locale Support
+
+#### FR-LOCALE-001
+
+**TITLE**
+9 Locales Render Correct Fonts in Light and Dark Themes
+
+**DESCRIPTION**
+所有 9 個語系（en / zh-tw / zh-cn / ja / ko / ar / es / fr / ru）在 light 與 dark 兩主題下，各語系的字元須以對應的正確字型呈現，不出現缺字（tofu）或回退至不適合的字型。
+
+**RATIONALE**
+多語字型支援是產品服務多語系使用者的基本前提；缺字或錯誤字型會影響可讀性與信任感。
+
+**ACCEPTANCE_CRITERIA**
+- en：DM Sans 正確呈現
+- zh-tw：繁體字元以 Noto Sans TC 呈現
+- zh-cn：簡體字元以 Noto Sans SC 呈現
+- ja：日文字元以 Noto Sans JP 呈現
+- ko：韓文字元以 Noto Sans KR 呈現
+- ar：阿拉伯文字元以系統字型呈現，RTL 方向正確
+- es / fr / ru：拉丁 / Cyrillic 字元正確呈現，無缺字
+- 各語系在 light + dark 主題下均不出現方塊符號（tofu）
+
+---
+
+## 4. Non-Functional Requirements
 
 ### 4.1 Performance
 
 #### NFR-PERF-001
 
-**標題**
-可觀察的長時間操作
+**TITLE**
+DM Sans Self-hosted Bundle Prevents FOUT
 
-**描述**
-系統應針對可能需要可感知時間的 operations 提供 visible progress 或 state feedback，包括 upload、parsing、indexing、retrieval、answer generation、feedback submission 與 AI self-evaluation。
+**DESCRIPTION**
+主要 UI 字型 DM Sans 以 self-hosted 方式載入，須確保在正常網路條件下不出現 Flash of Unstyled Text（FOUT）。字型檔應與頁面資源同源，避免 DNS lookup + TCP 連線的額外延遲影響首次渲染。
 
-**驗收條件**
-* Long-running operations 顯示 progress、loading 或 state labels。
-* Upload pipeline progress 區分 Upload、Parsing、Indexing、Ready。
-* Answer generation 顯示 `answering` state。
-
----
-
-### 4.2 安全性
-
-#### NFR-SEC-001
-
-**標題**
-Backend-enforced authorization
-
-**描述**
-Backend 應對所有 protected APIs 強制執行 authorization，不得依賴 frontend-only visibility controls 進行 access control。
-
-**驗收條件**
-* Protected backend operations 拒絕 unauthorized requests。
-* Admin-only operations 會拒絕 non-admin users。
-* Personal settings operations 強制 current-user ownership。
+**ACCEPTANCE_CRITERIA**
+- 正常網路條件下，DM Sans 在首次可見內容渲染（FCP）前已載入
+- 無可觀察到的字型替換閃爍（FOUT）
+- 字型載入不依賴外部 CDN 請求
 
 ---
 
-#### NFR-SEC-002
+### 4.2 Security
 
-**標題**
-Sensitive data protection
+#### NFR-CSP-001
 
-**描述**
-系統應保護 sensitive authentication 與 SMTP data。Passwords 不得以 plaintext 儲存或回傳。SMTP credentials 不得透過一般 read operations 暴露。
+**TITLE**
+CSP Allows Google Fonts for Noto Sans
 
-**驗收條件**
-* User passwords 必須 hashed。
-* Password responses 不得包含 plaintext passwords。
-* SMTP credential retrieval 會 mask 或 omit secret values。
+**DESCRIPTION**
+應用程式的 Content Security Policy（CSP）必須在 `font-src` 指令中放行 `https://fonts.googleapis.com` 與 `https://fonts.gstatic.com`，以允許 Noto Sans 系列字型（FR-FONT-002）從 Google Fonts CDN 載入。
 
----
+**RATIONALE**
+Noto Sans CDN 載入需要 `fonts.googleapis.com`（stylesheet）和 `fonts.gstatic.com`（字型二進位）兩個來源。嚴格 CSP 若未放行這兩個 domain，字型請求將被封鎖。（i06 §4.1 CSP 影響）
 
-#### NFR-LLM-001
-
-**標題**
-LLM provider secret 保護
-
-**描述**
-系統應保護 LLM provider secret configuration（例如 API key）。任何讀取路徑（admin UI、API response、log）都不得回傳或記錄 secret 明文。
-
-**驗收條件**
-* Admin UI 與 API 回應都不包含 provider secret 明文。
-* 系統 log 不記錄 provider secret 明文。
-* Secret 狀態只以遮蔽或「已設定/未設定」方式呈現。
+**ACCEPTANCE_CRITERIA**
+- CSP `font-src` 包含 `https://fonts.googleapis.com` 和 `https://fonts.gstatic.com`
+- 瀏覽器 console 無 CSP font 阻擋錯誤
+- Noto Sans 字型請求成功回應 200
 
 ---
 
-### 4.3 可靠性
+### 4.3 Reliability
 
-#### NFR-REL-001
-
-**標題**
-Honest gap handling
-
-**描述**
-系統應明確呈現 missing information、unsupported document content、low confidence、mail failure、no retrieval results，以及 failed upload 或 parsing states，而不是靜默呈現 unsupported conclusions。
-
-**驗收條件**
-* Problem Trace answers 標示 unsupported 或 missing fields。
-* Low-confidence 與 no-results states 可見。
-* Unsupported files 與 processing failures 顯示清楚訊息。
-* Mail failures 會被記錄，且不阻斷 unrelated operations。
+> 本 SRS 範圍內的可靠性需求由 FR-STORE-002（localStorage 讀取失敗降級）涵蓋，無額外獨立 NFR。
 
 ---
 
-### 4.4 易用性
+### 4.4 Usability
 
-#### NFR-USE-001
+#### NFR-A11Y-001
 
-**標題**
-一致的 Problem Trace field presentation
+**TITLE**
+:focus-visible Focus Ring on All Interactive Elements
 
-**描述**
-系統應在 Upload Ready、File Detail、Search Answer、New Issue 與 Feedback History 中，以相同 category order 與相同 covered/missing semantics 呈現 15 個 Problem Trace fields。
+**DESCRIPTION**
+所有可互動元素（按鈕、連結、輸入框、選取控制項等）在獲得鍵盤焦點時，必須呈現以下焦點環樣式：`outline: 2px solid var(--color-primary); outline-offset: 2px`，套用於 `:focus-visible` 偽類。禁止使用 `outline: none` 移除瀏覽器預設焦點環而不提供替代樣式。
 
-**驗收條件**
-* 三個分類固定為 `Problem Profile`、`Cause & Scope`、`Resolution`。
-* Covered fields 與 missing fields 在視覺與文字上都可區分。
-* Field status 不得只以顏色傳達。
+**RATIONALE**
+可見焦點環是鍵盤使用者和輔助技術使用者導覽介面的基本可及性需求；以 `var(--color-primary)` 實作確保 light / dark 兩主題下均有對應色彩（i05 scope 已確認）。
 
----
-
-#### NFR-USE-002
-
-**標題**
-Accessible and responsive UI
-
-**描述**
-UI 應遵循 shared design contract，滿足 WCAG 2.1 AA accessibility、keyboard access、focus states、responsive layouts、readable text 與 non-overlapping controls。
-
-**驗收條件**
-* Interactive controls 可用 keyboard 操作。
-* 有意義的 icon-only controls 具備 accessible names。
-* Status colors 搭配 text、icon、numeric 或 ARIA state。
-* Desktop、tablet、mobile layouts 避免 text 與 control overlap。
+**ACCEPTANCE_CRITERIA**
+- 使用 Tab 鍵導覽時，所有互動元素顯示焦點環
+- 焦點環樣式：`outline: 2px solid var(--color-primary); outline-offset: 2px`
+- Light theme：焦點環色為 `#4a6fa5`；Dark theme：焦點環色為 `#9184d9`
+- 無元件全域套用 `outline: none` 而未提供 `:focus-visible` 替代
 
 ---
 
-### 4.5 可維護性
+### 4.5 Maintainability
 
 #### NFR-MAINT-001
 
-**標題**
-Traceable requirement baseline
+**TITLE**
+No Hardcoded Hex Color Values in Frontend CSS
 
-**描述**
-SRS 應持續可追溯到其 objective、boundary、intent、interviews、goal 與適用 design references。Downstream artifacts 應保留所選 `srs` requirements baseline，除非執行明確 baseline transformation。
+**DESCRIPTION**
+前端 `frontend/src/` 目錄下的所有 CSS 檔案（含 CSS Modules、global stylesheets、inline styles），不得包含硬編碼的 hex 色彩值（如 `#4a6fa5`、`rgba(74, 111, 165, 0.5)` 等）。所有色彩引用必須透過 `var(--color-*)` CSS 自定義屬性取得。
 
-**驗收條件**
-* SRS front matter 包含 objective 與 boundary refs。
-* Requirements 使用 stable trace IDs。
-* Downstream work 可引用 SRS trace IDs。
+**RATIONALE**
+硬編碼 hex 值使主題切換失效（dark theme 需覆寫 `:root` token，但 hardcoded 值不受覆寫影響），且增加後續 token 維護成本。可透過 `grep` 快速驗證。
 
----
-
-### 4.6 可移植性
-
-#### NFR-PORT-001
-
-**標題**
-Self-hosted local-first operation
-
-**描述**
-產品應保留 OSS self-hosted、local-first operating model，並避免要求 configured AI 與 SMTP services 以外的 nonessential external infrastructure。
-
-**驗收條件**
-* Core structured storage 使用 SQLite。
-* Vector retrieval 使用 local ChromaDB。
-* Session management 不需要 Redis。
-* Mail delivery 使用 configurable SMTP，而不是 mandatory mail SaaS。
+**ACCEPTANCE_CRITERIA**
+- `grep -rE '#[0-9a-fA-F]{3,6}' frontend/src/` 無 CSS 色值命中
+- `grep -rE 'rgba?\(' frontend/src/` 無 hardcoded color 命中（允許 `var()` 包裝的形式）
+- 可有例外：背景 `transparent`、`currentColor`、`inherit`（非具體色值）
 
 ---
 
-## 5. 商業分析 / 規則
+#### NFR-MAINT-002
 
-#### BA-SCOPE-001: Complete Product Baseline
+**TITLE**
+ar Locale CSS Uses No Directional Left/Right Properties
 
-**Trace ID**
-`BA-SCOPE-001`
+**DESCRIPTION**
+前端 `ar` 語系相關的 CSS 規則，不得使用方向性的水平屬性：`padding-left`、`padding-right`、`margin-left`、`margin-right`、`border-left`、`border-right`、`left`（定位）、`right`（定位）。所有水平間距、邊框、定位須改用 CSS 邏輯屬性（`padding-inline-start`、`padding-inline-end`、`margin-inline-*`、`border-inline-*`、`inset-inline-*`）。
 
-**描述**
-SRS 應涵蓋 Auth、Settings、Files、Search、Feedback 的完整產品版本。Phased delivery 與 implementation sequencing 應於後續 task decomposition 處理。
+**RATIONALE**
+RTL layout 要求水平方向自動鏡像。使用 `left/right` 硬編碼的屬性在 `dir="rtl"` 下不會自動鏡像，須逐一覆寫；邏輯屬性自動跟隨書寫方向，維護成本更低。（i05 Q2=A：完整 RTL 邏輯屬性）
 
-**驗收條件**
-* SRS 不縮減為較小 MVP。
-* 本 SRS 不定義 implementation phase splitting。
-
----
-
-#### BA-TRACE-001: Evidence-Backed Answers
-
-**Trace ID**
-`BA-TRACE-001`
-
-**描述**
-Problem Trace answers 應把 evidence 與 traceability 視為必要 product behavior。Populated answer fields 中的 claims 應連結到 retrieved source evidence，missing information 應明確標示。
-
-**驗收條件**
-* Populated answer fields 包含 source references。
-* Missing fields 不以 unsupported content 填補。
-* Inline trace details 可從 consultation view 查看。
+**ACCEPTANCE_CRITERIA**
+- 針對 `ar` 語系的 CSS 規則中，`grep -rE '(padding|margin|border)-(left|right)' frontend/src/` 無命中
+- 定位屬性 `left:` / `right:` 不用於 RTL 相關佈局
+- RTL 鏡像行為由 `dir="rtl"` + 邏輯屬性自動產生，無需額外 RTL 覆寫規則
 
 ---
 
-#### BA-FEEDBACK-001: Knowledge Enrichment Loop
+### 4.6 Portability
 
-**Trace ID**
-`BA-FEEDBACK-001`
-
-**描述**
-Feedback 與 New Issue creation 應支援 knowledge improvement loop，讓 missing 或 clarified Problem Trace field data 可成為 validated Issue evidence，供未來 retrieval 使用。
-
-**驗收條件**
-* New Issue records 捕捉 15 個 Problem Trace fields。
-* Created Issue records 可被 review，並於後續作為 retrievable evidence。
-* Feedback History 暴露 New Issue 與 field coverage status。
+> 本 SRS 範圍的可攜性由 CON-FRAME-001（React SPA）涵蓋。無額外獨立 NFR。
 
 ---
 
-#### BA-LLM-001: Blocked/Unblocked Determination Basis
+## 5. Business Analysis / Rules
 
-**Trace ID**
-`BA-LLM-001`
+#### BA-CONTRACT-001
 
-**描述**
-LLM-dependent workflows 的 blocked/unblocked 判定，應以 active provider/model 是否已設定、`.env` provider secret 是否可讀取，以及最近一次 runtime connection state 是否成功，作為主要判定基礎。系統不得以「曾經 test connection 成功」單獨作為判定依據。
+**TRACE ID**
+`BA-CONTRACT-001`
 
-**驗收條件**
-* Blocked/unblocked 判定同時考量 active provider/model 設定、secret 可讀性與 runtime connection state。
-* 判定邏輯不得只依賴 test connection 的歷史結果。
-* 判定結果與其依據可被追溯（例如透過 runtime connection state log）。
+**DESCRIPTION**
+`docs/design/` HTML 檔案是本專案前端 UI 樣式的單一真實來源（Single Source of Truth）。當前端實作與設計規格出現衝突時，設計規格優先；前端實作須調整以符合設計，而非以實作覆蓋設計。
 
----
+此規則適用於本 SRS 涵蓋的所有 16 個畫面、light + dark 雙主題、9 個語系。`docs/design/` 的設計檔案本身視為唯讀，不在本 SRS 的修改範圍內。
 
-#### CON-STACK-001: Confirmed Technology Stack
-
-**Trace ID**
-`CON-STACK-001`
-
-**描述**
-Product baseline 將 frontend 約束為 React + TypeScript SPA，backend 約束為 Python 3.12 + FastAPI REST API，vector retrieval 約束為 ChromaDB，structured storage 約束為 SQLite，sessions 約束為 JWT，mail delivery 約束為 user-configured SMTP。LLM and embedding provider 約束見 `CON-LLM-001`。
-
-**驗收條件**
-* Downstream design 保留 confirmed stack，除非變更被明確核准。
-* SRS 不導入 Redis、SSR、mandatory third-party mail SaaS 或其他未核准 infrastructure。
+**ACCEPTANCE_CRITERIA**
+- 所有 FR 的驗收條件以「符合 `docs/design/`」為基準，而非「符合現有前端實作」
+- 實作工作遇到設計與現有前端不一致時，採設計規格為準
+- 不在本 SRS 的修改許可範圍內修改 `docs/design/` 中的任何檔案
 
 ---
 
-#### CON-LLM-001: Multi-Provider LLM Constraint
-
-**Trace ID**
-`CON-LLM-001`
-
-**描述**
-延伸並取代 `CON-STACK-001` 原先僅列 OpenAI API 的 LLM/embedding provider 範圍：LLM and embedding provider 約束為 admin 可設定的 OpenAI、Claude、Ollama 三個初始 provider families，secret configuration 保存於 `.env`。此擴充的核准來源為 `docs/workflow/interviews/i02-g01-llm-connection-model-configuration.md` Q1。
-
-**驗收條件**
-* Downstream design 保留 OpenAI、Claude、Ollama 三個 provider families 作為初始基線。
-* 新增 provider family 之外的其他 provider 需要明確核准，比照本約束的擴充方式處理。
-* 變更本約束時必須同步檢視 `CON-STACK-001` 與相依的 SDS/CAS 內容。
-
----
-
-#### CON-DATA-001: Retention And Conversation Storage
-
-**Trace ID**
-`CON-DATA-001`
-
-**描述**
-Audit logs 應保留 90 天。Deleted files 應有 30 天 recovery window，且 deleted file content 與 indexed content 應於 90 天後 purge。Backend services 不得持久化 user conversation history；透過 feedback 或 New Issue records 捕捉者除外。
-
-**驗收條件**
-* Retention behavior 會在 downstream data design 中保留。
-* Conversation history 由 frontend 維護並提供給 search requests。
-* Feedback 與 New Issue persistence 作為明確例外保留。
-
----
-
-#### CON-UI-001: Design Contract
-
-**Trace ID**
-`CON-UI-001`
-
-**描述**
-User-facing UI requirements 應保留 `docs/design/` 與 `docs/design/ui-components.md` 中的 design contract，包含 shared tokens、component states、accessibility behavior、responsive rules 與 screen-specific interactions。
-
-**驗收條件**
-* UI implementation work 引用適用 design files。
-* SRS 中的 UI states 與 interactions 對應到 documented design references。
-* WCAG 2.1 AA、keyboard access、focus、responsive 與 non-overlap requirements 被保留。
-
----
-
-## 6. 介面需求
+## 6. Interface Requirements
 
 ### 6.1 User Interface
 
-#### FR-UI-001
+本 SRS 的 UI 規格由 `docs/design/` 設計契約定義（FR-LIGHT-001、FR-DARK-001 及各元件 FR）。設計 HTML 檔案精確指定所有畫面的色彩、字型、間距、元件外觀與互動狀態；SRS 不重複定義這些細節，而是要求「符合設計契約」。
 
-**描述**
-User interface 應提供 authenticated navigation 與 screen flows，涵蓋 login、logout confirmation、account locked、forbidden、user management、audit log、SMTP settings、LLM settings、personal settings、file upload、file list、issue trace chat、chat history、feedback history 與 shared components。
-
-**驗收條件**
-* 每個 referenced screen 遵循對應的 `docs/design/` file。
-* Shared controls 遵循 `docs/design/ui-components.md`。
-* UI states 在適用時包含 loading、success、failure、warning、disabled、focus、confirmation 與 dirty-form behavior。
+主題切換 UI 入口：`docs/design/personal_settings.html` 中的 Theme segmented control（FR-TOGGLE-001）。
 
 ---
 
 ### 6.2 API Interfaces
 
-#### FR-API-001
-
-**描述**
-系統應提供足以支援 authentication、account management、settings、SMTP configuration、LLM provider/model configuration、file upload and processing、retrieval、answer generation、feedback、AI self-evaluation 與 New Issue records 的 backend API capabilities。
-
-**Endpoints**
-具體 endpoint paths 不屬於本 SRS 範圍，應由 downstream system design 定義。
-
-**資料格式**
-Requests 與 responses 應保留足以支援 SRS requirements 的 structured data，包含 user identity、role、session state、file metadata、Problem Trace fields、evidence references、confidence scores、feedback records、New Issue records，以及 LLM provider/model configuration、model list entries 與 runtime connection state（皆不包含 secret 明文）。
-
-**錯誤處理**
-APIs 應暴露 authentication failure、authorization failure、validation failure、unsupported files、processing failure、no retrieval results、適用時的 low confidence、mail failure、LLM configuration invalid/blocked 與 unavailable AI operations 等清楚 error states。
+> 不在本 SRS 範圍內。前端樣式對齊不需要後端 API 變更（o01 Out of Scope：後端 API 契約）。
 
 ---
 
 ### 6.3 Data Interfaces
 
-#### FR-DATA-001
+#### localStorage Theme Interface
 
-**描述**
-系統應管理 structured product data、stored files、extracted Problem Trace fragments、vector retrieval data、audit records、feedback records、New Issue records，以及 LLM provider/model configuration 與 model list entries，並保留 source evidence 與 derived outputs 之間的 stable references。
+**DESCRIPTION**
+主題偏好的客戶端儲存介面。
 
-**資料綱要**
-Concrete schemas 不屬於本 SRS 範圍，應由 downstream system design 定義。Data model 至少應保留 users、roles、account state、SMTP settings、file metadata、file lifecycle state、Problem Trace fragment references、RAG field coverage、answer evidence references、feedback ratings、AI self-evaluation dimensions、New Issue field values，以及 active LLM provider/model selection、per-provider model list entries 與 runtime connection state log（不含 secret 明文；secret 保存於 `.env`）。
+**DATA_SCHEMA**
 
-**方向**
-Uploaded documents 流向 stored file content、structured metadata、extracted evidence chunks 與 vector retrieval data。Search requests 從 frontend-maintained context 流向 retrieval 與 answer generation。Feedback 與 New Issue records 從 answers 與 user input 流向 persistent structured records，並在 validation 後成為 retrievable Issue evidence。Admin 設定的 LLM provider/model configuration 流向 runtime LLM 呼叫（extraction、clarification、answer generation、embedding、self-evaluation），並產生 runtime connection state log。
+| Field | Value |
+| --- | --- |
+| Key | `"theme"` |
+| Type | string |
+| Valid values | `"light"` \| `"dark"` \| `"system"` |
+| Default（read failure） | `"system"` |
+
+**DIRECTION**
+Write：使用者在 Personal Settings 切換主題時，前端寫入 `localStorage`。
+Read：頁面載入時，前端在首次渲染前讀取，套用對應 `data-theme` attribute 或 System 邏輯。
+
+**ERROR_HANDLING**
+讀取或寫入拋出例外時，靜默捕獲，降級至 `"system"` 主題（FR-STORE-002）。不顯示錯誤 UI，不重試。
+
+---
+
+## 7. Open Questions
+
+以下問題不阻擋 SRS 使用，但應在對應 task 開始前解決：
+
+| # | 問題 | 負責方 | 狀態 | 處理層級 |
+| --- | --- | --- | --- | --- |
+| 1 | Gap 規模：現行 `frontend/src/` 與設計的樣式差異範圍（需 gap analysis） | AI | open | task t01 開始前 |
+| 2 | 現有 CSS 架構：CSS Modules / global / Tailwind / 混用？影響 token 導入策略 | AI | open | task t01 |
+| 3 | Visual regression testing：是否引入 Playwright 截圖比對？ | human | open | STS 規格時 |
+
+---
+
+## 8. Requirement Traceability Matrix
+
+| Trace ID | Title | Source（o01 SC / i05 / i06） |
+| --- | --- | --- |
+| FR-TOKEN-001 | Light Theme CSS Custom Properties | o01 §5.1 SC1 |
+| FR-TOKEN-002 | Dark Theme CSS Custom Properties Override | o01 §5.1 SC2，§3.1 |
+| FR-TOKEN-003 | System Theme Dark Token via prefers-color-scheme | o01 §5.1 SC3，i05 Q1=A |
+| FR-LIGHT-001 | 16 Screens Light Theme Match at Desktop | o01 §5.2 SC5 |
+| FR-LIGHT-002 | Responsive Breakpoints Match @media Rules | o01 §5.2 SC6，§3.8 |
+| FR-DARK-001 | 16 Screens Dark Theme Match | o01 §5.3 SC7，i05 Q1=A |
+| FR-DARK-002 | data-theme Controls Dark Token Activation | o01 §3.3，§5.1 SC2 |
+| FR-TOGGLE-001 | Personal Settings Theme Segmented Control | o01 §5.6 SC15，§3.4 |
+| FR-TOGGLE-002 | Immediate Theme Reflection Without FOIT | o01 §5.3 SC8 |
+| FR-TOGGLE-003 | System Option Follows prefers-color-scheme | o01 §3.4，§5.1 SC3 |
+| FR-STORE-001 | Theme Persisted in localStorage | o01 §5.6 SC16，i06 Q2=A |
+| FR-STORE-002 | localStorage Failure Defaults to System | i06 §4.2（read failure） |
+| FR-RTL-001 | ar Locale Sets dir="rtl" | o01 §3.6，i05 Q2=A |
+| FR-RTL-002 | ar Locale RTL Layout Matches docs/design/ar/ | o01 §5.4 SC10，i05 Q2=A |
+| FR-FONT-001 | DM Sans Self-hosted Bundle | i06 Q1=C（混用策略） |
+| FR-FONT-002 | Noto Sans CJK via Google Fonts CDN | i06 Q1=C，i06 §4.1 |
+| FR-FONT-003 | Arabic and Cyrillic System Font Fallback | i06 Q1=C，i06 §4.1 |
+| FR-COMP-001 | Hover, Active, Disabled States | o01 §3.7，§5.5 SC13 |
+| FR-COMP-002 | Loading States (Skeleton, Spinner) | o01 §3.7，§5.5 SC14 |
+| FR-COMP-003 | Callout States (Error, Success, Warning) | o01 §3.7，§5.5 SC14 |
+| FR-COMP-004 | Form Validation States | o01 §3.7 |
+| FR-LOCALE-001 | 9 Locales Correct Fonts | o01 §5.4 SC9，§3.5 |
+| NFR-PERF-001 | DM Sans Bundle Prevents FOUT | i06 Q1=C（rationale） |
+| NFR-CSP-001 | CSP Allows Google Fonts | i06 §4.1（CSP 影響） |
+| NFR-A11Y-001 | :focus-visible Focus Ring | o01 §3.7，§5.5 SC12，§4 |
+| NFR-MAINT-001 | No Hardcoded Hex in CSS | o01 §5.1 SC4，§4 |
+| NFR-MAINT-002 | ar No Left/Right Directional Properties | o01 §5.4 SC11，i05 Q2=A |
+| CON-DESIGN-001 | docs/design/ Files Are Read-only | o01 §4，BA-CONTRACT-001 |
+| CON-CSS-001 | All Colors via var(--color-*) | o01 §4 |
+| CON-LOGIC-001 | Logical Properties for All Horizontal Spacing | o01 §4，i05 Q2=A |
+| CON-FRAME-001 | React SPA (frontend/src/) | o01 §4，i01 §3 |
+| BA-CONTRACT-001 | docs/design/ Is Single Source of Truth | g01 §3，o01 §4 |

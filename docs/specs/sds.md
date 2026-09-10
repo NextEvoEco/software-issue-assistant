@@ -1,129 +1,85 @@
 ---
-id: sds-software-issue-assistant-product-baseline
-document: Software Design Specification
-version: 0.2.0
-status: confirmed
-requirements_baseline: docs/specs/srs.md
+id: "sds-o01-frontend-style-conformance"
+document: "Software Design Specification — Frontend Style Conformance"
+version: "1.0.0"
+status: "confirmed"
+requirements_baseline: srs
 author: human user
 generate: AI Model
 owner_role: system-designer
 refs:
-  objective: docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
-  boundary: docs/workflow/boundaries/sds-b00-software-issue-assistant-product-baseline.md
-  requirements_baseline: docs/specs/srs.md
-  interview: docs/workflow/interviews/sds-i00-software-issue-assistant-product-baseline.md
+  objective: "docs/formulation/objectives/o01-frontend-style-conformance.md"
+  boundary: "docs/workflow/boundaries/sds-b02-frontend-style-conformance.md"
+  requirements_baseline: "docs/specs/srs.md"
+  interview:
+    - "docs/workflow/interviews/i05-i01-frontend-style-conformance.md"
+    - "docs/workflow/interviews/i06-o01-frontend-style-conformance.md"
   impact_report: null
   upstream:
-    - docs/specs/srs.md
-    - docs/workflow/boundaries/srs-b00-software-issue-assistant-product-baseline.md
-    - docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md
-    - docs/workflow/boundaries/srs-b01-llm-connection-model-configuration.md
-    - docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md
-    - docs/workflow/interviews/sds-i01-llm-connection-model-configuration.md
-  primary: docs/specs/srs.md
+    - "docs/specs/srs.md"
+  primary: "docs/specs/srs.md"
   related:
-    - docs/design/ui-components.md
-    - docs/design/login.html
-    - docs/design/logout_confirmation.html
-    - docs/design/account_locked.html
-    - docs/design/forbidden.html
-    - docs/design/user_management.html
-    - docs/design/audit_log.html
-    - docs/design/smtp_settings.html
-    - docs/design/personal_settings.html
-    - docs/design/file_upload.html
-    - docs/design/file_list.html
-    - docs/design/issue_trace_chat.html
-    - docs/design/chat_history.html
-    - docs/design/feedback_history.html
-    - docs/design/llm_settings.html
-    - docs/design/zh-tw/llm_settings.html
-trace_ids:
-  - SDS-DES-001
-  - SDS-DES-002
-  - SDS-CMP-001
-  - SDS-CMP-002
-  - SDS-CMP-003
-  - SDS-CMP-004
-  - SDS-CMP-005
-  - SDS-CMP-006
-  - SDS-CMP-007
-  - SDS-CMP-008
-  - SDS-CMP-009
-  - SDS-CMP-010
-  - SDS-FLOW-001
-  - SDS-FLOW-002
-  - SDS-FLOW-003
-  - SDS-FLOW-004
-  - SDS-FLOW-005
-  - SDS-FLOW-006
-  - SDS-FLOW-007
-  - SDS-INT-001
-  - SDS-INT-002
-  - SDS-INT-003
-  - SDS-INT-004
-  - SDS-INT-005
-  - SDS-XCUT-001
-  - SDS-XCUT-002
-  - SDS-XCUT-003
-  - SDS-XCUT-004
-  - SDS-ERR-001
-  - SDS-OPS-001
-  - SDS-OPS-002
-  - SDS-OPS-003
-created: 2026-08-27
-updated: 2026-08-31
+    - "docs/design/components.html"
+    - "docs/design/dark/_dark.css"
+    - "docs/design/personal_settings.html"
+    - "docs/design/ar/login.html"
+created: "2026-09-09"
+updated: "2026-09-09"
 ---
 
-# 軟體設計規格書（SDS）
+# Software Design Specification (SDS)
 
-> 產生邊界：`docs/workflow/boundaries/sds-b00-software-issue-assistant-product-baseline.md`
-> 本文件必須維持在 target Boundary 內，並保留 Objective、SRS baseline 與 upstream refs。
+> Generation Boundary: `docs/workflow/boundaries/sds-b02-frontend-style-conformance.md`
+> This document must remain within its target Boundary and preserve Objective and upstream refs.
 
-> 本文件是 Software Issue Assistant 的純抽象設計規格。
+> **SDS Primary Focus:**
+> - Abstract component responsibilities and interactions
+> - System architecture concepts and design principles
+> - Interface contracts at the conceptual level
+> - Cross-cutting concerns and error handling strategies
 >
-> **SDS 主要焦點：**
-> - 系統架構概念：high-level architectural patterns 與 structural concepts
-> - Component responsibility descriptions：抽象 component responsibilities 與 interactions
-> - Design principles and patterns：設計原則、patterns 與 architectural decisions
-> - Traceability relationships：requirements、design 與 implementation 之間的 mapping
-> - Abstract interface definitions：conceptual level 的 interface contracts
+> **Implementation Details are delegated to:**
+> - **CAS** — language-specific architecture constraints and concrete patterns
+> - **CIS** — implementation decision rationale and framework choices
+> - **CSS** — file organization, code structure, naming conventions
 >
-> **Implementation details allocation：**
->
-> 具體程式語言 implementation details 應交由：
-> - `CAS.md`：programming architecture constraints、language-specific patterns 與 concrete implementations
-> - `CIS.md`：帶有 programming language context 的 conceptual decision structures 與 implementation choices
-> - `CSS.md`：code structure definitions、file organization 與 programming-specific syntax
->
-> **SDS exclusion scope：**
-> 本文件刻意避免：
-> - Programming language syntax 與 specific code patterns
-> - Concrete algorithm implementations
-> - Language-specific framework configurations
-> - Physical deployment 與 packaging details
-> - File-level code organization structures
+> **SDS intentionally excludes:** programming language syntax, framework API calls,
+> file-level organization, concrete algorithms, deployment packaging details.
 
 ---
 
-## 變更紀錄
+## Change History
 
-| 版本  | 日期       | 作者     | 說明                                    |
-| ----- | ---------- | -------- | --------------------------------------- |
-| 0.1.0 | 2026-08-27 | AI Model | 依據 `docs/specs/srs.md` 產生初版 SDS。 |
-| 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md` 與已 confirmed 的 `docs/specs/srs.md` v0.2.0（`srs-b01` 範圍），新增 LLM Provider and Model Configuration 抽象設計：`SDS-CMP-010`、`SDS-FLOW-006`、`SDS-FLOW-007`、`SDS-INT-005`、`SDS-OPS-003`；並延伸既有 `SDS-OPS-001`、`SDS-XCUT-001` 涵蓋多 provider family。既有 `sds-b00` 範圍內容與 Trace ID 保持不變。 |
+| Version | Date | Author | Description |
+| --- | --- | --- | --- |
+| 1.0.0 | 2026-09-09 | AI Model | Initial generation from SRS v1.0.0 + o01 |
 
 ---
 
-## 1. 目的與範圍
+## 1. Purpose & Scope
 
-### 1.1 目的
+### 1.1 Purpose
 
-本 SDS 將 `docs/specs/srs.md` 的 consolidated requirements baseline 轉換為 abstract system design。它描述 Software Issue Assistant 的主要 design concepts、components、flows、interfaces、cross-cutting concerns、error handling 與 operational design，讓後續 CAS、CIS、CSS、STS 與 task decomposition 可追溯到同一組 SRS requirements。
+本 SDS 將 SRS（`docs/specs/srs.md`）中的 32 個需求轉換為 React SPA 前端樣式系統的抽象設計。設計涵蓋 CSS 自定義屬性 token 架構、主題切換與持久化機制、RTL 雙向 layout 策略、字型載入架構，以及 16 個設計畫面的元件層責任。
 
-### 1.2 範圍
+所有設計項目保持抽象且實作中立，供下游 CAS / CIS / CSS 規格作為設計依據。
 
-本 SDS 涵蓋 Auth、Settings、Files、Search、Feedback、LLM Provider/Model Configuration、UI shell、storage、AI adapter、admin configuration adapter、SMTP adapter 與 operation concerns 的抽象設計。它不定義具體 endpoint paths、database schemas、vector collection schemas、class/function/module structure、dependency versions、deployment scripts、test cases 或 implementation tasks。
+### 1.2 Scope
+
+| 維度 | 設計涵蓋 |
+| --- | --- |
+| Token 系統 | CSS 自定義屬性 token 架構（light / dark 雙組） |
+| 主題切換 | data-theme attribute 驅動的主題應用機制 |
+| 主題持久化 | localStorage 介面設計（key / value / 失敗策略） |
+| RTL | dir attribute + CSS 邏輯屬性的雙向 layout 策略 |
+| 字型 | 混合載入策略（本機 bundle + CDN + 系統 fallback） |
+| 畫面層 | 16 個畫面的 Screen Component Set 抽象責任 |
+| 元件狀態 | Interactive states（hover / focus / disabled / loading / callout） |
+| 橫切關注 | Token 合規、無障礙焦點環、邏輯屬性、響應式斷點 |
+| 錯誤降級 | localStorage 失敗、字型 CDN 失敗的降級策略 |
+| 操作設計 | DM Sans bundle 納入 build、CSP 設定 |
+
+**不涵蓋：** 後端 API、CAS/CIS/CSS 規格內容、STS 測試策略。
 
 ---
 
@@ -131,296 +87,286 @@ updated: 2026-08-31
 
 #### SDS-DES-001
 
-**標題**
-Problem Trace-centered layered design
+**TITLE**
+CSS Custom Property Token Architecture
 
-**描述**
-系統設計採用 problem-centered consultation layer、document/evidence layer、structured application data layer、vector retrieval layer 與 external service adapter layer。UI 負責呈現與保留 conversation context；backend API 負責認證、授權、文件處理、retrieval orchestration、answer assembly、feedback persistence 與 enrichment lifecycle。Storage design 分離 structured records、stored files、Problem Trace fragments 與 vector index references。
+**DESCRIPTION**
+系統採用 CSS 自定義屬性（CSS Custom Properties）作為設計 token 的唯一傳遞機制。所有色彩、間距、圓角、字型等視覺值透過語意命名的 token 表達，定義於文件根元素的 CSS 作用域，並由所有元件透過 `var()` 函數引用。
+
+Token 組分為兩組：
+- **Light token 組**：定義於文件根作用域，作為預設值
+- **Dark token 組**：定義為文件根元素特定狀態下的覆寫值；切換時僅覆寫 token 宣告，不修改任何元件規則
+
+此架構確保主題切換為單一宣告層的替換操作，所有元件的 `var()` 引用自動繼承新值，無需逐一修改元件樣式。
 
 **TRACE**
-- SRS: `FR-FILES-004`, `FR-FILES-006`, `FR-SEARCH-001`, `FR-SEARCH-003`, `FR-SEARCH-004`, `FR-SEARCH-008`, `FR-DATA-001`, `BA-TRACE-001`, `CON-DATA-001`
+- SRS: FR-TOKEN-001, FR-TOKEN-002, CON-CSS-001, BA-CONTRACT-001
 
 ---
 
 #### SDS-DES-002
 
-**標題**
-Self-hosted local-first system boundary
+**TITLE**
+Data-Theme Attribute as Theme Application Mechanism
 
-**描述**
-系統設計保留 OSS self-hosted、local-first boundary。核心 state 儲存在 local SQLite、local file storage 與 local ChromaDB；OpenAI API 與 SMTP 是 external adapters，由明確 configuration 驅動。Session design 使用 JWT，避免對 Redis 或集中式 session service 的必要依賴。
+**DESCRIPTION**
+主題狀態由文件根元素（`<html>`）上的 `data-theme` attribute 表達。CSS token 覆寫規則以此 attribute 作為選擇器條件，在不依賴 JavaScript 運行時的前提下，透過純 CSS 級聯實現主題切換。
+
+Theme Manager 元件（SDS-COMP-002）負責讀取 / 設定此 attribute。三種主題模式：
+- **Light**：`data-theme="light"` 或 attribute 缺席（預設 light token）
+- **Dark**：`data-theme="dark"`（dark token 覆寫生效）
+- **System**：`data-theme` 缺席，由 CSS media query（`prefers-color-scheme: dark`）驅動 dark token 覆寫
+
+此機制確保頁面初次渲染前即可確定主題，避免主題切換閃爍（FOIT）。
 
 **TRACE**
-- SRS: `FR-AUTH-003`, `FR-AUTH-008`, `FR-FILES-004`, `NFR-PORT-001`, `CON-STACK-001`, `CON-DATA-001`
+- SRS: FR-DARK-002, FR-TOGGLE-002, FR-TOGGLE-003, FR-TOKEN-003
+
+---
+
+#### SDS-DES-003
+
+**TITLE**
+CSS Logical Properties as Bidirectional Layout Strategy
+
+**DESCRIPTION**
+RTL（右至左）layout 支援透過 CSS 邏輯屬性（Logical Properties）實現，而非為 RTL 語系撰寫獨立的 CSS 覆寫規則。水平方向的間距、邊框、定位均使用 `*-inline-*`（行內軸）邏輯變體，垂直方向使用 `*-block-*`（區塊軸）邏輯變體。
+
+文件根元素的 `dir` attribute（`"ltr"` / `"rtl"`）由 Locale & Direction Manager 元件（SDS-COMP-003）依語系設定。CSS 邏輯屬性自動根據 `dir` 的值決定實際的物理方向，使同一組 CSS 規則在 LTR 和 RTL 兩個方向下均正確呈現，不需重複撰寫。
+
+此設計使 RTL 支援內建於所有元件的 CSS 設計原則中，而非作為後處理覆寫層。
+
+**TRACE**
+- SRS: FR-RTL-001, FR-RTL-002, CON-LOGIC-001, NFR-MAINT-002
+
+---
+
+#### SDS-DES-004
+
+**TITLE**
+Mixed Font Loading Architecture
+
+**DESCRIPTION**
+字型載入採用混合策略，依字型家族的體積與用途分配載入機制：
+
+| 字型 | 載入策略 | 設計理由 |
+| --- | --- | --- |
+| DM Sans（主 UI 字型） | 本機 bundle，與前端資源同源 | 體積小（~50–80 KB）；bundle 確保無 FOUT；無外部依賴 |
+| Noto Sans TC / SC / JP / KR（CJK 補足） | 外部字型服務 CDN | 各自體積龐大（數 MB）；CDN 利用瀏覽器快取；按語系按需請求 |
+| 阿拉伯文 / Cyrillic（ar / ru 等） | 系統字型 fallback | 無額外載入；裝置通常已預裝；避免 bundle 體積負擔 |
+
+字型 stack（`--font-sans` token）以 DM Sans 為主，後接 CJK Noto Sans 家族，最後為系統字型通用 fallback，確保各語系字元均有字型覆蓋。
+
+**TRACE**
+- SRS: FR-FONT-001, FR-FONT-002, FR-FONT-003, NFR-PERF-001
 
 ---
 
 ## 3. Design Components
 
-### 3.1 Identity And Access Components
+### 3.1 Theme & Token System
 
-#### SDS-CMP-001
+#### SDS-COMP-001
 
-**標題**
-Identity and session component
+**TITLE**
+Token Repository
 
-**描述**
-Identity and session component 負責 login、logout、password verification、JWT session issuance、session expiration recognition 與 account status gate。它提供 authenticated identity 給後續 authorization、personal settings、file、search 與 feedback flows 使用。
+**DESCRIPTION**
+Token Repository 是 CSS 設計 token 的宣告層，提供系統中所有視覺值的唯一定義來源。它不是一個運行時元件，而是一個 CSS 規則集合，在文件根作用域宣告 light token 組，並在文件根元素的 dark 主題狀態下宣告 dark token 覆寫組。
 
-**責任**
-* 驗證 email/password login。
-* 發出與驗證 JWT session state。
-* 處理 logout 後的 session invalidation behavior。
-* 判斷 `active`、`inactive`、`locked` account status。
-* 將 login attempts 交由 audit component 記錄。
+Token 覆蓋的類別：
+- **色彩 token**（`--color-*`）：背景、表面、文字、邊框、主色、狀態色（success / danger / warning）
+- **間距 token**（`--space-1` 至 `--space-8`）：0.7× density scale
+- **圓角 token**（`--radius-sm / md / lg`）
+- **字型 token**（`--font-sans`）：DM Sans 為首的字型 stack
 
-**互動**
-* 與 user/account records 互動以取得 credential、role 與 account status。
-* 與 audit component 互動以記錄 login success/failure。
-* 與 UI shell 互動以觸發 login、logout、expired session、account locked 與 forbidden states。
+所有元件必須透過 `var(--token-name)` 取用 Token Repository 中的值；Token Repository 本身不消費其他元件的輸出。
+
+**RESPONSIBILITIES**
+- 宣告完整的 light theme token 組（文件根作用域預設值）
+- 宣告完整的 dark theme token 覆寫組（文件根元素 dark 狀態選擇器）
+- 在無 `data-theme` 且 `prefers-color-scheme: dark` 時，透過 CSS media query 提供 dark token 覆寫
+
+**INTERACTIONS**
+- **提供給（Provides to）**：Screen Component Set（SDS-COMP-005）、Component State Layer（SDS-COMP-006）、所有需要視覺值的元件
+- **受控於（Controlled by）**：Theme Manager（SDS-COMP-002）設定文件根元素狀態，觸發 Token Repository 的 dark 覆寫規則
 
 **TRACE**
-- SRS: `FR-AUTH-001`, `FR-AUTH-002`, `FR-AUTH-003`, `FR-AUTH-005`, `FR-AUTH-011`, `NFR-SEC-002`
+- SRS: FR-TOKEN-001, FR-TOKEN-002, FR-TOKEN-003, CON-CSS-001
 
 ---
 
-#### SDS-CMP-002
+#### SDS-COMP-002
 
-**標題**
-Authorization and role component
+**TITLE**
+Theme Manager
 
-**描述**
-Authorization and role component 負責保護 backend operations 與 admin-only operations。它以 authenticated identity 與 single-role model 判斷 request 是否可執行，並回傳可供 UI 呈現的 authorization failure state。
+**DESCRIPTION**
+Theme Manager 是主題狀態的唯一控制者，負責讀取持久化的偏好、設定文件根元素的 `data-theme` attribute、監聽系統主題變化，並在使用者切換主題時更新持久化儲存。
 
-**責任**
-* 強制執行 protected API authorization。
-* 區分 `admin` 與 `user` role capabilities。
-* 支援 admin-only navigation 與 operation availability 的狀態判斷。
-* 對 unauthorized requests 產生 403 semantic outcome。
+Theme Manager 持有三個主題模式的狀態機：
+- **Light mode**：強制套用 light token，不受系統偏好影響
+- **Dark mode**：強制套用 dark token，不受系統偏好影響
+- **System mode**：跟隨 `prefers-color-scheme`；OS 主題變更時自動更新
 
-**互動**
-* 接收 identity component 提供的 current user 與 role。
-* 與 account management、audit、file、search、feedback components 共同套用 permission checks。
-* 與 UI shell 協調 forbidden state。
+主題切換由 Theme segmented control（位於 Personal Settings 畫面）觸發；切換事件進入 Theme Manager 後，同步更新文件根元素 attribute 與持久化儲存。
+
+**RESPONSIBILITIES**
+- 在應用程式初始化時讀取持久化的主題偏好（SDS-INT-002）
+- 將讀取到的偏好對應為文件根元素 `data-theme` 狀態
+- 在讀取失敗時降級至 system 模式（SDS-ERR-001）
+- 提供主題切換介面供 Personal Settings 元件調用
+- 在主題切換後寫入持久化儲存（SDS-INT-002）
+- 在 system 模式下監聽 OS 主題變更事件，動態更新文件根元素狀態
+
+**INTERACTIONS**
+- **讀取（Reads from）**：Theme Persistence Interface（SDS-INT-002），於初始化時讀取
+- **寫入（Writes to）**：Theme Persistence Interface（SDS-INT-002），於切換時寫入
+- **控制（Controls）**：文件根元素 `data-theme` attribute
+- **提供介面給（Exposes interface to）**：Personal Settings Screen（用於 segmented control 互動）
+- **監聽（Listens to）**：OS `prefers-color-scheme` 變更事件（system 模式下）
+- **觸發（Triggers）**：Token Repository dark 覆寫規則（透過 `data-theme` attribute 驅動 CSS 級聯）
 
 **TRACE**
-- SRS: `FR-AUTH-004`, `FR-AUTH-006`, `FR-SETTINGS-007`, `NFR-SEC-001`
+- SRS: FR-TOGGLE-001, FR-TOGGLE-002, FR-TOGGLE-003, FR-STORE-001, FR-STORE-002, FR-DARK-002
 
 ---
 
-### 3.2 User And Administration Components
+### 3.2 Locale & Direction System
 
-#### SDS-CMP-003
+#### SDS-COMP-003
 
-**標題**
-Account administration component
+**TITLE**
+Locale & Direction Manager
 
-**描述**
-Account administration component 負責 admin users 的 account list、search、creation、role assignment、activation state、manual unlock 與 password reset design。所有 account-changing outcomes 都交由 audit component 記錄，mail-related notifications 交由 SMTP adapter 處理。
+**DESCRIPTION**
+Locale & Direction Manager 負責將應用程式的當前語系對應為視覺呈現所需的方向性設定（`dir` attribute）與字型配置資訊，確保各語系在 layout 和字型上正確呈現。
 
-**責任**
-* 提供 account listing、filtering 與 searchable account view。
-* 管理 account creation、role changes、activation/deactivation、unlock 與 password reset。
-* 保持 single-role account model。
-* 為 account-changing operations 產生 confirmation-required design state。
+它維護語系到配置的對應關係：
+- 語系 `ar` → `dir="rtl"`；字型 fallback 使用系統字型（阿拉伯文）
+- 語系 `zh-tw` → `dir="ltr"`；補足字型 Noto Sans TC
+- 語系 `zh-cn` → `dir="ltr"`；補足字型 Noto Sans SC
+- 語系 `ja` → `dir="ltr"`；補足字型 Noto Sans JP
+- 語系 `ko` → `dir="ltr"`；補足字型 Noto Sans KR
+- 其他語系（en / es / fr / ru）→ `dir="ltr"`；依賴 DM Sans + 系統字型
 
-**互動**
-* 使用 authorization component 驗證 admin permission。
-* 與 audit component 記錄 account changes。
-* 與 SMTP adapter 協調 welcome、password reset 或 account state notification。
-* 與 user management UI surface 同步 list 與 detail state。
+語系變更時，Locale & Direction Manager 更新文件根元素的 `dir` attribute，並將字型需求傳遞給 Font Loader（SDS-COMP-004）。
+
+**RESPONSIBILITIES**
+- 依語系設定文件根元素的 `dir` attribute（`"ltr"` 或 `"rtl"`）
+- 維護語系到 CJK 補足字型的對應表（Locale Configuration Interface，SDS-INT-003）
+- 在語系切換時通知 Font Loader 需要的字型集合
+
+**INTERACTIONS**
+- **控制（Controls）**：文件根元素 `dir` attribute
+- **通知（Notifies）**：Font Loader（SDS-COMP-004）當前語系的字型需求
+- **消費（Consumes）**：Locale Configuration Interface（SDS-INT-003）
 
 **TRACE**
-- SRS: `FR-AUTH-006`, `FR-AUTH-009`, `FR-AUTH-010`, `FR-AUTH-011`, `FR-UI-001`
+- SRS: FR-RTL-001, FR-LOCALE-001
 
 ---
 
-#### SDS-CMP-004
+#### SDS-COMP-004
 
-**標題**
-Personal settings component
+**TITLE**
+Font Loader
 
-**描述**
-Personal settings component 負責 current-user profile 與 preferences，包括 display name、avatar、language、theme、dirty state、save/cancel outcomes 與 personal privacy boundary。
+**DESCRIPTION**
+Font Loader 負責管理應用程式所需的字型資源，依字型類型採用不同的載入策略：
 
-**責任**
-* 管理目前使用者的 profile 與 preferences。
-* 支援 avatar file validation 與 upload state。
-* 保存 language 與 theme preferences。
-* 產生 unsaved-change、saving、success、failure 與 cancellation states。
-* 防止使用者讀取或修改其他使用者設定。
+**本機 bundle 策略（DM Sans）**：DM Sans 作為應用程式 build 資產的一部分，與其他前端資源同源載入，無需外部請求，確保主 UI 字型在任何網路條件下均可用且無 FOUT。
 
-**互動**
-* 使用 identity component 判斷 current user。
-* 使用 authorization component 強制 current-user ownership。
-* 與 UI shell 同步 language、RTL 與 theme state。
+**CDN 載入策略（Noto Sans 系列）**：CJK 補足字型透過 Font CDN Interface（SDS-INT-004）按需請求；Font Loader 依 Locale & Direction Manager 提供的語系需求，選擇性請求對應的字型家族，利用瀏覽器快取機制避免重複下載。
+
+**系統 fallback 策略（阿拉伯文、Cyrillic）**：透過字型 stack 最後的系統通用字型 fallback 處理，Font Loader 不為這些語系發起任何主動請求。
+
+Font Loader 不直接感知語系或 UI 狀態，僅回應 Locale & Direction Manager 的字型需求。
+
+**RESPONSIBILITIES**
+- 確保 DM Sans bundle 在應用程式初始化時可用
+- 依需求向 Font CDN Interface 請求 Noto Sans 系列字型
+- 在 CDN 請求失敗時記錄降級並回退系統字型（SDS-ERR-002）
+
+**INTERACTIONS**
+- **接收需求自（Receives requests from）**：Locale & Direction Manager（SDS-COMP-003）
+- **消費（Consumes）**：Font CDN Interface（SDS-INT-004）
+- **提供資源給（Provides resources to）**：Screen Component Set（SDS-COMP-005）、Token Repository（透過 `--font-sans` token 使用 DM Sans）
 
 **TRACE**
-- SRS: `FR-SETTINGS-001`, `FR-SETTINGS-002`, `FR-SETTINGS-003`, `FR-SETTINGS-004`, `FR-SETTINGS-005`, `FR-SETTINGS-006`, `FR-SETTINGS-007`, `NFR-USE-002`
+- SRS: FR-FONT-001, FR-FONT-002, FR-FONT-003, NFR-PERF-001, NFR-CSP-001
 
 ---
 
-### 3.3 Document And Evidence Components
+### 3.3 Screen & Component Layer
 
-#### SDS-CMP-005
+#### SDS-COMP-005
 
-**標題**
-File intake and lifecycle component
+**TITLE**
+Screen Component Set
 
-**描述**
-File intake and lifecycle component 負責 file selection、drag/drop intake、document type selection、upload queue state、processing lifecycle、file metadata persistence、file detail 與 soft deletion design。
+**DESCRIPTION**
+Screen Component Set 是 16 個設計畫面的集合，每個畫面對應一個獨立的 UI 頁面（Auth 4 個、App 5 個、Admin 4 個、User 1 個、Reference 1 個、Design Index 1 個）。各畫面元件的視覺規格以 `docs/design/` 中對應的 HTML 設計頁面為唯一基準。
 
-**責任**
-* 管理 file upload intake 與 required document type。
-* 呈現 pending、uploading、parsing、indexing、ready、error lifecycle states。
-* 保存 file metadata 與 stored file references。
-* 提供 file list、filtering、selection 與 right-side detail panel 狀態。
-* 管理 soft deletion、30 天 recovery window 與 90 天 purge eligibility。
+Screen Component Set 的設計責任：
+- 所有色彩、間距、圓角、字型透過 Token Repository（SDS-COMP-001）的 `var(--token-*)` 取用；不包含 hardcoded 視覺值
+- 水平 layout 屬性使用 CSS 邏輯屬性（CON-LOGIC-001），使 RTL 鏡像自動生效
+- 響應式行為在 1040 / 820 / 720 / 520px 四個斷點下符合各設計頁面的 `@media` 規則
+- 在 light 與 dark 兩主題下均正確呈現（由 Token Repository 的 token 切換驅動）
 
-**互動**
-* 與 evidence extraction component 交接 uploaded file content。
-* 與 storage component 保存 metadata、file lifecycle state 與 retention markers。
-* 與 audit component 記錄 delete 或 admin-sensitive file operations。
-* 與 UI shell 呈現 file upload 與 file list design states。
+設計索引頁（`docs/design/App.html`）不對應產品 SPA 路由；task 規劃時確認是否需要對應的前端 Index 頁面。
+
+**RESPONSIBILITIES**
+- 忠實呈現各設計頁面在 1280px 桌面 viewport 下的視覺規格
+- 在所有響應式斷點下維持正確的 layout 結構
+- 消費 Token Repository 提供的 token，不引入獨立色彩值
+- 在 RTL 模式（`dir="rtl"`）下正確鏡像水平 layout 元素
+
+**INTERACTIONS**
+- **消費（Consumes）**：Token Repository（SDS-COMP-001）提供的 token 值
+- **繼承（Inherits）**：文件根元素的 `dir` attribute（由 Locale & Direction Manager 設定）
+- **包含（Contains）**：Component State Layer（SDS-COMP-006）提供的互動狀態
 
 **TRACE**
-- SRS: `FR-FILES-001`, `FR-FILES-002`, `FR-FILES-003`, `FR-FILES-004`, `FR-FILES-005`, `FR-FILES-007`, `FR-FILES-008`, `CON-DATA-001`
+- SRS: FR-LIGHT-001, FR-LIGHT-002, FR-DARK-001, CON-DESIGN-001, CON-FRAME-001, BA-CONTRACT-001
 
 ---
 
-#### SDS-CMP-006
+#### SDS-COMP-006
 
-**標題**
-Problem Trace extraction and indexing component
+**TITLE**
+Component State Layer
 
-**描述**
-Problem Trace extraction and indexing component 負責將 uploaded documents 分解為 evidence chunks，將 chunks 映射到 15 個 Problem Trace fields，保存 source/location references，並讓 vector retrieval data 可追溯到 structured file metadata。
+**DESCRIPTION**
+Component State Layer 定義跨所有互動元件的視覺狀態設計，包含：
 
-**責任**
-* 抽取 Problem Trace fragments。
-* 對 fragments 標記適用的 Problem Trace field coverage。
-* 保存 chunk identifiers、source file references 與 location references。
-* 將可檢索表示交給 vector retrieval layer。
-* 對 unsupported 或 image-only content 產生明確 unsupported state。
+| 狀態 | 設計責任 |
+| --- | --- |
+| Hover | 輕微色彩或背景變化，透過 token 取得 |
+| Active / Pressed | 明確的按下回饋，透過 token 取得較深色值 |
+| Focus（`:focus-visible`） | 標準焦點環：`2px solid var(--color-primary)`，offset 2px |
+| Disabled | 降低對比度（opacity 或 muted token），cursor 語意變更 |
+| Loading — Skeleton | 以邊框色 token 呈現佔位骨架，含脈衝動畫 |
+| Loading — Spinner | 旋轉動畫元素，色彩透過 primary token 取得 |
+| Callout — Error | 危險色 token 背景 + 文字 |
+| Callout — Success | 成功色 token 背景 + 文字 |
+| Callout — Warning | 警告色 token 背景 + 文字 |
+| Form Validation Error | 輸入框邊框以危險色 token 標示；錯誤訊息於下方呈現 |
 
-**互動**
-* 從 file lifecycle component 接收 uploaded content。
-* 與 storage component 保存 structured fragments。
-* 與 vector retrieval adapter 建立 searchable evidence。
-* 將 parsed field coverage 回傳 UI surfaces。
+所有狀態色彩均透過 Token Repository 的 token 取得，確保 light / dark 主題切換時自動適應。
 
-**TRACE**
-- SRS: `FR-FILES-003`, `FR-FILES-005`, `FR-FILES-006`, `FR-SEARCH-003`, `NFR-REL-001`, `NFR-USE-001`, `BA-TRACE-001`
+**RESPONSIBILITIES**
+- 在所有互動元件上提供一致的 `:focus-visible` 焦點環樣式
+- 確保 loading、callout、form validation 狀態在 light / dark 兩主題下均正確呈現
+- 焦點環不使用 `outline: none` 移除而不提供替代方案
 
----
-
-### 3.4 Consultation Components
-
-#### SDS-CMP-007
-
-**標題**
-Consultation orchestration component
-
-**描述**
-Consultation orchestration component 負責 problem-centered search flow。它接收 frontend-provided conversation context，判斷是否需要 clarification，協調 retrieval，並交由 answer assembly component 產生 structured Problem Trace answer。
-
-**責任**
-* 接收 support question 與 frontend-maintained context。
-* 判斷 context 是否足以可靠 retrieval。
-* 產生 clarification question state 或進入 retrieval state。
-* 允許 user skip clarification。
-* 保持 backend stateless conversation handling。
-
-**互動**
-* 與 UI shell 交換 consultation state。
-* 與 vector retrieval adapter 取得 relevant evidence chunks。
-* 與 answer assembly component 交接 retrieved evidence。
-* 與 AI adapter 協調 clarification 或 answer-related AI operation。
+**INTERACTIONS**
+- **消費（Consumes）**：Token Repository（SDS-COMP-001）的狀態色彩 token
+- **包含於（Contained in）**：Screen Component Set（SDS-COMP-005）
+- **設計依據（References）**：`docs/design/components.html` 定義的元件狀態規格
 
 **TRACE**
-- SRS: `FR-SEARCH-001`, `FR-SEARCH-002`, `FR-SEARCH-003`, `FR-SEARCH-005`, `FR-SEARCH-008`, `CON-DATA-001`
-
----
-
-#### SDS-CMP-008
-
-**標題**
-Problem Trace answer assembly component
-
-**描述**
-Problem Trace answer assembly component 負責把 retrieved evidence 組裝為 structured Problem Trace answer。Answer 必須包含 15 個 RAG fields、三個固定分類、source references、confidence/similarity display data、missing information 與 inline trace model。
-
-**責任**
-* 組裝 `Problem Profile`、`Cause & Scope`、`Resolution` 三分類 answer。
-* 對 populated fields 保存 source references。
-* 對 missing 或 unsupported fields 明確標示。
-* 產生 answer confidence 與 per-chunk similarity display data。
-* 提供 inline trace expand/collapse 與 full trace show/hide 所需資料。
-
-**互動**
-* 從 consultation orchestration component 接收 retrieved evidence。
-* 與 AI adapter 協調 structured answer generation。
-* 與 UI shell 呈現 answer card、confidence indicator 與 trace blocks。
-* 與 feedback component 交接 answer、query context 與 evidence references。
-
-**TRACE**
-- SRS: `FR-SEARCH-004`, `FR-SEARCH-005`, `FR-SEARCH-006`, `FR-SEARCH-007`, `NFR-REL-001`, `NFR-USE-001`, `BA-TRACE-001`
-
----
-
-### 3.5 Feedback And Operations Components
-
-#### SDS-CMP-009
-
-**標題**
-Feedback and enrichment component
-
-**描述**
-Feedback and enrichment component 負責 answer rating、quick tags、comments、AI self-evaluation、feedback records、Chat History、New Issue creation、issue creation confirmation 與 Feedback History。它把 missing 或 clarified Problem Trace field data 轉換為可 review 的 enrichment records。
-
-**責任**
-* 接收 5-star half-star rating 並轉換為 10-point scale。
-* 保存 tags、comment、related answer、query context 與 timestamp。
-* 觸發 AI self-evaluation，保存五個 0-10 dimensions。
-* 管理 New Issue 的 15-field capture 與 linked evidence。
-* 提供 Chat History 與 Feedback History 所需 summary/detail state。
-
-**互動**
-* 從 answer assembly component 接收 answer 與 trace references。
-* 與 AI adapter 協調 self-evaluation。
-* 與 storage component 保存 feedback 與 New Issue records。
-* 與 evidence extraction/indexing component 在 validation 後銜接 Issue evidence。
-* 與 UI shell 呈現 feedback panel、history 與 confirmation。
-
-**TRACE**
-- SRS: `FR-FEEDBACK-001`, `FR-FEEDBACK-002`, `FR-FEEDBACK-003`, `FR-FEEDBACK-004`, `FR-FEEDBACK-005`, `FR-FEEDBACK-006`, `FR-FEEDBACK-007`, `FR-FEEDBACK-008`, `BA-FEEDBACK-001`
-
----
-
-### 3.6 LLM Provider And Model Configuration Components
-
-#### SDS-CMP-010
-
-**標題**
-LLM provider and model configuration component
-
-**描述**
-LLM provider and model configuration component 負責 admin-only 全域 LLM provider/model 設定的抽象設計：provider family 選擇（OpenAI、Claude、Ollama）、generation model 與 embedding model 分離設定，以及 per-provider model list / allowlist 管理（static defaults、admin-maintained entries、provider discovery、Ollama local discovery 四種來源）。一般 user 不可檢視或修改此設定；所有 authenticated users 共用 admin 設定的 active provider/model。
-
-**責任**
-* 提供 provider family 與 model 的全域、admin-only 設定介面設計。
-* 分離 generation model 與 embedding model 兩組獨立設定。
-* 管理每個 provider family 的 model list / allowlist，整合四種來源。
-* 保持設定變更僅由 admin 觸發，並交由 authorization component 驗證權限。
-
-**互動**
-* 使用 authorization component（`SDS-CMP-002`）驗證 admin 權限。
-* 與 LLM admin configuration adapter（`SDS-INT-005`）交接設定的讀取與保存。
-* 與 audit component 記錄設定變更（比照既有 account administration 記錄慣例）。
-* 與 UI shell 呈現 LLM settings 畫面狀態。
-
-**TRACE**
-- SRS: `FR-LLM-001`, `FR-LLM-002`, `FR-LLM-003`, `FR-LLM-009`, `CON-LLM-001`
+- SRS: FR-COMP-001, FR-COMP-002, FR-COMP-003, FR-COMP-004, NFR-A11Y-001
 
 ---
 
@@ -428,250 +374,423 @@ LLM provider and model configuration component 負責 admin-only 全域 LLM prov
 
 #### SDS-FLOW-001
 
-**標題**
-Authentication and protected access flow
+**TITLE**
+Application Bootstrap & Theme Initialization
 
-**描述**
-使用者提交 credentials 後，identity component 驗證 account status 與 password。成功時建立 JWT session 並進入 authenticated UI shell；失敗、locked、expired 或 unauthorized outcomes 分別映射到 login error、account locked、login redirect 或 forbidden UI state。Backend protected operations 每次都經 authorization component 判斷。
+**DESCRIPTION**
+應用程式初始化時，主題系統的啟動順序如下（在首次 UI 渲染前完成，以避免主題閃爍）：
+
+```
+1. Theme Manager 讀取 Theme Persistence Interface（localStorage）
+   ├─ 讀取成功 → 取得值（"light" / "dark" / "system"）
+   └─ 讀取失敗 → 使用預設值 "system"（SDS-ERR-001）
+
+2. Theme Manager 根據讀取值設定文件根元素狀態：
+   ├─ "light" → 設定 data-theme="light"
+   ├─ "dark"  → 設定 data-theme="dark"
+   └─ "system" → 移除 / 不設定 data-theme；
+                  CSS media query 驅動 dark token（若 OS 為深色）
+
+3. Token Repository 的 CSS 規則依文件根元素狀態即時生效
+   → light 或 dark token 已確定，瀏覽器開始渲染
+
+4. Font Loader 確保 DM Sans bundle 可用
+   Locale & Direction Manager 設定初始語系的 dir attribute
+   Font Loader 按需請求對應語系的 CJK CDN 字型（若適用）
+
+5. Screen Component Set 以已確定的 token 渲染首屏
+```
+
+此順序確保使用者首次看到畫面時，token 與方向均已正確設定。
 
 **TRACE**
-- SRS: `FR-AUTH-001`, `FR-AUTH-002`, `FR-AUTH-003`, `FR-AUTH-004`, `FR-AUTH-011`, `NFR-SEC-001`
+- SRS: FR-STORE-001, FR-STORE-002, FR-TOGGLE-003, FR-TOKEN-001, FR-TOKEN-002, FR-TOKEN-003
 
 ---
 
 #### SDS-FLOW-002
 
-**標題**
-Upload to searchable evidence flow
+**TITLE**
+User-Initiated Theme Switch
 
-**描述**
-使用者選擇 document type 並 upload files。File lifecycle component 維護 queue state，成功 upload 後交由 extraction component parsing、field mapping 與 indexing。Ready state 回傳 parsed field coverage；unsupported、failed parsing 或 indexing errors 回傳明確 state。Structured metadata、stored file reference、fragments 與 vector references 彼此保持 traceable。
+**DESCRIPTION**
+使用者在 Personal Settings 的 Theme segmented control 選擇新主題後的切換流程：
+
+```
+1. Personal Settings 元件捕獲使用者選擇（"light" / "dark" / "system"）
+   → 調用 Theme Manager 的主題切換介面
+
+2. Theme Manager 更新文件根元素 data-theme attribute：
+   ├─ "light" → data-theme="light"
+   ├─ "dark"  → data-theme="dark"
+   └─ "system" → 移除 data-theme（CSS media query 接管）
+
+3. CSS 級聯立即生效：Token Repository 的 token 覆寫規則重新計算
+   → 所有 var(--color-*) 參考自動採用新 token 值
+   → 整個頁面在同一 paint cycle 更新，無 FOIT
+
+4. Theme Manager 將新偏好寫入 Theme Persistence Interface（localStorage）
+   ├─ 寫入成功 → 下次初始化時恢復此偏好
+   └─ 寫入失敗 → 靜默忽略（本次顯示仍正確，下次重整恢復為 system）
+```
 
 **TRACE**
-- SRS: `FR-FILES-001`, `FR-FILES-002`, `FR-FILES-003`, `FR-FILES-004`, `FR-FILES-005`, `FR-FILES-006`, `NFR-PERF-001`, `NFR-REL-001`
+- SRS: FR-TOGGLE-001, FR-TOGGLE-002, FR-STORE-001, FR-DARK-002
 
 ---
 
 #### SDS-FLOW-003
 
-**標題**
-Problem consultation and answer flow
+**TITLE**
+System Theme Change Response
 
-**描述**
-Frontend 將 current question 與 conversation context 傳給 consultation orchestration component。若 context 不足，系統回傳 clarification state；若足夠或 user skips clarification，系統執行 retrieval，取得 relevant evidence chunks，並組裝 structured Problem Trace answer、confidence、similarity 與 inline trace data。
+**DESCRIPTION**
+當使用者處於 system 模式，且 OS / 瀏覽器的主題偏好發生變更時：
+
+```
+1. Theme Manager 在 system 模式下持續監聽 prefers-color-scheme 變更事件
+
+2. 偵測到 OS 主題變更：
+   ├─ 若當前模式為 "system" → 文件根元素無 data-theme；
+   │   CSS media query (prefers-color-scheme: dark) 自動切換 Token Repository 的 token 集
+   │   （純 CSS 驅動，Theme Manager 無需操作 DOM）
+   └─ 若當前模式為 "light" 或 "dark" → 忽略 OS 變更；使用者明確選擇優先
+
+3. 整個頁面在 CSS 重新計算後立即呈現新主題
+   → 無需重整頁面
+```
 
 **TRACE**
-- SRS: `FR-SEARCH-001`, `FR-SEARCH-002`, `FR-SEARCH-003`, `FR-SEARCH-004`, `FR-SEARCH-005`, `FR-SEARCH-006`, `FR-SEARCH-007`, `FR-SEARCH-008`
+- SRS: FR-TOGGLE-003, FR-TOKEN-003
 
 ---
 
 #### SDS-FLOW-004
 
-**標題**
-Feedback to enrichment flow
+**TITLE**
+Locale Change & RTL Activation
 
-**描述**
-使用者從 answer 提交 rating、tags 與 optional comment。Feedback component 保存 feedback record，觸發 AI self-evaluation，並更新 Chat History。當使用者建立 New Issue 時，系統以 source query、related answer、linked evidence 與 15 Problem Trace fields 建立 enrichment record；validation 後可成為 retrievable Issue evidence。
+**DESCRIPTION**
+應用程式語系切換時的 locale 和 RTL 啟動流程：
 
-**TRACE**
-- SRS: `FR-FEEDBACK-001`, `FR-FEEDBACK-002`, `FR-FEEDBACK-003`, `FR-FEEDBACK-004`, `FR-FEEDBACK-005`, `FR-FEEDBACK-006`, `FR-FEEDBACK-007`, `FR-FEEDBACK-008`, `BA-FEEDBACK-001`
+```
+1. 應用程式觸發語系切換（來自語系選擇器或初始語系設定）
 
----
+2. Locale & Direction Manager 接收新語系：
+   ├─ 語系為 "ar" → 設定文件根元素 dir="rtl"
+   └─ 其他語系    → 設定文件根元素 dir="ltr"（或保持預設）
 
-#### SDS-FLOW-005
+3. CSS 邏輯屬性自動根據新 dir 值決定物理方向：
+   ├─ LTR：padding-inline-start → padding-left，border-inline-end → border-right
+   └─ RTL：padding-inline-start → padding-right，border-inline-end → border-left
+   → 所有使用邏輯屬性的元件自動鏡像，無需額外 CSS 規則
 
-**標題**
-Retention and purge flow
+4. Locale & Direction Manager 通知 Font Loader 當前語系的字型需求
 
-**描述**
-Audit records、deleted file markers、stored file content 與 indexed content 由 operational retention design 管理。Audit logs 在 90 天後清除。Deleted files 在 30 天內保持 recoverable state，90 天後 purge stored content 與 indexed content。Conversation history 不由 backend persisted；只有 feedback 與 New Issue records 作為明確例外進入 persistent records。
+5. Font Loader 依需求：
+   ├─ CJK 語系（zh-tw / zh-cn / ja / ko）→ 請求對應 Noto Sans CDN 字型（SDS-INT-004）
+   └─ 其他語系 → DM Sans bundle + 系統 fallback，無 CDN 請求
 
-**TRACE**
-- SRS: `FR-AUTH-007`, `FR-FILES-008`, `FR-SEARCH-008`, `CON-DATA-001`, `NFR-PORT-001`
-
----
-
-#### SDS-FLOW-006
-
-**標題**
-LLM configuration save and test-connection flow
-
-**描述**
-Admin 在 LLM settings 畫面選擇 provider family、model 與必要參數後，可將「儲存設定」與「測試連線」視為兩個分離操作：即使目前無法連線到 provider，admin 仍可儲存 configuration；儲存後可針對目前輸入或已儲存的設定隨時執行 test connection。Test connection 結果只做為診斷性的 test-connection state 呈現，系統不保存「configuration 是否已驗證」這個狀態。
+6. 字型載入完成後，CJK 字元以對應字型呈現（Noto Sans 未載入前以系統字型暫代）
+```
 
 **TRACE**
-- SRS: `FR-LLM-004`, `FR-LLM-005`, `FR-LLM-006`
-
----
-
-#### SDS-FLOW-007
-
-**標題**
-LLM-dependent workflow blocked and unblocked flow
-
-**描述**
-系統以 active provider/model 是否已設定、`.env` provider secret 是否可讀取，以及最近一次 runtime connection state 是否成功，作為 blocked/unblocked 判定基礎。當判定為無有效 LLM configuration 時，upload、search 等 LLM-dependent workflows 整體進入 blocked 狀態並顯示明確原因；判定恢復有效後，這些 workflows 應可重新使用。此判定邏輯集中設計，供 upload flow（`SDS-FLOW-002`）與 consultation flow（`SDS-FLOW-003`）共用，避免各自重複定義判定基礎。
-
-**TRACE**
-- SRS: `FR-LLM-008`, `BA-LLM-001`
+- SRS: FR-RTL-001, FR-RTL-002, FR-LOCALE-001, FR-FONT-002, FR-FONT-003
 
 ---
 
 ## 5. Interfaces & Adapters
 
-#### ID: SDS-INT-001
+#### SDS-INT-001
 
-**描述**
-UI-to-API interface 是 authenticated SPA 與 backend application services 的 conceptual contract。它傳遞 identity/session state、current user context、file upload state、conversation context、retrieval/answer requests、feedback submissions 與 admin operations。此 interface 必須支援 clear error states 與 UI design references。
+**TITLE**
+CSS Token Interface
+
+**DESCRIPTION**
+CSS Token Interface 是 Token Repository（SDS-COMP-001）對外暴露的 CSS 合約：所有 `var(--token-name)` 引用均指向此介面。
+
+**Light token 介面**（文件根預設）：
+
+| Token 類別 | Token 名稱模式 | 說明 |
+| --- | --- | --- |
+| 色彩 | `--color-bg`, `--color-nav`, `--color-surface`, `--color-card`, `--color-border`, `--color-border-strong`, `--color-text`, `--color-heading`, `--color-muted`, `--color-muted-2`, `--color-primary`, `--color-primary-strong`, `--color-primary-soft`, `--color-success`, `--color-success-soft`, `--color-danger`, `--color-danger-soft`, `--color-warning`, `--color-warning-soft` | 所有語意色彩值 |
+| 間距 | `--space-1` ～ `--space-8` | 4px ～ 32px（0.7× density） |
+| 圓角 | `--radius-sm`, `--radius-md`, `--radius-lg` | 6px / 8px / 12px |
+| 字型 | `--font-sans` | DM Sans 為首的字型 stack |
+
+**Dark token 覆寫介面**（文件根 dark 狀態）：覆寫所有色彩 token；間距、圓角、字型不變。
+
+**切換機制**：文件根元素的 `data-theme="dark"` attribute 或 `prefers-color-scheme: dark` media query 觸發 dark 覆寫生效。
 
 **TRACE**
-- SRS: `FR-UI-001`, `FR-API-001`, `FR-AUTH-004`, `FR-SEARCH-008`, `NFR-USE-002`
+- SRS: FR-TOKEN-001, FR-TOKEN-002, FR-TOKEN-003, CON-CSS-001
 
 ---
 
-#### ID: SDS-INT-002
+#### SDS-INT-002
 
-**描述**
-Storage interface 抽象化 structured records、stored files、Problem Trace fragments、audit records、feedback records、New Issue records 與 lifecycle/retention markers。此 interface 必須保留 source evidence 與 derived outputs 的 stable references，但不在 SDS 中定義 concrete schemas。
+**TITLE**
+Theme Persistence Interface
+
+**DESCRIPTION**
+Theme Persistence Interface 定義主題偏好持久化的鍵值儲存合約，供 Theme Manager（SDS-COMP-002）讀寫。
+
+| 欄位 | 規格 |
+| --- | --- |
+| Storage type | 瀏覽器客戶端鍵值儲存（頁面載入間持久，同一 origin 可讀） |
+| Key | `"theme"` |
+| Value | `"light"` \| `"dark"` \| `"system"` |
+| Read timing | 應用程式初始化，在首次 UI 渲染前 |
+| Write timing | 使用者切換主題後 |
+| Read failure behavior | 回傳預設值 `"system"`；不拋出錯誤（SDS-ERR-001） |
+| Write failure behavior | 靜默忽略；本次主題顯示不受影響（SDS-ERR-001） |
 
 **TRACE**
-- SRS: `FR-DATA-001`, `FR-FILES-004`, `FR-FILES-006`, `FR-FEEDBACK-005`, `CON-DATA-001`
+- SRS: FR-STORE-001, FR-STORE-002
 
 ---
 
-#### ID: SDS-INT-003
+#### SDS-INT-003
 
-**描述**
-AI service adapter interface 抽象化 document field extraction、clarification support、structured answer generation、embedding-related operation 與 AI self-evaluation。此 adapter 必須讓 failure、unavailable service、low confidence 與 missing information 可被上層 components 呈現。
+**TITLE**
+Locale Configuration Interface
+
+**DESCRIPTION**
+Locale Configuration Interface 定義語系到排版設定的對應合約，供 Locale & Direction Manager（SDS-COMP-003）消費。
+
+| Locale | Text Direction | CJK Supplemental Font | Arabic / Cyrillic Font |
+| --- | --- | --- | --- |
+| `en` | `ltr` | — | — |
+| `zh-tw` | `ltr` | Noto Sans TC | — |
+| `zh-cn` | `ltr` | Noto Sans SC | — |
+| `ja` | `ltr` | Noto Sans JP | — |
+| `ko` | `ltr` | Noto Sans KR | — |
+| `ar` | `rtl` | — | system fallback |
+| `es` | `ltr` | — | — |
+| `fr` | `ltr` | — | — |
+| `ru` | `ltr` | — | system fallback（Cyrillic） |
+
+此介面作為靜態配置資料存在，不依賴外部服務或網路請求。
 
 **TRACE**
-- SRS: `FR-SEARCH-002`, `FR-SEARCH-004`, `FR-SEARCH-006`, `FR-FEEDBACK-004`, `NFR-REL-001`, `CON-STACK-001`
+- SRS: FR-RTL-001, FR-LOCALE-001, FR-FONT-002, FR-FONT-003
 
 ---
 
-#### ID: SDS-INT-004
+#### SDS-INT-004
 
-**描述**
-SMTP adapter interface 抽象化 mail configuration、connectivity testing、password reset delivery、welcome or notification delivery 與 mail failure reporting。此 adapter 由 admin-configured settings 驅動，不依賴 mandatory third-party mail SaaS。
+**TITLE**
+Font CDN Interface
+
+**DESCRIPTION**
+Font CDN Interface 定義 Font Loader（SDS-COMP-004）請求外部字型資源時的抽象合約。
+
+| 欄位 | 規格 |
+| --- | --- |
+| Font family | Noto Sans TC / SC / JP / KR |
+| Service type | 外部字型服務（stylesheet + font binary） |
+| Request trigger | Locale & Direction Manager 通知有 CJK 語系需求時 |
+| Response | 瀏覽器接收字型 binary，以對應字型渲染 CJK 字元 |
+| CDN failure | Font Loader 靜默降級至系統字型（SDS-ERR-002） |
+| CSP prerequisite | 部署環境 CSP 的 `font-src` 必須放行此 CDN 的來源（SDS-OPS-002） |
+
+此介面不定義具體的 URL 或服務商（屬 CAS/CIS 層決策），僅約定「按需 CDN 載入」的行為契約。
 
 **TRACE**
-- SRS: `FR-AUTH-005`, `FR-AUTH-008`, `FR-AUTH-010`, `FR-AUTH-011`, `NFR-REL-001`, `CON-STACK-001`
-
----
-
-#### ID: SDS-INT-005
-
-**描述**
-LLM admin configuration adapter interface 抽象化 admin-only LLM provider/model 設定的讀取與保存：provider family 選擇、generation/embedding model 分離設定、per-provider model list 管理、`.env` provider secret 讀取（不回傳明文）、save configuration 與 test connection 的分離操作。此 adapter 與 `SDS-INT-003`（runtime AI service adapter）語意分開：`SDS-INT-005` 處理 admin 設定時機的讀寫，`SDS-INT-003` 處理 runtime AI 呼叫時機的服務互動；兩者共用同一組底層 provider client，但介面契約與呼叫時機不同。
-
-**TRACE**
-- SRS: `FR-LLM-001`, `FR-LLM-002`, `FR-LLM-003`, `FR-LLM-004`, `FR-LLM-005`, `FR-LLM-009`, `CON-LLM-001`
+- SRS: FR-FONT-002, NFR-CSP-001
 
 ---
 
 ## 6. Cross-Cutting Concerns
 
-#### ID: SDS-XCUT-001
+#### SDS-XCUT-001
 
-**描述**
-Security concern 要求所有 protected backend operations 經 authorization component 判斷，passwords、SMTP secrets 與 LLM provider secrets 不得 plaintext exposed，account status 必須在 login 與 protected access flows 中被尊重。任何讀取路徑（admin UI、API response、log）都不得回傳或記錄 LLM provider secret 明文。
+**TITLE**
+Token Compliance — All Color Values via CSS Custom Properties
+
+**DESCRIPTION**
+所有元件的 CSS 色彩值必須透過 CSS Token Interface（SDS-INT-001）的 `var(--color-*)` 取用，不得包含字面色彩值（hex、rgb、hsl）。此規則跨越整個 Screen Component Set（SDS-COMP-005）、Component State Layer（SDS-COMP-006），以及任何包含視覺樣式的 CSS 宣告。
+
+Token 合規性是 light / dark 主題自動切換的基礎前提：Token Repository（SDS-COMP-001）的 token 覆寫機制只對 `var()` 引用生效；字面色彩值不受主題切換影響。
+
+驗證方式：可透過靜態掃描工具檢查是否存在字面色彩值（NFR-MAINT-001）。
 
 **TRACE**
-- SRS: `NFR-SEC-001`, `NFR-SEC-002`, `NFR-LLM-001`, `FR-AUTH-004`, `FR-AUTH-005`, `FR-AUTH-006`, `FR-AUTH-011`, `FR-LLM-004`
+- SRS: NFR-MAINT-001, CON-CSS-001, BA-CONTRACT-001
 
 ---
 
-#### ID: SDS-XCUT-002
+#### SDS-XCUT-002
 
-**描述**
-Traceability concern 要求 uploaded documents、Problem Trace fragments、retrieved chunks、answer fields、feedback records 與 New Issue records 保持 stable references。Populated answer fields 必須連結 source evidence，missing fields 不得以 unsupported content 補齊。
+**TITLE**
+Accessibility Focus Ring — Uniform :focus-visible Treatment
+
+**DESCRIPTION**
+所有互動元素（按鈕、連結、輸入框、選擇控制項等）必須在獲得鍵盤焦點時呈現一致的焦點環。焦點環設計：使用主色 token（`--color-primary`）作為輪廓色，固定偏移量（2px），僅在鍵盤導覽時顯示（`:focus-visible` 選擇器）。
+
+不允許全域 `outline: none` 移除焦點環而不提供替代視覺回饋。此設計在 light / dark 主題下自動適應（`--color-primary` 在兩主題下均以 token 定義）。
 
 **TRACE**
-- SRS: `BA-TRACE-001`, `FR-FILES-006`, `FR-SEARCH-004`, `FR-SEARCH-007`, `FR-FEEDBACK-006`, `NFR-MAINT-001`
+- SRS: NFR-A11Y-001
 
 ---
 
-#### ID: SDS-XCUT-003
+#### SDS-XCUT-003
 
-**描述**
-RAG field consistency concern 要求 15 個 Problem Trace fields 在 Upload Ready、File Detail、Search Answer、New Issue 與 Feedback History 中使用相同三分類、相同順序與相同 covered/missing semantics，且 field status 不只依賴顏色。
+**TITLE**
+Bidirectional Layout — Logical Properties Across All Components
+
+**DESCRIPTION**
+所有元件的水平方向 CSS 屬性（間距、邊框、定位）必須使用 CSS 邏輯屬性變體（`*-inline-*`），而非物理方向屬性（`left/right`）。此規則跨越整個 Screen Component Set（SDS-COMP-005）與 Component State Layer（SDS-COMP-006）。
+
+實施此橫切規則後，RTL layout（`dir="rtl"`）的鏡像行為無需額外撰寫：Locale & Direction Manager（SDS-COMP-003）設定文件根元素的 `dir` 後，CSS 邏輯屬性自動將所有元件的水平方向反轉。
+
+驗證方式：可透過靜態掃描工具確認不存在物理方向屬性（NFR-MAINT-002）。
 
 **TRACE**
-- SRS: `NFR-USE-001`, `FR-FILES-003`, `FR-FILES-008`, `FR-SEARCH-004`, `FR-FEEDBACK-006`, `FR-FEEDBACK-008`
+- SRS: NFR-MAINT-002, CON-LOGIC-001, FR-RTL-001, FR-RTL-002
 
 ---
 
-#### ID: SDS-XCUT-004
+#### SDS-XCUT-004
 
-**描述**
-UI accessibility and responsiveness concern 要求 UI shell 與 screen-specific surfaces 遵循 `docs/design/` 與 `docs/design/ui-components.md`，包含 keyboard access、focus state、WCAG 2.1 AA、responsive layout、RTL language support 與 non-overlapping controls。
+**TITLE**
+Responsive Layout — Breakpoint System Applied Uniformly
+
+**DESCRIPTION**
+Screen Component Set（SDS-COMP-005）中的所有畫面遵循統一的響應式斷點系統：1040px / 820px / 720px / 520px。各斷點的 layout 行為以對應設計頁面的 `@media` 規則為準。
+
+響應式 layout 不得引發水平 body 捲軸；寬度超出容器的內容（如表格、程式碼區塊）在自身容器內提供水平捲動，不撐開頁面。
 
 **TRACE**
-- SRS: `FR-UI-001`, `FR-SETTINGS-004`, `NFR-USE-002`, `CON-UI-001`
+- SRS: FR-LIGHT-002
 
 ---
 
 ## 7. Error Handling Strategy
 
-#### ID: SDS-ERR-001
+#### SDS-ERR-001
 
-**描述**
-Error handling design 將 errors 與 exceptional outcomes 視為可呈現狀態，而不是隱藏的 technical failure。Login failure、expired session、forbidden access、locked account、unsupported file、oversized file、processing failure、no retrieval results、low confidence、mail failure、AI unavailable 與 validation failure 都必須映射到清楚的 domain/UI state。
+**TITLE**
+localStorage Unavailable — Graceful Degradation to System Theme
+
+**DESCRIPTION**
+Theme Manager（SDS-COMP-002）在讀取或寫入 Theme Persistence Interface（SDS-INT-002）時，如果遇到任何例外（儲存不可用、配額超出、安全限制等）：
+
+**讀取失敗策略：**
+- 捕獲例外，不向上拋出
+- 使用預設主題模式 `"system"` 繼續初始化流程
+- 不顯示任何錯誤 UI 或提示訊息
+- 應用程式正常渲染，主題跟隨 `prefers-color-scheme`
+
+**寫入失敗策略：**
+- 捕獲例外，不向上拋出
+- 本次顯示的主題狀態保持正確
+- 記錄失敗事件（供監控使用，不面向使用者）
+- 下次頁面載入時，持久化未更新，重新降級為 `"system"`
+
+此策略確保私密瀏覽模式或瀏覽器限制環境下的使用者獲得可用體驗。
 
 **TRACE**
-- SRS: `FR-AUTH-001`, `FR-AUTH-004`, `FR-AUTH-011`, `FR-FILES-002`, `FR-FILES-005`, `FR-SEARCH-005`, `FR-SEARCH-006`, `FR-AUTH-008`, `FR-API-001`, `NFR-REL-001`
+- SRS: FR-STORE-002
+
+---
+
+#### SDS-ERR-002
+
+**TITLE**
+Font CDN Request Failure — System Font Fallback
+
+**DESCRIPTION**
+Font Loader（SDS-COMP-004）向 Font CDN Interface（SDS-INT-004）請求 Noto Sans 系列字型時，如果 CDN 請求失敗（網路不可達、CDN 服務中斷、CSP 阻擋等）：
+
+**降級策略：**
+- 瀏覽器字型 stack（`--font-sans` token）在 Noto Sans 字型缺席時，自動 fallback 至系統通用字型（`system-ui`）
+- 系統通用字型可能無法正確呈現 CJK 字元（以系統預裝字型替代），但文字不會消失（tofu 方塊在系統有任何 CJK 字型時不會發生）
+- Font Loader 不重試 CDN 請求（避免頁面渲染被阻塞）
+- 不向使用者顯示字型載入錯誤訊息
+
+DM Sans（本機 bundle）不受 CDN 故障影響，主要 UI 字型始終可用。
+
+**TRACE**
+- SRS: FR-FONT-002, FR-FONT-003
 
 ---
 
 ## 8. Deployment & Operational Design
 
-#### ID: SDS-OPS-001
+#### SDS-OPS-001
 
-**描述**
-Operational design 保留 self-hosted local-first execution model。Core data 與 vector retrieval stay local；external interactions 經可設定的 AI provider adapter（OpenAI、Claude、Ollama 三個初始 provider families，由 admin 設定 active provider/model）與 SMTP adapter。系統設計不得要求 Redis、mandatory mail SaaS、SSR 或其他未核准 infrastructure。
+**TITLE**
+DM Sans Bundle Included in Frontend Build Assets
+
+**DESCRIPTION**
+DM Sans 字型檔必須作為前端應用程式 build 資產的一部分，與 HTML / CSS / JavaScript 等靜態資源一同由同一 origin 提供服務。
+
+**設計要求：**
+- DM Sans 字型資源在 build 過程中納入資產集合
+- 字型請求不依賴外部 CDN（確保 NFR-PERF-001：無 FOUT）
+- 字型在應用程式資源可達時即可用，不受第三方服務狀態影響
+- 字型 binary 格式由 CAS 確定，應以現代瀏覽器最佳相容性為選取依據
 
 **TRACE**
-- SRS: `NFR-PORT-001`, `CON-STACK-001`, `CON-LLM-001`, `FR-AUTH-003`, `FR-AUTH-008`, `FR-FILES-004`
+- SRS: FR-FONT-001, NFR-PERF-001
 
 ---
 
-#### ID: SDS-OPS-002
+#### SDS-OPS-002
 
-**描述**
-Observability and lifecycle design 要求 long-running operations、audit events、file lifecycle states、feedback/self-evaluation state、retention eligibility 與 purge outcomes 都具備可觀察狀態。使用者可見狀態應回到 UI surfaces；administrative/security records 應進入 audit 或 operational records。
+**TITLE**
+CSP font-src Configuration for Google Fonts
+
+**DESCRIPTION**
+應用程式的 Content Security Policy（CSP）必須在 `font-src` 指令中放行 Noto Sans CDN 字型來源的兩個端點（stylesheet origin 和 font binary origin）。
+
+**設計要求：**
+- CSP 設定在部署層（HTTP response header 或 meta tag）完成
+- `font-src` 放行 stylesheet 請求端點與字型 binary 端點
+- 放行範圍最小化（僅允許字型載入所需，不做通配）
+- 未放行時，瀏覽器會靜默阻擋 CDN 請求，觸發 SDS-ERR-002 字型 fallback
+
+此設計項目的具體 domain 名稱（`fonts.googleapis.com`、`fonts.gstatic.com`）屬 CAS 層的具體技術約束，由 CAS 規格記錄。
 
 **TRACE**
-- SRS: `NFR-PERF-001`, `FR-AUTH-007`, `FR-FILES-002`, `FR-FILES-003`, `FR-FILES-008`, `FR-FEEDBACK-004`, `CON-DATA-001`
-
----
-
-#### ID: SDS-OPS-003
-
-**描述**
-LLM runtime connection observability 要求系統記錄實際 runtime 呼叫 active LLM provider（upload extraction、search answer generation、embedding、AI self-evaluation）時的連線結果，作為與 test connection 診斷結果分開的 runtime connection state log。此 log 是 `SDS-FLOW-007` blocked/unblocked 判定的依據之一，且不得記錄 provider secret 明文。
-
-**TRACE**
-- SRS: `FR-LLM-007`, `NFR-LLM-001`
+- SRS: NFR-CSP-001
 
 ---
 
 ## Appendix A. Traceability Policy (Informative)
 
-本 SDS 的每個 `SDS-*` item 必須追溯到 selected SRS baseline 的 `FR-*`、`NFR-*`、`BA-*` 或 `CON-*` IDs。後續 CAS、CIS、CSS、STS 與 task decomposition 應保留 SDS ID 與 SRS ID 的雙向 traceability。若 SRS trace ID retired、split 或 merged，受影響的 SDS items 必須 review。
+本 SDS 的每個設計項目（SDS-DES-*、SDS-COMP-*、SDS-FLOW-*、SDS-INT-*、SDS-XCUT-*、SDS-ERR-*、SDS-OPS-*）均在 TRACE 欄位中引用至少一個 SRS trace ID（FR-*、NFR-*、CON-*、BA-*）。
+
+下游規格（CAS / CIS / CSS / STS）引用 SDS trace ID 時，可透過 TRACE 欄位向上追溯至 SRS 需求；SRS 需求可向上追溯至 Objective o01。
+
+| SDS Trace Prefix | SRS Trace Coverage |
+| --- | --- |
+| SDS-DES-001～004 | FR-TOKEN-*, FR-DARK-002, FR-TOGGLE-002/003, FR-TOKEN-003, FR-RTL-001/002, CON-LOGIC-001, FR-FONT-*, NFR-MAINT-002, NFR-PERF-001 |
+| SDS-COMP-001～006 | FR-TOKEN-001/002/003, CON-CSS-001, FR-TOGGLE-001/002/003, FR-STORE-001/002, FR-DARK-002, FR-RTL-001, FR-LOCALE-001, FR-FONT-001/002/003, NFR-PERF-001, NFR-CSP-001, FR-LIGHT-001/002, FR-DARK-001, CON-DESIGN-001, CON-FRAME-001, BA-CONTRACT-001, FR-COMP-001/002/003/004, NFR-A11Y-001 |
+| SDS-FLOW-001～004 | FR-STORE-001/002, FR-TOGGLE-003, FR-TOKEN-001/002/003, FR-TOGGLE-001/002, FR-DARK-002, FR-RTL-001/002, FR-LOCALE-001, FR-FONT-002/003 |
+| SDS-INT-001～004 | FR-TOKEN-001/002/003, CON-CSS-001, FR-STORE-001/002, FR-RTL-001, FR-LOCALE-001, FR-FONT-002/003, NFR-CSP-001 |
+| SDS-XCUT-001～004 | NFR-MAINT-001/002, CON-CSS-001, BA-CONTRACT-001, NFR-A11Y-001, CON-LOGIC-001, FR-RTL-001/002, FR-LIGHT-002 |
+| SDS-ERR-001～002 | FR-STORE-002, FR-FONT-002/003 |
+| SDS-OPS-001～002 | FR-FONT-001, NFR-PERF-001, NFR-CSP-001 |
 
 ---
 
 ## Appendix B. Authoring and Structural Constraints (Informative)
 
-* Section hierarchy 與 numbering 固定。
-* 所有 design items 必須宣告 ID。
-* 不得在定義欄位外加入無追溯 narrative design content。
-* SDS 不得描述 programming-language implementation details。
+- Section hierarchy and numbering are fixed per SDS template.
+- All design items MUST declare an ID in format `SDS-{CATEGORY}-{SEQ}`.
+- TRACE field must cite at least one valid SRS trace ID.
+- Free-form narrative outside defined fields is not allowed.
+- This SDS must not contain programming language syntax, framework API names, file paths, or code structure (delegate to CAS / CIS / CSS).
 
 ---
 
 ## Appendix C. Notes
 
-目前沒有阻塞 SDS 的未決問題。Objective front matter 仍標為 `draft`，但 `.adc/status.md` 標示 current objective approved，且本次 user command 明確要求 `/adc-generate sds`。
+1. **App.html（Design Index）**：`docs/design/App.html` 是設計規格導覽頁，不對應 SPA 產品路由。SDS-COMP-005 中的 Screen Component Set 包含此項以完整覆蓋設計 Boundary，但 task 規劃時需確認是否需要對應的前端 Index 頁面（o01 Open Q 遺留項）。
 
-**v0.2.0 補充：** 本次修訂由 `docs/workflow/boundaries/sds-b01-llm-connection-model-configuration.md` 治理，人類已透過直接執行 `/adc-generate sds` 確認該 Boundary（見其 §8 確認）。新增的 `SDS-INT-005` 與既有 `SDS-INT-003` 語意分開的決策、`SDS-FLOW-007` 維持獨立、以及 `refs.objective` 主值維持 `o00`，均已於 `docs/workflow/interviews/sds-i01-llm-connection-model-configuration.md` 訪談中由使用者確認。`/adc-review sds` 已 `approved`（見 `docs/reports/review/review-sds-o01-llm-connection-model-configuration.md`），依 `.adc/skills/review/sds.md` §5 執行規則第 4 項，approved 結果直接將本文件 `meta.status` 更新為 `confirmed`。
+2. **CSS 架構待定**：現有 `frontend/src/` 的 CSS 組織方式（CSS Modules / global / 混用）在 SDS 設計時尚未確認（o01 Open Q2）。本 SDS 的設計原則在任何 CSS 組織方式下均適用；具體實作方案由 CIS / CSS 規格定義。
+
+3. **Gap Analysis 待執行**：現行前端實作與設計規格的差異範圍（o01 Open Q1）將在 task 規劃時透過 gap analysis 確認，不影響本 SDS 的設計有效性。

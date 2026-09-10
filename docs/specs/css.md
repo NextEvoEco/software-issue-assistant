@@ -1,7 +1,7 @@
 ---
 id: css-software-issue-assistant-product-baseline
 document: Coding Structure Specification
-version: 0.2.0
+version: 0.3.0
 status: confirmed
 requirements_baseline: srs
 author: human user
@@ -19,6 +19,10 @@ refs:
     - docs/workflow/boundaries/cas-b01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/cis-b01-llm-connection-model-configuration.md
     - docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md
+    - docs/formulation/objectives/o01-frontend-style-conformance.md
+    - docs/workflow/boundaries/cas-b02-frontend-style-conformance.md
+    - docs/workflow/boundaries/cis-b02-frontend-style-conformance.md
+    - docs/workflow/boundaries/css-b02-frontend-style-conformance.md
   primary: docs/specs/cis.md
   related:
     - docs/specs/srs.md
@@ -28,6 +32,10 @@ refs:
     - docs/workflow/interviews/cas-i01-llm-connection-model-configuration.md
     - docs/workflow/interviews/cis-i01-llm-connection-model-configuration.md
     - docs/workflow/interviews/css-i01-llm-connection-model-configuration.md
+    - docs/workflow/interviews/i05-i01-frontend-style-conformance.md
+    - docs/workflow/interviews/i06-o01-frontend-style-conformance.md
+    - docs/design/dark/_dark.css
+    - docs/design/components.html
 trace_ids:
   - PK-FE-001
   - PK-FE-002
@@ -53,8 +61,18 @@ trace_ids:
   - FL-BE-002
   - FL-BE-003
   - FL-BE-004
+  - PK-FE-STYLE-001
+  - CL-STYLE-001
+  - CL-STYLE-002
+  - CL-STYLE-003
+  - FN-STYLE-001
+  - FN-STYLE-002
+  - FL-FE-STYLE-001
+  - FL-FE-STYLE-002
+  - FL-FE-STYLE-003
+  - FL-FE-STYLE-004
 created: 2026-08-27
-updated: 2026-08-31
+updated: 2026-09-09
 ---
 
 # Coding Structure Specification（CSS）
@@ -73,6 +91,7 @@ updated: 2026-08-31
 | 0.1.0 | 2026-08-27 | AI Model | 依據 `docs/specs/cas.md` 與 `docs/specs/cis.md` 產生初版 CSS。                                                                                                                                                                                                                   |
 | 0.1.1 | 2026-08-27 | AI Model | 依據 `css-i00-software-issue-assistant-product-baseline` interview 的確認結果，將 `CAS-ARCH-001`、`CAS-ARCH-003`、`CAS-CON-001`、`CAS-ASSURE-001` 這 4 個先前未被引用的全域 CAS 約束，補上 trace 到既有 `PK-FE-001`、`PK-BE-001`、`FL-BE-002` 項目，避免上游變更時遺漏下游影響。 |
 | 0.2.0 | 2026-08-31 | AI Model | 依據 `docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md` 與已 confirmed 的 `cas-b01`/`cis-b01`，新增 LLM Provider and Model Configuration 結構藍圖：`CL-LLM-001`（LLMConfigurationService）、`CL-LLM-002`（LLMConnectionMonitor）、`FN-LLM-001`（`save_llm_configuration`）、`FN-LLM-002`（`test_llm_connection`）；並延伸既有 `PK-BE-003`、`PK-BE-004`、`PK-FE-002`、`FL-BE-002`、`FL-BE-003`、`FL-BE-004`、`FL-FE-002` 涵蓋 LLM 設定情境。既有 `css-b00` 範圍內容與 Trace ID 保持不變。 |
+| 0.3.0 | 2026-09-09 | AI Model | 依據 `docs/workflow/boundaries/css-b02-frontend-style-conformance.md` 與已 confirmed 的 `cas-b02`（§7）/`cis-b02`（§4），新增 Frontend Style Conformance 結構藍圖：`PK-FE-STYLE-001`（shared/ 共用模組套件）、`CL-STYLE-001`（useTheme）、`CL-STYLE-002`（LocaleManager）、`CL-STYLE-003`（FontLoader）、`FN-STYLE-001`（initTheme）、`FN-STYLE-002`（loadCJKFont）、`FL-FE-STYLE-001～004`（styles/theme/locale/fonts/ 計劃路徑）。既有 `css-b00`/`css-b01` 範圍內容與 Trace ID 保持不變。 |
 
 ---
 
@@ -84,7 +103,7 @@ updated: 2026-08-31
 
 ### 1.2 範圍
 
-本 CSS 涵蓋 frontend React SPA structure 與 backend FastAPI/service structure 的 planned blueprint。它包含 logical package boundaries、核心 class/function responsibilities 與 planned file paths。它不建立實際 source files，不指定 function body，不定義 algorithms，不定義 database schema details，也不產生 tests。
+本 CSS 涵蓋 frontend React SPA structure（含 o01 前端樣式系統 shared module structure）與 backend FastAPI/service structure 的 planned blueprint。它包含 logical package boundaries、核心 class/function responsibilities 與 planned file paths。它不建立實際 source files，不指定 function body，不定義 algorithms，不定義 database schema details，也不產生 tests。CSS 模組架構策略（CSS Modules / global CSS / 混用）是 open question，待 gap analysis task 確認後於實作階段決定。
 
 ### 1.3 定義
 
@@ -106,10 +125,18 @@ updated: 2026-08-31
 * `docs/specs/srs.md`
 * `docs/formulation/objectives/o00-software-issue-assistant-product-baseline.md`
 * `docs/workflow/boundaries/css-b01-llm-connection-model-configuration.md`
+* `docs/formulation/objectives/o01-frontend-style-conformance.md`
+* `docs/workflow/boundaries/css-b02-frontend-style-conformance.md`
+* `docs/workflow/boundaries/cas-b02-frontend-style-conformance.md`
+* `docs/workflow/boundaries/cis-b02-frontend-style-conformance.md`
+* `docs/workflow/interviews/i05-i01-frontend-style-conformance.md`
+* `docs/workflow/interviews/i06-o01-frontend-style-conformance.md`
+* `docs/design/dark/_dark.css`
+* `docs/design/components.html`
 
 ### 1.5 文件概覽
 
-第 2 節描述 structural context、responsibilities 與 hierarchy。第 3 節定義 packages、classes、functions 與 files。每個 structural item 都保留 CAS/CIS trace。
+第 2 節描述 structural context、responsibilities 與 hierarchy。第 3 節定義 product baseline 與 LLM amendment（b00/b01）的 packages、classes、functions 與 files。第 4 節定義 Frontend Style Conformance amendment（o01，b02）的 *-STYLE-* structural elements（PK-FE-STYLE-001，CL-STYLE-001～003，FN-STYLE-001～002，FL-FE-STYLE-001～004）。每個 structural item 都保留 CAS-FE-* 或 DC-STYLE-* trace。
 
 ---
 
@@ -137,6 +164,10 @@ src/frontend/
     app/
     features/
     shared/
+      styles/        # Token Repository CSS（FL-FE-STYLE-001）
+      theme/         # ThemeManager hook + pre-React init（FL-FE-STYLE-002）
+      locale/        # LocaleManager module（FL-FE-STYLE-003）
+      fonts/         # FontLoader module（FL-FE-STYLE-004）
 src/backend/
   app/
     api/
@@ -147,7 +178,7 @@ src/backend/
     persistence/
 ```
 
-以上 path 是 planned structure，不代表目前檔案已存在。
+以上 path 是 planned structure，不代表目前檔案已存在。`shared/` 子目錄（styles/、theme/、locale/、fonts/）屬 o01 amendment；具體 CSS 模組組織策略（CSS Modules / global CSS / 混用）待 gap analysis 後於實作階段確定。
 
 ---
 
@@ -559,3 +590,190 @@ Planned backend infrastructure roots for SQLite persistence, local file storage,
 **TRACE**
 - CAS: `CAS-CON-002`, `CAS-INT-002`, `CAS-INT-003`, `CAS-INT-004`, `CAS-INT-005`, `CAS-CON-006`
 - CIS: `DC-FOUND-002`, `DC-FILE-001`, `DC-SEARCH-002`, `DC-AUTH-002`, `DC-LLM-001`
+
+---
+
+## 4. Frontend Style Conformance Structural Elements（o01 Amendment）
+
+> 產生邊界：`docs/workflow/boundaries/css-b02-frontend-style-conformance.md`
+>
+> 以下結構元素將 `CAS-FE-MOD-001～004`、`CAS-FE-CON-001～007`、`CAS-FE-INT-001～004` 護欄與
+> `DC-STYLE-001～006` 概念指引，具體化為 `src/frontend/src/shared/` 的計劃程式碼結構。
+> 既有 §3 PK-FE-*/PK-BE-*/CL-*/FN-*/FL-* 的結構元素與 Trace ID 保持不變。
+>
+> **Open Questions（待實作階段決定）：**
+> - CSS 模組架構策略（CSS Modules / global CSS / 混用）影響 FL-FE-STYLE-001 的具體組織方式
+> - FN-STYLE-001 的所屬位置（`index.html` inline script vs. Vite entry）影響 FL-FE-STYLE-002 的子目錄結構
+
+---
+
+### 4.1 Packages（o01）
+
+#### PK-FE-STYLE-001
+
+**標題**
+Frontend shared style system package
+
+**描述**
+`src/frontend/src/shared/` owns cross-feature shared infrastructure：style system modules（Token Repository、ThemeManager、LocaleManager、FontLoader）、共用 utility hooks 與 shared type definitions。此 package 不得包含 feature-specific business UI；style system modules 在此 package 內各自擁有獨立子目錄（`styles/`、`theme/`、`locale/`、`fonts/`）。
+
+**TRACE**
+- CAS: `CAS-FE-MOD-001`, `CAS-FE-MOD-002`, `CAS-FE-MOD-003`, `CAS-FE-MOD-004`
+- CIS: `DC-STYLE-001`, `DC-STYLE-002`, `DC-STYLE-003`, `DC-STYLE-004`, `DC-STYLE-005`
+
+---
+
+### 4.2 Classes（o01）
+
+#### CL-STYLE-001
+
+**標題**
+useTheme
+
+**描述**
+`useTheme` represents the structural boundary of the ThemeManager React custom hook：localStorage `"theme"` key 的 sync-safe read/write（`"light"|"dark"|"system"` type）、`data-theme` attribute 的設定與清除、system mode 下 `window.matchMedia("(prefers-color-scheme: dark)")` listener 的訂閱與清除。此 hook 不管理 token 值本身（由 CSS 定義）；它只控制 `<html>` 的 `data-theme` attribute。
+
+**責任**
+* Own localStorage `"theme"` key read/write access with failure-safe boundary.
+* Own `data-theme` attribute state on `document.documentElement`.
+* Provide system color scheme change detection interface in system mode.
+* Expose current theme state and theme update interface to UI controls.
+* Own theme preference fallback boundary on storage failure.
+
+**TRACE**
+- CAS: `CAS-FE-MOD-002`, `CAS-FE-CON-003`, `CAS-FE-CON-004`, `CAS-FE-CON-006`, `CAS-FE-INT-002`
+- CIS: `DC-STYLE-002`
+
+---
+
+#### CL-STYLE-002
+
+**標題**
+LocaleManager
+
+**描述**
+`LocaleManager` represents the structural boundary of the locale management module：持有 9 locale → `{ dir, needsCJK }` 的 TypeScript static map、設定 `document.documentElement.dir`（`"rtl"` for `ar`，`"ltr"` for others），以及通知 `FontLoader`（`CL-STYLE-003`）判斷是否需要 CJK CDN inject。此 module 不持有 i18n strings；它只負責 dir attribute 與 font 觸發。
+
+**責任**
+* Own the typed locale → dir / CJK font requirement static map.
+* Own `dir` attribute control boundary for `document.documentElement`.
+* Coordinate CJK font loading notification to FontLoader.
+* Remain stateless with respect to i18n string content.
+
+**TRACE**
+- CAS: `CAS-FE-MOD-003`, `CAS-FE-CON-002`, `CAS-FE-INT-003`
+- CIS: `DC-STYLE-003`
+
+---
+
+#### CL-STYLE-003
+
+**標題**
+FontLoader
+
+**描述**
+`FontLoader` represents the structural boundary of the font loading module：持有 Noto Sans CJK CDN `<link>` inject 的責任（runtime path），並宣告 DM Sans `@font-face` 的 same-origin build output URL（build-time path，由 CSS 定義而非 JS 管理）。Runtime path 僅在 `LocaleManager` 通知需要 CJK 字型時執行；對同一 locale 的重複通知具有冪等性（不重複注入）。
+
+**責任**
+* Accept CJK locale notification from LocaleManager.
+* Dynamically inject a `<link rel="stylesheet">` pointing to the Google Fonts CDN endpoint for the specified CJK script.
+* Guard against duplicate CDN link injection for the same locale.
+* Not manage DM Sans — its `@font-face` is declared in the global CSS token file (build-time).
+
+**TRACE**
+- CAS: `CAS-FE-MOD-004`, `CAS-FE-CON-005`, `CAS-FE-INT-003`, `CAS-FE-INT-004`
+- CIS: `DC-STYLE-004`
+
+---
+
+### 4.3 Functions（o01）
+
+#### FN-STYLE-001
+
+**標題**
+initTheme
+
+**描述**
+Pre-React synchronous theme initialization function shape。負責在 React root mount 之前完成主題狀態同步：讀取已持久化的主題偏好並將結果反映至 document root。執行位置（`index.html` inline script 或 Vite entry top-level）為 Open Q，由 task 規格決定。
+
+**SIGNATURE**
+`initTheme(): void`
+
+**TRACE**
+- CAS: `CAS-FE-MOD-002`, `CAS-FE-CON-003`, `CAS-FE-CON-004`, `CAS-FE-INT-002`
+- CIS: `DC-STYLE-002`, `DC-STYLE-005`
+
+---
+
+#### FN-STYLE-002
+
+**標題**
+loadCJKFont
+
+**描述**
+Runtime Noto Sans CJK CDN link injection function。接受 CJK locale 參數（`"zh-TW"|"zh-CN"|"ja"|"ko"`），若對應的 CDN `<link>` 尚未存在於 `<head>` 則建立並 append；已存在則直接返回（冪等）。CDN stylesheet URL 格式遵照 `CAS-FE-INT-003` 規定。
+
+**SIGNATURE**
+`loadCJKFont(locale: "zh-TW" | "zh-CN" | "ja" | "ko"): void`
+
+**TRACE**
+- CAS: `CAS-FE-MOD-004`, `CAS-FE-INT-003`, `CAS-FE-INT-004`
+- CIS: `DC-STYLE-004`
+
+---
+
+### 4.4 Files（o01）
+
+#### FL-FE-STYLE-001
+
+**PATH**
+`src/frontend/src/shared/styles/`
+
+**描述**
+Planned Token Repository CSS location：包含全域 CSS Custom Property 定義（`:root` light tokens）、dark theme 覆寫（`:root[data-theme="dark"]` 與 `@media (prefers-color-scheme: dark)` + `:root:not([data-theme="light"])`），以及 DM Sans `@font-face` 宣告（same-origin build output URL）。此路徑是 CAS-FE-ASSURE-001 grep 掃描的基準之一。具體 CSS 模組架構（單一全域 CSS file vs. 根 import 分層）由 gap analysis 後決定。
+
+**TRACE**
+- CAS: `CAS-FE-MOD-001`, `CAS-FE-CON-001`, `CAS-FE-CON-005`, `CAS-FE-CON-006`, `CAS-FE-INT-001`, `CAS-FE-ASSURE-001`
+- CIS: `DC-STYLE-001`, `DC-STYLE-005`
+
+---
+
+#### FL-FE-STYLE-002
+
+**PATH**
+`src/frontend/src/shared/theme/`
+
+**描述**
+Planned ThemeManager module location：包含 `useTheme` hook（`CL-STYLE-001`）與 `initTheme` pre-React init 函式（`FN-STYLE-001`）的 TypeScript 模組。`initTheme` 的確切所屬檔案（此目錄下獨立 ts 檔案 vs. Vite entry `main.ts`）由 CSS/task 規格在 Open Q 解決後決定。
+
+**TRACE**
+- CAS: `CAS-FE-MOD-002`, `CAS-FE-CON-003`, `CAS-FE-CON-004`, `CAS-FE-INT-002`
+- CIS: `DC-STYLE-002`, `DC-STYLE-005`
+
+---
+
+#### FL-FE-STYLE-003
+
+**PATH**
+`src/frontend/src/shared/locale/`
+
+**描述**
+Planned LocaleManager module location：包含 `LocaleManager`（`CL-STYLE-002`）模組，以及 locale → dir / CJK need 的 TypeScript static map。此模組依賴 `CL-STYLE-003`（FontLoader）完成 CJK 字型通知。
+
+**TRACE**
+- CAS: `CAS-FE-MOD-003`, `CAS-FE-CON-002`, `CAS-FE-INT-003`
+- CIS: `DC-STYLE-003`
+
+---
+
+#### FL-FE-STYLE-004
+
+**PATH**
+`src/frontend/src/shared/fonts/`
+
+**描述**
+Planned FontLoader module location：包含 `FontLoader`（`CL-STYLE-003`）模組與 `loadCJKFont`（`FN-STYLE-002`）函式。此模組在 runtime 動態注入 Noto Sans CJK CDN `<link>`；DM Sans `@font-face` 由 `FL-FE-STYLE-001`（Token Repository CSS）宣告，不在此模組定義。
+
+**TRACE**
+- CAS: `CAS-FE-MOD-004`, `CAS-FE-CON-005`, `CAS-FE-INT-003`, `CAS-FE-INT-004`
+- CIS: `DC-STYLE-004`
